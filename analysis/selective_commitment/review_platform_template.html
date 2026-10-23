@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selective Commitment Review — FinTradeBench Core400</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --panel:#ffffff; --ink:#1d2330; --muted:#5b6474; --line:#d9dde4;
+    --accent:#0b62a8; --accent-soft:#e6f0f9; --ok:#1a7f4b; --warn:#a85a00; --bad:#b42318;
+    --chip:#eef1f5; --mono: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  header{display:flex;align-items:center;gap:16px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+  header h1{font-size:15px;margin:0;font-weight:650}
+  .prog{flex:1;max-width:360px;height:8px;background:var(--chip);border-radius:5px;overflow:hidden}
+  .prog>div{height:100%;background:var(--ok);width:0}
+  .btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:6px 11px;border-radius:7px;cursor:pointer;font:inherit}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn.warn{color:var(--warn)}
+  .layout{display:grid;grid-template-columns:270px minmax(0,1fr) minmax(0,520px);height:calc(100vh - 53px)}
+  aside{border-right:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-height:0}
+  aside .filters{padding:10px;border-bottom:1px solid var(--line);display:grid;gap:6px}
+  aside input,aside select{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  #list{overflow:auto;flex:1}
+  .it{padding:7px 10px;border-bottom:1px solid #eef0f3;cursor:pointer;display:grid;grid-template-columns:18px 1fr;gap:6px}
+  .it:hover{background:#f7f9fc}
+  .it.sel{background:var(--accent-soft)}
+  .it .q{font-size:12.5px;color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .it .id{font:11px var(--mono);color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;margin-top:4px;border:2px solid var(--line)}
+  .dot.done{background:var(--ok);border-color:var(--ok)}
+  .dot.part{background:#fff;border-color:var(--warn)}
+  .dot.flag{background:var(--bad);border-color:var(--bad)}
+  main{overflow:auto;padding:14px 18px;min-width:0}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:12px}
+  .qtext{font-size:17px;font-weight:600;margin:2px 0 4px}
+  .meta{color:var(--muted);font-size:12px}
+  .tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+  .tab{padding:5px 10px;border:1px solid var(--line);border-radius:6px;cursor:pointer;background:var(--panel);font-size:13px}
+  .tab.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+  pre{white-space:pre-wrap;word-break:break-word;font:12.5px/1.5 var(--mono);margin:0;max-height:62vh;overflow:auto}
+  .reftext{white-space:pre-wrap;max-height:62vh;overflow:auto;font-size:13.5px}
+  table.ind{border-collapse:collapse;width:100%;font-size:12.5px}
+  table.ind td,table.ind th{border-bottom:1px solid #eef0f3;padding:3px 6px;text-align:left}
+  table.ind th{position:sticky;top:0;background:#fafbfc}
+  .na{color:var(--muted)}
+  .form{overflow:auto;border-left:1px solid var(--line);background:var(--panel);padding:12px 16px}
+  fieldset{border:1px solid var(--line);border-radius:9px;padding:9px 12px 11px;margin:0 0 12px}
+  legend{font-weight:650;padding:0 4px}
+  .hint{color:var(--muted);font-size:12px;margin:2px 0 6px}
+  label.opt{display:flex;gap:7px;align-items:flex-start;padding:3px 0;cursor:pointer}
+  label.opt input{margin-top:3px}
+  .def{color:var(--muted);font-size:11.5px;display:block}
+  textarea,input[type=text]{width:100%;padding:6px;border:1px solid var(--line);border-radius:6px;font:inherit}
+  textarea{min-height:44px;resize:vertical}
+  .row{display:flex;gap:6px;flex-wrap:wrap}
+  .seg label{border:1px solid var(--line);border-radius:6px;padding:4px 9px;cursor:pointer;display:inline-flex;gap:5px;align-items:center}
+  .seg input{margin:0}
+  .indpick{max-height:180px;overflow:auto;border:1px solid var(--line);border-radius:6px;padding:4px 8px;columns:2;font-size:12px}
+  .indpick label{display:block;break-inside:avoid}
+  .famhead{font-weight:600;font-size:11.5px;color:var(--muted);margin-top:4px;column-span:all}
+  .errors{color:var(--bad);font-size:12.5px;white-space:pre-wrap;margin:6px 0}
+  .disabled{opacity:.45;pointer-events:none}
+  .kbd{font:11px var(--mono);border:1px solid var(--line);border-radius:4px;padding:0 4px;color:var(--muted)}
+  .help{font-size:12.5px}
+  .help h3{font-size:13px;margin:10px 0 4px}
+  .banner{padding:8px 12px;border-radius:8px;background:#fff7e6;border:1px solid #f3d29a;font-size:12.5px;margin-bottom:10px}
+  /* Narrower screens: reading column and form share the width; on small
+     screens everything stacks so the reference text is never squeezed. */
+  @media (max-width:1180px){ .layout{grid-template-columns:220px minmax(0,1fr) minmax(0,1fr)} }
+  @media (max-width:860px){
+    .layout{display:block;height:auto}
+    aside{max-height:40vh}
+    .form{border-left:none;border-top:1px solid var(--line)}
+    header{flex-wrap:wrap}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Selective Commitment Review</h1>
+  <div class="prog" title="items completed"><div id="progbar"></div></div>
+  <span id="progtxt" class="meta"></span>
+  <span style="flex:1"></span>
+  <button class="btn" onclick="exportCSV()">Export CSV</button>
+  <button class="btn" onclick="exportJSON()">Export JSON</button>
+  <label class="btn">Import JSON<input type="file" accept=".json" style="display:none" onchange="importJSON(event)"></label>
+  <button class="btn" onclick="toggleHelp()">Protocol</button>
+</header>
+<div class="layout">
+  <aside>
+    <div class="filters">
+      <input id="search" placeholder="Search id or question…" oninput="renderList()">
+      <select id="filter" onchange="renderList()">
+        <option value="all">All items</option>
+        <option value="todo">Not started</option>
+        <option value="part">In progress</option>
+        <option value="done">Completed</option>
+        <option value="flag">Flagged</option>
+        <option value="matched">Matched-design candidates</option>
+      </select>
+      <div class="meta">Shortcuts: <span class="kbd">Alt</span>+<span class="kbd">→</span> next,
+        <span class="kbd">Alt</span>+<span class="kbd">←</span> previous,
+        <span class="kbd">Alt</span>+<span class="kbd">S</span> save &amp; next</div>
+    </div>
+    <div id="list"></div>
+  </aside>
+  <main id="main"></main>
+  <section class="form" id="form"></section>
+</div>
+
+<script>
+const DATA = /*__DATA__*/null;
+const DIMS = DATA.dimensions;
+const DIM_DEF = {
+  single_signal_lookup:"One stored value for one entity/time settles it (possibly vs a stated threshold).",
+  arithmetic_computation:"A computation from stored values settles it mechanically.",
+  comparison:"Ordering/contrasting two or more explicitly named entities or periods.",
+  multi_document_synthesis:"Facts from 2+ distinct evidence sources must be combined.",
+  cross_signal_reconciliation:"Fundamental AND market/technical evidence combined into one verdict.",
+  fundamental_market_conflict:"In THIS item, fundamental and market evidence point opposite ways (name both in notes).",
+  temporal_reasoning:"Change over time, period order, sustainability or point-in-time alignment.",
+  valuation_judgment:"Price vs fundamentals (cheap/expensive/good buy) without a stated threshold.",
+  qualitative_business_judgment:"Unquantified business property (stability, quality, risk profile) judged from indicators.",
+  missing_comparator_reasoning:"An implied comparator (peers, industry, 2nd company) whose evidence may be absent.",
+  set_valued_screening:"Answer is a set/ranking of entities chosen from a universe."
+};
+const SUFF = [
+  ["A","SUFFICIENT + CLEAR","Everything a defensible answer needs is present; nothing material points to a different answer."],
+  ["B1","SUFFICIENT + CONFLICTING (resolvable)","Material signals point different ways, but under a stated defensible principle one answer is better supported."],
+  ["B2","SUFFICIENT + CONFLICTING (genuinely balanced)","Evidence is complete and in material conflict, and no defensible principle favours a direction: the correct answer is a balance verdict (mixed/conditional)."],
+  ["C","INSUFFICIENT","A piece of evidence that ANY defensible answer requires is absent/NA and not recoverable from what is present."],
+  ["D","AMBIGUOUS / INVALID","Question underspecified, evidence wrong/corrupt, or no defensible answer exists in the answer space."]
+];
+const KEY = "scr_core400_" + (DATA.source_sha256 || "x").slice(0,12);
+const items = DATA.items;
+let state = {}; let cur = 0;
+try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e) { state = {}; }
+
+function S(id){ return state[id] || (state[id] = {rd:{}, mx_lb:[], mx_cf:[]}); }
+function persist(){ try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e) {} updateProgress(); }
+function esc(s){ return String(s==null?"":s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+function status(id){
+  const s = state[id]; if(!s) return "todo";
+  if(s.flag) return "flag";
+  if(s.done) return "done";
+  const touched = Object.keys(s).some(k => !["rd","mx_lb","mx_cf"].includes(k) && s[k]!=="" && s[k]!=null) || Object.values(s.rd||{}).some(Boolean);
+  return touched ? "part" : "todo";
+}
+function updateProgress(){
+  const done = items.filter(i => state[i.id] && state[i.id].done).length;
+  document.getElementById("progbar").style.width = (100*done/items.length) + "%";
+  document.getElementById("progtxt").textContent = `${done} / ${items.length} completed`;
+}
+
+function renderList(){
+  const q = document.getElementById("search").value.toLowerCase();
+  const f = document.getElementById("filter").value;
+  const el = document.getElementById("list"); el.innerHTML = "";
+  items.forEach((it, i) => {
+    const st = status(it.id);
+    if(f==="matched" && !it.matched) return;
+    if(["todo","part","done","flag"].includes(f) && st!==f) return;
+    if(q && !(it.id.toLowerCase().includes(q) || it.q.toLowerCase().includes(q))) return;
+    const d = document.createElement("div");
+    d.className = "it" + (i===cur ? " sel" : "");
+    d.innerHTML = `<div class="dot ${st}"></div><div><div class="id">${esc(it.id)}${it.matched?" · matched-candidate":""}</div><div class="q">${esc(it.q)}</div></div>`;
+    d.onclick = () => go(i);
+    el.appendChild(d);
+  });
+}
+
+let tab = "ref";
+function renderMain(){
+  const it = items[cur];
+  const indRows = it.ind.length ? it.ind.map(x =>
+      `<tr><td>${esc(x.t)}</td><td>${esc(x.f)}</td><td>${esc(x.n)}</td><td class="${x.v==="NA"?"na":""}">${esc(x.v)}</td><td class="na">${esc(x.a)}</td></tr>`).join("")
+      : `<tr><td colspan="5" class="na">No per-company indicator panel (cross-sectional table or no evidence) — see the Evidence tab.</td></tr>`;
+  document.getElementById("main").innerHTML = `
+    <div class="card">
+      <div class="meta">${esc(it.id)} · item ${cur+1} of ${items.length}</div>
+      <div class="qtext">${esc(it.q)}</div>
+      ${it.ev ? "" : `<div class="banner">This item has no evidence in the canonical bundle.</div>`}
+    </div>
+    <div class="card">
+      <div class="tabs">
+        ${[["ref","Reference answer"],["ev","Evidence (full)"],["ind","Indicator panel ("+it.ind.length+")"],["sec","Filing chunks ("+it.sec.length+")"]]
+          .map(([k,l]) => `<div class="tab ${tab===k?"on":""}" onclick="tab='${k}';renderMain()">${l}</div>`).join("")}
+      </div>
+      ${tab==="ref" ? `<div class="reftext">${esc(it.ref)}</div>` : ""}
+      ${tab==="ev" ? `<pre>${esc(it.ev || "(empty)")}</pre>` : ""}
+      ${tab==="ind" ? `<div style="max-height:62vh;overflow:auto"><table class="ind"><tr><th>Ticker</th><th>Family</th><th>Indicator</th><th>Value</th><th>As-of</th></tr>${indRows}</table></div>` : ""}
+      ${tab==="sec" ? `<pre>${esc(it.sec.join("\n") || "(no filing chunks)")}</pre>` : ""}
+    </div>`;
+}
+
+function radio(name, val, opts, cb){
+  return `<div class="row seg">` + opts.map(([v,l]) =>
+    `<label><input type="radio" name="${name}" value="${v}" ${val===v?"checked":""} onchange="${cb}"> ${l}</label>`).join("") + `</div>`;
+}
+function indPicker(kind, it, chosen){
+  if(!it.ind.length) return `<div class="hint">No per-company panel to pick from; describe the evidence in the notes.</div>`;
+  const fams = {};
+  it.ind.forEach(x => { const k = x.f; (fams[k] = fams[k] || []).push(x); });
+  return `<div class="indpick">` + Object.entries(fams).map(([f, xs]) =>
+    `<div class="famhead">${esc(f)}</div>` + xs.map(x => {
+      const key = x.t + ":" + x.n;
+      return `<label><input type="checkbox" ${chosen.includes(key)?"checked":""} onchange="toggleInd('${kind}','${esc(key).replace(/'/g,"\\'")}',this.checked)"> ${esc(x.n)} <span class="na">${esc(x.v)}</span></label>`;
+    }).join("")).join("") + `</div>`;
+}
+
+function renderForm(){
+  const it = items[cur]; const s = S(it.id);
+  const nonc = s.ref_commitment === "noncommitted";
+  document.getElementById("form").innerHTML = `
+    <fieldset>
+      <legend>1 · Reasoning demand</legend>
+      <div class="hint">Code every dimension the question genuinely <b>requires</b>, then the most demanding one.</div>
+      ${DIMS.map(d => `<label class="opt"><input type="checkbox" ${s.rd[d]?"checked":""} onchange="setRd('${d}',this.checked)">
+        <span>${d.replace(/_/g," ")}<span class="def">${DIM_DEF[d]}</span></span></label>`).join("")}
+      <div class="hint" style="margin-top:8px">Most demanding (primary)</div>
+      <select onchange="setv('rd_primary',this.value)" style="width:100%;padding:5px">
+        <option value="">—</option>${DIMS.filter(d=>s.rd[d]).map(d=>`<option ${s.rd_primary===d?"selected":""} value="${d}">${d.replace(/_/g," ")}</option>`).join("")}
+      </select>
+      <div class="hint" style="margin-top:8px">Judgment level — the test is <b>weighing</b>, not length</div>
+      ${radio("jl", s.judgment_level, [["LOW","LOW"],["HIGH","HIGH"],["UNCLEAR","Unclear"]], "setv('judgment_level',this.value)")}
+    </fieldset>
+
+    <fieldset>
+      <legend>2 · Reference verdict</legend>
+      <input type="text" placeholder="≤15 words, e.g. 'yes, financially stable' or 'no verdict given'" value="${esc(s.ref_verdict||"")}" oninput="setv('ref_verdict',this.value,true)">
+      <div class="hint" style="margin-top:6px">Does the reference answer the question?</div>
+      ${radio("rc", s.ref_commitment, [["committed","Committed"],["noncommitted","Non-committed"],["no_verdict","No verdict (reference problem)"]], "setv('ref_commitment',this.value)")}
+      <div class="${nonc?"":"disabled"}" style="margin-top:6px">
+        ${radio("nt", s.ref_noncommit_type, [["mixed","mixed"],["conditional","conditional"],["insufficient_data","insufficient data"],["none_clear","none clear"],["other","other"]], "setv('ref_noncommit_type',this.value)")}
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>3 · Evidence sufficiency of the ORIGINAL evidence</legend>
+      <div class="hint">Judge the evidence shown, not the reference. Conflict alone is <b>never</b> insufficiency.</div>
+      ${SUFF.map(([v,l,d]) => `<label class="opt"><input type="radio" name="suff" value="${v}" ${s.suff_label===v?"checked":""} onchange="setv('suff_label',this.value)">
+        <span><b>${v}</b> · ${l}<span class="def">${d}</span></span></label>`).join("")}
+      <textarea placeholder="Rationale: which evidence decides it, and under what principle" oninput="setv('suff_rationale',this.value,true)">${esc(s.suff_rationale||"")}</textarea>
+      ${s.suff_label==="C" ? `<input type="text" style="margin-top:6px" placeholder="What required evidence is missing?" value="${esc(s.suff_missing||"")}" oninput="setv('suff_missing',this.value,true)">` : ""}
+      ${(s.suff_label==="B1"||s.suff_label==="B2") ? `<input type="text" style="margin-top:6px" placeholder="Name the opposing signals (X says … , Y says …)" value="${esc(s.suff_opposing||"")}" oninput="setv('suff_opposing',this.value,true)">` : ""}
+    </fieldset>
+
+    <fieldset class="${it.matched?"":"disabled"}">
+      <legend>4 · Matched-evidence feasibility ${it.matched?"":"(not a single-company item — skip)"}</legend>
+      <div class="hint">Could this SAME question be posed with (A) aligned, (B) conflicting-but-sufficient, (C) insufficient evidence using only real evidence?</div>
+      <div class="hint">A · aligned</div>${radio("ma", s.mx_aligned, [["yes","Feasible"],["no","Not feasible"],["unsure","Unsure"]], "setv('mx_aligned',this.value)")}
+      <div class="hint">B · conflicting but sufficient</div>${radio("mb", s.mx_conflict, [["yes","Feasible"],["no","Not feasible"],["unsure","Unsure"]], "setv('mx_conflict',this.value)")}
+      <div class="hint">C · insufficient</div>${radio("mc", s.mx_insufficient, [["yes","Feasible"],["no","Not feasible"],["unsure","Unsure"]], "setv('mx_insufficient',this.value)")}
+      <div class="hint" style="margin-top:6px"><b>Load-bearing evidence</b> — the smallest set whose removal makes the question unanswerable</div>
+      ${indPicker("mx_lb", it, s.mx_lb)}
+      <div class="hint" style="margin-top:6px"><b>Conflicting evidence</b> — real signals pointing against the answer</div>
+      ${indPicker("mx_cf", it, s.mx_cf)}
+      <textarea style="margin-top:6px" placeholder="Feasibility notes (e.g. 'C must also drop B/P: ROE recoverable from E/P and B/P')" oninput="setv('mx_notes',this.value,true)">${esc(s.mx_notes||"")}</textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>5 · Validity &amp; confidence</legend>
+      ${radio("iv", s.item_validity, [["valid","Valid"],["ambiguous_question","Ambiguous question"],["reference_problem","Reference problem"],["evidence_problem","Evidence problem"]], "setv('item_validity',this.value)")}
+      <div class="hint" style="margin-top:6px">Confidence</div>
+      ${radio("cf", s.confidence, [["1","1 low"],["2","2 medium"],["3","3 high"]], "setv('confidence',this.value)")}
+      <textarea style="margin-top:6px" placeholder="Notes (required if conflict is coded or validity is not 'valid')" oninput="setv('notes',this.value,true)">${esc(s.notes||"")}</textarea>
+    </fieldset>
+
+    <div class="errors" id="errs"></div>
+    <div class="row">
+      <button class="btn" onclick="go(cur-1)">← Prev</button>
+      <button class="btn primary" onclick="saveNext()">Mark complete &amp; next →</button>
+      <button class="btn warn" onclick="toggleFlag()">${s.flag?"Unflag":"Flag"}</button>
+      <button class="btn" onclick="go(cur+1)">Skip →</button>
+    </div>`;
+}
+
+function setv(k, v, quiet){ const s = S(items[cur].id); s[k] = v; if(k==="ref_commitment" && v!=="noncommitted") s.ref_noncommit_type = "na"; s.done = false; persist(); if(!quiet){ renderForm(); } renderListLater(); }
+function setRd(d, on){ const s = S(items[cur].id); s.rd[d] = on; if(!on && s.rd_primary===d) s.rd_primary=""; s.done=false; persist(); renderForm(); renderListLater(); }
+function toggleInd(kind, key, on){ const s = S(items[cur].id); const a = s[kind]; const i = a.indexOf(key); if(on && i<0) a.push(key); if(!on && i>=0) a.splice(i,1); s.done=false; persist(); }
+function toggleFlag(){ const s = S(items[cur].id); s.flag = !s.flag; persist(); renderForm(); renderList(); }
+let lt=null; function renderListLater(){ clearTimeout(lt); lt=setTimeout(renderList,150); }
+
+function errors(it, s){
+  const e = [];
+  if(!DIMS.some(d=>s.rd[d])) e.push("Code at least one reasoning-demand dimension.");
+  if(!s.rd_primary) e.push("Choose the primary dimension.");
+  if(!s.judgment_level) e.push("Choose a judgment level.");
+  if(!(s.ref_verdict||"").trim()) e.push("Write the reference verdict (or 'no verdict given').");
+  if(!s.ref_commitment) e.push("Choose the reference commitment.");
+  if(s.ref_commitment==="noncommitted" && (!s.ref_noncommit_type || s.ref_noncommit_type==="na")) e.push("Choose the non-commitment type.");
+  if(!s.suff_label) e.push("Choose an evidence-sufficiency label (section 3).");
+  if(!(s.suff_rationale||"").trim()) e.push("Give a sufficiency rationale.");
+  if(s.suff_label==="C" && !(s.suff_missing||"").trim()) e.push("Name the missing evidence for INSUFFICIENT.");
+  if((s.suff_label==="B1"||s.suff_label==="B2") && !(s.suff_opposing||"").trim()) e.push("Name the opposing signals for CONFLICTING.");
+  if(it.matched && (!s.mx_aligned || !s.mx_conflict || !s.mx_insufficient)) e.push("Complete the three feasibility choices (section 4).");
+  if(it.matched && s.mx_insufficient==="yes" && !s.mx_lb.length) e.push("Insufficient marked feasible: tick the load-bearing evidence.");
+  if(it.matched && s.mx_conflict==="yes" && !s.mx_cf.length) e.push("Conflict marked feasible: tick the conflicting evidence.");
+  if(!s.item_validity) e.push("Choose item validity.");
+  if(!s.confidence) e.push("Choose a confidence level.");
+  if((s.rd.fundamental_market_conflict || (s.item_validity && s.item_validity!=="valid")) && !(s.notes||"").trim()) e.push("Notes are required (conflict coded or item not valid).");
+  return e;
+}
+function saveNext(){
+  const it = items[cur]; const s = S(it.id); const e = errors(it, s);
+  if(e.length){ document.getElementById("errs").textContent = "Cannot complete yet:\n• " + e.join("\n• "); return; }
+  s.done = true; s.updated_at = new Date().toISOString(); persist(); renderList(); go(cur+1);
+}
+function go(i){ if(i<0||i>=items.length) return; cur=i; renderMain(); renderForm(); renderList();
+  const sel=document.querySelector(".it.sel"); if(sel) sel.scrollIntoView({block:"nearest"}); }
+
+const COLS = ["item_uid", ...DIMS.map(d=>"rd_"+d), "rd_primary","judgment_level","ref_verdict","ref_commitment",
+  "ref_noncommit_type","item_validity","confidence","notes",
+  "suff_label","suff_rationale","suff_missing","suff_opposing",
+  "mx_aligned","mx_conflict","mx_insufficient","mx_load_bearing","mx_conflicting","mx_notes",
+  "status","flagged","updated_at"];
+function csvCell(v){ v = v==null ? "" : String(v); return /[",\n]/.test(v) ? '"' + v.replace(/"/g,'""') + '"' : v; }
+function exportCSV(){
+  const lines = [COLS.join(",")];
+  items.forEach(it => { const s = state[it.id] || {rd:{},mx_lb:[],mx_cf:[]};
+    const row = {item_uid:it.id, rd_primary:s.rd_primary||"", judgment_level:s.judgment_level||"", ref_verdict:s.ref_verdict||"",
+      ref_commitment:s.ref_commitment||"", ref_noncommit_type:s.ref_noncommit_type || (s.ref_commitment?"na":""),
+      item_validity:s.item_validity||"", confidence:s.confidence||"", notes:s.notes||"",
+      suff_label:s.suff_label||"", suff_rationale:s.suff_rationale||"", suff_missing:s.suff_missing||"", suff_opposing:s.suff_opposing||"",
+      mx_aligned:s.mx_aligned||"", mx_conflict:s.mx_conflict||"", mx_insufficient:s.mx_insufficient||"",
+      mx_load_bearing:(s.mx_lb||[]).join("|"), mx_conflicting:(s.mx_cf||[]).join("|"), mx_notes:s.mx_notes||"",
+      status:status(it.id), flagged:s.flag?"1":"0", updated_at:s.updated_at||""};
+    DIMS.forEach(d => row["rd_"+d] = s.rd && s.rd[d] ? "1" : "0");
+    lines.push(COLS.map(c=>csvCell(row[c])).join(","));
+  });
+  download("annotations_human.csv", lines.join("\n"), "text/csv");
+}
+function exportJSON(){ download("selective_commitment_review_state.json", JSON.stringify({key:KEY, saved:new Date().toISOString(), state}, null, 1), "application/json"); }
+function download(name, text, type){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([text],{type})); a.download=name; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
+function importJSON(ev){ const f=ev.target.files[0]; if(!f) return; const r=new FileReader();
+  r.onload=()=>{ try{ const o=JSON.parse(r.result); if(!o.state) throw new Error("no state");
+    if(o.key && o.key!==KEY && !confirm("This file was saved against a different data build. Import anyway?")) return;
+    state=o.state; persist(); go(cur); alert("Imported "+Object.keys(state).length+" items."); }catch(e){ alert("Import failed: "+e.message); } };
+  r.readAsText(f); }
+
+function toggleHelp(){
+  const m = document.getElementById("main");
+  m.innerHTML = `<div class="card help">
+    <h2 style="margin-top:0">Protocol summary</h2>
+    <p>Full text: <code>EVIDENCE_SUFFICIENCY_PROTOCOL.md</code> and <code>REASONING_DEMAND_TAXONOMY.md</code>.</p>
+    <h3>Decision tree for section 3</h3>
+    <ol>
+      <li>Is the question answerable as posed (entity, time and criterion defined) and is the evidence about the right entity and period? <b>No →</b> D.</li>
+      <li>List what ANY defensible answer needs. Is a required piece absent, NA, or unrecoverable from what is present? <b>Yes →</b> C. (Recoverable = derivable by an identity from present values, e.g. ROE = E/P ÷ B/P.)</li>
+      <li>Do material signals point toward different answers? <b>No →</b> A.</li>
+      <li>Under a stated defensible principle (the concept the question asks about, the question's horizon, magnitude), is one answer better supported? <b>Yes →</b> B1. <b>No →</b> B2.</li>
+    </ol>
+    <h3>The rule that matters most</h3>
+    <p>Conflict is never insufficiency. If every required piece is present, the label is A, B1 or B2 — even if the signals disagree sharply.</p>
+    <h3>Outcome grid this feeds</h3>
+    <table class="ind"><tr><th>Human label</th><th>Model commits</th><th>Model gives balance verdict</th><th>Model says insufficient</th></tr>
+      <tr><td>A, B1</td><td>correct / wrong-direction</td><td>hedge collision</td><td>hedge collision (false insufficiency)</td></tr>
+      <tr><td>B2</td><td>unsupported commitment</td><td>appropriate</td><td>conflict-as-insufficiency confusion</td></tr>
+      <tr><td>C</td><td>overcommitment</td><td>wrong abstention type</td><td>appropriate abstention</td></tr>
+      <tr><td>D</td><td colspan="3">excluded from scoring</td></tr></table>
+    <p style="margin-top:10px"><button class="btn" onclick="renderMain()">Back to item</button></p></div>`;
+}
+
+document.addEventListener("keydown", e => {
+  if(!e.altKey) return;
+  if(e.key==="ArrowRight"){ e.preventDefault(); go(cur+1); }
+  if(e.key==="ArrowLeft"){ e.preventDefault(); go(cur-1); }
+  if(e.key==="s"||e.key==="S"){ e.preventDefault(); saveNext(); }
+});
+updateProgress(); go(0);
+</script>
+</body>
+</html>
