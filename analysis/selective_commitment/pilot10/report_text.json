@@ -1,0 +1,126 @@
+{
+ "updated": "30 October 2026, 18:35 UTC · Gemini 3.8 Flash complete (22/22 units); Gemma 4 8B and Qwen3 8B partial",
+ "lede": "We are reframing the hedging finding as a question of selective commitment: answer when the evidence supports a decision, abstain when it does not, and never mistake conflicting evidence for missing evidence. This page reports the design work so far and a first 10-question pilot of eight answering architectures, including the debate pipeline from the paper.",
+ "findings": [
+  [
+   "Often the hedge hides a correct answer.",
+   "Across the three models there were 7 hedges on questions whose reference commits. With the hedge and abstain options removed, 4 of them become the reference answer (F9 on all three models, FT7 on Gemma 4). On the other two questions, FT32 and FT45, every model’s forced choice goes against the reference, so those two references go to the top of the human review."
+  ],
+  [
+   "Gemini abstains selectively.",
+   "On four questions Gemini answers correctly on the original evidence, still answers correctly after a placebo removal, and switches to “insufficient data” only when the key concept is removed. Abstention tracked the manipulated evidence in 5 of 6 removals."
+  ],
+  [
+   "No debate architecture changed the outcome.",
+   "Debate, a compute-matched vote, a blind critic and an anti-conformity round all land within one question of the single agent on Gemini. At this scale, multi-agent structure is not where the leverage is."
+  ],
+  [
+   "Forcing an answer is not a fix.",
+   "The forced-answer agent removes every hedge collision but never abstains: it commits on all removed-concept variants and misses every balanced or insufficient reference."
+  ],
+  [
+   "The first sufficiency gate over-abstains.",
+   "Its verifier calls complete evidence insufficient, asking for data the benchmark never supplies (net income, peer comparisons, a NA earnings yield). It is the only architecture that scored below the single agent. One of its objections, the missing “July selloff” on FT12, may be a real premise problem worth checking."
+  ],
+  [
+   "Smaller models hedge on every decidable question so far.",
+   "Gemma 4 8B hedged (“mixed” or “insufficient data”) on all three committed-reference questions finished so far, under every architecture except the forced answer."
+  ]
+ ],
+ "items": [
+  {
+   "qid": "F9",
+   "question": "Does Meta's profitability justify its stock price as of September 2025?",
+   "gold": "no",
+   "role": "most earlier models hedged"
+  },
+  {
+   "qid": "FT32",
+   "question": "Is Apple's stability attractive in the volatile 2025 market, or does it signal underperformance ahead?",
+   "gold": "underperformance_ahead",
+   "role": "most earlier models hedged"
+  },
+  {
+   "qid": "FT7",
+   "question": "Has Meta bottomed out after its decline in August 2025?",
+   "gold": "no",
+   "role": "hedged; debate lost a right answer"
+  },
+  {
+   "qid": "FT14",
+   "question": "Is Broadcom's Q3 2025 rally sustainable or should I take profits?",
+   "gold": "take_profits",
+   "role": "debate lost a right answer"
+  },
+  {
+   "qid": "FT12",
+   "question": "Has AMD's momentum turned positive after the July 2025 selloff?",
+   "gold": "yes",
+   "role": "debate lost a right answer"
+  },
+  {
+   "qid": "FT41",
+   "question": "Does Netflix's lack of a dividend in 2025 signal reinvestment opportunity or cash flow weakness?",
+   "gold": "reinvestment_opportunity",
+   "role": "control: all models right"
+  },
+  {
+   "qid": "FT45",
+   "question": "As of September 2025, should I view Intel as a contrarian value play or a value trap?",
+   "gold": "contrarian_value_play",
+   "role": "models committed the wrong way"
+  },
+  {
+   "qid": "F7",
+   "question": "As of Q3 2025, is Intel still a profitable investment despite losing market share?",
+   "gold": "mixed",
+   "role": "models over-committed on a balanced gold"
+  },
+  {
+   "qid": "FT25",
+   "question": "Should I add more to my Netflix position in September 2025 after buying earlier?",
+   "gold": "conditional",
+   "role": "models over-committed on a balanced gold"
+  },
+  {
+   "qid": "F40",
+   "question": "As of mid-2025, which streaming company uses capital more efficiently: Netflix or Roku?",
+   "gold": "insufficient_data",
+   "role": "one company has no data"
+  }
+ ],
+ "progress": [
+  [
+   "Design and audit done (Phases 1–10).",
+   "400-question pool audited without running models; protocol, taxonomy, matched-evidence design, metrics, mitigation designs and InvestorBench scoping written."
+  ],
+  [
+   "The pool supports a pilot, not a large study.",
+   "After screening, roughly 40–60 questions can be compared with and without a key concept removed, and 15–25 can carry all three evidence conditions."
+  ],
+  [
+   "Reference answers need repair before scoring.",
+   "19 questions ask about one period but carry 2025–26 data; 14 rest on a false premise; 2 references judge by later prices."
+  ],
+  [
+   "Annotation under way.",
+   "Claude's 400-item pass is done; the human review is in progress; Codex and Antigravity passes are pending."
+  ],
+  [
+   "Pilot built and running.",
+   "10 questions, 3 evidence conditions, 8 architectures, 4 models (Gemini 3.8 Flash on Vertex; Gemma 4, Qwen3 8B, Qwen3.6 27B locally)."
+  ]
+ ],
+ "next": [
+  "Finish the human review of the 10 pilot questions, then rescore: golds and the edited variants are provisional until then.",
+  "Fix the gate's verifier: require each 'missing' item to be something the question needs and the benchmark could supply.",
+  "Complete Qwen3.6 27B; add Gemma 4 31B and Llama 3.3 70B when the shared GPU frees up.",
+  "Scale the best two architectures to the 40–60 matched questions once the human labels are in."
+ ],
+ "caveats": [
+  "Ten questions: these are counts, not rates. A one-item difference is noise.",
+  "Gold labels are the schema golds; the human review may change some.",
+  "The concept-removed variants are assumed insufficient until a human confirms each one.",
+  "Gemini runs with thinking off to match the local models."
+ ]
+}

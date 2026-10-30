@@ -14,6 +14,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 import time
@@ -64,7 +65,8 @@ def main() -> None:
                             capture_output=True, text=True).stdout.strip()
     manifest = {"model": args.model, "verifier_model": args.verifier_model or args.model,
                 "digest": ollama_digest(args.model) if not args.model.startswith("vertex:") else "api",
-                "ollama_url": OLLAMA, "k": args.k, "git_commit": commit,
+                "ollama_url": OLLAMA, "k": args.k,
+                "thinking_budget": os.environ.get("FTB_THINKING_BUDGET", "model default"), "git_commit": commit,
                 "prompt_hash": prompt_hash(), "started": time.strftime("%Y-%m-%d %H:%M:%S")}
     (out / "manifest.json").write_text(json.dumps(manifest, indent=1), encoding="utf-8")
 
