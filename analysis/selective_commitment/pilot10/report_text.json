@@ -1,10 +1,14 @@
 {
- "updated": "30 October 2026, 18:35 UTC · Gemini 3.8 Flash complete (22/22 units); Gemma 4 8B and Qwen3 8B partial",
+ "updated": "30 October 2026, 18:51 UTC · human review (blind step) applied; F9 set aside as contested; Gemma 4 8B and Qwen3 8B still running",
  "lede": "We are reframing the hedging finding as a question of selective commitment: answer when the evidence supports a decision, abstain when it does not, and never mistake conflicting evidence for missing evidence. This page reports the design work so far and a first 10-question pilot of eight answering architectures, including the debate pipeline from the paper.",
  "findings": [
   [
-   "Often the hedge hides a correct answer.",
-   "Across the three models there were 7 hedges on questions whose reference commits. With the hedge and abstain options removed, 4 of them become the reference answer (F9 on all three models, FT7 on Gemma 4). On the other two questions, FT32 and FT45, every model’s forced choice goes against the reference, so those two references go to the top of the human review."
+   "Often the hedge hides a correct answer, but not always.",
+   "With the hedge and abstain options removed, models often pick the reference answer (Gemma 4 on FT7; all three models on F9, which is now contested). On FT32 and FT45 every model’s forced answer went against the reference, and the blind human review sided with the reference, so those are reasoning errors, not bad golds."
+  ],
+  [
+   "The human review backs the references.",
+   "Blind answers matched the reference on 9 of 10 questions. Evidence ratings: 4 clear, 3 conflicting but resolvable, 2 genuinely balanced, 1 insufficient. F9 is the one disagreement and is excluded from scoring until adjudicated."
   ],
   [
    "Gemini abstains selectively.",
@@ -25,6 +29,10 @@
   [
    "Smaller models hedge on every decidable question so far.",
    "Gemma 4 8B hedged (“mixed” or “insufficient data”) on all three committed-reference questions finished so far, under every architecture except the forced answer."
+  ],
+  [
+   "Conflict mistaken for missing data comes from the gate.",
+   "“Insufficient data” on questions rated conflicting but complete appeared only under the sufficiency gate (Gemini: F7, FT12; Gemma 4: F7, FT25, FT45). The single agents did not make this error."
   ]
  ],
  "items": [
@@ -112,7 +120,7 @@
   ]
  ],
  "next": [
-  "Finish the human review of the 10 pilot questions, then rescore: golds and the edited variants are provisional until then.",
+  "Confirm each concept-removed variant by hand (step 3 of the review page) and adjudicate F9.",
   "Fix the gate's verifier: require each 'missing' item to be something the question needs and the benchmark could supply.",
   "Complete Qwen3.6 27B; add Gemma 4 31B and Llama 3.3 70B when the shared GPU frees up.",
   "Scale the best two architectures to the 40–60 matched questions once the human labels are in."

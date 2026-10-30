@@ -83,6 +83,9 @@ def main() -> None:
                 gstat = "human_confirmed"
             elif h.get("gold_agree") == "disagree" and h.get("gold_alt"):
                 gold, gstat = h["gold_alt"], "human_replaced"
+            elif h.get("your_answer"):  # blind answer only (step 2 not done)
+                gstat = ("human_blind_agrees" if h["your_answer"] == gold
+                         else "contested")
             if c == "C":
                 gold = "insufficient_data"
                 gstat = ("human_confirmed" if h.get("c_matches") == "yes" else
@@ -94,6 +97,7 @@ def main() -> None:
                 sm = u["summary"].get(a, {})
                 rows.append({"model": tag, "qid": q, "cond": c, "arch": a,
                              "gold": gold, "gold_status": gstat,
+                             "human_suff": h.get("suff_label", ""),
                              "gold_committed": gold not in s.noncommit_set,
                              "final": sm.get("final"),
                              "outcome": outcome(sm.get("final"), gold, s.noncommit_set),
@@ -101,7 +105,7 @@ def main() -> None:
                              "entropy": sm.get("entropy"), "n_calls": sm.get("n_calls"),
                              "rules": json.dumps(sm.get("rules", {}))})
     df = pd.DataFrame(rows)
-    df = df[df.gold_status != "human_rejected"]
+    df = df[~df.gold_status.isin(["human_rejected", "contested"])]
     df.to_csv(HERE / "pilot10_scored.csv", index=False)
 
     L = ["# Pilot-10 results: answering architectures under selective commitment", "",
