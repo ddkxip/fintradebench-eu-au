@@ -8,9 +8,12 @@ import subprocess
 import time
 import urllib.request
 
-PROJECT = "research-finbot"
+# Every call is billed to this project. Set GOOGLE_CLOUD_PROJECT to override;
+# the default is the current project (research-finbot has ended).
+PROJECT = os.environ.get("GOOGLE_CLOUD_PROJECT", "access-cis261465-604948")
+LOCATION = os.environ.get("GOOGLE_CLOUD_LOCATION", "global")
 ENDPOINT = ("https://aiplatform.googleapis.com/v1/projects/{project}/"
-            "locations/global/publishers/google/models/{model}:generateContent")
+            "locations/{location}/publishers/google/models/{model}:generateContent")
 
 _token: dict = {"value": None, "expires": 0.0}
 
@@ -19,12 +22,18 @@ def access_token() -> str:
     if _token["value"] and time.time() < _token["expires"]:
         return _token["value"]
     env = dict(os.environ, CLOUDSDK_PYTHON=r"C:\Python314\python.exe")
-    out = subprocess.run(["gcloud", "auth", "print-access-token"],
-                         capture_output=True, text=True, env=env,
-                         timeout=60, shell=True)
-    tok = out.stdout.strip()
+    # Application-default credentials first (they outlive the gcloud user
+    # login); the billed project is set per request via x-goog-user-project.
+    tok, err = "", ""
+    for cmd in (["gcloud", "auth", "application-default", "print-access-token"],
+                ["gcloud", "auth", "print-access-token"]):
+        out = subprocess.run(cmd, capture_output=True, text=True, env=env,
+                             timeout=60, shell=True)
+        tok, err = out.stdout.strip(), out.stderr
+        if tok.startswith("ya29"):
+            break
     if not tok.startswith("ya29"):
-        raise RuntimeError(f"gcloud token failed: {out.stderr[:200]}")
+        raise RuntimeError(f"gcloud token failed: {err[:200]}")
     _token.update(value=tok, expires=time.time() + 45 * 60)
     return tok
 
@@ -52,13 +61,14 @@ def chat_vertex(system: str, user: str, model: str,
         "contents": [{"role": "user", "parts": [{"text": user}]}],
         "generationConfig": gen_cfg,
     }
-    url = ENDPOINT.format(project=PROJECT, model=model)
+    url = ENDPOINT.format(project=PROJECT, location=LOCATION, model=model)
     last_err = None
     for attempt in range(max_retries):
         try:
             req = urllib.request.Request(
                 url, data=json.dumps(payload).encode(),
                 headers={"Authorization": f"Bearer {access_token()}",
+                         "x-goog-user-project": PROJECT,
                          "Content-Type": "application/json"})
             with urllib.request.urlopen(req, timeout=timeout) as r:
                 obj = json.loads(r.read().decode())
