@@ -33,8 +33,11 @@ PREFIX = '{"label": "'
 T_RUN = 0.7
 
 
-def load(model_id, revision=None):
-    tok = AutoTokenizer.from_pretrained(model_id, revision=revision)
+def load(model_id, revision=None, tokenizer=None):
+    # Base checkpoints are rendered with their instruct sibling's tokenizer
+    # (same vocabulary) so the prompts are token-identical across the pair.
+    tid, trev = tokenizer or (model_id, revision)
+    tok = AutoTokenizer.from_pretrained(tid, revision=trev)
     model = AutoModelForCausalLM.from_pretrained(
         model_id, revision=revision, dtype=torch.bfloat16, device_map="cuda")
     model.eval()
@@ -50,11 +53,11 @@ def text_parts(model):
         getattr(cfg, "final_logit_softcapping", None)
 
 
-def render(tok, system, user):
+def render(tok, system, user, prefix=PREFIX):
     msgs = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     txt = tok.apply_chat_template(msgs, tokenize=False, add_generation_prompt=True,
                                   enable_thinking=False)
-    return txt + PREFIX
+    return txt + prefix
 
 
 _QMASK = {}
@@ -78,7 +81,7 @@ def ids(tok, text):
 @torch.no_grad()
 def score_prompt(tok, model, parts, rec):
     layers, norm, unembed, softcap = parts
-    text = render(tok, rec["system"], rec["user"])
+    text = render(tok, rec["system"], rec["user"], rec.get("prefix", PREFIX))
     pre = ids(tok, text)
     x = torch.tensor([pre], device="cuda")
     out = model(input_ids=x, output_hidden_states=True, use_cache=False,
@@ -149,17 +152,22 @@ def main():
     ap.add_argument("--tag", required=True)
     ap.add_argument("--sets", default="ftb139,pilot10,swap")
     ap.add_argument("--limit", type=int, default=0)
+    ap.add_argument("--prompts", default="prompts.jsonl")
+    ap.add_argument("--out", default="", help="readouts/<tag>/<out>/ (default: readouts/<tag>/)")
+    ap.add_argument("--tokenizer", default="", help="model_id@revision to render with")
+    ap.add_argument("--no-resid", action="store_true")
     a = ap.parse_args()
 
-    recs = [json.loads(l) for l in (HERE / "prompts" / "prompts.jsonl")
+    recs = [json.loads(l) for l in (HERE / "prompts" / a.prompts)
             .read_text(encoding="utf-8").splitlines()]
     sets = set(a.sets.split(","))
     recs = [r for r in recs if r["set"] in sets and r["for_model"] in ("all", a.tag)]
     if a.limit:
         recs = recs[:a.limit]
-    od = HERE / "readouts" / a.tag
+    od = HERE / "readouts" / a.tag / a.out
     od.mkdir(parents=True, exist_ok=True)
-    tok, model = load(a.model, a.revision)
+    tok, model = load(a.model, a.revision,
+                      tuple(a.tokenizer.split("@")) if a.tokenizer else None)
     parts = text_parts(model)
     print(a.model, "layers", len(parts[0]), "prompts", len(recs), flush=True)
 
@@ -168,17 +176,21 @@ def main():
         res, resid = score_prompt(tok, model, parts, r)
         keep = {k: r[k] for k in ("set", "qid", "lane", "agent", "round", "cond", "gold",
                                   "answer_space", "noncommit", "observed",
-                                  "partner_label", "partner_source") if k in r}
+                                  "partner_label", "partner_source", "variant",
+                                  "meta") if k in r}
         meta.append({"idx": i, **keep, **res})
-        acts.append(resid)
+        if not a.no_resid:
+            acts.append(resid)
         if i % 50 == 0:
             print(f"{i}/{len(recs)} {time.time()-t0:.0f}s", flush=True)
-    np.save(od / "resid_last.npy", np.stack(acts))
+    if acts:
+        np.save(od / "resid_last.npy", np.stack(acts))
     with open(od / "readout.jsonl", "w", encoding="utf-8") as f:
         for m in meta:
             f.write(json.dumps(m) + "\n")
     (od / "manifest.json").write_text(json.dumps({
         "model": a.model, "revision": a.revision, "tag": a.tag,
+        "prompts": a.prompts, "tokenizer": a.tokenizer or None,
         "n": len(meta), "dtype": "bfloat16", "prefix": PREFIX,
         "torch": torch.__version__, "started_s": t0, "seconds": time.time() - t0,
     }, indent=1))

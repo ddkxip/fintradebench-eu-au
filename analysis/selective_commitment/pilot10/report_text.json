@@ -1,5 +1,5 @@
 {
- "updated": "6 November 2026, 18:45 UTC · all four models complete (Gemini 3.8 Flash, Gemma 4 8B, Qwen3 8B, Qwen3.6 27B); Gemma 4 31B and Llama 3.3 70B running",
+ "updated": "6 November 2026, 22:40 UTC · five models complete (Gemini 3.8 Flash, Gemma 4 31B, Qwen3.6 27B, Gemma 4 8B, Qwen3 8B); Llama 3.3 70B running",
  "lede": "We are reframing the hedging finding as a question of selective commitment: answer when the evidence supports a decision, abstain when it does not, and never mistake conflicting evidence for missing evidence. This page reports the design work so far and a first 10-question pilot of eight answering architectures, including the debate pipeline from the paper.",
  "findings": [
   [
@@ -11,16 +11,20 @@
    "Both answer correctly on the original and placebo evidence and switch to “insufficient data” only when the key concept is removed (5 of 6 removals each). Both miss the same one, FT45."
   ],
   [
+   "Gemma 4 31B hedges like its 8B sibling, but less, and its hedges hide right answers.",
+   "On the original evidence the single agent was right on 4 of 6 decidable questions and hedged on 2 (FT32, FT45). Forced to commit, it was right on all 6, including both questions it had hedged. It abstained on 5 of 6 concept removals and on no placebo, but named Netflix on F40 (no Roku data), as Qwen3 8B did."
+  ],
+  [
    "FT45's removal may not create insufficiency.",
    "With Book/Price removed, Gemini, Qwen3 8B and Qwen3.6 27B all answered “value trap”, which the remaining evidence (negative ROE and ROA) supports. This is a candidate C-variant to reject in step 3 of the human review."
   ],
   [
    "Debate amplifies whatever the model already does.",
-   "On Gemini every multi-agent design matched the single agent exactly. Against the compute-matched vote, debate moved Gemma 4 further toward “mixed” (FT41 lost its right answer; 0 of 5 placebos right against 1 of 5), while on Qwen3.6 27B it resolved two hedges (FT7, FT25). Every gap is one question."
+   "On Gemini every multi-agent design matched the single agent exactly. Against the compute-matched vote, debate moved Gemma 4 further toward “mixed” (FT41 lost its right answer; 0 of 5 placebos right against 1 of 5), while on Qwen3.6 27B it resolved two hedges (FT7, FT25). Every gap is one question. Gemma 4 31B follows the 8B pattern: debate scored 3 of 6 against 4 of 6 for the vote, and turned FT12 from “yes” to “mixed”."
   ],
   [
    "Forcing an answer is not a fix.",
-   "The forced-answer agent removes every hedge on all four models but abstains on none of the 24 removal units and misses every balanced or insufficient reference. On FT32 and FT45 most forced answers went against the human-backed reference."
+   "The forced-answer agent removes every hedge on all five models but abstains on none of the 30 removal units and misses every balanced or insufficient reference. On FT32 and FT45, 6 of the 10 forced answers went against the human-backed reference; only Gemma 4 31B got both right."
   ],
   [
    "The gate helps the over-committer and hurts the hedger.",
@@ -32,7 +36,7 @@
   ],
   [
    "Conflict mistaken for missing data comes only from the gate.",
-   "On all four models, “insufficient data” on questions rated conflicting but complete appeared only under the sufficiency gate (Gemini and Qwen3.6 27B: F7, FT12; Gemma 4: F7, FT12, FT25, FT45; Qwen3 8B: FT45). No other architecture made this error."
+   "On all five models, “insufficient data” on questions rated conflicting but complete appeared only under the sufficiency gate (Gemini, Qwen3.6 27B and Gemma 4 31B: F7, FT12; Gemma 4 8B: F7, FT12, FT25, FT45; Qwen3 8B: FT45). No other architecture made this error."
   ]
  ],
  "items": [
@@ -115,14 +119,18 @@
    "Claude's 400-item pass is done; the human review is in progress; Codex and Antigravity passes are pending."
   ],
   [
-   "Pilot complete on four models.",
-   "10 questions, 3 evidence conditions, 8 architectures; Gemini 3.8 Flash on Vertex, Gemma 4 8B, Qwen3 8B and Qwen3.6 27B locally. Gemma 4 31B and Llama 3.3 70B started 6 Nov."
+   "Pilot complete on five models.",
+   "10 questions, 3 evidence conditions, 8 architectures; Gemini 3.8 Flash on Vertex, Gemma 4 8B, Qwen3 8B, Qwen3.6 27B and Gemma 4 31B locally. Llama 3.3 70B started 6 Nov, 22:15 UTC."
+  ],
+  [
+   "Inside the open models (6 Nov).",
+   "In Qwen3 8B and Gemma 4 8B the hedge is decided before any text is written, and one internal direction controls it. Removing that direction raises accuracy on held-out decidable questions by about 20 points but also removes abstention on the concept-removed variants. In debate, one hedging partner message flips most committed answers to hedges."
   ]
  ],
  "next": [
   "Confirm each concept-removed variant by hand (step 3 of the review page), starting with FT45, and adjudicate F9.",
-  "Look inside the open models: test whether hedging and abstention are separate internal directions, and whether removing the hedge direction keeps abstention.",
-  "Intervene on the debate itself: swap the partner's message (committed, hedged, irrelevant) with evidence fixed, to measure hedge contagion causally.",
+  "Running now on the open models: a debate defence that removes the hedge direction only while an agent reads its partner; which attention heads write the hedge; base vs instruction-tuned checkpoints.",
+  "Side studies: whether the models' own confidence (forced-answer probability, a verbal self-rating) predicts and could gate hedging, as in Kumaran et al. (2026); and which evidence type (price, technical indicators, return factors, fundamentals) drives hedging.",
   "Fix the gate's verifier; scale the best designs to the 40–60 matched questions once the human labels are in."
  ],
  "caveats": [

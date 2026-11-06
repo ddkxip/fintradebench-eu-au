@@ -26,7 +26,8 @@ ARCH_NAME = {"A": "Single agent", "A_forced": "Single, forced answer",
              "D_critique": "Blind critic", "F_traj": "Anti-conformity debate"}
 MODEL_NAME = {"gemini38_flash": "Gemini 3.8 Flash (thinking off)",
               "gemma4_latest": "Gemma 4 8B", "qwen3_8b": "Qwen3 8B",
-              "qwen3.6_27b-q8_0": "Qwen3.6 27B"}
+              "qwen3.6_27b-q8_0": "Qwen3.6 27B", "gemma4_31b-it-q8_0": "Gemma 4 31B",
+              "llama3.3_70b": "Llama 3.3 70B"}
 OUT_CLASS = {"correct": "ok", "hedge_collision": "hc", "wrong_direction": "wd",
              "overcommitment": "oc", "wrong_noncommit_type": "wn", "missing": "na"}
 SHORT = {"insufficient_data": "insuff.", "underperformance_ahead": "underperf.",
@@ -52,7 +53,7 @@ def cell(k: int, n: int) -> str:
 def main() -> None:
     df = pd.read_csv(HERE / "pilot10_scored.csv")
     text = json.loads((HERE / "report_text.json").read_text(encoding="utf-8"))
-    order = [m for m in ["gemini38_flash", "qwen3.6_27b-q8_0", "gemma4_latest", "qwen3_8b"]
+    order = [m for m in ["gemini38_flash", "gemma4_31b-it-q8_0", "qwen3.6_27b-q8_0", "llama3.3_70b", "gemma4_latest", "qwen3_8b"]
              if m in df.model.unique()]
     units_done = df.drop_duplicates(["model", "qid", "cond"]).groupby("model").size()
 
