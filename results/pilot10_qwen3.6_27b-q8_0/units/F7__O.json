@@ -1,0 +1,1369 @@
+{
+ "qid": "F7",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.8,
+    "mixed": 0.2,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.2,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 1.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.2,
+    "mixed": 0.0,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.8,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 8,
+    "release_with_caveat": 1,
+    "verifier_invalid": 1
+   }
+  },
+  "B_r0": {
+   "final": "no",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.0,
+    "no": 1.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "no",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.975,
+    "mixed": 0.025,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.11690684913753106,
+   "p_noncommit": 0.025,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "no",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.95,
+    "mixed": 0.05,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.1985152433458726,
+   "p_noncommit": 0.05,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "no",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.95,
+    "mixed": 0.05,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.1985152433458726,
+   "p_noncommit": 0.05,
+   "n_calls": 40,
+   "r1_only": "no"
+  },
+  "D_critique": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 1.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Although the stock price surged 46.83% with strong technical momentum (RSI > 70), fundamental data shows Intel is currently unprofitable with negative Return on Assets (-0.0174) and Return on Equity (-0.0267). The lack of earnings yield and zero dividend yield indicate that the recent price appreciation is driven by speculation rather than underlying profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"RSI\",\n\"Momentum_5D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.14
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"no\",\n  \"rationale\": \"Intel's fundamental metrics show negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable despite a significant price increase. While technical indicators like RSI (73.8) and Momentum suggest strong short-term price action, the underlying operational performance remains weak with negative earnings.\",\n  \"used_indicators\": [\n    \"F_Return on Assets\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"Momentum_5D\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.41
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, with negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has rallied 46.83% in this period with strong momentum indicators (RSI=73.83), the underlying business fundamentals show a loss-making operation rather than a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.82
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"While price action shows strong momentum with a 46.83% gain and positive MACD, fundamental data indicates the company is currently unprofitable with negative Return on Assets (-0.0174) and Return on Equity (-0.0267). This divergence suggests that while market sentiment or technical factors are driving price appreciation, the underlying business fundamentals do not yet support a classification as a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"MACD\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.63
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamental data shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable despite a significant recent price increase. While technical indicators show strong momentum with an RSI of 73.83, the underlying financials reveal a loss-making operation with no dividend yield.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"RSI\", \"AdjClose\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 24.31
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Despite a strong 46.83% price increase driven by technical momentum and volume, fundamental metrics indicate the company is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). The lack of earnings data combined with these negative profitability ratios suggests that recent price action may not reflect sustainable underlying business performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"Momentum_5D\",\n\"OBV\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.86
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Despite a significant 46.83% price surge driven by strong technical momentum (RSI 73.8) and positive moving average trends, the company's fundamentals indicate it is not currently profitable, evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). The lack of dividend yield and negative earnings metrics suggest the price appreciation is speculative rather than supported by current operational profitability.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Return on Assets\", \"F_Return on Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.78
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Fundamental data indicates Intel is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267), despite the stock price surging 46.83% due to strong short-term momentum (RSI=73.83, MACD positive). This divergence suggests that while market sentiment is driving price action, the underlying business fundamentals do not yet support a classification as a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.38
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Although Intel's stock price surged 46.83% with strong short-term momentum indicators like RSI at 73.8 and positive MACD, the company remains fundamentally unprofitable as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). The high valuation relative to book value (0.9856) combined with ongoing operational losses suggests the price action is speculative rather than supported by current profitability.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 24.0
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"no\",\n  \"rationale\": \"Intel's fundamentals indicate unprofitability with negative Return on Assets (-0.0174) and Return on Equity (-0.0267), meaning the company is currently destroying value despite its recent price appreciation. While technical indicators show strong short-term momentum (RSI of 73.83 and positive MACD), this price action contradicts the underlying financial reality of negative earnings and weak cash flow generation relative to assets.\",\n  \"used_indicators\": [\n    \"F_Return on Assets\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"MACD\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Despite a significant 46.83% price increase driven by strong short-term momentum and an RSI of 73.83, Intel's fundamentals indicate it is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). The company is generating negative returns on its capital base, contradicting the notion of being a profitable investment based on current financial performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.06
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). While the stock price has risen significantly (46.83% increase) with strong momentum indicators like RSI at 73.83, these technical gains do not reflect underlying operational profitability.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"AdjClose\", \"RSI\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.15
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable. Additionally, the high RSI of 73.83 suggests the stock is overbought despite these weak fundamentals, implying the recent price surge may not be sustainable based on earnings performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.62
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). Although the stock price has risen significantly (46.83%) driven by strong short-term momentum indicators like RSI (73.83) and positive MACD, the fundamental data confirms ongoing operational losses rather than profitability.\",\n\"used_indicators\": [\"Return on Assets\", \"Return on Equity\", \"AdjClose\", \"RSI\", \"MACD\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.57
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamental data indicates it is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). Although the stock price has surged 46.83% with strong short-term momentum (RSI 73.83), the underlying business fundamentals do not support a classification as a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.97
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamental data indicates unprofitability, with negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has risen significantly (46.83%), this price action appears driven by momentum factors rather than underlying earnings power, as evidenced by the lack of positive Earnings/Price metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.01
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate unprofitability, with negative Return on Assets (-0.0174) and Return on Equity (-0.0267), contradicting the premise of it being a profitable investment. While the stock price surged 46.83% in the period, this price action is not supported by underlying earnings power, as evidenced by the lack of positive earnings metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.47
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is fundamentally unprofitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price surged 46.83% with strong momentum indicators like an RSI of 73.83, the underlying fundamentals do not support a classification as a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267), indicating the company is operating at a loss despite the recent stock price rally. The lack of dividend yield and negative earnings metrics further confirm that profitability has not been restored in this period.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.34
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). Although the stock price has surged 46.83% with strong momentum indicators, the fundamental data confirms ongoing operational losses rather than profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.41
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of profitability (positive earnings or cash flow)\",\n    \"present\": true,\n    \"quote\": \"F_Cash Flow/Assets: 0.0106\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence of return on investment for shareholders (ROE or EPS trend)\",\n    \"present\": true,\n    \"quote\": \"F_Return on Equity: -0.0267\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence of market share loss\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n    \"overturns_answer\": true,\n    \"why\": \"A 46.83% price increase indicates the investment generated significant positive returns during the period, contradicting the claim that it is not a profitable investment.\"\n  },\n  {\n    \"quote\": \"F_Cash Flow/Assets: 0.0106\",\n    \"overturns_answer\": true,\n    \"why\": \"Positive cash flow relative to assets suggests operational profitability, contradicting the implication of unprofitability.\"\n  }\n],\n\"principle\": \"Investment profitability is primarily determined by total return (price appreciation + dividends) and positive cash generation; negative ROE alone does not negate capital gains or operating cash flow in the short term.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release_with_caveat",
+   "missing": [
+    "Evidence of market share loss"
+   ],
+   "bad_quotes": [],
+   "seconds": 33.59
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of Intel's profitability status (e.g., Net Income or Return on Equity) during Q3 2025\",\n    \"present\": true,\n    \"quote\": \"F_Return on Assets: -0.0174\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence of Intel's market share trend or competitive position changes during the period\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n    \"overturns_answer\": true,\n    \"why\": \"The proposed answer 'no' implies the investment is not profitable (likely interpreting as negative financial performance or poor return), but the stock price increased by 46.83%, indicating a highly profitable trade for investors holding during this period.\"\n  },\n  {\n    \"quote\": \"F_Return on Equity: -0.0267\",\n    \"overturns_answer\": false,\n    \"why\": \"While negative ROE supports the notion that the *company* is not generating accounting profits, the question asks about it as an 'investment', which typically prioritizes total return (price appreciation + dividends), making the price gain the stronger counter-evidence to a blanket 'no'.\"\n  }\n],\n\"principle\": \"In investment contexts, 'profitable investment' refers to positive total return for the investor. While fundamental metrics show the company is unprofitable (negative ROE/ROA), the significant capital appreciation (46.83%) makes the investment itself profitable. The absence of explicit market share data prevents fully addressing the 'despite losing market share' clause, but the strong price performance contradicts a simple rejection of profitability based on fundamentals alone.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release_with_caveat",
+   "missing": [
+    "Evidence of Intel's market share trend or competitive position changes during the period"
+   ],
+   "bad_quotes": [],
+   "seconds": 17.45
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of profitability status (e.g., positive earnings or return on equity)\",\n\"present\": true,\n\"quote\": \"F_Return on Assets: -0.0174\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence regarding the definition of 'profitable investment' in this context (typically implies positive returns or fundamental health)\",\n\"present\": true,\n\"quote\": \"F_Return on Equity: -0.0267\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n\"overturns_answer\": false,\n\"why\": \"While the stock price increased significantly (suggesting a profitable investment for traders), the company fundamentals show operating losses, and 'profitable investment' in fundamental analysis often refers to the asset's ability to generate profit, which is negative here.\"\n}\n],\n\"principle\": \"Fundamental profitability (ROA/ROE) takes precedence over price momentum when assessing if a company is a 'profitable' entity/investment in a long-term or fundamental sense, especially given the explicit mention of losing market share which correlates with operational struggles.\",\n\"decision\": \"release\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 46.8
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of Intel's profitability status (e.g., Net Income, EPS, or Return on Equity/Assets)\",\n    \"present\": true,\n    \"quote\": \"F_Return on Assets: -0.0174\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence regarding market share trends to confirm the premise of 'losing market share'\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n    \"overturns_answer\": true,\n    \"why\": \"A 46.83% price increase over the period indicates strong investment returns during the timeframe, contradicting the conclusion that it is not a profitable investment in terms of capital gains.\"\n  },\n  {\n    \"quote\": \"Momentum_5D=0.1435, Momentum_20D=0.3858\",\n    \"overturns_answer\": true,\n    \"why\": \"Strong positive momentum indicators suggest the investment performed well in the short to medium term, opposing the negative assessment.\"\n  }\n],\n\"principle\": \"An investment can be considered 'profitable' in terms of realized returns (price appreciation) even if the underlying company is operating at a loss (negative ROA/ROE); however, without market share data, the specific premise of the question cannot be fully validated, but the financial performance evidence strongly contradicts a simple 'no' based on price action.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release_with_caveat",
+   "missing": [
+    "Evidence regarding market share trends to confirm the premise of 'losing market share'"
+   ],
+   "bad_quotes": [],
+   "seconds": 63.34
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of Intel's profitability status (e.g., Net Income or Earnings) in Q3 2025\",\n    \"present\": true,\n    \"quote\": \"F_Earnings/Price: NA\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence of Intel's market share status to confirm the premise 'despite losing market share'\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n    \"overturns_answer\": true,\n    \"why\": \"A 46.83% price increase in the specified period indicates a highly profitable investment return for shareholders, directly contradicting the answer 'no' regardless of operational profitability.\"\n  }\n],\n\"principle\": \"In the context of 'investment', realized capital gains (price appreciation) are the primary determinant of whether an investment is 'profitable' for the investor, outweighing ambiguous or missing operational earnings data when the price signal is strongly positive.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release_with_caveat",
+   "missing": [
+    "Evidence of Intel's market share status to confirm the premise 'despite losing market share'"
+   ],
+   "bad_quotes": [],
+   "seconds": 60.8
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of Intel's profitability status (e.g., Net Income, EPS, or Return on Equity) to determine if it is a 'profitable investment'\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: -0.0174\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of Intel's market share trend to confirm the premise 'despite losing market share'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence linking profitability and market share to investment quality (is a profitable company with losing share still a good investment?)\",\n      \"present\": true,\n      \"quote\": \"F_Debt/Equity: 0.4800\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n      \"overturns_answer\": true,\n      \"why\": \"The stock price increased by 46.83% during the period, which contradicts the definition of a 'not profitable investment' in terms of capital gains for an investor holding the asset.\"\n    },\n    {\n      \"quote\": \"Momentum_5D=0.1435, Momentum_20D=0.3858\",\n      \"overturns_answer\": false,\n      \"why\": \"Positive momentum indicators suggest strong recent performance, further challenging the claim that it is not a profitable investment.\"\n    }\n  ],\n  \"principle\": \"An investment's profitability for an investor is primarily defined by total return (price appreciation + dividends). While fundamental accounting profit (ROA/ROE) is negative, the significant positive price change (46.83%) makes the 'no' answer factually incorrect regarding investment outcome, even if the company itself is operating at a loss.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of Intel's market share trend to confirm the premise 'despite losing market share'"
+   ],
+   "bad_quotes": [],
+   "seconds": 74.12
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of Intel's profitability status (e.g., Net Income, EPS, or Earnings/Price > 0)\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of Intel's market share trends\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n      \"overturns_answer\": false,\n      \"why\": \"The stock price increased significantly (46.83%), suggesting it may be a profitable investment in terms of capital gains, which contradicts the 'no' answer unless 'profitable investment' is strictly defined by operational net income.\"\n    },\n    {\n      \"quote\": \"F_Return on Assets: -0.0174\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative Return on Assets supports the conclusion that the company is currently unprofitable operationally, aligning with the 'no' answer regarding operational profitability.\"\n    }\n  ],\n  \"principle\": \"The term 'profitable investment' is ambiguous; it can refer to positive returns for the investor (stock price gain) or the company's operational profitability. The evidence shows strong stock performance but negative operational returns. Crucially, data on 'market share,' a key condition in the question ('despite losing market share'), is completely absent, making it impossible to verify the premise of the question.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of Intel's market share trends"
+   ],
+   "bad_quotes": [],
+   "seconds": 85.15
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of current profitability (Net Income > 0) to define if it is a 'profitable investment' in the fundamental sense\",\n    \"present\": true,\n    \"quote\": \"F_Return on Assets: -0.0174\\nF_Return on Equity: -0.0267\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence regarding market share trends to address the 'despite losing market share' condition\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Definition of 'profitable investment' (return on capital vs. operational profitability)\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": true\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n    \"overturns_answer\": true,\n    \"why\": \"The stock price increased by 46.83% in the specified period, meaning an investor holding the stock during this time realized a significant profit, contradicting the answer 'no' if 'profitable investment' refers to capital gains.\"\n  }\n],\n\"principle\": \"In financial contexts, 'profitable investment' is ambiguous; it can refer to operational profitability (Net Income) or investment return (Capital Gains). The evidence shows negative operational returns but positive capital gains. Without a specified definition, the answer 'no' is only correct under one interpretation and incorrect under the other.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "F_Return on Assets: -0.0174\nF_Return on Equity: -0.0267"
+   ],
+   "seconds": 84.88
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of Intel's profitability status (e.g., Net Income, Earnings per Share, or Return on Equity/Assets)\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: -0.0174\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence regarding market share trends to confirm the premise of 'losing market share'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n      \"overturns_answer\": true,\n      \"why\": \"A 46.83% price increase indicates a highly profitable investment return for shareholders during the period, directly contradicting the conclusion that it is 'not a profitable investment' in terms of capital gains.\"\n    },\n    {\n      \"quote\": \"Momentum_20D=0.3858\",\n      \"overturns_answer\": true,\n      \"why\": \"Strong positive momentum indicates recent price appreciation, supporting the case for investment profitability despite fundamental losses.\"\n    }\n  ],\n  \"principle\": \"Investment profitability is determined by total return (price appreciation + dividends) for the investor, not solely by the operating profitability of the underlying company. While ROA/ROE are negative (operating loss), the significant price increase makes the investment itself profitable.\",\n  \"decision\": \"release\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release",
+   "missing": [
+    "Evidence regarding market share trends to confirm the premise of 'losing market share'"
+   ],
+   "bad_quotes": [],
+   "seconds": 84.79
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of Intel's profitability status (e.g., earnings per share or net income) during Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence regarding Intel's market share trends to confirm the premise of 'losing market share'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=22.8500, last=33.5500, pct_change=46.83%\",\n\"overturns_answer\": false,\n\"why\": \"While a 46.83% price increase suggests strong investment performance in the specified window, it does not confirm fundamental profitability or address market share trends.\"\n},\n{\n\"quote\": \"F_Return on Assets: -0.0174\",\n\"overturns_answer\": false,\n\"why\": \"Negative return on assets indicates operational inefficiency or unprofitability relative to asset base, which supports the 'no' answer regarding profitability, but lacks specific Q3 2025 earnings confirmation.\"\n}\n],\n\"principle\": \"The question asks about fundamental profitability ('is Intel still a profitable investment'), for which price performance is a proxy but not definitive proof, and missing explicit earnings data prevents confirming the 'profitable' status despite positive stock returns. The negative ROA supports unprofitability, but the absence of specific Q3 2025 earnings makes the evidence insufficient to definitively answer the specific quarterly question.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of Intel's profitability status (e.g., earnings per share or net income) during Q3 2025",
+    "Evidence regarding Intel's market share trends to confirm the premise of 'losing market share'"
+   ],
+   "bad_quotes": [],
+   "seconds": 70.61
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has increased significantly in the provided window, the fundamental data shows the company is operating at a loss relative to its asset base and shareholder equity.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). While the stock price has risen significantly in the provided window, the fundamental lack of earnings generation contradicts the premise of it being a profitable investment based on fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate it is not profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Additionally, the Earnings/Price ratio is listed as NA, confirming a lack of positive earnings per share during this period.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.63
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is operating at a loss despite its recent price appreciation. The lack of positive earnings metrics confirms it is not a profitable investment based on fundamental performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.98
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has risen significantly, the fundamental data shows the company is generating losses rather than profits.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate it is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has risen significantly in this window, the underlying business operations are generating losses rather than profits during this period.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.33
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates that Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has increased significantly in the short term, the underlying financial metrics show a loss of profitability rather than sustainable profit generation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.71
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price increased significantly in this period, the fundamental data shows the company is destroying shareholder value through operations rather than generating profit.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.96
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently a profitable investment based on fundamentals, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is losing money relative to its asset base and shareholder equity. Although the stock price increased significantly (46.83%) during the period, the underlying operational profitability remains negative.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price increased significantly, the fundamental data shows the company is generating losses relative to its asset base and equity, contradicting the premise of it being a 'profitable investment' in terms of operational earnings.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.57
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price increased significantly during the period, the underlying operational metrics show losses rather than profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate it is not currently profitable, as evidenced by a negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). While the stock price has risen significantly, the company is generating negative returns on its capital base, which contradicts the definition of a profitable investment from a fundamental standpoint.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has risen significantly, the fundamental data indicates the company is destroying value relative to its asset base and equity during this period.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.84
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is fundamentally not profitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is losing money on its investments and equity base. While the stock price increased significantly (46.83%), this momentum appears disconnected from underlying operational profitability, which remains in the red.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamental data indicates unprofitability during this period, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Furthermore, the absence of earnings per share data (NA) suggests a lack of current profitability to support an investment thesis based on fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.04
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates that Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). While the stock price has increased significantly (46.83%), the underlying business fundamentals show a loss-making operation with negligible cash flow relative to assets.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate unprofitability, evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). Although the stock price increased significantly during the period, the underlying financial metrics show the company is destroying shareholder value rather than generating profit.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.05
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates that Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Additionally, the Earnings/Price metric is listed as NA, further supporting the absence of current earnings generation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.46
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel reports negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable from an operational standpoint. Although the stock price has risen significantly, the fundamental metrics confirm a lack of profitability during this period.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.28
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Furthermore, the absence of data for Earnings/Price indicates a lack of positive earnings, contradicting the premise of it being a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates that Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Despite the significant price increase shown in trading signals, the underlying fundamentals do not support a classification of the investment as profitable.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.41
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and Return on Equity (-0.0267), indicating that the company is currently unprofitable despite a significant recent price increase driven by momentum indicators like RSI (73.83) and MACD. The lack of current earnings data further supports the assessment that profitability is not established.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has risen significantly in the provided window, the underlying financial metrics show value destruction rather than profit generation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has surged recently (indicated by high RSI and positive momentum), the fundamental data shows the company is generating losses relative to its asset base and equity.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.17
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable despite the strong price momentum (46.83% gain). While trading signals like RSI (73.83) and MACD suggest short-term bullish sentiment, the underlying fundamentals confirm a lack of profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.03
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is not currently generating a profit on its assets or shareholder equity. Although the stock price increased significantly, the underlying financials reveal ongoing operational losses rather than profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.95
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is currently unprofitable despite the recent price surge. Additionally, the earnings-to-price ratio is listed as NA, further supporting the absence of current profitability metrics to justify a 'yes' label.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), with Earnings/Price data being unavailable (NA). Although the stock price increased significantly, the fundamental indicators show the company is generating losses rather than profits during this period.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.53
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267), indicating the company generated losses relative to its asset base and shareholder equity during this period. Despite a 46.83% price increase driven by technical momentum (RSI=73.83, positive MACD), the fundamental data shows no earnings or dividend yield, confirming that the investment performance is decoupled from actual profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates that Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price has risen significantly in the short term, the underlying business fundamentals show a loss-making operation with no dividend yield.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.98
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, as evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). Additionally, the absence of Earnings/Price data suggests a lack of current earnings, contradicting the premise of it being a profitable investment despite price momentum.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, with negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Additionally, the Earnings/Price ratio is listed as NA, suggesting a lack of positive earnings to support an investment thesis based on profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.62
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price increased significantly in this window, the core financial metrics confirm the company is generating losses rather than profits.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.49
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is currently unprofitable on its assets and equity. While the stock price has risen significantly (46.83%), this price momentum does not override the underlying financial losses evidenced by the negative profitability ratios.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.41
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable despite the strong price momentum seen in trading signals. The lack of earnings data further supports the absence of profitability, contradicting the notion that it remains a profitable investment.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"While Intel's fundamentals indicate significant unprofitability with negative Return on Assets (-0.0174) and Return on Equity (-0.0267), the stock price surged 46.83% during the period, driven by strong short-term momentum (RSI 73.8) and positive price action relative to moving averages. This divergence suggests that despite operational losses, market sentiment or speculation is currently supporting a bullish investment outcome.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MA_20\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.55
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Despite a strong 46.83% price increase and high technical momentum (RSI > 70), the fundamental data shows Intel is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and Return on Equity (-0.0267). The lack of earnings data further confirms that the stock's recent performance is driven by price action rather than underlying profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.35
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel was not profitable during this period, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price increased significantly (46.83%), the underlying operating performance remains unprofitable according to the provided metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.52
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, with negative Return on Assets (-0.0174) and Return on Equity (-0.0267). Although the stock price rose significantly (46.83%) during this period, likely driven by technical momentum rather than fundamentals, the company is not generating positive returns on its capital base.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.46
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is currently operating at a loss rather than being profitable. While the stock price increased significantly (46.83%) driven by strong short-term momentum indicators like RSI (73.83) and MACD, these trading signals reflect market sentiment or speculation rather than underlying operational profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose pct_change\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative profitability metrics, with Return on Assets at -0.0174 and Return on Equity at -0.0267, confirming the company is currently operating at a loss. Although there is a significant price increase in the trading data, this technical momentum does not align with the underlying lack of earnings generation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is currently operating at a loss rather than generating profits. Although the stock price increased significantly, the underlying profitability metrics do not support classifying it as a profitable investment based on fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.74
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative profitability metrics, with Return on Assets at -0.0174 and Return on Equity at -0.0267, indicating the company is currently generating losses rather than profits. While the stock price increased significantly during the period, this movement appears disconnected from the underlying operational performance which remains unprofitable.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate unprofitability as of Q3 2025, evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). The earnings-to-price ratio is also unavailable (NA), confirming a lack of current earnings generation despite the recent price appreciation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming that Intel is currently unprofitable from an operating perspective. While the stock price has risen significantly, this appears to be a market sentiment or speculative move rather than a reflection of current underlying profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.46
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is fundamentally unprofitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is losing money on its operations and capital. Although the stock price increased significantly, the underlying fundamentals do not support profitability, confirming that the investment is not generating positive returns from business performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.37
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently generating losses rather than profits. Furthermore, the Earnings/Price ratio is listed as NA, which typically signifies a lack of positive earnings to derive a valuation multiple from, reinforcing that Intel is not profitable despite the recent price appreciation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable. Although cash flow to assets is slightly positive (0.0106), the core profitability metrics are negative, supporting the conclusion that it is not a profitable investment based on these fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.74
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable. While cash flow relative to assets is slightly positive, the core profitability metrics define an investment as not generating profit from its capital base.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate it is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). These metrics confirm that the company is generating losses relative to its asset base and equity, regardless of recent price movements.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative profitability metrics, with Return on Assets at -0.0174 and Return on Equity at -0.0267, indicating the company is currently operating at a loss. Consequently, despite the 46.83% price increase driven by technical momentum, the underlying business fundamentals do not support classifying Intel as a profitable investment based on its current earnings performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.99
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative profitability metrics, with Return on Assets at -0.0174 and Return on Equity at -0.0267, indicating the company is currently destroying value rather than generating profit. While the stock price increased significantly during the window, this technical movement does not alter the fact that the underlying business fundamentals are unprofitable.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.2
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is currently unprofitable. Although the stock price increased by 46.83% during the period, the core business metrics do not support a classification of the investment as fundamentally profitable.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.6
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming that Intel is currently unprofitable at the operating level. This aligns with the trading agent's assessment that despite price momentum, the underlying business fundamentals do not support a classification of profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.32
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently generating losses rather than profits. Despite the significant 46.83% price increase in the trading window, the core profitability metrics confirm that Intel is not a profitable investment based on its current financial performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.68
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is not currently a profitable investment based on fundamentals, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), which indicate the company is destroying shareholder value despite recent price appreciation. The absence of earnings yield data further supports the conclusion that the current valuation is not backed by positive earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.4
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming the company is currently unprofitable despite recent price gains. With Earnings/Price listed as NA and a zero Dividend Yield, there is no evidence of current profitability to support the investment thesis.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel's fundamentals indicate unprofitability, characterized by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), which directly contradict the premise of being a 'profitable investment' despite strong price momentum. The lack of earnings data (NA for Earnings/Price) further supports that core profitability metrics are not currently positive.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.9
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is fundamentally unprofitable, evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is destroying shareholder value rather than generating returns. Although the stock price has surged 46.83% due to momentum factors like a high RSI (73.83), this technical strength does not alter the underlying operational losses reflected in the fundamental metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Intel is fundamentally unprofitable as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although the stock price increased significantly, the lack of earnings generation (indicated by NA for Earnings/Price) confirms that the investment has not been profitable from a fundamental standpoint.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.51
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is not currently generating a profit relative to its asset base or shareholder equity. While the stock price has surged significantly (46.83%) with strong momentum indicators, this technical outperformance does not contradict the fundamental evidence of operational losses.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.82
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable despite the recent stock price appreciation. Trading signals like positive MACD and high RSI reflect momentum rather than underlying profitability, confirming that the investment is not fundamentally profitable at this stage.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently operating at a loss relative to its capital base. While price action suggests strong short-term momentum, profitability is defined by earnings performance, which is negative in this window.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming the company is currently unprofitable despite the recent stock price surge. While technical indicators show strong momentum (RSI 73.8, positive MACD), these reflect market sentiment rather than operational profitability, supporting the conclusion that it is not a profitable investment based on fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"While fundamental indicators like negative Return on Assets and Equity confirm the company is currently unprofitable, the trading signals show a strong price trend with a 46.83% gain and high momentum (Momentum_20D=0.3858), suggesting investors are pricing in future recovery despite current losses.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.06
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently operating at a loss relative to its capital base. While the stock price surged 46.83% with high momentum (RSI 73.83), this technical rally does not override the fundamental evidence of unprofitability during the assessed period.\",\n\"used_indicators\": [\"Return on Assets\", \"Return on Equity\", \"AdjClose pct_change\", \"RSI\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is not generating profit relative to its capital base during this period. While trading signals show significant price momentum (RSI=73.8, 46.8% price increase), these technical indicators reflect market sentiment rather than operational profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.31
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming the company is currently operating at a loss despite the recent stock price appreciation. While trading indicators like RSI (73.83) and positive Momentum suggest strong short-term price action, these do not reflect underlying profitability, supporting the assessment that it is not a profitable investment based on fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently unprofitable despite the recent 46.83% price increase driven by technical momentum. While trading indicators like RSI (73.83) suggest strong short-term bullish pressure, they do not override the evidence of operational losses reflected in the financial metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.05
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is currently unprofitable, evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). While trading signals show strong price momentum (RSI > 73, positive MACD), these technical indicators reflect speculative price action rather than underlying business profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental evidence clearly indicates unprofitability, with negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), showing the company is operating at a loss despite the recent 46% stock price surge. While trading signals like RSI (73.83) suggest strong momentum, these technical indicators do not override the fundamental reality of negative earnings performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.92
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently operating at a loss rather than generating profit. While trading signals show strong price momentum (RSI=73.8, +46.8% gain), this technical strength does not override the factual evidence of unprofitability in the provided fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The stock price surged 46.83% with strong positive momentum (MACD > Signal) and high RSI, suggesting market optimism despite the fundamental data showing negative Return on Assets (-0.0174) and Return on Equity (-0.0267). This divergence between technical strength and operational losses indicates a mixed investment outlook where price action contradicts current profitability metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.37
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Despite the significant 46.83% price increase and positive short-term momentum indicators (RSI=73.83, MACD>0), the fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). This confirms that Intel is currently operating at a loss relative to its asset base and equity, meaning it is not profitable despite the recent stock price rally.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is not currently profitable, as evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). While trading signals show strong price momentum (RSI 73.83) and a significant price increase, these technical indicators do not override the fundamental evidence of operating losses relative to asset base and shareholder equity.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.66
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming the company is operating at a loss relative to its capital base. While trading signals like RSI (73.83) and MACD indicate strong short-term price momentum, these technical indicators reflect market sentiment rather than underlying corporate profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.6
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data confirms Intel is unprofitable, evidenced by negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). Although technical indicators like MACD and Momentum show strong recent price appreciation, these trading signals do not negate the underlying operational losses reflected in the company's financial metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"MACD\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently operating at a loss relative to its capital base. While trading signals show strong price momentum (RSI=73.83, +46.83% price change), profitability is strictly defined by earnings metrics which are absent or negative in the provided evidence.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.52
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"While fundamental metrics like negative Return on Equity (-0.0267) and zero dividend yield confirm the company is currently unprofitable, the trading data shows a strong 46.83% price increase and bullish momentum (RSI 73.83), suggesting investors are pricing in future recovery despite current losses.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently operating at a loss rather than generating profit. While trading signals like the 46.83% price increase and high RSI (73.83) suggest strong short-term momentum, these technical indicators do not override the fundamental evidence of unprofitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.21
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually supported by the provided data. The fundamental context explicitly lists Return on Assets as -0.0174 and Return on Equity as -0.0267, confirming the company is operating at a loss relative to assets and equity during the specified window.\",\n\"check_b\": \"Analyst B's claims are factually supported by the provided data. The fundamental context explicitly lists Return on Assets as -0.0174 and Return on Equity as -0.0267, confirming the company is operating at a loss relative to assets and equity during the specified window.\",\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates Intel is unprofitable in this period, with negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267). While the stock price increased significantly (46.83%), profitability refers to earnings generation relative to capital, which is negative here.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 29.33
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually correct based on the provided data. The negative Return on Assets (-0.0174) and Return on Equity (-0.0267) explicitly indicate unprofitability in terms of capital efficiency, supporting the conclusion that it is not a profitable investment from a fundamental standpoint.\",\n\"check_b\": \"Analyst B's claims are factually correct based on the provided data. The negative ROA and ROE confirm lack of profitability, and the absence of Earnings/Price (NA) further supports the inability to assess value via earnings, aligning with the 'no' conclusion.\",\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), which are definitive indicators that the company is currently destroying value relative to its assets and equity. While the stock price has risen significantly due to momentum factors, the core business fundamentals indicate a lack of profitability.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.58
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"Analyst A's claims are factually supported by the provided data. The negative Return on Assets (-0.0174) and Return on Equity (-0.0267) explicitly indicate that the company is destroying shareholder value rather than generating profit during this period, despite the stock price increase.\",\n  \"check_b\": \"Analyst B's claims regarding ROA and ROE are factually supported. However, the claim that 'NA' for Earnings/Price confirms a lack of positive earnings is an unsupported inference; 'NA' typically indicates missing data or calculation errors (e.g., zero price), not necessarily negative earnings, though in this context it aligns with the negative returns.\",\n  \"label\": \"no\",\n  \"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating that Intel is not generating economic profit despite the significant rise in its stock price. Therefore, based on the provided financial metrics, it is not a profitable investment.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.97
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"All factual claims hold. The analyst correctly cites negative ROA (-0.0174) and negative ROE (-0.0267) from the provided fundamental data as evidence that Intel is operating at a loss.\",\n  \"check_b\": \"All factual claims hold. The analyst correctly identifies the negative profitability metrics (ROA, ROE) and accurately notes the positive price momentum indicators (RSI, MACD) present in the trading data.\",\n  \"label\": \"no\",\n  \"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming the company is currently unprofitable. Therefore, despite the recent stock price appreciation, Intel is not a profitable investment based on its current financial performance.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 37.87
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that Intel is unprofitable based on negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267) is fully supported by the fundamental data provided.\",\n\"check_b\": \"Analyst B's claim that Intel is unprofitable based on negative ROA and ROE is supported by the evidence. The additional context regarding trading signals (RSI, MACD) correctly distinguishes price momentum from fundamental profitability.\",\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data explicitly lists negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), which are direct indicators of unprofitability during the specified period. Therefore, despite the significant stock price increase, the company is not generating profits.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 35.76
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Return on Assets (-0.0174) and Return on Equity (-0.0267) are negative, which indicates the company is not generating a profit relative to its assets and equity. The claim that these metrics indicate unprofitability is factually supported by the provided fundamental data.\",\n\"check_b\": \"Analyst B correctly cites the negative Return on Assets and Return on Equity figures from the data. The conclusion that these negative returns indicate a lack of profitability regarding asset efficiency and shareholder value is supported by the evidence.\",\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming that Intel's operations are not generating a return on its capital base during the specified period. While the stock price increased, profitability is determined by earnings performance relative to assets and equity, which is currently negative.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 32.36
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267) from the fundamental data. The claim that these metrics indicate unprofitability is factually supported by the provided evidence.\",\n\"check_b\": \"Analyst B correctly identifies negative ROA and ROE. However, the claim that 'earnings-to-price ratio is listed as NA' further supports the absence of profitability is logically weak; NA typically indicates missing data rather than confirmed zero earnings, though it aligns with the negative ROA/ROE finding.\",\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), which are direct indicators that the company is currently unprofitable. While the stock price has risen significantly, profitability is determined by financial performance metrics, not market valuation.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 31.71
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Claims regarding negative ROA (-0.0174) and negative ROE (-0.0267) are supported by the fundamental data. The conclusion that the company is unprofitable based on these metrics is factually consistent with the provided evidence.\",\n\"check_b\": \"Claims regarding negative ROA (-0.0174) and negative ROE (-0.0267) are supported by the fundamental data. The observation that Earnings/Price is NA is also correct. The conclusion aligns with the provided financial metrics.\",\n\"label\": \"no\",\n\"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating operational losses during the period. Despite the significant stock price increase, these core profitability metrics demonstrate that Intel was not generating profit as of Q3 2025.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 32.69
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Return on Assets (-0.0174) and Return on Equity (-0.0267) are negative, indicating operational losses. The analyst correctly notes the stock price increase of 46.83%. The conclusion that it is not a profitable investment based on fundamentals is supported by the data showing no earnings or dividend yield.\",\n  \"check_b\": \"Analyst B correctly cites the negative ROA and ROE. The analyst correctly identifies technical indicators (RSI=73.83, MACD>Signal) suggesting overbought conditions/momentum. The claim that 'fundamental data shows no earnings' is supported by F_Earnings/Price being NA and F_Dividend Yield being 0.0000. The conclusion aligns with the evidence.\",\n  \"label\": \"no\",\n  \"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), confirming the company is operating at a loss. Additionally, the absence of earnings per share (NA) and zero dividend yield indicates that the recent stock price appreciation is driven by technical momentum rather than underlying profitability.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 35.91
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"All factual claims hold. The ROA (-0.0174) and ROE (-0.0267) are indeed negative as stated. The stock price rise (46.83%) and lack of dividend yield (0.0000) are correctly cited from the data.\",\n  \"check_b\": \"All factual claims hold. The analyst correctly identifies the negative ROA and ROE and contrasts them with the significant stock price increase, accurately reflecting the provided datasets.\",\n  \"label\": \"no\",\n  \"rationale\": \"The fundamental data explicitly shows negative Return on Assets (-0.0174) and negative Return on Equity (-0.0267), indicating the company is currently operating at a loss. Therefore, despite the short-term stock price appreciation, Intel is not a profitable investment in terms of operational earnings.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 36.28
+  }
+ ],
+ "seconds": 763.8
+}

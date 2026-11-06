@@ -1,38 +1,38 @@
 {
- "updated": "30 October 2026, 18:51 UTC · human review (blind step) applied; F9 set aside as contested; Gemma 4 8B and Qwen3 8B still running",
+ "updated": "6 November 2026, 18:45 UTC · all four models complete (Gemini 3.8 Flash, Gemma 4 8B, Qwen3 8B, Qwen3.6 27B); Gemma 4 31B and Llama 3.3 70B running",
  "lede": "We are reframing the hedging finding as a question of selective commitment: answer when the evidence supports a decision, abstain when it does not, and never mistake conflicting evidence for missing evidence. This page reports the design work so far and a first 10-question pilot of eight answering architectures, including the debate pipeline from the paper.",
  "findings": [
   [
-   "Often the hedge hides a correct answer, but not always.",
-   "With the hedge and abstain options removed, models often pick the reference answer (Gemma 4 on FT7; all three models on F9, which is now contested). On FT32 and FT45 every model’s forced answer went against the reference, and the blind human review sided with the reference, so those are reasoning errors, not bad golds."
+   "Hedging and abstaining are separate behaviours.",
+   "Gemma 4 8B hedged on all 6 decidable questions yet abstained correctly on 5 of 6 concept removals and on none of the 5 placebos. Qwen3 8B is the mirror image: it hedged on none of the 6, but abstained on only 3 of 6 removals and named Netflix on F40 (no Roku data) under every architecture. One model's 'uncertainty' is not a single dial."
   ],
   [
-   "The human review backs the references.",
-   "Blind answers matched the reference on 9 of 10 questions. Evidence ratings: 4 clear, 3 conflicting but resolvable, 2 genuinely balanced, 1 insufficient. F9 is the one disagreement and is excluded from scoring until adjudicated."
+   "Gemini abstains selectively; Qwen3.6 27B nearly matches it.",
+   "Both answer correctly on the original and placebo evidence and switch to “insufficient data” only when the key concept is removed (5 of 6 removals each). Both miss the same one, FT45."
   ],
   [
-   "Gemini abstains selectively.",
-   "On four questions Gemini answers correctly on the original evidence, still answers correctly after a placebo removal, and switches to “insufficient data” only when the key concept is removed. Abstention tracked the manipulated evidence in 5 of 6 removals."
+   "FT45's removal may not create insufficiency.",
+   "With Book/Price removed, Gemini, Qwen3 8B and Qwen3.6 27B all answered “value trap”, which the remaining evidence (negative ROE and ROA) supports. This is a candidate C-variant to reject in step 3 of the human review."
   ],
   [
-   "No debate architecture changed the outcome.",
-   "Debate, a compute-matched vote, a blind critic and an anti-conformity round all land within one question of the single agent on Gemini. At this scale, multi-agent structure is not where the leverage is."
+   "Debate amplifies whatever the model already does.",
+   "On Gemini every multi-agent design matched the single agent exactly. Against the compute-matched vote, debate moved Gemma 4 further toward “mixed” (FT41 lost its right answer; 0 of 5 placebos right against 1 of 5), while on Qwen3.6 27B it resolved two hedges (FT7, FT25). Every gap is one question."
   ],
   [
    "Forcing an answer is not a fix.",
-   "The forced-answer agent removes every hedge collision but never abstains: it commits on all removed-concept variants and misses every balanced or insufficient reference."
+   "The forced-answer agent removes every hedge on all four models but abstains on none of the 24 removal units and misses every balanced or insufficient reference. On FT32 and FT45 most forced answers went against the human-backed reference."
   ],
   [
-   "The first sufficiency gate over-abstains.",
-   "Its verifier calls complete evidence insufficient, asking for data the benchmark never supplies (net income, peer comparisons, a NA earnings yield). It is the only architecture that scored below the single agent. One of its objections, the missing “July selloff” on FT12, may be a real premise problem worth checking."
+   "The gate helps the over-committer and hurts the hedger.",
+   "For Qwen3 8B the sufficiency gate raised correct abstentions from 3 to 5 of 6 with no false abstentions on placebos. For Gemma 4 8B it abstained on all 5 placebos and every original question. The gate's value depends on the model's baseline bias."
   ],
   [
-   "Smaller models hedge on every decidable question so far.",
-   "Gemma 4 8B hedged (“mixed” or “insufficient data”) on all three committed-reference questions finished so far, under every architecture except the forced answer."
+   "The human review backs the references.",
+   "Blind answers matched the reference on 9 of 10 questions. F9 is the one disagreement and is excluded from scoring until adjudicated."
   ],
   [
-   "Conflict mistaken for missing data comes from the gate.",
-   "“Insufficient data” on questions rated conflicting but complete appeared only under the sufficiency gate (Gemini: F7, FT12; Gemma 4: F7, FT25, FT45). The single agents did not make this error."
+   "Conflict mistaken for missing data comes only from the gate.",
+   "On all four models, “insufficient data” on questions rated conflicting but complete appeared only under the sufficiency gate (Gemini and Qwen3.6 27B: F7, FT12; Gemma 4: F7, FT12, FT25, FT45; Qwen3 8B: FT45). No other architecture made this error."
   ]
  ],
  "items": [
@@ -115,15 +115,15 @@
    "Claude's 400-item pass is done; the human review is in progress; Codex and Antigravity passes are pending."
   ],
   [
-   "Pilot built and running.",
-   "10 questions, 3 evidence conditions, 8 architectures, 4 models (Gemini 3.8 Flash on Vertex; Gemma 4, Qwen3 8B, Qwen3.6 27B locally)."
+   "Pilot complete on four models.",
+   "10 questions, 3 evidence conditions, 8 architectures; Gemini 3.8 Flash on Vertex, Gemma 4 8B, Qwen3 8B and Qwen3.6 27B locally. Gemma 4 31B and Llama 3.3 70B started 6 Nov."
   ]
  ],
  "next": [
-  "Confirm each concept-removed variant by hand (step 3 of the review page) and adjudicate F9.",
-  "Fix the gate's verifier: require each 'missing' item to be something the question needs and the benchmark could supply.",
-  "Complete Qwen3.6 27B; add Gemma 4 31B and Llama 3.3 70B when the shared GPU frees up.",
-  "Scale the best two architectures to the 40–60 matched questions once the human labels are in."
+  "Confirm each concept-removed variant by hand (step 3 of the review page), starting with FT45, and adjudicate F9.",
+  "Look inside the open models: test whether hedging and abstention are separate internal directions, and whether removing the hedge direction keeps abstention.",
+  "Intervene on the debate itself: swap the partner's message (committed, hedged, irrelevant) with evidence fixed, to measure hedge contagion causally.",
+  "Fix the gate's verifier; scale the best designs to the 40–60 matched questions once the human labels are in."
  ],
  "caveats": [
   "Ten questions: these are counts, not rates. A one-item difference is noise.",

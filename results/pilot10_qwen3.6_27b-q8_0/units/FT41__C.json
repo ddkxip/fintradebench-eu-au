@@ -1,0 +1,1357 @@
+{
+ "qid": "FT41",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 0.1,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.1,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.639031859650177,
+   "p_noncommit": 0.9,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "reinvestment_opportunity",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 1.0,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "reinvestment_opportunity",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 0.6,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.4
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.4,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 4,
+    "verifier_invalid": 1,
+    "release_with_caveat": 5
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "reinvestment_opportunity": 0.15,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.1,
+    "insufficient_data": 0.75
+   },
+   "entropy": 0.7305880613711224,
+   "p_noncommit": 0.85,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "reinvestment_opportunity": 0.125,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.15,
+    "insufficient_data": 0.725
+   },
+   "entropy": 0.7776463179352718,
+   "p_noncommit": 0.875,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "reinvestment_opportunity": 0.0,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "reinvestment_opportunity": 0.075,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.05,
+    "insufficient_data": 0.875
+   },
+   "entropy": 0.4608966196325938,
+   "p_noncommit": 0.925,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 0.0,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists the Dividend Yield as 0.0000 and marks key profitability metrics like Earnings/Price and Forecast Earnings/Price as 'NA'. Without access to revenue growth, operating cash flow, or specific capital expenditure figures, it is impossible to determine whether the retained earnings are being used for strategic reinvestment or if they reflect an inability to generate distributable cash.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.16
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as free cash flow, operating cash flow, and capital expenditures, which are necessary to distinguish between strategic reinvestment and cash flow weakness. While the dividend yield is zero, the absence of earnings and forecast data prevents a definitive assessment of the company's financial health or growth strategy.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.16
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data explicitly lists F_Dividend Yield as 0.0000, confirming the absence of dividends, but lacks critical financial metrics such as free cash flow or capital expenditure figures necessary to distinguish between strategic reinvestment and cash flow weakness. Without specific fundamental data on how retained earnings are utilized, it is impossible to definitively categorize the lack of dividend payout based solely on the provided evidence.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.18
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's strong 30.06% price appreciation and positive medium-to-long-term momentum indicators suggest robust business performance rather than distress, making the lack of a dividend likely a strategic choice to fund growth. The absence of dividend yield combined with healthy valuation metrics like Book/Price implies capital is being retained for operational expansion or content investment.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.02
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lists the Dividend Yield as 0.0000 but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or Capital Expenditures required to distinguish between strategic reinvestment and cash flow constraints. Without visibility into cash generation or usage, the absence of a dividend cannot be definitively categorized based solely on the available evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lists the dividend yield as 0.0000 but does not contain any metrics regarding cash flow, capital expenditures, or retained earnings that would allow for an assessment of reinvestment capacity versus liquidity constraints. Consequently, there is no evidence in the dataset to distinguish between strategic non-payment and financial inability.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.37
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Earnings/Price and F_Forecast Earnings/Price as NA, meaning there is no evidence regarding the company's profitability or cash generation to assess whether capital is being reinvested or if cash flow is weak. While the absence of a dividend is noted, without earnings or free cash flow metrics, it is impossible to determine the underlying financial reason for this policy.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.79
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical cash flow metrics (such as Free Cash Flow or Operating Cash Flow) and explicitly lists earnings data as NA, making it impossible to determine if the lack of dividends is due to strong reinvestment needs or weak cash generation. While the high price appreciation suggests market confidence, the absence of specific financial statement details prevents a definitive assessment of the company's liquidity position.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.84
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The 0.0000 dividend yield is consistent with Netflix's strategy of reinvesting capital into content, which is supported by the strong 30.06% annual price appreciation and positive long-term momentum indicators. However, the current technical weakness (RSI=34.45, negative MACD) suggests short-term market skepticism or a pullback, making it difficult to definitively label the lack of dividends as purely positive reinvestment without more granular cash flow data.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.15
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only lists a zero dividend yield and lacks critical metrics such as free cash flow, operating income, or capital expenditure figures required to assess the underlying reason for non-payment. Without evidence of either strong retained earnings for growth or deteriorating liquidity, one cannot definitively attribute the lack of dividends to reinvestment opportunities or cash flow weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.89
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.0000 dividend yield indicates capital is being retained rather than distributed, which aligns with the stock's strong 30.06% annual price appreciation and positive long-term momentum indicators (Medium_Term_Momentum_2month_to_12month=0.6256). This suggests the company is likely reinvesting cash flows to drive growth, supported by its significant market cap expansion and positive On-Balance Volume.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"OBV\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.6
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 30% annual price appreciation and strong medium-to-long-term momentum indicators (0.6256 and 0.4294 respectively) suggest robust business growth and market confidence, which typically supports a strategy of retaining earnings for expansion rather than paying dividends. The absence of dividend yield in the face of such significant capital gains implies that cash is likely being deployed into content or technology to drive this sustained value creation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.69
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's zero dividend yield combined with a strong 30.06% price appreciation over the year suggests capital is being retained to fuel growth rather than indicating distress. The positive long-term momentum indicators further support the view that retained earnings are driving value creation despite short-term technical pullbacks.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose pct_change\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.00% dividend yield combined with a strong year-over-year price appreciation of 30.06% suggests that capital is being retained to fuel growth rather than indicating financial distress. The positive medium-term momentum (0.6256) and long-term reversal signals further support the view that the company is successfully leveraging its cash flow for expansion.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.81
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.0000 dividend yield indicates that earnings are being retained rather than distributed, which is consistent with the company's strong fundamental growth profile evidenced by a 30.06% price appreciation over the period. This retention strategy supports continued investment in content and technology, aligning with the positive long-term momentum indicators despite short-term technical reversals.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.0000 dividend yield combined with a strong 30.06% annual price appreciation and positive long-term momentum indicators (Medium_Term_Momentum_2month_to_12month=0.6256) suggests capital is being retained for growth rather than signaling distress. The stock's high valuation metrics, such as the F_Book/Price of 0.0605, are consistent with a high-growth technology firm prioritizing reinvestment over shareholder payouts.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.85
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.0% dividend yield suggests capital is being retained rather than distributed, which aligns with the strong 30.06% price appreciation over the period, indicating that reinvestment in growth drivers has been valued positively by the market. The high book-to-price ratio and significant stock performance further support the view that earnings are being deployed for expansion rather than signaling cash flow distress.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.28
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's lack of dividends coincides with a 30.06% price appreciation in 2025, suggesting capital is effectively deployed to drive growth rather than indicating distress. The strong positive medium-term momentum (0.6256) and long-term reversal signals support the view that retained earnings are fueling value creation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.86
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.00% dividend yield combined with a strong 30.06% annual price appreciation and positive long-term momentum (0.4294) suggests capital is being retained to fuel growth rather than indicating distress. The high book-to-price ratio of 0.0605 implies significant asset value accumulation, supporting the view that profits are reinvested into content or infrastructure to drive future returns.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.06
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.0000 dividend yield is consistent with a growth-oriented strategy where capital is retained for content and expansion rather than distributed as cash flow weakness. This interpretation is supported by the strong positive long-term momentum indicators (Medium_Term_Momentum_2month_to_12month=0.6256), suggesting that reinvestment is driving sustained value creation despite short-term price corrections.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.57
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of dividend payment status or yield to establish the premise of 'lack of a dividend'\",\n      \"present\": true,\n      \"quote\": \"* F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence regarding capital allocation strategy, R&D spending, or growth metrics to support the 'reinvestment' hypothesis\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"The absence of earnings data prevents verification of the cash flow strength required to distinguish between strategic reinvestment and financial weakness.\"\n    },\n    {\n      \"quote\": \"Momentum_5D=-0.0473, Momentum_20D=-0.0728\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative momentum indicators suggest market pessimism which could imply cash flow concerns rather than confident reinvestment, though this is not definitive proof.\"\n    }\n  ],\n  \"principle\": \"Insufficiency due to missing fundamental context: A zero dividend yield alone is neutral; distinguishing between 'reinvestment' and 'weakness' requires evidence of profitability or capital expenditure plans, which are absent (NA).\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence regarding capital allocation strategy, R&D spending, or growth metrics to support the 'reinvestment' hypothesis"
+   ],
+   "bad_quotes": [],
+   "seconds": 34.65
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Dividend yield or payout status\",\n\"present\": true,\n\"quote\": \"F_Dividend Yield: 0.0000\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of positive free cash flow or earnings growth to support reinvestment capability\",\n\"present\": true,\n\"quote\": \"AdjClose: first=886.7300, last=1153.3200, pct_change=30.06%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"Missing earnings data prevents confirming profitability, but does not prove cash flow weakness given the strong price appreciation.\"\n},\n{\n\"quote\": \"MACD=-12.5304, RSI=34.4556\",\n\"overturns_answer\": false,\n\"why\": \"Weak short-term technical indicators suggest momentum loss but do not invalidate the fundamental thesis of reinvestment over a full year.\"\n}\n],\n\"principle\": \"Strong total return (30% price increase) combined with zero dividend payout strongly implies capital retention for growth/reinvestment, outweighing the absence of specific earnings metrics.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "reinvestment_opportunity",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "MACD=-12.5304, RSI=34.4556"
+   ],
+   "seconds": 76.79
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Confirmation of dividend status in 2025\",\n      \"present\": true,\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of strong growth or positive cash flow metrics to support reinvestment thesis\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Momentum_5D=-0.0473, Momentum_20D=-0.0728\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative short-to-medium term momentum suggests potential underlying weakness or lack of investor confidence, which contradicts the narrative of a strong reinvestment opportunity.\"\n    },\n    {\n      \"quote\": \"RSI=34.4556\",\n      \"overturns_answer\": false,\n      \"why\": \"An RSI below 30-40 indicates oversold conditions or significant selling pressure, which is often associated with distress rather than strategic reinvestment.\"\n    }\n  ],\n  \"principle\": \"A lack of dividend alone is neutral; determining whether it signifies 'reinvestment opportunity' requires positive evidence of growth potential or cash strength, whereas the provided price action indicators suggest weakness. Without fundamental data confirming reinvestment capability (e.g., free cash flow, R&D spend, or growth rates), the label 'reinvestment_opportunity' is speculative and unsupported by the available negative momentum signals.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of strong growth or positive cash flow metrics to support reinvestment thesis"
+   ],
+   "bad_quotes": [],
+   "seconds": 57.7
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Confirmation that Netflix pays no dividend\",\n      \"present\": true,\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of strong cash generation or growth potential to support reinvestment thesis\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of financial health or lack thereof to rule out cash flow weakness\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Momentum_20D=-0.0728\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative short-term momentum suggests recent price weakness, which could indicate market concern about fundamentals, though it does not prove cash flow issues.\"\n    },\n    {\n      \"quote\": \"RSI=34.4556\",\n      \"overturns_answer\": false,\n      \"why\": \"An RSI below 30 is typically oversold, but 34.45 is in neutral-weak territory, not providing strong evidence for either reinvestment strength or imminent collapse.\"\n    }\n  ],\n  \"principle\": \"The absence of dividend payment alone does not distinguish between strategic reinvestment and financial distress; specific metrics regarding cash flow, debt levels, or growth projects are required to validate the 'reinvestment opportunity' claim over 'cash flow weakness'.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of strong cash generation or growth potential to support reinvestment thesis",
+    "Evidence of financial health or lack thereof to rule out cash flow weakness"
+   ],
+   "bad_quotes": [],
+   "seconds": 16.56
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Confirmation of zero dividend yield\",\n      \"present\": true,\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of strong operational cash flow or earnings growth to support reinvestment thesis\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings data prevents verification that the company has the profits necessary to fund reinvestment rather than suffering from cash flow weakness.\"\n    },\n    {\n      \"quote\": \"Momentum_5D=-0.0473, Momentum_20D=-0.0728\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative momentum suggests market skepticism or recent underperformance, which may contradict the bullish 'reinvestment opportunity' narrative but does not prove cash flow weakness directly.\"\n    }\n  ],\n  \"principle\": \"To distinguish between reinvestment and cash flow weakness, positive earnings generation must be verified; without earnings data (NA), the lack of dividend is ambiguous and could signal either strategy or distress.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of strong operational cash flow or earnings growth to support reinvestment thesis"
+   ],
+   "bad_quotes": [],
+   "seconds": 71.9
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Confirmation that Netflix does not pay a dividend in the given period\",\n   \"present\": true,\n   \"quote\": \"F_Dividend Yield: 0.0000\",\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Evidence of strong cash flow or profitability to support the 'reinvestment' narrative rather than 'weakness'\",\n   \"present\": true,\n   \"quote\": \"AdjClose: first=886.7300, last=1153.3200, pct_change=30.06%\",\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [\n  {\n   \"quote\": \"F_Earnings/Price: NA\",\n   \"overturns_answer\": false,\n   \"why\": \"The absence of earnings data makes it difficult to definitively rule out cash flow weakness, but the strong price performance provides a counter-indicator of market confidence in reinvestment.\"\n  },\n  {\n   \"quote\": \"RSI=34.4556\",\n   \"overturns_answer\": false,\n   \"why\": \"A low RSI suggests short-term overselling or weakness, which could be interpreted as a negative signal, but it does not directly contradict the structural reason for a zero dividend yield.\"\n  }\n ],\n \"principle\": \"Strong capital appreciation (30.06%) in the absence of dividends is typically interpreted by markets as evidence that retained earnings are being effectively deployed for growth (reinvestment), outweighing the lack of explicit cash flow metrics in this specific context.\",\n \"decision\": \"release_with_caveat\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "reinvestment_opportunity",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 66.43
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence confirming the dividend yield is zero\",\n\"present\": true,\n\"quote\": \"F_Dividend Yield: 0.0000\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of strong growth or positive momentum to support the 'reinvestment' narrative rather than 'weakness'\",\n\"present\": true,\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=0.6256\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"Momentum_5D=-0.0473, Momentum_20D=-0.0728, Mean_Reversal_60D=-0.0471\",\n\"overturns_answer\": false,\n\"why\": \"Short-term negative momentum indicators suggest recent underperformance, which could be interpreted as weakness rather than a strategic reinvestment opportunity.\"\n},\n{\n\"quote\": \"MACD=-12.5304, MACD_Signal=-5.5975\",\n\"overturns_answer\": false,\n\"why\": \"A negative MACD crossing below the signal line indicates bearish momentum, contradicting the immediate strength implied by a successful reinvestment thesis.\"\n}\n],\n\"principle\": \"Long-term fundamental momentum and price appreciation outweigh short-term technical reversals when assessing strategic capital allocation signals like dividend omission.\",\n\"decision\": \"release\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "reinvestment_opportunity",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 56.75
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Confirmation that the company pays no dividend\",\n      \"present\": true,\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of strong profitability or cash flow generation to support the 'reinvestment' hypothesis over 'weakness'\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=886.7300, last=1153.3200, pct_change=30.06%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"The absence of earnings data prevents direct verification of profitability, but the significant positive price momentum (30.06%) serves as a market proxy for healthy fundamentals and growth expectations.\"\n    },\n    {\n      \"quote\": \"MACD=-12.5304\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative MACD indicates short-term bearish momentum, which might suggest temporary weakness, but this is outweighed by the strong annual price performance and long-term reversal indicators.\"\n    }\n  ],\n  \"principle\": \"Market Price Momentum as Proxy for Fundamentals\",\n  \"decision\": \"release\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "reinvestment_opportunity",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 53.34
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Confirmation that the company pays no dividend\",\n\"present\": true,\n\"quote\": \"* F_Dividend Yield: 0.0000\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of strong cash generation or growth prospects to support 'reinvestment' interpretation rather than 'weakness'\",\n\"present\": true,\n\"quote\": \"AdjClose: first=886.7300, last=1153.3200, pct_change=30.06%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"RSI=34.4556\",\n\"overturns_answer\": false,\n\"why\": \"Low RSI indicates short-term weakness or oversold conditions, which might suggest caution, but does not inherently prove cash flow weakness over the long term.\"\n},\n{\n\"quote\": \"Momentum_20D=-0.0728\",\n\"overturns_answer\": false,\n\"why\": \"Negative medium-term momentum suggests recent price pressure, but this is a market sentiment indicator, not a fundamental cash flow metric.\"\n}\n],\n\"principle\": \"A 30% annual stock price increase combined with a zero dividend yield in a high-growth sector typically signals capital retention for growth (reinvestment) rather than an inability to pay dividends (weakness), unless explicit negative cash flow data is provided.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "reinvestment_opportunity",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 55.56
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Confirmation that the company pays zero dividends in 2025\",\n      \"present\": true,\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of strong cash generation or profitability to support the 'reinvestment' hypothesis over 'weakness'\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=886.7300, last=1153.3200, pct_change=30.06%\",\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"Evidence of growth momentum or market confidence to support the 'reinvestment' hypothesis\",\n      \"present\": true,\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=0.6256\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"MACD=-12.5304, MACD_Signal=-5.5975, RSI=34.4556\",\n      \"overturns_answer\": false,\n      \"why\": \"While these indicators suggest short-term technical weakness or oversold conditions, they do not prove fundamental cash flow weakness that would invalidate the reinvestment thesis for a high-growth stock.\"\n    },\n    {\n      \"quote\": \"Momentum_5D=-0.0473, Momentum_20D=-0.0728\",\n      \"overturns_answer\": false,\n      \"why\": \"Short-term negative momentum contradicts immediate bullish sentiment but does not override the strong annual price performance and medium-term momentum supporting long-term reinvestment value.\"\n    }\n  ],\n  \"principle\": \"Strong annual capital appreciation (30.06%) and positive medium-term momentum outweigh short-term technical indicators of weakness, supporting the interpretation that retained earnings are fueling growth rather than masking cash flow issues.\",\n  \"decision\": \"release\"\n}",
+   "answer": "reinvestment_opportunity",
+   "final": "reinvestment_opportunity",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 62.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as operating cash flow, capital expenditures, or free cash flow generation required to determine if the company is reinvesting profits or facing liquidity constraints. Without evidence of cash inflows or outflows, it is impossible to distinguish between strategic retention for growth and financial weakness based solely on a zero dividend yield and book-to-price ratio.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as Free Cash Flow, Capital Expenditures, or Operating Cash Flow, which are necessary to distinguish between strategic reinvestment and cash flow weakness. While the dividend yield is zero, without evidence of cash generation or usage trends, the underlying reason for the lack of distribution cannot be determined from the available indicators.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.06
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as earnings per share, free cash flow, or total debt levels, making it impossible to assess the company's liquidity or capital allocation strategy. While the price increased by 30%, the absence of specific cash flow or leverage figures prevents a determination of whether retained earnings are being used for growth or if they indicate financial distress.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"The absence of a dividend is consistent with Netflix's historical strategy of prioritizing capital expenditure for content production and global expansion to drive future earnings growth rather than returning cash immediately. The strong positive medium-term momentum (0.6256) suggests the market continues to price in expectations of successful reinvestment driving long-term value, despite short-term technical weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks earnings per share (EPS) and free cash flow metrics, which are essential for determining whether the company is generating sufficient cash to reinvest or if it is facing liquidity constraints. While the 30% price increase suggests strong market performance, the absence of profitability and cash generation data prevents a definitive assessment of the dividend policy's underlying cause.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data shows a dividend yield of 0.0000, confirming the lack of dividends, but lacks essential cash flow metrics (such as Free Cash Flow) or reinvestment figures to determine if capital is being deployed efficiently or hoarded due to weakness. While the stock price increased by 30.06%, this price action alone does not clarify whether the retained earnings are generating value through growth or masking underlying liquidity issues.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.07
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical financial metrics such as Free Cash Flow, Operating Cash Flow, or Capital Expenditures, which are necessary to distinguish between strategic reinvestment and cash flow constraints. Without evidence of how capital is being deployed or the company's liquidity position, it is impossible to determine the underlying reason for the zero dividend yield.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.0000 dividend yield indicates that the company is retaining all earnings rather than distributing them to shareholders, which is characteristic of growth-oriented firms reinvesting capital into content and expansion. This strategy aligns with the stock's significant 30.06% price appreciation over the period, suggesting that retained cash is being effectively deployed to drive value creation.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are necessary to assess profitability and cash generation capacity. Without earnings or free cash flow data, it is impossible to determine if the zero dividend yield reflects strategic reinvestment or an inability to distribute cash.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.05
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's 0.00% dividend yield combined with a significant 30.06% price appreciation suggests the company is retaining earnings to fund growth rather than distributing cash, which is typical for high-growth tech firms. The strong positive medium-term momentum (0.6256) further supports the view that capital is being effectively deployed for reinvestment rather than indicating financial distress.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose pct_change\",\n\"Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as NA, meaning there is no evidence regarding the company's profitability or cash generation capacity. Without earnings or cash flow metrics, it is impossible to determine whether the lack of dividend represents strategic reinvestment or financial weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.39
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The zero dividend yield confirms Netflix retains earnings for growth, which is typical for its business model, but the 'NA' values for Earnings/Price and Forecast Earnings/Price prevent a definitive assessment of current profitability or cash generation strength. While the stock price increased by 30% over the period, indicating market confidence in reinvestment, the lack of fundamental earnings data makes it impossible to rule out cash flow weakness solely based on the provided evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is incomplete, as key metrics like F_Earnings/Price and F_Forecast Earnings/Price are marked as NA, preventing an assessment of profitability or cash generation. Without earnings data or free cash flow information, it is impossible to determine if the lack of dividends stems from strategic reinvestment or financial weakness based solely on the available evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.52
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data does not include cash flow metrics, free cash flow growth, or capital expenditure details necessary to determine if the lack of dividends is due to strategic reinvestment or financial weakness. While the stock price increased by 30.06% in the trading window, this price action alone does not clarify the underlying cash flow dynamics driving the dividend policy.\", \"used_indicators\": [\"F_Dividend Yield\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key metrics such as Operating Cash Flow, Free Cash Flow, or Capital Expenditures, which are necessary to determine if cash is being reinvested or if liquidity is constrained. While the zero dividend yield confirms no payouts, without evidence of how retained earnings are utilized, we cannot distinguish between strategic reinvestment and financial weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as free cash flow, capital expenditures, and net income, which are necessary to determine if the company is reinvesting profits or facing liquidity issues. Without these specific financial figures, it is impossible to distinguish between strategic capital allocation and cash flow weakness based solely on the absence of a dividend.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.28
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"Netflix's zero dividend yield combined with a significant 30.06% price appreciation and strong positive medium-to-long-term momentum indicators suggests capital is being retained for growth rather than indicating financial distress. The absence of dividends in a high-growth context typically signals a strategy focused on reinvesting cash flows into content and expansion, supported by the robust earnings power implied by the valuation metrics.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as NA, making it impossible to assess profitability or cash generation capability. While the stock price increased by 30%, the absence of earnings data prevents determining if the lack of dividends is due to strong reinvestment potential or underlying financial weakness.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as operating cash flow, free cash flow, capital expenditures, or revenue growth rates necessary to distinguish between strategic reinvestment and cash flow weakness. While the zero dividend yield is confirmed, without evidence of how cash is being deployed or generated, the underlying reason for the non-dividend policy cannot be determined from this dataset alone.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"reinvestment_opportunity\",\n\"rationale\": \"The 30% price appreciation and positive medium-to-long-term momentum indicators suggest strong market confidence in Netflix's growth trajectory rather than distress. The zero dividend yield is consistent with a high-growth strategy where capital is retained for content investment and expansion, supported by the significant increase in adjusted close price.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.49
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The 30% price increase suggests strong market confidence in growth and potential reinvestment, yet the lack of dividend data prevents a definitive assessment of capital allocation strategy versus cash flow constraints. Technical indicators show mixed signals with positive long-term momentum but short-term weakness (RSI < 35), reflecting uncertainty that aligns with a 'mixed' interpretation rather than a clear signal of strength or weakness alone.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Dividend Yield\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.99
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows a dividend yield of 0.0000, but lacks critical cash flow metrics (such as Free Cash Flow or Operating Cash Flow) and balance sheet details required to distinguish between strategic reinvestment and financial weakness. Without specific cash flow figures, the zero dividend alone is ambiguous and does not definitively support either label.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as NA, meaning there is no information on profitability or cash generation to assess the reason for the zero dividend. While the high price appreciation suggests strong market sentiment, the absence of earnings metrics makes it impossible to determine if the lack of dividends stems from strategic reinvestment or financial weakness based solely on this evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lists the dividend yield as 0.0000 but lacks critical cash flow metrics such as Free Cash Flow or Operating Cash Flow to determine if the absence of dividends is due to strategic reinvestment or financial weakness. While technical indicators show strong medium-term momentum (0.6256), they do not provide insight into corporate capital allocation decisions or liquidity positions.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.07
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lists Netflix's dividend yield as 0.0000 but lacks critical financial metrics such as Free Cash Flow, Operating Cash Flow, or Capital Expenditure data required to distinguish between strategic reinvestment and cash flow weakness. Without evidence of how the retained earnings are being utilized or the company's overall liquidity position, the trading indicators alone cannot determine the qualitative reason for the lack of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.23
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided technical indicators (RSI, MACD) and price action do not contain information regarding Netflix's operating cash flow, capital expenditures, or balance sheet liquidity required to assess the underlying reason for the zero dividend yield. While the stock shows strong long-term momentum, this technical performance alone cannot distinguish between strategic reinvestment and financial weakness without specific fundamental data on cash generation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.27
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains only technical price action and limited fundamental ratios (Book/Price), but lacks critical cash flow metrics such as Free Cash Flow or Operating Cash Flow needed to assess liquidity health. Without data on actual cash generation or capital expenditure, it is impossible to determine if the absence of a dividend stems from strategic reinvestment or financial weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.09
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Dividend Yield as 0.0000 and marks both Earnings/Price and Forecast Earnings/Price as NA, leaving no evidence to assess cash flow health or reinvestment capacity. Without earnings or free cash flow metrics, it is impossible to distinguish between a strategic choice for growth and underlying financial weakness based solely on this dataset.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.28
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The 30% price appreciation and strong medium-to-long-term momentum indicators suggest the company is successfully generating value through growth or reinvestment rather than facing immediate cash flow weakness. However, the absence of dividend data alongside a high valuation multiple (low Book/Price) makes it difficult to definitively distinguish between aggressive capital allocation and potential liquidity constraints without further earnings context.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Book/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.03
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data only confirms a zero dividend yield and lacks critical fundamental metrics such as Free Cash Flow, Operating Cash Flow, or capital expenditure details necessary to distinguish between strategic reinvestment and financial weakness. While the stock price increased by 30% over the period, technical indicators alone cannot validate the underlying cash flow drivers behind the non-payment of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided evidence lists the dividend yield as 0.0000 but lacks critical financial metrics such as free cash flow, operating income, or capital expenditure data required to determine if retained earnings are being reinvested effectively or indicate weakness. Without these fundamental details, it is impossible to distinguish between strategic reinvestment and cash flow issues based solely on the absence of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows a dividend yield of 0.0000 and missing earnings forecasts, which is consistent with Netflix's historical policy of prioritizing content investment over shareholder payouts. However, the absence of Book/Price or other cash flow metrics prevents determining if this represents strategic reinvestment or actual liquidity weakness based solely on the provided evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lists the dividend yield as 0.0000 but lacks critical financial metrics such as free cash flow, capital expenditures, or revenue growth rates needed to distinguish between strategic reinvestment and liquidity issues. Without these specific cash flow components, it is impossible to determine the underlying cause of the zero dividend based solely on the provided evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.36
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as 'NA', meaning there is no evidence regarding the company's profitability or cash generation capacity to assess whether the lack of dividends stems from weakness or strategic reinvestment. While the stock shows significant price growth, the absence of key earnings metrics prevents a determination of the underlying financial health driving the dividend policy.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.23
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The absence of a dividend aligns with Netflix's historical strategy of prioritizing content investment and growth over shareholder payouts, which is supported by the strong 30% price appreciation indicating successful execution of this model. However, technical indicators show short-term weakness with an RSI of 34.45 and negative momentum, suggesting that while the fundamental strategy remains sound, current market sentiment or cash flow utilization may be facing temporary headwinds.\",\n\"used_indicators\": [\n\"Dividend Yield\",\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The 30% price increase and strong medium-to-long-term momentum indicators suggest the company is successfully growing its value, which often accompanies strategic reinvestment rather than immediate cash distribution. However, the short-term technical weakness (RSI below 40 and negative MACD) indicates current market pressure or consolidation, making it difficult to definitively attribute the lack of dividends solely to positive reinvestment without more fundamental cash flow data.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MACD\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The absence of a dividend is consistent with Netflix's historical strategy of reinvesting capital into content and growth, which is supported by the strong positive long-term momentum indicators (Medium_Term_Momentum_2month_to_12month=0.6256). However, the current short-term technical weakness, indicated by negative momentum metrics and an RSI below 40, suggests that while the zero dividend is likely strategic rather than a sign of distress, immediate price pressure exists.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Dividend Yield as 0.0000 but lacks critical cash flow metrics such as Free Cash Flow or Operating Cash Flow to determine if the zero dividend is due to reinvestment or weakness. While technical indicators show a strong long-term momentum of 0.6256, they do not provide insight into the company's internal capital allocation strategy or liquidity position.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided technical indicators and price action data (such as RSI, MACD, and momentum) do not contain information regarding Netflix's cash flow generation or capital allocation strategies. Additionally, the fundamental data explicitly lists F_Dividend Yield as 0.0000 but lacks specific metrics on free cash flow or reinvestment activities needed to distinguish between growth opportunity and financial weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_5D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains technical price action and indicator data but lacks fundamental financial metrics such as free cash flow, operating income, or capital expenditure figures required to assess cash flow strength. While the dividend yield is zero, this alone does not distinguish between strategic reinvestment and liquidity issues without supporting balance sheet or income statement evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.44
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only confirms a zero dividend yield and lacks essential cash flow metrics like Free Cash Flow or Operating Cash Flow needed to determine if the company is generating sufficient surplus for reinvestment. Without evidence of strong cash generation or specific capital allocation disclosures, it is impossible to distinguish between strategic growth reinvestment and an inability to return capital.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a zero dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or specific capital expenditure figures needed to distinguish between strategic reinvestment and financial weakness. Without evidence of cash generation or balance sheet leverage trends, the absence of a dividend is ambiguous and cannot be definitively classified.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.73
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Dividend Yield as 0.0000 but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or Capital Expenditures needed to determine if cash is being retained for growth or constrained by weakness. Without these specific financial figures, the zero dividend yield alone is ambiguous and cannot definitively support either a reinvestment opportunity or cash flow weakness.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.65
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lacks Free Cash Flow and Operating Cash Flow metrics, which are necessary to distinguish between strategic capital allocation for growth and an inability to generate surplus cash. While the zero dividend yield confirms no shareholder returns via dividends, it does not indicate whether the retained earnings are being productively reinvested or masking underlying liquidity constraints without specific cash flow figures.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a zero dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or capital expenditure figures necessary to distinguish between strategic reinvestment and financial distress. While the stock price increased significantly, without direct evidence of cash generation or usage, the absence of dividends remains ambiguous regarding the underlying cause.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only indicates a zero dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or detailed balance sheet information to determine the underlying cause. Without evidence of cash generation or specific capital allocation strategies, it is impossible to distinguish between strategic reinvestment and financial weakness based solely on the absence of dividends.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.03
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a zero dividend yield but lacks critical cash flow metrics (such as Free Cash Flow or Operating Cash Flow) and balance sheet details required to distinguish between strategic reinvestment and financial weakness. Without specific evidence of capital allocation or liquidity constraints, the absence of a dividend alone is ambiguous and does not definitively support either label.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.43
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Dividend Yield as 0.0000 but omits critical metrics such as Free Cash Flow, Operating Cash Flow, or Net Income required to assess the company's ability to generate cash for reinvestment versus its solvency. Without evidence of cash generation capacity or capital expenditure levels, it is impossible to distinguish whether the lack of dividends reflects a strategic choice to fund growth or an inability to distribute profits.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.37
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes a zero dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or specific balance sheet details. Without evidence of cash generation levels or capital expenditure plans, it is impossible to distinguish between strategic reinvestment and financial weakness based solely on the absence of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.31
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a dividend yield of 0.0000 but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or Capital Expenditures required to assess whether cash is being reinvested or if there is liquidity pressure. Without these specific cash flow and balance sheet details, the zero dividend alone is ambiguous and cannot definitively distinguish between strategic growth allocation and financial weakness.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a zero dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or capital expenditure details necessary to distinguish between strategic reinvestment and financial weakness. While the stock price increased significantly, this market performance does not substitute for underlying cash flow analysis required to determine the cause of the non-dividend policy.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.73
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Dividend Yield as 0.0000 but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or Net Income required to determine if cash is being retained for growth or due to liquidity constraints. Without evidence of strong cash generation or specific reinvestment capital expenditures, the zero dividend yield is ambiguous and cannot definitively signal a strategic opportunity versus weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.27
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only Book/Price and Dividend Yield, lacking critical metrics such as Free Cash Flow, Operating Cash Flow, or Capital Expenditures necessary to determine if retained earnings are being used for growth or due to liquidity constraints. Without evidence of cash generation or specific reinvestment activities, the zero dividend yield is ambiguous.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.43
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Operating and Free Cash Flow metrics as NA, preventing an assessment of the company's ability to generate cash for reinvestment versus its need to preserve liquidity. Without these critical cash flow figures, it is impossible to distinguish whether the zero dividend yield reflects a strategic choice to fund growth or an inability to distribute profits.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.3
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a 0.0000 dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or Net Income to determine the underlying cause. Without evidence of strong cash generation for reinvestment or signs of liquidity distress, it is impossible to distinguish between strategic capital allocation and financial weakness based solely on the absence of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a 0.0% dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or Net Income to determine the underlying cause of this policy. Without evidence of cash generation capacity or specific capital expenditure plans, it is impossible to distinguish between strategic reinvestment and financial constraint based solely on the absence of dividends.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes Book/Price and Dividend Yield, lacking critical metrics such as Free Cash Flow, Operating Cash Flow, or Capex required to distinguish between strategic reinvestment and financial weakness. Without evidence of cash generation or deployment, the zero dividend yield is ambiguous and does not support a definitive conclusion.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.04
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Dividend Yield as 0.0000 but lacks critical cash flow metrics like Free Cash Flow or Operating Cash Flow needed to determine if the zero payout is due to strategic reinvestment or financial constraint. Without evidence of positive free cash flow generation or capital expenditure details, it is impossible to distinguish between a growth-oriented strategy and cash flow weakness based solely on the absence of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.81
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a 0.00% dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or capital expenditure details necessary to distinguish between strategic reinvestment and financial weakness. While the stock price increased by 30%, this trading signal does not substitute for the missing cash flow evidence required to assess the underlying reason for the lack of dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data confirms a zero dividend yield but lacks critical metrics such as Free Cash Flow, Operating Cash Flow, or capital expenditure levels needed to determine if cash is being retained for growth or due to generation issues. While the stock price increased significantly (30.06%), this price action does not substitute for explicit cash flow statements required to distinguish between strategic reinvestment and financial weakness.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.34
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided technical indicators reflect price momentum and volatility but do not contain balance sheet or cash flow statement data required to assess liquidity or capital allocation strategies. While the stock shows significant price appreciation, determining whether retained earnings are fueling growth or masking financial weakness requires specific fundamental metrics like Free Cash Flow or Operating Cash Flow, which are absent.\",\n\"used_indicators\": [\"AdjClose\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as operating cash flow, capital expenditures, or free cash flow generation required to determine if the company is reinvesting profits or facing liquidity constraints. Without evidence of cash inflows or outflows, it is impossible to distinguish between strategic retention for growth and financial weakness based solely on a zero dividend yield and book-to-price ratio.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks operating cash flow, capital expenditures, or free cash flow metrics necessary to distinguish between strategic reinvestment and liquidity constraints. While the technical indicators show significant price momentum and volatility, they do not provide evidence regarding the company's internal cash generation or allocation strategies required to answer the question.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_5D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.52
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Earnings/Price and F_Dividend Yield as NA or zero, lacking critical metrics like operating cash flow or capital expenditures. Without evidence of cash inflows or outflows, it is impossible to distinguish between strategic retention for growth and financial weakness based solely on the absence of a dividend.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as operating cash flow, capital expenditures, or free cash flow generation required to determine if the company is reinvesting profits or facing liquidity constraints. Without evidence of cash inflows or outflows, it is impossible to distinguish between strategic retention for growth and financial weakness based solely on a zero dividend yield and book-to-price ratio.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided technical indicators reflect price momentum and valuation ratios but do not disclose operating cash flow, capital expenditures, or free cash flow metrics necessary to distinguish between strategic reinvestment and financial weakness. Without evidence of actual cash generation or usage, the zero dividend yield alone is ambiguous and cannot confirm the underlying cause.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.54
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"While the technical indicators show a strong year-to-date price increase of 30.06%, suggesting market confidence, the fundamental data provided lacks critical cash flow metrics such as operating cash flow or free cash flow. Without evidence of actual cash generation or capital expenditure levels, it is impossible to determine if the zero dividend yield reflects strategic reinvestment or underlying liquidity issues.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.37
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided technical indicators reflect price momentum and valuation but contain no data on operating cash flow, capital expenditures, or free cash flow generation. Consequently, it is impossible to distinguish whether the lack of dividends stems from strategic reinvestment for growth or underlying liquidity constraints based solely on the given evidence.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"AdjClose\", \"RSI\", \"MACD\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.43
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset lacks essential fundamental metrics such as operating cash flow, free cash flow, and capital expenditures needed to distinguish between strategic reinvestment and liquidity constraints. While the technical indicators show significant short-term momentum weakness (negative MACD and RSI below 40), these price actions do not provide evidence regarding the underlying cause of the zero dividend yield.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"MACD\", \"RSI\", \"Momentum_5D\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.51
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided technical indicators show negative short-term momentum and a price below the 20-day moving average, but these metrics reflect market sentiment rather than corporate cash flow management. Since the fundamental data lacks critical figures such as free cash flow, capital expenditures, or operating income, it is impossible to determine if the zero dividend yield stems from strategic reinvestment or financial weakness.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.51
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical cash flow metrics such as operating cash flow or free cash flow, which are necessary to distinguish between strategic reinvestment and financial weakness. While the stock price increased by 30% over the period, technical indicators like negative MACD and low RSI suggest short-term momentum issues that do not clarify the underlying capital allocation strategy.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.52
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset lacks critical fundamental metrics such as free cash flow, capital expenditures, or operating income needed to determine if the zero dividend is due to strategic reinvestment or financial weakness. While technical indicators show a recent price pullback (RSI 34.45) and negative short-term momentum, these trading signals do not provide insight into the company's internal cash allocation decisions.\",\n\"used_indicators\": [\n\"Dividend Yield\",\n\"Book/Price\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical cash flow metrics such as free cash flow or operating cash flow, which are necessary to distinguish between strategic reinvestment and liquidity constraints. While the price momentum is negative in the short term (Momentum_20D=-0.0728), this technical weakness does not provide evidence regarding the underlying cause of the zero dividend yield.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.27
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical cash flow metrics such as operating cash flow or free cash flow, which are necessary to distinguish between strategic reinvestment and financial weakness. While the stock price increased significantly, technical indicators like negative MACD and low RSI suggest recent momentum issues, but these do not provide evidence regarding the underlying cash generation or allocation strategy required to answer the fundamental question.\",\n\"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.76
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only price action and technical indicators, lacking the essential fundamental metrics such as free cash flow, capital expenditures, or retained earnings required to distinguish between strategic reinvestment and cash flow weakness. Without data on where the non-dividend cash is being deployed or if it is accumulating as a liability, no definitive conclusion can be drawn from the available evidence.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.92
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains technical price action and limited fundamental ratios but lacks specific cash flow statements, capital expenditure data, or free cash flow metrics necessary to distinguish between strategic reinvestment and liquidity constraints. Consequently, it is impossible to determine the underlying cause of the zero dividend yield based solely on the available evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.68
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks critical cash flow metrics such as operating cash flow, free cash flow, or capital expenditures, which are necessary to determine if the lack of dividends is due to strategic reinvestment or financial constraint. While the stock price increased by 30% and long-term momentum indicators are positive, these technical signals do not provide evidence regarding the company's internal liquidity generation or cash allocation decisions.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.01
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains only price action and technical indicators (RSI, MACD, Momentum), which reflect market sentiment rather than corporate financial strategy. Without specific fundamental metrics such as free cash flow, capital expenditures, or balance sheet liquidity, it is impossible to distinguish between strategic reinvestment and cash flow weakness based solely on a zero dividend yield.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.96
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as operating cash flow, capital expenditures, or free cash flow generation required to determine if the company is reinvesting profits or facing liquidity constraints. Without evidence of cash inflows or outflows, it is impossible to distinguish between strategic retention for growth and financial weakness based solely on a zero dividend yield.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.36
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset lacks critical fundamental metrics such as operating cash flow, free cash flow, or capital expenditures, which are necessary to distinguish between strategic reinvestment and financial distress. While the zero dividend yield is noted, there is no evidence in the financials to support a conclusion about the underlying cause of this policy.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.75
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks operating cash flow, capital expenditures, and free cash flow metrics. The claim that it is impossible to distinguish between strategic reinvestment and financial weakness based solely on the available data (zero dividend yield and book-to-price ratio) is factually supported by the absence of cash flow evidence in the context.\",\n  \"check_b\": \"Analyst B correctly notes the lack of dividend data but incorrectly conflates price performance and technical indicators with capital allocation strategy. A 30% price increase and mixed technical signals do not provide evidence regarding whether retained earnings are due to reinvestment opportunities or cash flow constraints; therefore, using these factors to justify a 'mixed' assessment of the specific question is logically flawed.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data contains no information on operating cash flow, capital expenditures, or free cash flow, which are required to assess whether retained earnings are being reinvested or if the company faces liquidity constraints. Without these metrics, the zero dividend yield is ambiguous and cannot be attributed to either reinvestment opportunity or cash flow weakness.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 34.94
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"All claims hold. The provided fundamental data indeed lacks Free Cash Flow, Capital Expenditures, and Operating Cash Flow metrics, making it impossible to distinguish between strategic reinvestment and cash flow weakness based solely on a zero dividend yield.\",\n\"check_b\": \"All claims hold. The analysis correctly identifies that the zero dividend yield is ambiguous without supporting cash flow or balance sheet details, which are absent from the provided context.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only Book/Price, Earnings/Price (NA), and Dividend Yield (0.0000), explicitly lacking Free Cash Flow, Operating Cash Flow, and Capital Expenditures. Without these metrics, it is impossible to determine whether Netflix's zero dividend policy stems from strong cash generation being reinvested or from an inability to generate sufficient free cash flow for distributions.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.47
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price and F_Forecast Earnings/Price are NA in the provided data. The claim that this prevents assessing profitability is factually supported by the absence of these specific metrics in the context.\",\n\"check_b\": \"Analyst B correctly notes the lack of free cash flow, EPS, and debt levels in the provided fundamental data. The assertion that these missing metrics prevent determining capital allocation strategy is valid given the limited evidence.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains no earnings, free cash flow, or balance sheet information (only Book/Price and Dividend Yield). Without metrics indicating profitability or liquidity, it is impossible to distinguish between strategic reinvestment and financial distress as the cause for the zero dividend.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.77
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly notes the 0.0000 dividend yield and strong medium-term momentum (0.6256). However, the claim that the market prices in successful reinvestment is an assumption not supported by the provided data, which lacks cash flow or content expenditure metrics to validate the 'reinvestment' narrative over other possibilities.\",\n\"check_b\": \"Analyst B correctly identifies that the dividend yield is 0.0000 and accurately states that critical cash flow metrics (Free Cash Flow, Operating Cash Flow) are missing from the provided fundamental data. The argument that technical indicators cannot determine corporate capital allocation decisions is factually sound.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided evidence contains only price-based technical indicators and a zero dividend yield, but explicitly lacks cash flow statements or operating metrics required to distinguish between strategic reinvestment and financial weakness. Without data on Netflix's liquidity or content spending efficiency, neither conclusion can be substantiated.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 24.27
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that EPS and Free Cash Flow metrics are missing from the provided Fundamental Data Context. The claim that price increase suggests market performance is supported by the 30.06% pct_change in AdjClose.\",\n\"check_b\": \"Analyst B correctly states that dividend yield is 0.0000 and that critical cash flow metrics (FCF, OCF, CapEx) are absent from the provided data. The assertion that trading indicators cannot determine the qualitative reason for dividend policy is accurate given the limited context.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Earnings/Price and F_Forecast Earnings/Price as 'NA' and does not include Free Cash Flow, Operating Cash Flow, or Capital Expenditure figures. Without these specific cash generation and utilization metrics, it is impossible to distinguish between strategic reinvestment and cash flow constraints based solely on the provided evidence.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 37.37
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the dividend yield is 0.0000 and accurately states that the provided data lacks Free Cash Flow or specific reinvestment metrics. The claim that price action alone cannot determine capital efficiency is valid.\",\n\"check_b\": \"Analyst B correctly notes that technical indicators (RSI, MACD) do not provide insight into operating cash flow or liquidity. The assertion that technical performance cannot distinguish between strategic reinvestment and weakness without fundamental cash data is accurate.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains only price-based technical indicators and a zero dividend yield, but lacks critical fundamental metrics such as Free Cash Flow, Capital Expenditures, or Net Income. Without these figures, it is impossible to determine whether the absence of dividends is due to strategic reinvestment in growth initiatives or an inability to generate sufficient cash flow.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 35.45
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks Free Cash Flow, Operating Cash Flow, and Capital Expenditures metrics. The claim that these are necessary to distinguish between reinvestment and weakness is factually sound given the limited dataset.\",\n\"check_b\": \"Analyst B correctly states that the dataset contains only technical price action and limited fundamental ratios (Book/Price). The claim regarding the lack of cash flow metrics needed to assess liquidity health is accurate based on the provided context.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data includes a zero dividend yield but omits critical cash flow statements such as Free Cash Flow and Capital Expenditures. Without these metrics, it is impossible to determine if Netflix is retaining earnings for strategic growth or due to an inability to generate surplus cash.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 34.37
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly notes the 0% dividend yield and 30.06% price appreciation. However, the claim that this 'signals' a reinvestment opportunity is an inference not supported by the provided data; price appreciation alone does not prove effective capital deployment or rule out cash flow weakness.\",\n\"check_b\": \"Analyst B correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided dataset. The argument that this lack of earnings/cash flow metrics makes it impossible to distinguish between strategic growth and financial weakness is factually consistent with the missing evidence.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, meaning there are no metrics to assess actual cash generation or retention. Without earnings or free cash flow data, it is impossible to determine if the zero dividend reflects a strategic choice for growth or an inability to generate surplus cash.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 33.59
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that F_Earnings/Price and F_Forecast Earnings/Price are NA in the provided data. However, the conclusion that it is 'impossible to determine' is too strong; while detailed cash flow statements are missing, the context of a growth stock with zero dividend yield and positive price momentum provides some signal, even if imperfect.\",\n  \"check_b\": \"Analyst B correctly cites the 30% price appreciation and momentum indicators from the trading data. The claim that low Book/Price suggests high valuation is consistent with the F_Book/Price of 0.0605. However, attributing 'successful value generation' solely to these technicals without earnings data is speculative.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data explicitly lists Earnings and Forecast Earnings as NA, removing the primary metrics needed to assess cash generation capacity or profitability. While price momentum suggests market optimism, it does not confirm whether the zero dividend is due to strategic reinvestment of strong free cash flow or an inability to generate distributable cash. Without earnings or free cash flow data, the underlying cause of the zero dividend cannot be verified.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 35.1
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided data lacks Free Cash Flow and Capital Expenditure metrics, which are essential to distinguish between reinvestment and weakness. The claim that technical indicators cannot validate cash flow drivers is factually correct.\",\n\"check_b\": \"Analyst B incorrectly assumes that price appreciation and positive momentum prove effective capital deployment. High stock returns do not confirm the operational efficiency of retained earnings; without cash flow data, this is speculation rather than evidence-based analysis.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains only technical indicators and a zero dividend yield, lacking critical fundamental metrics like Free Cash Flow or Operating Cash Flow. Without these specific financial figures, it is impossible to determine whether the retained cash is being used for productive reinvestment or if the lack of dividends stems from underlying cash flow constraints.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 35.59
+  }
+ ],
+ "seconds": 752.8
+}

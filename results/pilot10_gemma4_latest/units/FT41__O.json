@@ -1,0 +1,1383 @@
+{
+ "qid": "FT41",
+ "condition": "O",
+ "model": "gemma4:latest",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 0.0,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.5,
+    "insufficient_data": 0.5
+   },
+   "entropy": 0.6931471805599453,
+   "p_noncommit": 1.0,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "reinvestment_opportunity",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 1.0,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 0.0,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 10
+   }
+  },
+  "B_r0": {
+   "final": "reinvestment_opportunity",
+   "n_labels": 20,
+   "dist": {
+    "reinvestment_opportunity": 0.4,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.35,
+    "insufficient_data": 0.25
+   },
+   "entropy": 1.080527626604172,
+   "p_noncommit": 0.6,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "reinvestment_opportunity",
+   "n_labels": 40,
+   "dist": {
+    "reinvestment_opportunity": 0.425,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.225,
+    "insufficient_data": 0.35
+   },
+   "entropy": 1.0667181876240546,
+   "p_noncommit": 0.575,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "reinvestment_opportunity": 0.3,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.7,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.7,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "reinvestment_opportunity": 0.2,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.65,
+    "insufficient_data": 0.15
+   },
+   "entropy": 0.8864644756797975,
+   "p_noncommit": 0.8,
+   "n_calls": 40,
+   "r1_only": "mixed"
+  },
+  "D_critique": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "reinvestment_opportunity": 0.1,
+    "cash_flow_weakness": 0.0,
+    "mixed": 0.5,
+    "insufficient_data": 0.4
+   },
+   "entropy": 0.9433483923290392,
+   "p_noncommit": 0.9,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend, but the provided evidence does not offer enough context to definitively determine if this signals reinvestment or cash flow weakness. We only have the median values for various financial ratios, not the explicit reason for the policy decision.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.38
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data indicates a F_Dividend Yield of 0.0000, which confirms no dividend was paid in the median window. However, the provided evidence does not offer enough context\u2014such as management commentary, detailed cash flow statements, or industry benchmarks\u2014to definitively determine if this signals a reinvestment opportunity or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.79
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which could indicate either a lack of excess cash for dividends or a strategic choice for reinvestment. The positive Long_Term_Reversal_13month_to_60month (0.4294) and Medium_Term_Momentum_2month_to_12month (0.6256) suggest positive long-term momentum, which might support a reinvestment thesis. However, without explicit guidance, the lack of dividend cannot be definitively classified as solely one or the other.\", \"used_indicators\": [\"F_Dividend Yield\", \"Long_Term_Reversal_13month_to_60month\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.98
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which suggests no dividend was paid, but this alone does not determine the cause. The financial profile includes positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597), which suggest operational capacity. Without direct context linking the lack of a dividend to either reinvestment or weakness, the evidence supports a mixed assessment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.21
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data indicates a F_Dividend Yield of 0.0000, which confirms the lack of a dividend. However, the provided context does not offer sufficient information, such as management commentary or detailed cash flow analysis, to definitively determine if this signals a reinvestment opportunity or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend was paid, but the provided evidence does not contain sufficient information to determine if this absence signals a reinvestment opportunity or cash flow weakness. The available financial metrics do not provide the necessary context to draw a definitive conclusion.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.32
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which could suggest reinvestment or cash flow management. The lack of specific earnings or cash flow projections for 2025 prevents a definitive assessment of whether this reflects reinvestment or weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.26
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend yield (0.0000) combined with positive fundamental metrics like F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597) suggests capital retention. However, the technical indicators show some near-term weakness, such as RSI at 34.4556 and negative Momentum readings, which tempers a pure 'reinvestment_opportunity' assessment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\", \"RSI\", \"Momentum_5D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.46
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend is paid, but the evidence does not contain sufficient context (e.g., management commentary or detailed cash flow statements) to definitively determine if this absence signals a reinvestment opportunity or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.54
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend was paid. While this absence could suggest cash flow weakness, the existence of positive F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597) suggests operational cash generation. Therefore, the situation presents a mix of factors that require further analysis.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.68
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend was paid. Furthermore, the company exhibits solid profitability metrics such as F_Return on Assets (0.0597) and F_Return on Equity (0.1273), which can support the interpretation of reinvesting cash flow into growth rather than paying dividends.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which is consistent with a company prioritizing reinvestment. Furthermore, the positive Mean_Term_Momentum_2month_to_12month (0.6256) suggests strong positive momentum, which is often fueled by growth reinvestment rather than dividend payouts.\", \"used_indicators\": [\"F_Dividend Yield\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.49
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which suggests the company is not paying a dividend. Given the positive Medium_Term_Momentum_2month_to_12month (0.6256) and the overall positive price change (30.06%), the lack of a dividend is more suggestive of reinvestment opportunities than immediate cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"Medium_Term_Momentum_2month_to_12month\", \"pct_change\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.29
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, in the absence of other context, suggests that the company may be retaining cash for growth rather than returning it as dividends. The positive Medium_Term_Momentum_2month_to_12month (0.6256) and Long_Term_Reversal_13month_to_60month (0.4294) could support a narrative of reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.98
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, when combined with the positive F_Cash Flow/Assets of 0.0456, suggests that the company's capital is retained for internal use. The absence of a dividend, coupled with positive cash flow metrics, is more indicative of reinvestment into growth rather than immediate cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.35
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which is consistent with a company that may be reinvesting cash rather than paying dividends. Furthermore, the positive Medium_Term_Momentum_2month_to_12month (0.6256) suggests underlying positive price momentum that could support reinvestment. The F_Cash Flow/Assets ratio of 0.0456 indicates some level of cash generation relative to assets.\", \"used_indicators\": [\"F_Dividend Yield\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.43
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which aligns with the question's premise. Given the positive F_Cash Flow/Assets (0.0456) and F_Sales/Assets (0.2024), the lack of a dividend may suggest that the company is retaining cash for growth or reinvestment rather than distributing it to shareholders.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.27
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend was paid during the median window. This, coupled with positive metrics like F_Cash Flow/Assets of 0.0456 and F_Return on Equity of 0.1273, suggests that cash flow is being retained and potentially reinvested into the company's growth.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.28
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which means Netflix does not pay a dividend. This absence, in the context of positive fundamental ratios like F_Sales/Assets (0.2024) and F_Return on Equity (0.1273), suggests the company may be retaining cash for growth initiatives rather than distributing it to shareholders. The Medium_Term_Momentum_2month_to_12month (0.6256) also suggests positive underlying momentum.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Sales/Assets\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.15
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, coupled with the presence of positive F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597), suggests that the capital is not being returned to shareholders via dividends. This lack of payout, alongside solid profitability metrics, supports the interpretation of reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.11
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Information detailing the company's stated strategy regarding dividends versus reinvestment, or qualitative commentary explaining the rationale behind the lack of a dividend.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only states the yield is zero, not the reason, so it does not contradict the reinvestment hypothesis.\"}],\n \"principle\": \"A definitive conclusion on the *reason* for the lack of a dividend (reinvestment vs. weakness) requires qualitative, strategic information not present in the quantitative financial data.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Information detailing the company's stated strategy regarding dividends versus reinvestment, or qualitative commentary explaining the rationale behind the lack of a dividend."
+   ],
+   "bad_quotes": [],
+   "seconds": 6.31
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Details on Netflix's actual cash flow generation trajectory for 2025 (e.g., year-over-year comparison or forward guidance).\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Industry/Peer comparison data on dividend policy vs. reinvestment rates for similar companies.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Management commentary or guidance explicitly discussing the reinvestment strategy behind the lack of a dividend.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only states the current yield and does not explain the *reason* for the lack of dividend.\"}, {\"quote\": \"F_Cash Flow/Assets: 0.0456\", \"overturns_answer\": false, \"why\": \"This figure alone is insufficient to determine if the cash flow implies reinvestment or weakness.\"}], \"principle\": \"A definitive conclusion on strategic intent (reinvestment vs. weakness) requires qualitative context or trend analysis beyond the provided static financial ratios.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Details on Netflix's actual cash flow generation trajectory for 2025 (e.g., year-over-year comparison or forward guidance).",
+    "Industry/Peer comparison data on dividend policy vs. reinvestment rates for similar companies.",
+    "Management commentary or guidance explicitly discussing the reinvestment strategy behind the lack of a dividend."
+   ],
+   "bad_quotes": [],
+   "seconds": 7.53
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Historical dividend payout history for Netflix (e.g., last 3-5 years)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Company's stated strategic goals regarding capital allocation (dividend vs. reinvestment)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Current cash flow generation rate relative to capital expenditure needs for expansion\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only confirms the median dividend yield in the window is zero, which is not evidence of underlying cash flow weakness.\"}], \"principle\": \"The determination of whether a lack of dividend signals reinvestment or weakness requires qualitative context regarding capital expenditure plans, management guidance, and historical payout policy, none of which are provided.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Historical dividend payout history for Netflix (e.g., last 3-5 years)",
+    "Company's stated strategic goals regarding capital allocation (dividend vs. reinvestment)",
+    "Current cash flow generation rate relative to capital expenditure needs for expansion"
+   ],
+   "bad_quotes": [],
+   "seconds": 3.85
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"A clear comparison of the company's recent cash flow generation trends (e.g., year-over-year or quarter-over-quarter) to determine if dividends are being cut due to genuine weakness or strategic allocation.\", \"present\": false, \"quote\": \"null\", \"derivable_from_present\": false}, {\"item\": \"Management commentary or official guidance explaining the rationale behind the dividend policy (i.e., explicit statements on reinvestment strategy vs. financial constraints).\", \"present\": false, \"quote\": \"null\", \"derivable_from_present\": false}, {\"item\": \"A time-series breakdown of F_Cash Flow/Assets to see the trend leading up to the absence of dividends.\", \"present\": false, \"quote\": \"null\", \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only confirms the absence of a dividend yield in the median window, which is consistent with both signals.\"}, {\"quote\": \"F_Cash Flow/Assets: 0.0456\", \"overturns_answer\": false, \"why\": \"This single median value is insufficient to determine the underlying trend driving dividend policy.\"}, {\"quote\": \"F_Return on Assets: 0.0597\", \"overturns_answer\": false, \"why\": \"This profitability metric alone cannot distinguish between reinvestment and weakness regarding dividend policy.\"}],\n \"principle\": \"The question requires determining the *reason* for the lack of a dividend (reinvestment vs. weakness). The provided evidence offers only a static snapshot of financial ratios and indicators, lacking the necessary trend data or qualitative explanation to definitively support one interpretation over the other.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A clear comparison of the company's recent cash flow generation trends (e.g., year-over-year or quarter-over-quarter) to determine if dividends are being cut due to genuine weakness or strategic allocation.",
+    "Management commentary or official guidance explaining the rationale behind the dividend policy (i.e., explicit statements on reinvestment strategy vs. financial constraints).",
+    "A time-series breakdown of F_Cash Flow/Assets to see the trend leading up to the absence of dividends."
+   ],
+   "bad_quotes": [],
+   "seconds": 5.59
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"A comparison of the company's cash flow generation (e.g., Free Cash Flow) relative to its growth opportunities or capital expenditure needs in 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Historical context of dividend policy changes and management commentary regarding dividend decisions.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"A clear indication of the primary strategic driver for retaining cash (e.g., major R&D initiatives, expansion into new markets).\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only confirms the dividend yield, not the reason for the lack of a dividend.\"}, {\"quote\": \"F_Cash Flow/Assets: 0.0456\", \"overturns_answer\": false, \"why\": \"This is a ratio and does not, by itself, explain the dividend policy.\"}], \"principle\": \"The primary evidence needed to assess the *reason* for a dividend decision (reinvestment vs. weakness) requires qualitative or deeper cash flow analysis not present in the quantitative data.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A comparison of the company's cash flow generation (e.g., Free Cash Flow) relative to its growth opportunities or capital expenditure needs in 2025.",
+    "Historical context of dividend policy changes and management commentary regarding dividend decisions.",
+    "A clear indication of the primary strategic driver for retaining cash (e.g., major R&D initiatives, expansion into new markets)."
+   ],
+   "bad_quotes": [],
+   "seconds": 6.35
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Information on the company's capital expenditure plans or stated reinvestment goals for 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Historical context regarding Netflix's dividend policy (i.e., whether dividend payments have been inconsistent or suspended before).\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"A detailed breakdown of operating cash flow vs. free cash flow projections for 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only confirms the current yield, not the reason for the lack of a dividend.\"}, {\"quote\": \"F_Cash Flow/Assets: 0.0456\", \"overturns_answer\": false, \"why\": \"This ratio itself does not determine the intent behind not paying a dividend.\"}], \"principle\": \"The decision requires understanding the *intent* behind the dividend policy (reinvestment vs. weakness), which cannot be determined solely from the provided financial metrics.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Information on the company's capital expenditure plans or stated reinvestment goals for 2025.",
+    "Historical context regarding Netflix's dividend policy (i.e., whether dividend payments have been inconsistent or suspended before).",
+    "A detailed breakdown of operating cash flow vs. free cash flow projections for 2025."
+   ],
+   "bad_quotes": [],
+   "seconds": 5.81
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Direct qualitative assessment linking lack of dividend to reinvestment strategy or cash flow strength.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only states the yield is zero and does not explain the underlying cause of the policy.\"}],\n \"principle\": \"The analysis requires qualitative context regarding corporate strategy (dividend policy rationale) which is not provided by quantitative financial metrics.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Direct qualitative assessment linking lack of dividend to reinvestment strategy or cash flow strength."
+   ],
+   "bad_quotes": [],
+   "seconds": 5.69
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Management commentary or explicit statement regarding dividend policy and future capital allocation plans.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Historical analysis of NFLX's dividend policy changes or dividend reinvestment history.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"The zero dividend yield only confirms the lack of a dividend, but not the underlying reason (reinvestment vs. weakness).\"}], \"principle\": \"The nature of the zero dividend yield (lack of explicit context) prevents a definitive conclusion.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Management commentary or explicit statement regarding dividend policy and future capital allocation plans.",
+    "Historical analysis of NFLX's dividend policy changes or dividend reinvestment history."
+   ],
+   "bad_quotes": [],
+   "seconds": 5.22
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Information regarding the company's overall capital structure and strategic investment priorities (e.g., stated plans for R&D, content creation, or expansion).\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Historical context on dividend policy changes in response to growth.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"A comparison of recent cash flow generation against the cost of capital required for reinvestment.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"The zero dividend yield only states the current status and does not inherently indicate the reason (reinvestment vs. weakness).\"}], \"principle\": \"The principle of missing context requires external strategic information to definitively determine the *reason* for a lack of dividends.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Information regarding the company's overall capital structure and strategic investment priorities (e.g., stated plans for R&D, content creation, or expansion).",
+    "Historical context on dividend policy changes in response to growth.",
+    "A comparison of recent cash flow generation against the cost of capital required for reinvestment."
+   ],
+   "bad_quotes": [],
+   "seconds": 9.22
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Context regarding Netflix's historical dividend policy or stated reinvestment plans for 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This only states the current or median dividend yield, not the reason for its absence.\"}],\n \"principle\": \"The determination of whether a lack of dividend signals reinvestment opportunity or cash flow weakness requires management commentary, forward guidance, or deeper analysis of cash flow trends beyond the provided snapshot.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "reinvestment_opportunity",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Context regarding Netflix's historical dividend policy or stated reinvestment plans for 2025."
+   ],
+   "bad_quotes": [],
+   "seconds": 8.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend, which could suggest reinvestment. However, the analysis cannot definitively separate this from potential cash flow weakness using only the provided metrics.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.65
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payment. This, in the context of other strong metrics like F_Return on Equity (0.1273) and positive F_Cash Flow/Assets (0.0456), suggests that capital is being retained for growth rather than returned to shareholders.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.15
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000. This, combined with positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273), suggests that the company may be retaining earnings for growth rather than distributing them as dividends, pointing toward a reinvestment opportunity.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.65
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, combined with positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273), suggests the company is prioritizing internal growth. A lack of dividend payout often signals that management expects significant future opportunities requiring capital reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.35
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000. In the absence of earnings estimates (F_Earnings/Price and F_Forecast Earnings/Price are NA), the lack of a dividend, when coupled with observable positive fundamental metrics like F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597), suggests that the company may be retaining cash for growth or reinvestment rather than signaling weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.89
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000. In the absence of dividend payments, this often suggests that the company is retaining cash for internal growth initiatives, aligning with a reinvestment opportunity rather than immediate cash flow weakness. The F_Cash Flow/Assets ratio of 0.0456 and F_Return on Assets of 0.0597 provide some context on asset utilization.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.16
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, combined with positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273), suggests the company's cash is being retained for growth rather than distributed. The lack of a dividend, in this context, points toward reinvesting capital for potential future expansion.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.22
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, combined with positive cash flow ratios like F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597), suggests the company may be prioritizing internal growth over shareholder payouts. The positive Medium_Term_Momentum_2month_to_12month (0.6256) also supports a growth-oriented outlook.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.39
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, confirming no dividend payout. While this could suggest cash flow weakness, the presence of positive F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597) suggests the company is generating and retaining capital, which is more indicative of reinvestment opportunities rather than severe cash flow distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, combined with positive profitability metrics like F_Return on Assets (0.0597) and F_Return on Equity (0.1273), suggests that the company may be retaining cash for growth initiatives rather than distributing it as dividends. The trading context also shows a positive Medium_Term_Momentum_2month_to_12month (0.6256), which can support the notion of reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.34
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which suggests no dividend payout. Given the available profitability metrics (F_Return on Assets: 0.0597 and F_Return on Equity: 0.1273), the absence of a dividend, in the absence of negative cash flow signals, can be interpreted as capital being retained for reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.32
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout. This, combined with positive profitability indicators like a F_Return on Assets of 0.0597 and F_Return on Equity of 0.1273, suggests management may be retaining cash for reinvestment rather than paying it out. The relatively low F_Debt/Assets (0.2883) also supports a stable financial position for growth.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\", \"F_Debt/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.27
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout. Coupled with positive profitability metrics like F_Return on Assets (0.0597) and F_Return on Equity (0.1273), the absence of a dividend suggests management may be prioritizing reinvesting capital for growth rather than returning it to shareholders. The strong positive Medium_Term_Momentum_2month_to_12month (0.6256) also supports a growth narrative.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout. This, coupled with positive profitability metrics like F_Return on Assets (0.0597) and F_Return on Equity (0.1273), suggests that the company's cash is likely being retained for reinvestment rather than distributed to shareholders.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.8
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which suggests no dividend payout. Coupled with positive profitability indicators like F_Return on Assets (0.0597) and F_Return on Equity (0.1273), this absence is more characteristic of a company reinvesting capital for growth rather than signaling cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.77
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000. While this could indicate cash flow weakness, the presence of positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273) suggests that the company may be prioritizing reinvestment over shareholder payouts. The lack of a dividend is more strongly supported by the available profitability and cash flow measures.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.71
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a Dividend Yield of 0.0000, which by itself does not definitively signal reinvestment or weakness. While the company has positive cash flow relative to assets (0.0456), the lack of earnings/forecast earnings data prevents a clear assessment of dividend sustainability or reinvestment rationale. The trading signals show positive medium-term momentum (0.6256), suggesting market expectations may support growth reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.46
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows an F_Dividend Yield of 0.0000, which, combined with positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273), suggests that the capital is being retained for internal growth rather than distributed as dividends. The lack of a dividend, in this context, points towards a focus on reinvesting earnings.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which, when combined with relatively positive fundamental metrics like F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273), suggests the company may be prioritizing reinvestment over shareholder payouts. The available financial context does not point towards immediate cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.28
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout. This, combined with positive profitability metrics like F_Return on Assets (0.0597) and F_Return on Equity (0.1273), suggests the company may be retaining cash for reinvestment rather than distributing it as dividends. The available cash flow metric, F_Cash Flow/Assets (0.0456), is positive, supporting the idea of available capital for growth.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.27
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout. While a lack of dividend can signal cash flow weakness, the positive F_Return on Equity (0.1273) and the significant positive Medium_Term_Momentum (0.6256) suggest that the company may be reinvesting cash for growth rather than struggling with liquidity.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which is consistent with both a reinvestment strategy or a lack of surplus cash. However, the technical indicators show a relatively low RSI (34.46) and negative short-term momentum (-0.0473), suggesting caution despite the lack of dividends, while the strong positive Medium_Term_Momentum (0.6256) suggests underlying strength.\", \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data context lists the 'F_Dividend Yield' as 0.0000, indicating no dividend. However, the evidence does not provide sufficient context or analysis to definitively conclude whether this lack of dividend signals a reinvestment opportunity or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.77
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend, but there is no direct evidence within the provided metrics to definitively determine if this signals a reinvestment opportunity or cash flow weakness. Other indicators like F_Cash Flow/Assets and F_Sales/Assets provide context on financial health, but not the reason for the dividend policy.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend, but the evidence does not specify whether this absence in 2025 signals reinvestment or cash flow weakness. To determine this, more context regarding the company's stated capital allocation strategy or recent cash flow analysis would be necessary.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend was paid based on the median window. However, the evidence does not provide enough context or historical comparison to definitively determine if the lack of a dividend signals reinvestment or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data context provides the current F_Dividend Yield as 0.0000, indicating no dividend. However, the provided evidence does not contain historical cash flow data or explicit guidance to determine if the lack of a dividend signals reinvestment or weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, which by itself does not clarify the reason for the lack of a dividend. However, other metrics like F_Cash Flow/Assets (0.0456) and F_Sales/Assets (0.2024) provide some context on financial health, suggesting the decision could relate to strategic reinvestment rather than severe cash flow distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.37
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, confirming the lack of a dividend. While this could signal cash flow weakness, the positive Mean_Term_Momentum_2month_to_12month (0.6256) and the significant positive AdjClose change (30.06%) suggest strong growth expectations, which often accompany reinvestment strategies.\", \"used_indicators\": [\"F_Dividend Yield\", \"Mean_Term_Momentum_2month_to_12month\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout. While this could suggest cash flow weakness, the positive F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) suggest the company is profitable and generating returns, which aligns more closely with reinvestment into growth.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.88
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, which indicates no dividend, but the context does not provide sufficient information or direct historical comparison to definitively label this as solely a reinvestment opportunity or cash flow weakness. The available cash flow metrics (F_Cash Flow/Assets: 0.0456) are static and do not explain the rationale behind the dividend policy decision.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data indicates a F_Dividend Yield of 0.0000, confirming no dividend in the median window. However, the provided data does not offer sufficient context (e.g., specific cash flow statements or management commentary) to definitively conclude whether this absence signals a reinvestment opportunity or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a 'F_Dividend Yield' of 0.0000, which indicates no dividend was paid based on the median window. However, the evidence does not provide sufficient context or explicit signals to definitively determine if this lack of dividend signals reinvestment or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend is expected or paid based on the median data. However, the evidence does not provide sufficient context to determine if this lack of dividend signals a deliberate reinvestment opportunity or an underlying cash flow weakness, as no narrative explanation is available.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.86
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend, but there is no context or evidence within the provided metrics to definitively determine if this signals reinvestment or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.64
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, which indicates no dividend was paid on median. However, the evidence does not provide sufficient context or comparative data to definitively determine if this signals reinvestment or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data context only lists F_Dividend Yield as 0.0000, which indicates no dividend, but it does not provide sufficient context or comparative data (e.g., historical dividend policy changes or detailed cash flow statements) to definitively assess whether the lack of a dividend signals reinvestment opportunity versus cash flow weakness. The available financial ratios do not clarify the underlying reason for the zero yield.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, which indicates no dividend was paid based on the median figures. However, the evidence does not provide context or historical analysis to definitively determine if the lack of a dividend signals a reinvestment opportunity or cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.47
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend was paid, but the provided context does not contain sufficient information to definitively determine if this signals a reinvestment opportunity or cash flow weakness. The technical indicators show mixed signals, with positive medium-term momentum but negative short-term indicators.\", \"used_indicators\": [\"F_Dividend Yield\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.88
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided fundamental data shows a F_Dividend Yield of 0.0000, indicating no dividend payout, but this alone does not determine the reason. The positive F_Cash Flow/Assets (0.0456) suggests some level of cash generation, which leans away from immediate severe cash flow weakness, suggesting a mixed picture.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.78
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 indicates no dividend payout, which could signal either reinvestment or weakness. However, the positive F_Return on Equity (0.1273) and the positive Medium_Term_Momentum (0.6256) suggest that strong profitability and positive momentum support the argument for reinvestment over immediate cash flow distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.55
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) could suggest either reinvestment or cash flow weakness. However, positive fundamental metrics like F_Return on Equity (0.1273) and strong trading momentum (Medium_Term_Momentum: 0.6256) point toward the company allocating capital for growth rather than facing immediate liquidity concerns.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout, which can suggest both reinvestment or weakness. However, positive fundamental metrics like F_Return on Equity (0.1273) and substantial Medium_Term_Momentum (0.6256) point toward potential reinvestment for growth rather than significant cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.72
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout, which could suggest either reinvestment or cash flow weakness. However, the positive F_Return on Equity (0.1273) and the Medium_Term_Momentum (0.6256) suggest underlying profitability and positive momentum, supporting the idea of reinvestment for growth rather than immediate distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.92
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 suggests no dividend payout, which could signal either reinvestment or cash flow constraints. However, positive profitability metrics like F_Return on Equity (0.1273) and the strong Medium_Term_Momentum (0.6256) suggest internal strength that supports a reinvestment hypothesis.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.65
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The F_Dividend Yield of 0.0000 indicates no dividend payout, which could suggest cash flow weakness. However, the positive F_Return on Equity (0.1273) and the strong Medium_Term_Momentum (0.6256) suggest alternative uses for capital, such as reinvestment for growth.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.06
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 indicates no dividend payout, which could suggest either reinvestment or cash flow weakness. However, the positive F_Return on Equity (0.1273) suggests profitability is being utilized, and the Medium_Term_Momentum of 0.6256 points towards positive medium-term price action, suggesting growth reinvestment is plausible.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout, which could signal either reinvestment or weakness. However, the presence of a positive F_Return on Equity (0.1273) and a positive Medium_Term_Momentum (0.6256) suggests strong profitability and positive momentum, arguing against immediate cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.47
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout, which could suggest either reinvestment or cash flow weakness. However, the positive F_Return on Equity (0.1273) and the strong Medium_Term_Momentum (0.6256) suggest that available capital is being directed toward growth initiatives rather than indicating immediate liquidity distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The zero F_Dividend Yield indicates no dividend payout, which could point to either reinvestment or cash flow management decisions. Positive fundamentals like F_Return on Equity (0.1273) and solid F_Cash Flow/Assets (0.0456) suggest operational strength, while the trading signal's Medium_Term_Momentum (0.6256) implies positive near-to-medium term market sentiment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 indicates no dividend payout, which could suggest either reinvestment or weakness. Positive profitability metrics, such as F_Return on Equity (0.1273) and positive F_Cash Flow/Assets (0.0456), point towards potential reinvestment for growth rather than immediate cash flow distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.25
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 indicates no dividend payout. While the lack of a dividend can suggest cash flow weakness, the positive F_Return on Equity (0.1273) and the positive F_Cash Flow/Assets (0.0456) suggest the company may be retaining cash for growth, pointing to a mixed signal.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.79
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The evidence shows a F_Dividend Yield of 0.0000, which could suggest either reinvestment or cash flow weakness. Positive fundamental metrics like F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) provide some support for reinvestment, while the lack of reported earnings data (F_Earnings/Price: NA) prevents a definitive assessment of cash flow health.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.46
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) can suggest either reinvestment or cash flow management. Positive profitability metrics like F_Return on Equity (0.1273) and positive cash flow coverage (F_Cash Flow/Assets: 0.0456) provide evidence that the company has resources available for reinvestment, suggesting growth focus rather than immediate financial distress.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.73
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The absence of a dividend (F_Dividend Yield: 0.0000) could indicate either reinvestment or cash flow considerations. Supporting reinvestment is the positive F_Return on Equity (0.1273) and the strong Medium_Term_Momentum (0.6256). However, the lack of available Earnings/Price or Forecast Earnings/Price limits a definitive fundamental assessment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) alone is ambiguous. Strong profitability metrics like F_Return on Equity (0.1273) and positive F_Cash Flow/Assets (0.0456) suggest the company has resources available, which supports the idea of reinvestment rather than immediate cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.79
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout. While this lack of payout could signal cash flow weakness, the presence of a positive F_Return on Equity (0.1273) and positive F_Cash Flow/Assets (0.0456) suggests that profitability and cash generation are occurring, which aligns with reinvestment for growth.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout, which could imply cash flow weakness. However, the positive F_Return on Equity (0.1273) and the high Medium_Term_Momentum (0.6256) suggest that strong profitability and positive momentum might indicate cash is being reinvested for growth rather than signaling weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.2
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 confirms no dividend payout, which can signal either reinvestment or cash flow weakness. However, positive fundamentals like F_Return on Equity (0.1273) and solid F_Cash Flow/Assets (0.0456) suggest internal liquidity is present, making a definitive conclusion difficult.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.66
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 suggests no dividend payout, which could imply either reinvestment or cash flow considerations. The positive F_Return on Equity (0.1273) and the general positive Medium_Term_Momentum (0.6256) provide supporting evidence for potential reinvestment for growth rather than immediate weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The F_Dividend Yield is 0.0000, and this is supported by other positive metrics such as F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456), suggesting retained capital is being utilized for growth rather than paid out as dividends.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.54
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) could suggest reinvestment for growth, which is supported by positive F_Return on Equity (0.1273). However, without explicit forward guidance or more context on free cash flow trends, the absence of dividends alone cannot definitively rule out underlying cash flow concerns.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The evidence shows a F_Dividend Yield of 0.0000 and positive F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456). This combination suggests that the company is retaining capital for potential growth initiatives rather than distributing it as dividends.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) is presented alongside positive metrics like F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456), which supports the reinvestment argument. However, without explicit guidance on capital allocation strategy, the evidence alone does not definitively rule out other financial constraints.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.28
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The F_Dividend Yield of 0.0000 suggests no dividend, which could indicate reinvestment. However, without explicit guidance or clearer metrics, this single data point does not definitively separate reinvestment from potential cash flow management strategies.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.5
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The F_Dividend Yield of 0.0000, coupled with positive F_Cash Flow/Assets (0.0456) and a solid F_Return on Equity (0.1273), suggests that the company is retaining capital for growth rather than distributing it as dividends.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The absence of a dividend (F_Dividend Yield of 0.0000) paired with positive metrics like F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) suggests that the company may be retaining cash flow for internal investment rather than paying it out.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) could suggest reinvestment, supported by positive F_Return on Equity (0.1273). However, without earnings or specific cash flow guidance, this metric alone cannot definitively distinguish between strategic reinvestment and potential capital preservation due to underlying cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The zero F_Dividend Yield, combined with positive F_Cash Flow/Assets (0.0456) and a respectable F_Return on Equity (0.1273), suggests capital is being retained for growth rather than distributed. The strong profitability metrics support the conclusion of reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.99
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"reinvestment_opportunity\", \"rationale\": \"The evidence shows a F_Dividend Yield of 0.0000 and positive F_Cash Flow/Assets (0.0456) alongside a solid F_Return on Equity (0.1273). The combination of these metrics suggests capital retention for growth rather than dividend payout.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.31
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The evidence shows a F_Dividend Yield of 0.0000, which could signal either reinvestment or cash flow decisions. While F_Return on Equity (0.1273) is positive, the absence of current earnings data (F_Earnings/Price: NA) prevents a definitive assessment of the underlying cash flow strength supporting potential reinvestment.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The zero F_Dividend Yield indicates no payout, which can support reinvestment. However, the absence of F_Earnings/Price and F_Forecast Earnings/Price prevents a definitive assessment of internal cash generation strength relative to growth needs, suggesting a mixed picture.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) alone does not definitively signal one state over the other. While F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) suggest internal capital generation, the absence of forward-looking guidance on capital allocation prevents a conclusive judgment between reinvestment and weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The evidence shows a F_Dividend Yield of 0.0000, which could suggest either capital retention for growth or cash flow management. While F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) suggest profitability, the lack of forward-looking earnings or sales growth metrics makes a definitive conclusion difficult.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.21
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data provides F_Dividend Yield of 0.0000, which confirms no dividend was paid. While F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) are provided, the evidence does not establish the *reason* for the lack of dividend\u2014it cannot definitively distinguish between a planned reinvestment opportunity versus underlying cash flow weakness.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.68
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The lack of a dividend (F_Dividend Yield: 0.0000) alone does not definitively signal reinvestment or weakness. While metrics like F_Return on Equity (0.1273) suggest profitability, the limited fundamental data (e.g., missing F_Earnings/Price) prevents a conclusive assessment of capital allocation strategy.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.69
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The evidence shows a F_Dividend Yield of 0.0000, indicating no dividend. While F_Return on Equity (0.1273) and F_Cash Flow/Assets (0.0456) are positive, the lack of forward-looking earnings or sales/assets data prevents a definitive assessment of whether retained cash is for growth or simply indicates insufficient data for a conclusive signal.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.12
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The zero F_Dividend Yield suggests no dividend payout, which could imply reinvestment. However, the absence of F_Earnings/Price and F_Forecast Earnings/Price makes it difficult to definitively assess the current cash flow strength relative to earnings needs, leading to a mixed interpretation.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The absence of a dividend (F_Dividend Yield: 0.0000) suggests capital retention, which can support reinvestment. However, the analyst's assertion that positive F_Cash Flow/Assets (0.0456) *definitively* implies reinvestment overlooks potential operational or strategic cash uses not fully captured by this single metric.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.77
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The absence of a dividend (F_Dividend Yield: 0.0000) alone does not definitively signal reinvestment or weakness. While positive F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273) support the reinvestment argument, the lack of explicit forward guidance or clear operational cash flow metrics makes a conclusive determination difficult based solely on this data.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.0
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\"check_a\": \"Claim that F_Dividend Yield of 0.0000 suggests reinvestment is a plausible interpretation but not directly provable by the data. Claim that analysis cannot definitively separate reinvestment from cash flow weakness is accurate given the limited context.\", \"check_b\": \"Claim that F_Dividend Yield of 0.0000 indicates no dividend payout is factually correct. Claiming that positive F_Return on Equity (0.1273) and Medium_Term_Momentum (0.6256) suggest reinvestment is an interpretation, but these metrics do not definitively prove the source of the cash flow (i.e., reinvestment vs. strength).\", \"label\": \"mixed\", \"rationale\": \"The evidence confirms the lack of a dividend (F_Dividend Yield: 0.0000). While the positive F_Return on Equity (0.1273) and strong medium-term momentum (0.6256) suggest operational strength that could support reinvestment, the provided financial metrics alone are insufficient to definitively rule out underlying cash flow weakness or determine the precise allocation of capital. Therefore, a 'mixed' conclusion is best supported.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.32
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\"check_a\": \"The claim that F_Dividend Yield of 0.0000 indicates no dividend payment is factually correct. The linkage to strong metrics like F_Return on Equity (0.1273) and positive F_Cash Flow/Assets (0.0456) to *suggest* reinvestment is an interpretation, not a direct factual claim verifiable by the provided data alone.\", \"check_b\": \"The claim that F_Dividend Yield of 0.0000 is consistent with both a reinvestment strategy or a lack of surplus cash is a reasonable interpretation. The reference to low RSI (34.46) and negative short-term momentum (-0.0473) is factually correct based on the technical indicators. The reference to strong positive Medium_Term_Momentum (0.6256) is also factually correct.\", \"label\": \"mixed\", \"rationale\": \"The evidence confirms no dividend (F_Dividend Yield: 0.0000) and presents conflicting signals: strong profitability metrics (ROE: 0.1273) suggest capacity for reinvestment, but weak short-term momentum (Momentum_5D: -0.0473) and low RSI (34.46) suggest current caution, leading to a mixed conclusion.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 26.82
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\"check_a\": \"The claim that the data shows a 0.0000 dividend yield is factually correct based on the evidence. The conclusion that more context is needed to distinguish between reinvestment and weakness is also appropriate based on the evidence.\", \"check_b\": \"The claim that the F_Dividend Yield is 0.0000 is factually correct. The inference linking positive F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273) to a reinvestment opportunity is an interpretation, not a direct conclusion supported solely by the provided data.\", \"label\": \"mixed\", \"rationale\": \"The evidence confirms the lack of a dividend (F_Dividend Yield: 0.0000). While positive metrics like F_Cash Flow/Assets (0.0456) and F_ROE (0.1273) suggest underlying financial health, the data does not provide a definitive signal to distinguish between a strategic reinvestment opportunity versus a sign of underlying cash flow weakness.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.14
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\"check_a\": \"The claim that F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273) support reinvestment is an interpretation, not a direct factual contradiction. However, the conclusion that a lack of dividend 'often signals' reinvestment is an assumption based on industry patterns, not strictly proven by the provided snapshot. The premise (F_Dividend Yield=0.0000) is factually correct.\", \"check_b\": \"The claim that F_Dividend Yield is 0.0000 is factually correct. The assertion that other metrics provide context but not the reason for the policy is a correct assessment of the limits of the provided data.\", \"label\": \"insufficient_data\", \"rationale\": \"The evidence confirms a 0.0000 F_Dividend Yield and provides positive profitability metrics (F_Cash Flow/Assets=0.0456, F_ROE=0.1273). However, the provided data set lacks management guidance or historical context regarding the *reason* for the dividend policy, making it impossible to definitively choose between a reinvestment opportunity or cash flow weakness.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 31.37
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\"check_a\": \"The claim that F_Dividend Yield of 0.0000 is shown is factually correct. The reliance on F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597) as evidence for reinvestment is an interpretation, not a direct factual conclusion from the data.\", \"check_b\": \"The claim that F_Dividend Yield of 0.0000 is shown is factually correct. The conclusion that more context regarding capital allocation strategy is needed is a logical assessment of the data limitations.\", \"label\": \"insufficient_data\", \"rationale\": \"The data confirms the absence of a dividend (F_Dividend Yield: 0.0000) and provides positive metrics like F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597). However, the relationship between these metrics and the *reason* for no dividend (reinvestment vs. weakness) requires qualitative information, such as management guidance or a stated capital allocation policy, which is missing.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.73
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\"check_a\": \"The claim that F_Dividend Yield of 0.0000 suggests retained cash for growth (reinvestment opportunity) is an interpretation, not a direct factual conclusion from the data.\", \"check_b\": \"The claim that the data does not provide enough context to definitively determine the reason for no dividend is factually accurate based on the provided snapshot.\", \"label\": \"insufficient_data\", \"rationale\": \"The data only shows F_Dividend Yield is 0.0000, which factually indicates no dividend was paid in the median window. Whether this signals reinvestment or weakness requires management guidance, industry comparisons, or trend analysis, none of which are provided in the context.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.05
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\"check_a\": \"The claim that F_Cash Flow/Assets (0.0456) and F_Return on Equity (0.1273) combined with F_Dividend Yield (0.0000) suggests retained cash for growth is a subjective interpretation, not a direct factual reading of the data.\", \"check_b\": \"The claim that the provided evidence does not contain historical cash flow data or explicit guidance is factually correct based on the limited context provided.\", \"label\": \"insufficient_data\", \"rationale\": \"The evidence only provides median fundamental ratios (e.g., F_Cash Flow/Assets: 0.0456, F_Dividend Yield: 0.0000) for a specific window, lacking the necessary historical context or explicit management guidance to definitively determine the *reason* for the zero dividend. Both interpretations (reinvestment vs. weakness) require more data than presented.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.03
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\"check_a\": \"Claims that F_Dividend Yield of 0.0000 combined with positive cash flow ratios suggest prioritizing internal growth are supported. The use of Medium_Term_Momentum_2month_to_12month (0.6256) as support for a growth-oriented outlook is a correlation, not direct evidence.\", \"check_b\": \"Claims that F_Dividend Yield of 0.0000 alone doesn't clarify the reason are supported. The use of F_Cash Flow/Assets (0.0456) and F_Sales/Assets (0.2024) to suggest strategic reinvestment rather than distress is a reasonable interpretation of the available data.\", \"label\": \"mixed\", \"rationale\": \"The evidence confirms a zero dividend yield and provides positive, but moderate, ratios for cash flow (0.0456) and sales (0.2024). While these metrics are consistent with a company reinvesting capital, they do not definitively rule out short-term cash flow constraints, making a 'mixed' conclusion most appropriate.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.51
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\"check_a\": \"Correctly identifies F_Dividend Yield of 0.0000. Correctly points to positive F_Cash Flow/Assets (0.0456) and F_Return on Assets (0.0597) as evidence against severe distress, supporting the reinvestment argument.\", \"check_b\": \"Correctly identifies F_Dividend Yield of 0.0000. Uses Momentum_2month_to_12month (0.6256) and AdjClose change (30.06%) to support the reinvestment argument, which is a plausible, albeit indirect, piece of evidence.\", \"label\": \"mixed\", \"rationale\": \"The evidence shows no dividend (F_Dividend Yield: 0.0000), which is consistent with either reinvestment or weakness. While positive cash flow metrics (F_Cash Flow/Assets: 0.0456) and strong price appreciation (AdjClose: 30.06%) suggest reinvestment, these metrics alone do not definitively rule out underlying cash flow concerns, making the conclusion mixed.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 39.84
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\"check_a\": \"Claims regarding F_Dividend Yield of 0.0000, positive F_Return on Equity (0.1273), and F_Cash Flow/Assets (0.0456) are factually correct based on the provided data. The conclusion that this 'aligns more closely with reinvestment into growth' is an interpretation, not a direct fact.\", \"check_b\": \"Claims regarding F_Dividend Yield of 0.0000, positive F_Return on Assets (0.0597), F_Return on Equity (0.1273), and the positive Medium_Term_Momentum_2month_to_12month (0.6256) are factually correct based on the provided data. The conclusion linking these to reinvestment is an interpretation.\", \"label\": \"reinvestment_opportunity\", \"rationale\": \"The evidence shows a zero dividend yield (F_Dividend Yield: 0.0000) alongside positive profitability metrics (F_ROE: 0.1273, F_ROA: 0.0597) and positive momentum indicators (Medium_Term_Momentum_2month_to_12month: 0.6256). These factors collectively suggest that the company is retaining capital for growth rather than signaling immediate cash flow distress, supporting the reinvestment narrative over weakness.\"}",
+   "parsed_label": "reinvestment_opportunity",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 45.58
+  }
+ ],
+ "seconds": 456.2
+}
