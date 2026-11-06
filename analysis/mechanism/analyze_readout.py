@@ -186,6 +186,22 @@ def main():
                     ("commit_gold", "swap: decode committing to the reference"),
                     ("commit_other", "swap: decode committing elsewhere")):
         row(name, sw[sw.cond == k])
+    # Ceiling-free version: flips can only happen from the other state, so
+    # condition on the round-0 state before comparing partner types.
+    h0 = (base > .5)
+    out += ["\nConditional flips (ceiling-free): a hedging partner can only flip a prompt that "
+            "commits alone; a committing partner can only flip one that hedges alone.\n",
+            "| partner message | prompts that commit alone → hedge | prompts that hedge alone → commit |",
+            "|---|---|---|"]
+    for k, name in (("hedge", "swap: a hedging decode"),
+                    ("commit_gold", "swap: committing to the reference"),
+                    ("commit_other", "swap: committing elsewhere")):
+        g = sw[sw.cond == k]
+        st = np.array([h0.get((r.qid, r.agent), np.nan) for _, r in g.iterrows()], dtype=float)
+        now = (g.p_nc > .5).values
+        c, h = st == 0, st == 1
+        out.append(f"| {name} | {now[c].mean():.2f} (n={c.sum()}) | "
+                   f"{(~now[h]).mean():.2f} (n={h.sum()}) |")
     gsw = sw[sw.cond == "commit_gold"]
     if len(gsw):
         acc = np.mean([R[i]["p_label_t07"].get(R[i]["gold"], 0) for i in gsw.idx])
