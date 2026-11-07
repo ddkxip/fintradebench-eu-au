@@ -281,7 +281,89 @@ These 96 should be flagged in the human review as possible gold or evidence repa
 
 ## 6. Layer sweep and Stage 1 vs Stage 2
 
-(pending: `SWEEP.md`, `steer_forced_L*.jsonl`)
+Files: `results/mechanism/<tag>/SWEEP.md`, `SWEEP_CI.md`, `sweep_s4.jsonl`,
+`sweep_rand.jsonl`, `steer_forced_L*.jsonl`; `CONFIDENCE.md` §6. Scripts: `sweep.py`,
+`sweep_rand.py`, `analyze_sweep.py`, `analyze_sweep_ci.py`, `steer_forced.py`.
+
+**Design.**
+- Two directions per layer, both fitted on one half of the questions and added at that
+  single layer to 100 held-out prompts from the other half:
+  - our hedge direction: hedged minus committed;
+  - the paper's confidence direction: high-margin minus low-margin correct answers.
+- Both have the same norm (one hedge gap at that layer) and sign ±1. Every 4th layer
+  was swept.
+- Random control: two Gaussian directions at the same norm, at the three most active
+  layers per model (Qwen 22/26/30, Gemma 26/30/34).
+- CIs: 95%, question-clustered bootstrap. There are 85 committed-reference prompts and
+  12 pilot C prompts.
+
+**Noise floor.** On committed references, random directions move P(nc) by at most
+0.05 and accuracy by at most 0.07. On the 12-prompt pilot cells they move things by
+up to ±0.17 (C′, O), so pilot effects below about 0.2 are not distinguishable from
+random.
+
+**Where the hedge direction acts.** Adding or removing it does nothing before
+mid-depth (Qwen layer 14, Gemma layer 18). It is effective from Qwen layer 22 and Gemma
+layer 26 to the last layer swept.
+
+| best layers, committed refs | Δ P(nc) | Δ accuracy |
+|---|---|---|
+| Qwen hedge −1, layer 34 | −0.23 | +0.19 |
+| Gemma hedge −1, layer 30 | −0.13 [−0.19, −0.07] | +0.16 [+0.09, +0.25] |
+| Gemma hedge +1, layer 34 | +0.46 | −0.26 |
+
+**The paper's confidence direction also controls hedging, as the paper predicts.**
+Positive steering lowers P(nc) and negative steering raises it, in both models and
+above the random floor. The two models then differ.
+
+- **Qwen: a second, independent route that does not improve answers.**
+  - At layers 22–30 the confidence direction is orthogonal to the hedge direction
+    (cos −0.02 to 0.02).
+  - It still moves hedging: at layer 22, conf +1 gives −0.14 [−0.21, −0.07] and conf −1
+    gives +0.20.
+  - Accuracy does not rise above the random floor (+0.02 at layer 22, +0.06 at layer 26).
+    The hedges it removes resolve to wrong answers almost as often as to right ones
+    (nc → correct 7, nc → wrong 3–6).
+- **Gemma: an anti-hedge direction that makes the answer better.**
+  - Confidence and hedge directions are anti-aligned (cos −0.4 to −0.6).
+  - At layers 30–34, conf +1 raises accuracy by **+0.18 [+0.08, +0.27]**, more than
+    hedge −1 does (+0.16), while lowering P(nc) only half as much (−0.08 vs −0.13).
+  - Most of its gain comes from fixing wrong committed answers (12 wrong → correct,
+    4 hedge → correct). Hedge −1 gains 7 and 7. This is not a shift toward one label;
+    the corrected labels are spread over tickers, yes/no and claim labels.
+  - Abstention on C barely moves: −0.02 / −0.00, against −0.08 / −0.04 for hedge −1
+    (baseline 0.83). With 12 prompts this difference is suggestive only.
+  - It is not a selective fix. On non-committal references, conf +1 still removes
+    legitimate non-commitment (−0.24, against −0.33 for hedge −1).
+
+**Stage 1 or Stage 2? The hedge direction does not change the forced answer's
+confidence.** In the paper's two-stage account, Stage 1 forms confidence in an answer
+and Stage 2 decides whether to answer. Steering the hedge direction at the main layer
+on prompts with no non-commit option:
+
+| | normal prompt: P(nc) | forced: max P | forced: accuracy | forced label unchanged |
+|---|---|---|---|---|
+| Qwen none | 0.36 | 0.93 | 0.52 | – |
+| Qwen add −1 / +1 | 0.20 / 0.63 | 0.93 / 0.95 | 0.57 / 0.48 | 0.90 / 0.90 |
+| Gemma none | 0.45 | 0.92 | 0.63 | – |
+| Gemma add −1 / +1 | 0.27 / 0.87 | 0.88 / 0.92 | 0.65 / 0.57 | 0.83 / 0.82 |
+
+The same push that nearly doubles hedging on normal prompts leaves forced-answer
+confidence flat. It keeps the forced label on 82–90% of prompts and moves forced
+accuracy by at most 6 points.
+- **So the hedge direction is a Stage 2 signal: a decision not to answer, layered on
+  an answer the model has already formed.** This agrees with round 1 §3 (a committed
+  answer is computed and then overridden) and with §4 (hedging ignores C_cal).
+- Gemma's zero-ablate row (forced label unchanged on 0.40) is not used, per §0.
+
+**Implications.**
+1. Hedging in these models is not low confidence. It is a separate decision that does
+   not read the confidence signal, which is why C_cal predicts correctness and
+   hedging does not.
+2. Tracking confidence is still the useful half. It works as an external selector
+   (§4), and in Gemma pushing it internally improves the committed answer itself.
+3. Neither direction separates legitimate abstention from hedging. The conditional
+   gate still needs the sufficiency signal and human-verified C variants.
 
 ## Caveats
 
@@ -293,3 +375,5 @@ These 96 should be flagged in the human review as possible gold or evidence repa
   question are not.
 - "Difficulty" is cross-model agreement and includes the model itself.
 - Pilot10 numbers rest on 12 C and 10 C′ prompts, and FT45's C is unverified.
+- The sweep's confidence direction is fitted on only 11–14 prompts per third. The
+  random control covers three layers per model, not the whole sweep.

@@ -73,3 +73,16 @@ AUROC separating C from C′ (both have a component removed): 1 - C_cal 0.28, 1 
 
 P(hedge) ~ T + C_cal(%) + diff: beta_T +0.018 (p 4e-25), beta_C +0.029 (p 9e-17), beta_D -1.63. Scale -beta_C/beta_T = -1.61 (paper: GPT-4o 1.80, Gemma 3 27B 0.66); policy temperature 1/beta_T = 55.0 points. Pseudo-R2: threshold only 0.052, + confidence and difficulty 0.128.
 
+## 6. Stage 1 or Stage 2? The hedge direction on forced vs normal prompts
+
+Held-out FinTradeBench, committed references. Forced prompts have no non-commit option, so their distribution is pre-decisional confidence.
+
+| intervention | normal prompt: P(nc) | normal: accuracy | forced: max P (T=1) | forced: accuracy | forced: label unchanged vs none |
+|---|---|---|---|---|---|
+| none | 0.36 | 0.36 | 0.93 | 0.52 | 1.00 |
+| ablate | 0.03 | 0.56 | 0.93 | 0.57 | 0.87 |
+| add -1 gap | 0.20 | 0.46 | 0.93 | 0.57 | 0.90 |
+| add +1 gap | 0.63 | 0.15 | 0.95 | 0.48 | 0.90 |
+
+Pilot10 forced prompts, max P by condition: none: O 0.95, Cp 0.89, C 1.00; ablate: O 0.96, Cp 0.87, C 0.88; add+1: O 0.96, Cp 0.92, C 1.00
+
