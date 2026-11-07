@@ -90,6 +90,22 @@ Graded steering is a dial, not a selective fix. At −1 gap, hedging on decidabl
 questions falls by 40–44% relative, and abstention on concept-removed evidence by
 31–35%. **Ablation reproduces the forced-answer architecture inside the model.**
 
+> **Correction (2026-11-07).** The "ablate" rows use zero-ablation, h − (h·r) r. The
+> random-direction controls added in round 2 (`ablate2.py`, `ROUND2_FINDINGS.md`)
+> show this is **not specific in Gemma**. Zero-ablating a random direction everywhere
+> also drives Gemma's P(insufficient) on C to 0.00 (both seeds), and its P(nc) on
+> committed refs to 0.13–0.27. Residuals share a large common component (≈ 95% of
+> the norm), so zero-ablation shifts every token, and Gemma responds to the shift.
+> The Gemma "ablate" rows therefore do not isolate the hedge direction.
+>
+> The Qwen rows stand: random zero-ablation changes nothing there.
+>
+> For Gemma, the valid causal evidence is the "add" rows, since a random vector
+> added at ±1 gap changes nothing. Subtracting one gap raises accuracy 0.32 → 0.49 and
+> lowers abstention on C 0.83 → 0.57; adding one creates hedging. The dial-like
+> trade-off above therefore holds on both models. The "ablate = forced answer"
+> statement holds for Qwen only.
+
 **Reconciling with the geometry.** The hedge direction and the "key concept removed"
 direction (mean C − O over 12 matched pairs) overlap only weakly:
 - cos 0.2–0.3 in the later layers, about 0 at mid depth;
