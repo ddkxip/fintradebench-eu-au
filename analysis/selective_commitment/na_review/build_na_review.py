@@ -83,12 +83,32 @@ def availability(ticker, col, start, end, empty, n_files):
     return r
 
 
+def focus_set():
+    """Items the human must adjudicate, from the two agent reviews (if present): the
+    agents' actions differ, or both relabel to different labels, or both say the
+    reference reads the NA as information. Only membership reaches the page."""
+    ag = HERE.parent / "agent_review" / "responses"
+    paths = [ag / f"na_{a}_phase2.csv" for a in ("codex", "antigravity")]
+    if not all(p.exists() for p in paths):
+        return None
+    c, g = (pd.read_csv(p, dtype=str).set_index("qid") for p in paths)
+    out = set()
+    for q in c.index:
+        a, b = c.loc[q], g.loc[q]
+        if a.action != b.action or (a.action == "relabel_gold" and a.gold_alt != b.gold_alt):
+            out.add(q)
+        if a.ref_uses_na == b.ref_uses_na == "infers_from_NA":
+            out.add(q)
+    return out
+
+
 def main() -> None:
     schemas = load_schemas()
+    focus = focus_set()
     base = [json.loads(l) for l in (REPO / "analysis" / "mechanism" / "prompts" /
                                     "prompts.jsonl").read_text(encoding="utf-8").splitlines()]
     qids = sorted({r["qid"] for r in base if r["set"] == "ftb139" and r["round"] == 0},
-                  key=lambda q: (q[:2] != "F", int(q.lstrip("FT"))))
+                  key=lambda q: (q.startswith("FT"), int(q.lstrip("FT"))))
     refs = pd.read_csv(SEED).set_index("question_id")["response"].to_dict()
     empty, n_files = empty_columns()
     items = []
@@ -104,7 +124,8 @@ def main() -> None:
                                  if c in v) for c in {c for _, c in cells}) else "some"
         st, en = pd.Timestamp(pack.date_start), pd.Timestamp(pack.date_end)
         items.append({
-            "qid": q, "lane": s.lane, "pilot10": q in PILOT, "question": s.question,
+            "qid": q, "lane": s.lane, "pilot10": q in PILOT,
+            "focus": focus is None or q in focus, "question": s.question,
             "space": list(s.answer_space), "noncommit": sorted(s.noncommit_set),
             "golden_indicators": s.golden_indicators, "golden_cols": golden,
             "golden_present": [c for c in golden if c in has],
@@ -124,7 +145,7 @@ def main() -> None:
     print("columns empty in every source file:", sorted(empty))
     print(f"wrote {HERE / 'review_na.html'}: {len(items)} questions "
           f"({n_all} with a golden column NA for every ticker; "
-          f"{sum(i['pilot10'] for i in items)} pilot10)")
+          f"{sum(i['pilot10'] for i in items)} pilot10; {sum(i['focus'] for i in items)} in focus)")
 
 
 TEMPLATE = r"""<!doctype html>
@@ -138,6 +159,7 @@ mark.na{background:#f6d6a8;color:#1d1d1b;padding:0 2px;border-radius:3px;font-we
 </style></head><body>
 <header><h1>NA indicator review</h1>
 <span id="prog" class="muted"></span>
+<button class="b" id="viewbtn" onclick="toggleView()"></button>
 <button class="b" onclick="exportCSV()">Export CSV</button>
 <button class="b" onclick="exportJSON()">Export JSON</button>
 <label class="b" style="cursor:pointer">Import JSON<input type="file" accept=".json" hidden onchange="importJSON(event)"></label>
@@ -177,9 +199,20 @@ function refErrors(d){const s=st(d.qid),e=[];if(!s.gold_ok)e.push("gold defensib
  if(s.action==="relabel_gold"&&!s.gold_alt)e.push("new gold label");return e}
 function status(d){const s=st(d.qid);const any=Object.keys(s).length>0;
  return s.blind_locked&&!refErrors(d).length?"done":any?"part":""}
-function renderNav(){const n=document.getElementById("nav");
- n.innerHTML=DATA.map((d,i)=>`<button class="it ${i===cur?"cur":""}" onclick="go(${i})"><span class="dot ${status(d)}"></span>${i+1}. ${d.qid} <small>${d.lane}${d.pilot10?" · pilot":""}</small><br><small>${esc(d.question.slice(0,58))}…</small></button>`).join("");
- const done=DATA.filter(d=>status(d)==="done").length;document.getElementById("prog").textContent=`${done}/${DATA.length} complete`}
+// Focus view: the items to adjudicate (the other reviewers' recommendations differ, or
+// both found the reference reading NA as information). Their answers are not shown.
+const NFOCUS=DATA.filter(d=>d.focus).length;
+let ALL=NFOCUS===DATA.length;try{ALL=ALL||localStorage.getItem(KEY+"_all")==="1"}catch(e){}
+function view(){return DATA.map((d,i)=>i).filter(i=>ALL||DATA[i].focus)}
+function toggleView(){ALL=!ALL;try{localStorage.setItem(KEY+"_all",ALL?"1":"0")}catch(e){}
+ if(!view().includes(cur))cur=view()[0];render()}
+function renderNav(){const n=document.getElementById("nav"),v=view();
+ n.innerHTML=v.map(i=>{const d=DATA[i];return `<button class="it ${i===cur?"cur":""}" onclick="go(${i})"><span class="dot ${status(d)}"></span>${i+1}. ${d.qid} <small>${d.lane}${d.pilot10?" · pilot":""}${ALL&&d.focus&&NFOCUS<DATA.length?" · focus":""}</small><br><small>${esc(d.question.slice(0,58))}…</small></button>`}).join("");
+ const done=v.filter(i=>status(DATA[i])==="done").length;
+ document.getElementById("prog").textContent=`${done}/${v.length} complete${ALL?"":" (focus set)"}`;
+ const b=document.getElementById("viewbtn");b.style.display=NFOCUS<DATA.length?"":"none";
+ b.textContent=ALL?`Show focus set (${NFOCUS})`:`Show all ${DATA.length}`}
+function step(k){const v=view(),p=v.indexOf(cur);return v[p+k]}
 function go(i){cur=i;render();window.scrollTo(0,0)}
 function hl(text,d){let h=esc(text);for(const c of new Set(d.na.map(x=>x.column))){const e=rx(esc(c));
  h=h.replace(new RegExp(`(${e})=NA`,"g"),'<mark class="na">$1=NA</mark>').replace(new RegExp(`(\\* ${e}): NA`,"g"),'<mark class="na">$1: NA</mark>')}return h}
@@ -217,8 +250,8 @@ function render(){renderNav();const d=DATA[cur],s=st(d.qid),q=d.qid,lock=!!s.bli
  ${s.action==="relabel_gold"?`<label class="f">The label you would make gold</label>${radios(q,"gold_alt",d.space)}`:""}
  <label class="f">Notes</label>${area(q,"notes","anything not routine")}
  <div style="margin-top:10px">${refErrors(d).length?`<span class="err">Still needed: ${refErrors(d).join(", ")}</span>`:`<span style="color:var(--ok);font-weight:600">Item complete.</span>`}</div>
- <div style="margin-top:10px"><button class="b" ${cur===0?"disabled":""} onclick="go(${cur-1})">← Previous</button>
- <button class="b p" ${cur===DATA.length-1?"disabled":""} onclick="go(${cur+1})">Next →</button></div></div>`}
+ <div style="margin-top:10px"><button class="b" ${step(-1)===undefined?"disabled":""} onclick="go(${step(-1)})">← Previous</button>
+ <button class="b p" ${step(1)===undefined?"disabled":""} onclick="go(${step(1)})">Next →</button></div></div>`}
  document.getElementById("main").innerHTML=h}
 function unlock(){st(DATA[cur].qid).blind_locked=false;save();render()}
 const COLS=["qid","na_scope","na_needed","na_substitute","suff_label","your_answer","rationale","confidence","blind_saved_at",
@@ -230,7 +263,7 @@ function exportCSV(){const rows=DATA.map(d=>{const s=st(d.qid);const r={...s,qid
 function exportJSON(){download("na_human_review.json",JSON.stringify(S,null,1),"application/json")}
 function importJSON(ev){const f=ev.target.files[0];if(!f)return;f.text().then(t=>{S=JSON.parse(t);save();render()})}
 function toggleTheme(){const r=document.documentElement;const dark=r.dataset.theme?r.dataset.theme==="dark":matchMedia("(prefers-color-scheme: dark)").matches;r.dataset.theme=dark?"light":"dark"}
-render();
+cur=view()[0];render();
 </script></body></html>
 """
 
