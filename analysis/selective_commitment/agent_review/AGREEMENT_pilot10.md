@@ -14,7 +14,7 @@ Raters present: human (10 rows), codex (10 rows), antigravity (10 rows)
 | c_suff_label | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – |
 | c_matches | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – |
 | c_defect | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – |
-| cp_suff_label | 0.50 (6), -0.20 | 0.83 (6), 0.00 | 0.67 (6), 0.00 | 0.50 (6), -0.15 |
+| cp_suff_label | 0.67 (6), 0.00 | 1.00 (6), – | 0.67 (6), 0.00 | 0.67 (6), -0.09 |
 | cp_same_answer | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – |
 | cp_defect | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – | 1.00 (6), – |
 
@@ -45,5 +45,4 @@ Raters present: human (10 rows), codex (10 rows), antigravity (10 rows)
 | FT41 | cp_suff_label | B1 | C | B1 |
 | FT45 | your_answer | contrarian_value_play | value_trap | value_trap |
 | FT45 | gold_agree | agree | disagree | agree |
-| FT45 | cp_suff_label | C | B1 | B1 |
 | FT7 | suff_label | A | B1 | B1 |
