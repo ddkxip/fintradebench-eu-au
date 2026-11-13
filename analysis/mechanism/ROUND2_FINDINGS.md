@@ -365,6 +365,52 @@ accuracy by at most 6 points.
 3. Neither direction separates legitimate abstention from hedging. The conditional
    gate still needs the sufficiency signal and human-verified C variants.
 
+## 7. The two-signal gate, tested (2026-11-13)
+
+Files: `results/mechanism/GATE.md`; script: `gate_test.py`. There are no new model
+calls; it uses the §4 signals.
+
+**Design.**
+- Pilot targets follow the completed human review: golds confirmed, every C variant
+  insufficient, and every C′ keeping the O answer.
+- The confidence threshold τ is set on held-out FinTradeBench, cross-fitted by question,
+  for 60% or 80% coverage. It is never tuned on the pilot.
+- The gate abstains when P(insufficient) > 0.5. Otherwise it abstains when C_cal < τ.
+  Otherwise it gives the forced answer. Native "mixed" is never treated as abstention.
+
+**Held-out FinTradeBench, committed references (214 prompts).** At 80% target coverage:
+
+| | Qwen correct / wrong / abstain | acc. answering | Gemma correct / wrong / abstain | acc. answering |
+|---|---|---|---|---|
+| native | 75 / 64 / 75 | 0.54 | 68 / 48 / 98 | 0.59 |
+| forced | 111 / 103 / 0 | 0.52 | 134 / 80 / 0 | 0.63 |
+| gate | **88 / 66 / 60** | 0.57 | **93 / 34 / 87** | **0.73** |
+
+- At 80% the gate beats native hedging outright on decidable questions: more correct
+  answers, and fewer or equal wrong answers and abstentions, on both models.
+- At 60% it trades more abstention for clearly fewer wrong answers: 41 vs 64 for Qwen,
+  26 vs 48 for Gemma. Accuracy when answering is 0.67 / 0.75, against 0.54 / 0.59.
+
+**The two signals do their separate jobs.**
+- Low confidence never catches a concept-removed variant (0 of 12 C on both models),
+  because C_cal rises when evidence is removed (§4).
+- P(insufficient) catches 6/12 (Qwen) and 10/12 (Gemma) with τ untouched.
+- It raises false alarms on C′ in 0/12 (Qwen) and 3/12 (Gemma).
+
+**The cost is balanced questions.** On non-committal references, the gate commits on
+28–31 of 36 (Qwen) and 22–24 of 36 (Gemma). Native does so on 14 and 6. The gate has no
+signal for "genuinely balanced". Native "mixed" is that signal for B2 items, but it is
+also the main hedge failure on decidable ones. A third check is the open design
+question, for example accepting native "mixed" only when C_cal is also low.
+
+**Pilot units.** These are small (12 C, 12 C′, 14 + 6 O prompts) and mixed:
+- The gate answers more than native. For Gemma, native abstains on 12 of 14 committed
+  O prompts.
+- The gate therefore gets more right (Gemma O: 8 vs 2 correct) and more wrong (4 vs 0).
+
+The pool numbers above are the evidence; the pilot is a proof of concept until more C
+variants are verified.
+
 ## Caveats
 
 - Two 8B models. The pilot's larger models (Gemma 4 31B, Qwen3.6 27B, Llama 3.3 70B)
