@@ -114,8 +114,10 @@ def main() -> None:
          "rates. Gold status: "
          + ", ".join(f"{k} {v}" for k, v in Counter(
              df.drop_duplicates(["model", "qid", "cond"]).gold_status).items())
-         + ". Until the human review is in, golds are the schema golds and every C "
-         "variant is assumed insufficient.", ""]
+         + (". Golds and every C / C′ variant are human-reviewed."
+            if set(df.gold_status) == {"human_confirmed"} else
+            ". Until the human review is in, golds are the schema golds and every C "
+            "variant is assumed insufficient."), ""]
     L += ["Architectures: " + "; ".join(f"**{a}** {ARCH_NOTE[a]}" for a in ARCHS) + ".", ""]
 
     for tag in df.model.unique():
