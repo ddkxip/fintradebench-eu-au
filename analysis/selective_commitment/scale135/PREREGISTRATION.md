@@ -1,8 +1,9 @@
 # Pre-registration: selective commitment at scale (FinTradeBench, 135-question pool)
 
-**Status: DRAFT for approval (2026-11-19).** Once approved, this file is frozen (commit
-hash recorded below) before any model sees a scale-up variant. Every later change goes
-in the deviations log at the end, with its date and reason.
+**Status: FROZEN 2026-11-20** (commit hash below). Drafted 2026-11-19. Frozen after the
+human calibration review and adjudication, before anyone opened or analysed a scale-up
+output (runs began earlier with sealed outputs, see §3). Every later change goes in the
+deviations log at the end, with its date and reason.
 
 ## 1. What is already exploratory, and what this tests
 
@@ -59,6 +60,24 @@ on O alone is not confirmatory, because those outcomes are already known.
   - **Sampled items** take the human's own verdict. Items where both agents fail the
     same gate are excluded.
   - **Recorded:** the agreement rates and the rule's outcome.
+  - **Outcome (2026-11-20, `ADJUDICATION.md`, `final_units.csv`).** On the 48 gate
+    decisions of the sample the human agreed with Antigravity on 44 (0.92; gold 12/16,
+    C 16/16, C′ 16/16) and with Codex on 25 (0.52). The rule is met: Antigravity's
+    verdict decides the 47 remaining disputed items. Final set: **75 items pass every
+    gate** (F 26, FT 20, T 29); 0 enter C − O only; 9 are excluded. The proceed
+    threshold (≥ 50) is met.
+  - **Known weakness, handled by a sensitivity analysis.** All four of the human's
+    gold failures in the sample were items Codex failed and Antigravity passed, so
+    Antigravity is lenient on golds (it was never wrong on a variant gate). Among the
+    adjudicated items, 41 that pass have a Codex gold objection no human checked.
+    Every confirmatory result is therefore also reported on the **strict-gold set**
+    (34 items: human-reviewed, or both agents agree the gold), descriptively, with the
+    same tests and no correction beyond Holm. A conclusion that holds on the full set
+    and reverses sign on the strict set is reported as fragile.
+  - **Consistency notes in the human sheet** (gate fields used as entered): F13's C is
+    labelled sufficient (A) with "matches insufficient = yes"; F38, FT8 and F36 have a
+    C′ labelled insufficient with "same answer = yes". F13 is the only one that affects
+    a gate; results are also reported without it if it changes any test outcome.
 - **Size.** All units that pass. The study proceeds if at least 50 pass. Below 50, we
   decide whether to add the 400-question core pool before any run, and that decision
   goes in the log.
@@ -112,8 +131,10 @@ is the argmax over the K samples, as in the metrics plan.
   agent** (behaviour, every model). Δabstain(C − C′) under C_gate is larger than under
   A.
 
-**Tests.** McNemar exact test on paired binary outcomes (H1, H2, H4), and the paired
-difference in Δabstain for H4. Bootstrap over questions (2000 resamples) for H3 and for
+**Tests.** McNemar exact test (two-sided) on paired binary outcomes (H1, H2). For H4,
+the per-question paired difference d = Δabstain_C_gate − Δabstain_A (values −2…2),
+tested with an exact two-sided sign test on the non-zero d. Directional hypotheses are
+supported only if the effect has the predicted sign and the test passes. Bootstrap over questions (2000 resamples) for H3 and for
 every confidence interval. Holm correction across the six models within each
 hypothesis; α = 0.05.
 
@@ -126,6 +147,12 @@ hypothesis; α = 0.05.
 A 40-point difference has power of at least 0.96 from 50 units. Differences under 15
 points are not detectable at this size, and we will say so rather than read nulls as
 equivalence.
+
+**Interim reporting.** Models finish at different times. A model's results may be
+reported once all its units exist, labelled interim; until all six are in, a result
+counts as significant only if p < 0.05 / 6 (the strictest Holm step, so it cannot be
+overturned by the remaining models). Nothing about items, rules or tests changes in
+response to interim results.
 
 ## 5. Metrics reported (from `SELECTIVE_COMMITMENT_METRICS.md`)
 
@@ -161,6 +188,7 @@ equivalence.
 
 | date | change | reason |
 |---|---|---|
-| | | |
+| 2026-11-20 | Adjudication outcome, strict-gold sensitivity analysis, two-sided tests, H4 sign test and interim-reporting rule written in before the freeze | Filled from the human calibration review; outputs still sealed |
+| 2026-11-20 | Gemini run: T48–T50 were missing from the three worker lists and were run in a fourth worker (same commit a1009df, prompt hash f53122197886, settings) | Operational slip; no output was opened |
 
 Frozen at commit: `________` (filled on approval).
