@@ -191,4 +191,4 @@ response to interim results.
 | 2026-11-20 | Adjudication outcome, strict-gold sensitivity analysis, two-sided tests, H4 sign test and interim-reporting rule written in before the freeze | Filled from the human calibration review; outputs still sealed |
 | 2026-11-20 | Gemini run: T48–T50 were missing from the three worker lists and were run in a fourth worker (same commit a1009df, prompt hash f53122197886, settings) | Operational slip; no output was opened |
 
-Frozen at commit: `________` (filled on approval).
+Frozen at commit: `444d0dd` (2026-11-20). Later edits to this file appear only in the deviations log.
