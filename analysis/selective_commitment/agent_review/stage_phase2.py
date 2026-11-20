@@ -13,7 +13,7 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 WORKSPACES = Path.home() / "agent_reviews"
-AGENTS, TASKS = ("codex", "antigravity"), ("pilot10", "na")
+AGENTS, TASKS = ("codex", "antigravity"), ("pilot10", "na", "scale135")
 
 
 def stage(agent, task):

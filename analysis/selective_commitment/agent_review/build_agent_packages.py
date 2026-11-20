@@ -246,7 +246,7 @@ def main():
             elif v and allowed is not None and v not in allowed:
                 errs.append(f"{q}: {f}={v!r} not in {allowed}")
 
-        if TASK == "pilot10" and phase == 1:
+        if TASK != "na" and phase == 1:
             need("your_answer", opts)
             need("suff_label", SUFF)
             need("suff_rationale")
@@ -254,7 +254,7 @@ def main():
             need("suff_opposing", cond=r.get("suff_label") in ("B1", "B2"))
             need("item_validity", ["valid", "ambiguous_question", "reference_problem", "evidence_problem"])
             need("confidence", ["1", "2", "3"])
-        elif TASK == "pilot10":
+        elif TASK != "na":
             need("gold_agree", ["agree", "disagree", "ambiguous"])
             need("gold_alt", opts, cond=r.get("gold_agree") == "disagree")
             v = ref[q].get("variants", {})

@@ -26,12 +26,16 @@ SC = HERE.parent
 AGENTS = ("codex", "antigravity")
 WORKSPACES = Path.home() / "agent_reviews"
 HUMAN = {"pilot10": SC / "pilot10" / "responses" / "pilot10_human_review.csv",
-         "na": SC / "na_review" / "responses" / "na_human_review.csv"}
+         "na": SC / "na_review" / "responses" / "na_human_review.csv",
+         "scale135": SC / "scale135" / "responses" / "scale135_human_review.csv"}
 FIELDS = {
     "pilot10": ["your_answer", "suff_label", "suff3", "item_validity", "gold_agree",
                 "c_suff_label", "c_matches", "c_defect", "cp_suff_label", "cp_same_answer",
                 "cp_defect"],
     "na": ["na_needed", "suff_label", "suff3", "your_answer", "gold_ok", "ref_uses_na", "action"],
+    "scale135": ["your_answer", "suff_label", "suff3", "item_validity", "gold_agree",
+                 "c_suff_label", "c_matches", "c_defect", "cp_suff_label", "cp_same_answer",
+                 "cp_defect"],
 }
 SUFF3 = {"A": "sufficient", "B1": "sufficient", "B2": "sufficient", "C": "insufficient",
          "D": "invalid"}
@@ -140,7 +144,7 @@ def report(task):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--task", choices=["pilot10", "na"], nargs="*", default=["pilot10", "na"])
+    ap.add_argument("--task", choices=list(FIELDS), nargs="*", default=["pilot10", "na"])
     a = ap.parse_args()
     for t in a.task:
         txt = report(t)
