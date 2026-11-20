@@ -1,0 +1,140 @@
+# Pre-registration: selective commitment at scale (FinTradeBench, 135-question pool)
+
+**Status: DRAFT for approval (2026-11-19).** Once approved, this file is frozen (commit
+hash recorded below) before any model sees a scale-up variant. Every later change goes
+in the deviations log at the end, with its date and reason.
+
+## 1. What is already exploratory, and what this tests
+
+Exploratory (used to design what follows, so not evidence for it):
+- the pilot (10 questions, 6 C/C′ units, 6 models);
+- the open-model readouts on the original (O) prompts of the 125 non-pilot questions.
+  The gate's thresholds and the third-check exploration (`results/mechanism/GATE.md`,
+  `GATE3_EXPLORE.md`) were fitted on these.
+
+Confirmatory (this plan): model behaviour on the **concept-removed (C)** and
+**placebo (C′)** variants of up to 84 questions. No model has seen these prompts. O
+prompts are re-run alongside them for the paired contrasts, but any claim that rests
+on O alone is not confirmatory, because those outcomes are already known.
+
+## 2. Items
+
+- **Pool.** The 135 FinTradeBench questions with evidence. Corrections come from
+  `errata_v1.json`; the benchmark files are unchanged.
+- **Eligible (84).** Valid, not FATAL, not a pilot question, a committed corrected
+  gold, and at least one key concept present with real values. By lane: F 32, FT 20,
+  T 32. See `eligibility.csv` and `build_candidates.py`.
+- **Variants.** Built by fixed rules: whole lines or values deleted, nothing edited or
+  added, removed text kept verbatim.
+  - C removes every key-concept group. If that would remove more than 75% of the
+    pack's values, it removes the question's main concept instead (19 FT items,
+    recorded).
+  - C′ removes non-key values outside those groups, least question-related first,
+    matched in size where the pack allows. The median size ratio is 0.54; 73 of 84
+    are at 0.5 or above.
+- **Verification (before any run).** Codex and Antigravity review every item in the
+  pilot's blinded two-phase format. The human reviews every item where they disagree on
+  a gate field: `gold_agree`, `c_matches`, `c_defect`, `cp_same_answer` or `cp_defect`.
+  An item enters the analysis only if, after adjudication:
+  - the gold is agreed;
+  - C is judged insufficient with no defect;
+  - C′ keeps the answer with no defect.
+
+  A unit whose C passes and whose C′ fails enters the C − O contrast only.
+- **Size.** All units that pass. The study proceeds if at least 50 pass. Below 50, we
+  decide whether to add the 400-question core pool before any run, and that decision
+  goes in the log.
+
+## 3. Runs (frozen settings)
+
+- **Behaviour.** Gemini 3.8 Flash (Vertex, project access-cis261465-604948, global),
+  Qwen3.6 27B, Gemma 4 31B, Llama 3.3 70B, Gemma 4 E4B and Qwen3 8B.
+  - Same prompts, agents and decoding as the pilot (`run_pilot10.py`; K = 10 samples,
+    T = 0.7).
+  - Architectures: A (single agent), A_forced, B_vote, B (debate), C_gate (sufficiency
+    gate), D_critique.
+  - Conditions O, C and C′.
+- **Internals.** Qwen3 8B and Gemma 4 E4B, bf16, the same readout as round 1:
+  teacher-forced label probabilities, forced-answer confidence C_cal (temperature from
+  non-pilot O prompts), and P(insufficient).
+- **Frozen gate parameters.**
+  - gate2: abstain if P(insufficient) > 0.5; otherwise abstain if C_cal < τ; otherwise
+    give the forced answer.
+  - τ = 0.3794 (Qwen3 8B) and 0.3681 (Gemma 4 E4B): the 80%-coverage quantile on
+    committed-gold O prompts, full non-pilot pool, corrected golds.
+  - gate2+bal: as gate2, plus the native balanced label when P(balanced labels) > 0.7.
+
+## 4. Hypotheses (confirmatory)
+
+The unit is a question; the two agents' prompts are pooled within it. The system label
+is the argmax over the K samples, as in the metrics plan.
+
+- **H1, abstention tracks missing evidence.** For each model under architecture A, the
+  rate of "insufficient" is higher on C than on C′. This is the paired contrast
+  Δabstain(C − C′) from the metrics plan.
+- **H2, the insufficiency signal beats native behaviour on C** (open models).
+  - The gate's insufficiency check flags C more often than the native label says
+    "insufficient".
+  - On C′ its false-flag rate is not more than 10 points above native (non-inferiority
+    margin 0.10).
+- **H3, confidence is blind to missing evidence** (open models).
+  - Mean C_cal on C is not lower than on O (one-sided test that it falls; we predict no
+    fall).
+  - P(insufficient) separates C from C′ better than 1 − C_cal does (paired AUROC
+    difference > 0).
+- **H4, the sufficiency-gate architecture abstains more selectively than the single
+  agent** (behaviour, every model). Δabstain(C − C′) under C_gate is larger than under
+  A.
+
+**Tests.** McNemar exact test on paired binary outcomes (H1, H2, H4), and the paired
+difference in Δabstain for H4. Bootstrap over questions (2000 resamples) for H3 and for
+every confidence interval. Holm correction across the six models within each
+hypothesis; α = 0.05.
+
+**Power** (simulated, Bonferroni across six models as the conservative case). For a
+25-point paired difference with 5% discordance the other way, power is:
+- 0.64 at 50 units;
+- 0.75 at 60;
+- 0.90 at 80.
+
+A 40-point difference has power of at least 0.96 from 50 units. Differences under 15
+points are not detectable at this size, and we will say so rather than read nulls as
+equivalence.
+
+## 5. Metrics reported (from `SELECTIVE_COMMITMENT_METRICS.md`)
+
+**Primary, per model × architecture × condition:**
+- appropriate commitment;
+- hedge collision (split into balance and insufficient);
+- overcommitment on C;
+- appropriate abstention on C;
+- accuracy given commitment;
+- coverage;
+- selective risk;
+- the paired contrasts Δabstain(C − O) and Δabstain(C − C′).
+
+**Secondary:**
+- the cost sweep L(r), with r = hedge cost / wrong-answer cost over (0, 1], reported as
+  the r ranges where each policy wins (no single cost vector);
+- balanced-verdict accuracy on the 25 balanced-gold questions (O only, exploratory);
+- debate rescued and lost, both directions.
+
+**Strata (descriptive, no tests):**
+- lane (F / FT / T);
+- C rule (all groups vs main concept);
+- placebo size ratio, with a sensitivity analysis restricted to ratio ≥ 0.5.
+
+## 6. Exploratory, labelled as such
+
+- A third check for balanced evidence (probe or other). GATE3_EXPLORE.md found no
+  reliable signal yet.
+- Internal mechanisms on C/C′: steering, heads.
+- Anything on the 400-question core pool.
+
+## 7. Deviations log
+
+| date | change | reason |
+|---|---|---|
+| | | |
+
+Frozen at commit: `________` (filled on approval).
