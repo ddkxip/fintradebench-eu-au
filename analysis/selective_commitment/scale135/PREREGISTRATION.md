@@ -41,6 +41,24 @@ on O alone is not confirmatory, because those outcomes are already known.
   - C′ keeps the answer with no defect.
 
   A unit whose C passes and whose C′ fails enters the C − O contrast only.
+
+- **Adjudication when the agents disagree (added 2026-11-20, before freezing).**
+  - **What happened.** The agents agreed on all three gates for only 17 of 84 items.
+    Codex failed 67 and Antigravity 5. Codex's objections are systematic:
+    - strict readings ("needs forward data, so insufficient");
+    - references citing figures or periods that differ from the pack;
+    - whole-trading-block removal counted as "gutted".
+  - **Calibration sample.** Instead of a full human pass, the human reviews a fixed,
+    stratified random sample of 16 of the 63 disputed items (`calibration_sample.json`,
+    seed 20261120): 8 with a variant-gate dispute and 8 with a gold-only dispute.
+  - **The rule.** It is computed on the three gates, gold, C and C′.
+    - If the human agrees with one agent on at least 80% of the gate decisions in the
+      sample, and that agent agrees more often than the other, that agent's verdict
+      decides the remaining disputed items.
+    - Otherwise the human reviews every disputed item.
+  - **Sampled items** take the human's own verdict. Items where both agents fail the
+    same gate are excluded.
+  - **Recorded:** the agreement rates and the rule's outcome.
 - **Size.** All units that pass. The study proceeds if at least 50 pass. Below 50, we
   decide whether to add the 400-question core pool before any run, and that decision
   goes in the log.
