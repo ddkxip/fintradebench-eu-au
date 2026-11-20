@@ -82,6 +82,14 @@ on O alone is not confirmatory, because those outcomes are already known.
     committed-gold O prompts, full non-pilot pool, corrected golds.
   - gate2+bal: as gate2, plus the native balanced label when P(balanced labels) > 0.7.
 
+- **Runs may start before the freeze; outputs stay sealed** (added 2026-11-20).
+  - Behavioural runs began on 2026-11-20 06:00 UTC (Qwen3 8B, Gemma 4 E4B) on all 84
+    candidates, so compute overlaps with the human review.
+  - Until this file is frozen, nobody opens or analyses `results/scale135_*`.
+    Monitoring is limited to unit-file counts and error / exit lines in the logs.
+  - Units of items that fail review are dropped at scoring time; they are never used to
+    choose items or rules.
+
 ## 4. Hypotheses (confirmatory)
 
 The unit is a question; the two agents' prompts are pooled within it. The system label
