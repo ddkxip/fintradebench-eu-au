@@ -34,8 +34,8 @@ from pilot10_spec import QIDS  # noqa: E402
 EVID = HERE / "evidence"
 
 
-def load_pack(qid: str, cond: str) -> EvidencePack | None:
-    p = EVID / f"{qid}__{cond}.json"
+def load_pack(qid: str, cond: str, evid: Path = EVID) -> EvidencePack | None:
+    p = evid / f"{qid}__{cond}.json"
     if not p.exists():
         return None
     return EvidencePack(**json.loads(p.read_text(encoding="utf-8"))["pack"])
@@ -55,10 +55,14 @@ def main() -> None:
     ap.add_argument("--items", default=",".join(QIDS))
     ap.add_argument("--conditions", default="O,C,Cp")
     ap.add_argument("--tag", default=None)
+    ap.add_argument("--evidence-dir", default=str(EVID),
+                    help="folder of <qid>__<cond>.json packs (scale-up: scale135/evidence)")
+    ap.add_argument("--prefix", default="pilot10", help="results/<prefix>_<tag>/")
     args = ap.parse_args()
 
     tag = args.tag or args.model.replace(":", "_").replace("/", "_")
-    out = REPO / "results" / f"pilot10_{tag}"
+    out = REPO / "results" / f"{args.prefix}_{tag}"
+    evid = Path(args.evidence_dir)
     (out / "units").mkdir(parents=True, exist_ok=True)
     schemas = load_schemas()
     commit = subprocess.run(["git", "rev-parse", "--short", "HEAD"], cwd=REPO,
@@ -73,7 +77,7 @@ def main() -> None:
     units = [(q, c) for q in args.items.split(",") for c in args.conditions.split(",")]
     for qid, cond in units:
         dest = out / "units" / f"{qid}__{cond}.json"
-        pack = load_pack(qid, cond)
+        pack = load_pack(qid, cond, evid)
         if pack is None or dest.exists():
             continue
         t0 = time.time()
