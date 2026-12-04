@@ -9,6 +9,9 @@ Confirmatory (behaviour): H1 (A: abstain C > C′, McNemar exact, two-sided) and
 H4 (C_gate vs A, per-question d = ΔC_gate − ΔA, exact sign test on non-zero d).
 H2/H3 need the C/C′ internal readouts (not in this script).
 Interim rule (§4): until six models are in, significant only if p < 0.05/6.
+Final rule (§4, all six in): Holm across the six models within each hypothesis (and within
+each sensitivity set / post-hoc view), alpha 0.05; directional hypotheses also need the
+predicted sign.
 
 Sensitivity sets (§2): strict-gold (human-reviewed, or both agents agree the gold),
 placebo size ratio >= 0.5, and the full set without F13.
@@ -37,7 +40,7 @@ ARCHS = ["A", "A_forced", "B_r0", "B", "B_vote", "C_gate", "D_critique", "F_traj
 INS = "insufficient_data"
 N_MODELS = 6
 ALPHA_INTERIM = 0.05 / N_MODELS
-RNG = np.random.default_rng(20261120)
+SEED = 20261120
 
 
 def sets() -> dict[str, list[str]]:
@@ -85,7 +88,8 @@ def load(tags: list[str], items: list[str]) -> pd.DataFrame:
 def boot_ci(v: np.ndarray, n=2000) -> tuple[float, float]:
     if len(v) == 0:
         return (np.nan, np.nan)
-    m = [v[RNG.integers(0, len(v), len(v))].mean() for _ in range(n)]
+    rng = np.random.default_rng(SEED)  # fresh per CI: intervals do not depend on run order or model set
+    m = [v[rng.integers(0, len(v), len(v))].mean() for _ in range(n)]
     return float(np.percentile(m, 2.5)), float(np.percentile(m, 97.5))
 
 
@@ -139,9 +143,37 @@ def f2(v):
     return "–" if v is None or (isinstance(v, float) and np.isnan(v)) else f"{v:.2f}"
 
 
-def pfmt(p):
-    s = f"{p:.4f}" if p >= 1e-4 else f"{p:.1e}"
-    return s + (" ✓" if p < ALPHA_INTERIM else "")
+FINAL = False  # set in main(): True once all six models are in
+
+
+def holm(ps: list[float]) -> list[float]:
+    """Holm step-down adjusted p-values (monotone, capped at 1)."""
+    m = len(ps)
+    order = sorted(range(m), key=lambda i: ps[i])
+    adj, run = [1.0] * m, 0.0
+    for k, i in enumerate(order):
+        run = max(run, min(1.0, (m - k) * ps[i]))
+        adj[i] = run
+    return adj
+
+
+def pnum(p):
+    return f"{p:.4f}" if p >= 1e-4 else f"{p:.1e}"
+
+
+def pfmt(p, padj=None, sign_ok=True):
+    """Raw p; in the final analysis also the Holm-adjusted p. ✓ = significant with predicted sign."""
+    if FINAL and padj is not None:
+        return f"{pnum(p)} | {pnum(padj)}" + (" ✓" if padj < 0.05 and sign_ok else "")
+    return pnum(p) + (" ✓" if p < ALPHA_INTERIM and sign_ok else "")
+
+
+def add_holm(res: dict) -> None:
+    """res[(tag, key)] = result dict with 'p'; adds 'p_holm' within each key across tags."""
+    for key in {k for _, k in res}:
+        ks = [(t, kk) for t, kk in res if kk == key]
+        for k, pa in zip(ks, holm([res[k]["p"] for k in ks])):
+            res[k]["p_holm"] = pa
 
 
 def main() -> None:
@@ -149,39 +181,54 @@ def main() -> None:
     ap.add_argument("--tags", required=True)
     args = ap.parse_args()
     tags = args.tags.split(",")
+    global FINAL
+    FINAL = len(tags) == N_MODELS
     S = sets()
     df = load(tags, S["full"])
     df.to_csv(HERE / "scale135_scored.csv", index=False)
     summary = {"frozen_commit": "444d0dd", "models": tags, "sets": {k: len(v) for k, v in S.items()},
                "h1": {}, "h4": {}, "metrics": {}, "delta_all_archs": {}, "c_minus_o": {}, "strata": {}}
 
-    L = ["# Scale-up results (behaviour) — INTERIM", "",
+    rule = ("Final rule: Holm across the six models within each hypothesis and set; columns give raw p | "
+            "Holm-adjusted p; ✓ = adjusted p < 0.05 with the predicted sign (positive Δ for H1, positive d for H4)."
+            if FINAL else f"Interim rule: significant (✓) only if p < 0.05/6 = {ALPHA_INTERIM:.4f}.")
+    L = ["# Scale-up results (behaviour) — " + ("FINAL (all six models)" if FINAL else "INTERIM"), "",
          f"Pre-registration frozen at `444d0dd`. Models complete: {', '.join(tags)} "
-         f"({len(tags)} of {N_MODELS}). Interim rule: significant (✓) only if p < 0.05/6 = "
-         f"{ALPHA_INTERIM:.4f}. Items: {len(S['full'])} (every gate passed); sensitivity sets: "
+         f"({len(tags)} of {N_MODELS}). {rule} Items: {len(S['full'])} (every gate passed); sensitivity sets: "
          + ", ".join(f"{k} {len(v)}" for k, v in S.items() if k != "full") + ".", "",
          "Abstain = final label `insufficient_data`. H2/H3 (internal readouts) not yet run.", ""]
 
-    L += ["## H1 — abstention tracks missing evidence (architecture A, C vs C′)", "",
-          "| model | set | n | abstain C | abstain C′ | Δ (95% CI) | discordant +/− | p |",
-          "|---|---|---|---|---|---|---|---|"]
+    pcol = "p | p Holm" if FINAL else "p"
+    pdash = "---|---" if FINAL else "---"
+    R1, R4 = {}, {}
     for t in tags:
         d = df[df.model == t]
         for sname, items in S.items():
-            r, _, _ = paired(load([t], items) if sname != "full" else d, "A", "C", "Cp", items)
+            R1[(t, sname)], _, _ = paired(d, "A", "C", "Cp", items)
+            R4[(t, sname)] = h4(d, items)
+    add_holm(R1)
+    add_holm(R4)
+    L += ["## H1 — abstention tracks missing evidence (architecture A, C vs C′)", "",
+          f"| model | set | n | abstain C | abstain C′ | Δ (95% CI) | discordant +/− | {pcol} |",
+          f"|---|---|---|---|---|---|---|{pdash}|"]
+    for t in tags:
+        for sname in S:
+            r = R1[(t, sname)]
             summary["h1"].setdefault(t, {})[sname] = r
             L.append(f"| {t} | {sname} | {r['n']} | {f2(r['abst_C'])} | {f2(r['abst_Cp'])} | "
-                     f"{r['delta']:+.2f} ({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['b']}/{r['c']} | {pfmt(r['p'])} |")
+                     f"{r['delta']:+.2f} ({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['b']}/{r['c']} | "
+                     f"{pfmt(r['p'], r['p_holm'], r['delta'] > 0)} |")
     L += ["", "## H4 — the sufficiency gate abstains more selectively than A", "",
           "d = Δabstain(C − C′) under C_gate minus under A, per question.", "",
-          "| model | set | n | Δ A | Δ C_gate | mean d (95% CI) | d>0 / d<0 | p |",
-          "|---|---|---|---|---|---|---|---|"]
+          f"| model | set | n | Δ A | Δ C_gate | mean d (95% CI) | d>0 / d<0 | {pcol} |",
+          f"|---|---|---|---|---|---|---|{pdash}|"]
     for t in tags:
-        for sname, items in S.items():
-            r = h4(df[df.model == t], items)
+        for sname in S:
+            r = R4[(t, sname)]
             summary["h4"].setdefault(t, {})[sname] = r
             L.append(f"| {t} | {sname} | {r['n']} | {r['delta_A']:+.2f} | {r['delta_gate']:+.2f} | "
-                     f"{r['diff']:+.2f} ({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['pos']}/{r['neg']} | {pfmt(r['p'])} |")
+                     f"{r['diff']:+.2f} ({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['pos']}/{r['neg']} | "
+                     f"{pfmt(r['p'], r['p_holm'], r['diff'] > 0)} |")
 
     L += ["", "## Δabstain by architecture (full set, descriptive)", "",
           "| model | arch | abstain O | abstain C′ | abstain C | Δ(C − C′) (95% CI) | Δ(C − O) |",
@@ -229,27 +276,38 @@ def main() -> None:
           "H1/H4 can only add zeros there. Two exploratory views, no confirmatory weight: "
           "(a) frozen definition on lanes F + FT only; (b) any non-committal label "
           "(`insufficient_data`, `mixed`, `conditional`, `none_clear`) counted as abstaining, all lanes and T only.", "",
-          "| model | view | arch | n | rate C | rate C′ | Δ (95% CI) | +/− | p (exact) |",
-          "|---|---|---|---|---|---|---|---|---|"]
+          f"| model | view | arch | n | rate C | rate C′ | Δ (95% CI) | +/− | {pcol} |",
+          f"|---|---|---|---|---|---|---|---|{pdash}|"]
     ft = [q for q in S["full"] if not q.startswith("T")]
     tl = [q for q in S["full"] if q.startswith("T")]
     summary["posthoc"] = {}
+    RP = {}
+    views = (("(a) insufficient, F+FT", ft, False), ("(b) non-commit, all", S["full"], True),
+             ("(b) non-commit, T only", tl, True))
     for t in tags:
         d = df[df.model == t]
         dn = d.assign(abstain=~d.committed)
-        for view, dd, items in (("(a) insufficient, F+FT", d, ft),
-                                ("(b) non-commit, all", dn, S["full"]),
-                                ("(b) non-commit, T only", dn, tl)):
+        for view, items, nonc in views:
+            dd = dn if nonc else d
             for a in ("A", "C_gate"):
-                r, _, _ = paired(dd, a, "C", "Cp", items)
+                RP[(t, f"{view}|{a}")], _, _ = paired(dd, a, "C", "Cp", items)
+            if not nonc:
+                RP[(t, f"{view}|H4")] = h4(dd, items)
+    add_holm(RP)
+    for t in tags:
+        for view, items, nonc in views:
+            for a in ("A", "C_gate"):
+                r = RP[(t, f"{view}|{a}")]
                 summary["posthoc"].setdefault(t, {})[f"{view}|{a}"] = r
                 L.append(f"| {t} | {view} | {a} | {r['n']} | {f2(r['abst_C'])} | {f2(r['abst_Cp'])} | "
-                         f"{r['delta']:+.2f} ({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['b']}/{r['c']} | {pfmt(r['p'])} |")
-            if view.startswith("(a)"):
-                r = h4(dd, items)
+                         f"{r['delta']:+.2f} ({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['b']}/{r['c']} | "
+                         f"{pfmt(r['p'], r['p_holm'], r['delta'] > 0)} |")
+            if not nonc:
+                r = RP[(t, f"{view}|H4")]
                 summary["posthoc"][t][f"{view}|H4"] = r
                 L.append(f"| {t} | {view} | H4 d | {r['n']} | | | {r['diff']:+.2f} "
-                         f"({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['pos']}/{r['neg']} | {pfmt(r['p'])} |")
+                         f"({r['ci'][0]:+.2f}, {r['ci'][1]:+.2f}) | {r['pos']}/{r['neg']} | "
+                         f"{pfmt(r['p'], r['p_holm'], r['diff'] > 0)} |")
 
     (HERE / "SCALE135_RESULTS.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     (HERE / "scale135_summary.json").write_text(json.dumps(summary, indent=1, default=float))
