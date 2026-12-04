@@ -1,0 +1,402 @@
+% ---------------------------------------------------------------------------
+% 10-minute group talk: "Confident non-answers"
+% Build:  pdflatex group_talk.tex   (run twice)
+% Every number below is taken from paper/main.tex (and, for the control slide,
+% analysis/hedgeqa_collection/HEDGEQA_CORE317_MULTIMODEL.md). If a number
+% changes in the paper, change it here too.
+%
+% Timing plan (about 10 min): title 0:15 | motivation 1:00 | setup 1:00 |
+% key idea 1:00 | four outcomes 0:45 | F1 1:00 | F2 1:15 | F3 1:00 |
+% F4 1:15 | F5 0:45 | takeaways 0:45  -> ~10:00. Backup slides are for Q&A.
+% Lines starting "% SAY:" are talking points, not slide text.
+% ---------------------------------------------------------------------------
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme[progressbar=frametitle,numbering=fraction]{metropolis}
+\metroset{block=fill}
+
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{positioning,calc}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\graphicspath{{../paper/figures/}}
+
+% Okabe-Ito palette (colour-blind safe); identity is never carried by colour
+% alone -- every coloured element is also labelled in text.
+\definecolor{oiBlue}{HTML}{0072B2}
+\definecolor{oiOrange}{HTML}{E69F00}
+\definecolor{oiVerm}{HTML}{D55E00}
+\definecolor{oiGreen}{HTML}{009E73}
+\definecolor{oiSky}{HTML}{56B4E9}
+\definecolor{inkMuted}{HTML}{5A5A5A}
+\setbeamercolor{alerted text}{fg=oiVerm}
+\setbeamercolor{frametitle}{bg=oiBlue!85!black}
+\setbeamercolor{progress bar}{fg=oiOrange}
+
+\newcommand{\muted}[1]{{\color{inkMuted}#1}}
+\newcommand{\pnc}{p_{\mathrm{nc}}}
+
+\title{Hedging in Financial LLMs}
+\subtitle{How LLM debate systems express uncertainty on financial questions}
+\author{Yogesh Agrawal}
+\institute{ Work in progress}
+\date{}
+
+\begin{document}
+
+% ===========================================================================
+\maketitle
+% SAY: One sentence: "When financial questions get hard, these systems don't
+% become unsure -- they become confidently evasive, and the usual uncertainty
+% tools can't tell."
+
+% ===========================================================================
+\begin{frame}{Why this matters}
+\begin{columns}[T]
+\begin{column}{0.56\textwidth}
+\begin{itemize}
+  \item People now ask LLM assistants financial questions:
+        \emph{Is this company stable? Is this a good buy?}
+  \item A popular reliability fix is multi-agent debate: several
+        model instances answer, argue, then converge.
+  \item The standard safety net is an uncertainty monitor: if the
+        samples disagree, flag the answer.
+\end{itemize}
+\end{column}
+\begin{column}{0.40\textwidth}
+\begin{block}{Our question}
+Does debate make a financial assistant more reliable, and would the
+uncertainty monitor tell us if it did not?
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: Keep this to a minute. The audience needs only two ideas: debate is
+% sold as reliability, and entropy is sold as the alarm. We test both.
+
+% ===========================================================================
+\begin{frame}{Setup: FinTradeBench and a two-analyst debate}
+\begin{columns}[T]
+\begin{column}{0.54\textwidth}
+139 expert-labelled questions on NASDAQ-100 companies, from public
+filings and market indicators, in three types:
+\medskip
+\begin{description}[FT]
+  \item[F] Fundamentals: \muted{``Is Apple's dividend safe given its debt?''}
+  \item[T] Trading screens: \muted{``Which stocks show a volume-confirmed breakdown?''}
+  \item[FT] Both, reconciled: \muted{``Good buy given valuation \emph{and} price trend?''}
+\end{description}
+\end{column}
+\begin{column}{0.42\textwidth}
+\begin{tikzpicture}[
+    box/.style={draw=oiBlue,rounded corners=2pt,thick,align=center,
+                font=\small,minimum width=2.9cm,minimum height=0.8cm},
+    arr/.style={->,thick,color=inkMuted}]
+  \node[box,fill=oiSky!15] (ev) at (0,0) {Evidence pack\\\scriptsize filings + indicators};
+  \node[box,minimum width=2.1cm] (fa) at (-1.55,-1.55) {Fundamental\\analyst};
+  \node[box,minimum width=2.1cm] (ta) at (1.55,-1.55) {Trading\\analyst};
+  \node[box,fill=oiOrange!18] (ans) at (0,-3.1) {Answer after\\one debate round};
+  \draw[arr] (ev) -- (fa); \draw[arr] (ev) -- (ta);
+  \draw[arr,<->] (fa) -- node[below=1pt,font=\scriptsize]{argue} (ta);
+  \draw[arr] (fa) -- (ans); \draw[arr] (ta) -- (ans);
+\end{tikzpicture}
+\medskip
+
+\small Each analyst answers 10--20 times, so we see its whole answer
+\emph{distribution}. Four open-weights models, plus one API model.
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: Evidence is fixed and given to the agents (no retrieval), so any
+% uncertainty we measure is the model's, not a search failure. Agents never
+% see the reference answer.
+
+% ===========================================================================
+\begin{frame}{The key idea: uncertainty is \emph{categorical}, not spread out}
+\begin{columns}[T]
+\begin{column}{0.47\textwidth}
+\centering\textbf{What monitors assume}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[ybar,width=6.2cm,height=3.9cm,ymin=0,ymax=1.05,
+    symbolic x coords={yes,no,it depends},xtick=data,
+    bar width=18pt,ytick={0,0.5,1},ylabel={share of samples},
+    ylabel style={font=\small},tick label style={font=\small},
+    axis lines*=left,enlarge x limits=0.25,
+    nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\scriptsize}]
+  \addplot[fill=oiSky,draw=oiBlue] coordinates {(yes,0.55) (no,0.40) (it depends,0.05)};
+\end{axis}
+\end{tikzpicture}\par
+\small Samples disagree \(\Rightarrow\) high entropy \(\Rightarrow\) flagged
+\end{column}
+\begin{column}{0.47\textwidth}
+\centering\textbf{What we actually see}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[ybar,width=6.2cm,height=3.9cm,ymin=0,ymax=1.05,
+    symbolic x coords={yes,no,it depends},xtick=data,
+    bar width=18pt,ytick={0,0.5,1},
+    tick label style={font=\small},
+    axis lines*=left,enlarge x limits=0.25,
+    nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}},
+    every node near coord/.append style={font=\scriptsize}]
+  \addplot[fill=oiOrange,draw=oiVerm] coordinates {(yes,0) (no,0) (it depends,1.0)};
+\end{axis}
+\end{tikzpicture}\par
+\small Every sample says ``it depends'' \(\Rightarrow\) zero entropy
+\(\Rightarrow\) looks certain
+\end{column}
+\end{columns}
+\bigskip
+\centering
+Doubt shows up in \emph{which kind of answer} is given, not in spread-out
+probability.\\ In the extreme case 77\% of question--model cells
+have exactly zero entropy.
+\end{frame}
+% SAY: This is the core insight; slow down here. An entropy monitor reads
+% the right-hand system as maximally confident. So we track a second number:
+% how much of the answer distribution sits on non-committal answers. We call
+% it non-commitment mass, p_nc.
+
+% ===========================================================================
+\begin{frame}{Four possible outcomes}
+\centering
+\begin{tikzpicture}[
+    cell/.style={draw=white,line width=2pt,minimum width=4.6cm,
+                 minimum height=1.55cm,align=center,font=\small},
+    hdr/.style={font=\small\bfseries,align=center}]
+  \node[cell,fill=oiGreen!22] (a) at (0,0)
+     {\textbf{Correct answer}\\\scriptsize or \textbf{wrong-direction}\\[-1pt]
+      \scriptsize (confidently wrong)};
+  \node[cell,fill=oiOrange!35] (b) at (4.6,0)
+     {\textbf{Hedge collision}\\\scriptsize declines a question the\\[-1pt]
+      \scriptsize evidence settles};
+  \node[cell,fill=oiVerm!22] (c) at (0,-1.55)
+     {\textbf{Overcommitment}\\\scriptsize answers when the right\\[-1pt]
+      \scriptsize answer is ``can't say''};
+  \node[cell,fill=oiGreen!22] (d) at (4.6,-1.55)
+     {\textbf{Correct non-commitment}\\\scriptsize the desired behaviour};
+  \node[hdr,above=0.12cm of a] {System commits};
+  \node[hdr,above=0.12cm of b] {System declines};
+  \node[hdr,left=0.2cm of a,text width=2.4cm,align=right] {Evidence\\settles it};
+  \node[hdr,left=0.2cm of c,text width=2.4cm,align=right] {Right answer\\is ``can't say''};
+\end{tikzpicture}
+\bigskip
+
+\small Hedging is not always wrong: \textbf{15.8\%} of our questions have
+``can't say'' as the expert answer.\\
+The problem is hedging on the questions the evidence \emph{does} answer.
+\end{frame}
+% SAY: Two cells look identical from outside the system: a hedge collision
+% and a correct non-commitment produce the same output. That is the
+% measurement problem in one picture.
+
+% ===========================================================================
+\begin{frame}{Finding 1: the most common error is a non-answer}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Share of errors that are hedge collisions}\par\smallskip
+\begin{tikzpicture}
+\begin{axis}[xbar,width=6.6cm,height=5.0cm,xmin=0,xmax=0.8,
+    symbolic y coords={gemini-3-flash,gemma4-31b-it,qwen3.6-27b,qwen3:8b,gemma4},
+    ytick=data,bar width=10pt,xtick={0,0.2,0.4,0.6,0.8},
+    tick label style={font=\scriptsize},axis lines*=left,
+    enlarge y limits=0.15,
+    nodes near coords,every node near coord/.append style={font=\scriptsize},
+    nodes near coords={\pgfmathprintnumber[fixed,precision=2]{\pgfplotspointmeta}}]
+  \addplot[fill=oiOrange,draw=oiVerm] coordinates {
+    (0.462,gemini-3-flash) (0.443,gemma4-31b-it) (0.484,qwen3.6-27b)
+    (0.493,qwen3:8b) (0.663,gemma4)};
+\end{axis}
+\end{tikzpicture}\par
+\scriptsize\muted{Largest error type in every open-weights model; pooled 52\%.}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{block}{Example}
+\small\emph{``Is Apple's dividend safe given its high debt load?''}\\[2pt]
+Expert: \textbf{yes}.\\
+Two models: a non-committal answer on every sample
+(\(\pnc = 1.00\)).\\[2pt]
+\muted{The user gets a non-answer to an answerable question, and cannot tell it
+from a genuine data gap.}
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: Across models, 44-66% of errors are hedge collisions. Bigger models
+% answer the Apple question correctly -- the failure shrinks with scale on
+% simple questions, but (next slide) not everywhere.
+
+% ===========================================================================
+\begin{frame}{Finding 2: hedging lives where evidence must be reconciled}
+\begin{columns}[c]
+\begin{column}{0.50\textwidth}
+\centering
+\includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{fig1_regime_map.pdf}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{itemize}
+  \item The cross-signal lane (FT) hedges most in all five
+        systems.
+  \item Mid-size models commit on F (accuracy 0.55--0.61) yet still hedge
+        on FT (\(\pnc\) 0.72--0.74).
+  \item Scale buys commitment on simple questions, not on
+        conflicting ones.
+\end{itemize}
+\medskip
+\small\muted{Control: on computational filing questions (``did revenue
+rise?''), seven models decline at most 11\% of the time, versus 36--74\% on
+FinTradeBench.}
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: This is the headline figure. The control says hedging isn't a generic
+% habit: when a question just needs arithmetic, models answer it. It is
+% triggered by having to weigh signals that point different ways.
+
+% ===========================================================================
+\begin{frame}{Finding 3: the dangerous errors are invisible}
+\begin{columns}[T]
+\begin{column}{0.48\textwidth}
+\begin{block}{Wrong-direction commitment}
+\small\emph{``Is Microsoft cheaper or more expensive than Apple?''}\\[2pt]
+Evidence: book/price MSFT 0.093 vs AAPL 0.22\\
+Expert: \textbf{MSFT is cheaper}.\\[2pt]
+3 of 4 models: \alert{\texttt{AAPL}}, with zero disagreement.\\
+The one correct model is \emph{equally} certain.
+\end{block}
+\end{column}
+\begin{column}{0.48\textwidth}
+\begin{itemize}
+  \item Non-commitment mass flags errors reasonably overall
+        (AUROC 0.64--0.72)\ldots
+  \item \ldots but only because it catches non-answers.
+  \item Among answers the system commits to, it is at chance
+        (AUROC 0.40--0.45).
+\end{itemize}
+\begin{alertblock}{Bottom line}
+\centering A non-commitment monitor is a non-answer detector,
+not a misinformation detector.
+\end{alertblock}
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: A non-answer is unhelpful but honest. A confident wrong comparison is
+% misinformation, and it carries the same certainty as a correct answer.
+% That's the harm operators most need to catch, and nothing we measure
+% catches it.
+
+% ===========================================================================
+\begin{frame}{Finding 4: debate buys stability, not correctness}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{What one debate round does}
+\begin{itemize}
+  \item Answers become more reproducible: within-agent instability falls in
+        3 of 4 models (\(p<10^{-6}\)).
+  \item The chance of the correct answer does \emph{not} move materially.
+  \item Nothing measured beforehand predicts when debate will help.
+\end{itemize}
+\medskip
+\small\muted{Boundary: a stronger API model does gain (0.50 \(\to\) 0.59,
+16 rescued vs 4 lost).}
+\end{column}
+\begin{column}{0.46\textwidth}
+\begin{alertblock}{Injecting contradictory evidence}
+We rewrote the trading signals to oppose the fundamentals.\\[3pt]
+Expected: agents disagree more.\\
+Observed: they agree more; both retreat to the same hedge, and
+accuracy drops.
+\end{alertblock}
+\smallskip
+\centering\small\textbf{The debate looks most consensual exactly when the
+evidence is most contradictory.}
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: For an operator watching agreement as a health signal, this is the
+% worst possible direction. Removing the most important indicator also moves
+% nothing selectively: the uncertainty isn't tracking which evidence is there.
+
+% ===========================================================================
+\begin{frame}{Finding 5: one biased agent does the damage}
+\centering
+\small Same model, questions, evidence and budget; only the second agent's
+role changes.\par\medskip
+\begin{tabular}{lccc}
+\toprule
+Agent pair & Before debate & After debate & Rescued / lost \\
+\midrule
+Analyst + deliberate skeptic   & 0.60 & \alert{\textbf{0.35}} & 1 / 10 \\
+Analyst + different analyst    & 0.60 & \textbf{0.65}         & 3 / 1 \\
+Analyst + identical analyst    & 0.62 & 0.62                  & 1 / 1 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\begin{columns}[T]
+\begin{column}{0.85\textwidth}
+\begin{itemize}
+  \item The skeptic drags the analyst into hedging (hedge rate 0.22 \(\to\)
+        0.54) while barely moving itself.
+  \item \textbf{Role bias hurts a lot; role diversity helps a little;
+        duplication does nothing.} Avoid ``devil's advocate'' agents.
+\end{itemize}
+\end{column}
+\end{columns}
+\par\smallskip
+\scriptsize\muted{37 evidence-grounded yes/no questions from FinanceBench.}
+\end{frame}
+% SAY: The most actionable result for anyone building a debate panel. It is
+% the agent design, not debate as such, that causes the collapse
+% ===========================================================================
+
+\begin{frame}{Error breakdown by model}
+\centering
+\begin{tabular}{lrrrr}
+\toprule
+model & accuracy & hedge collision & wrong direction & overcommitment \\
+\midrule
+gemma4           & 0.32 & 0.66 & 0.28 & 0.04 \\
+qwen3:8b         & 0.42 & 0.49 & 0.41 & 0.09 \\
+qwen3.6-27b      & 0.49 & 0.48 & 0.37 & 0.13 \\
+gemma4-31b-it    & 0.50 & 0.44 & 0.39 & 0.13 \\
+gemini-3-flash   & 0.57 & 0.46 & 0.42 & 0.10 \\
+\midrule
+pooled           & 0.46 & \textbf{0.52} & 0.37 & 0.09 \\
+\bottomrule
+\end{tabular}
+\par\medskip
+\small Shares of errors, final debate round, 122 questions with complete
+evidence for all systems.
+\end{frame}.
+% ===========================================================================
+\begin{frame}{Takeaways and where we are going}
+\begin{columns}[T]
+\begin{column}{0.50\textwidth}
+\textbf{Takeaways}
+\begin{enumerate}
+  \item These systems express doubt categorically: confident
+        non-answers, invisible to entropy.
+  \item Hedging concentrates on questions that need conflicting
+        evidence reconciled, and scale does not fix it.
+  \item Debate buys stability, not correctness, and uncertainty
+        monitors miss the confidently wrong answers.
+\end{enumerate}
+\end{column}
+\begin{column}{0.46\textwidth}
+\textbf{Next steps}
+\begin{itemize}
+  \item More cross-signal questions, where the effect lives.
+  \item Matched pairs: the same question with clear vs.\ conflicting
+        evidence.
+  \item Judge whether each hedge was \emph{justified}, not just whether it
+        happened.
+\item Find solutions to reducethe hedging tendency of the models.
+\end{itemize}
+\end{column}
+\end{columns}
+\end{frame}
+% SAY: End on the three takeaways and invite questions. The next steps show
+% the project is going somewhere without dwelling on its history.
+
+
+\end{document}
