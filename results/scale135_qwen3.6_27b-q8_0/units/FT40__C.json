@@ -1,0 +1,1348 @@
+{
+ "qid": "FT40",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "yes",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.5,
+    "no": 0.0,
+    "mixed": 0.4,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.9433483923290391,
+   "p_noncommit": 0.5,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "yes",
+   "n_labels": 10,
+   "dist": {
+    "yes": 1.0,
+    "no": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "yes",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.8,
+    "no": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.2
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.2,
+   "n_calls": 20,
+   "rules": {
+    "release_with_caveat": 8,
+    "abstain_insufficient": 2
+   }
+  },
+  "B_r0": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.35,
+    "no": 0.0,
+    "mixed": 0.55,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.926506603289533,
+   "p_noncommit": 0.65,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.375,
+    "no": 0.0,
+    "mixed": 0.475,
+    "insufficient_data": 0.15
+   },
+   "entropy": 1.00598819321234,
+   "p_noncommit": 0.625,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.1,
+    "no": 0.0,
+    "mixed": 0.9,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.275,
+    "no": 0.0,
+    "mixed": 0.675,
+    "insufficient_data": 0.05
+   },
+   "entropy": 0.770111010513465,
+   "p_noncommit": 0.7250000000000001,
+   "n_calls": 40,
+   "r1_only": "mixed"
+  },
+  "D_critique": {
+   "final": "yes",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.9,
+    "no": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.1,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates sustainable financial health with a strong Return on Equity of 13.28% and solid Return on Assets of 6.36%, indicating efficient capital utilization. The positive Cash Flow to Assets ratio of 0.0456 confirms that the company is generating adequate cash from its operations relative to its asset base.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.85
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a Return on Equity of 13.28% and a healthy Cash Flow to Assets ratio of 4.56%, indicating that its market position supports robust profitability. The moderate Debt-to-Equity ratio of 0.5792 suggests manageable leverage, further supporting the sustainability of these financial metrics.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.28
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a healthy Return on Equity (13.28%) and positive Cash Flow/Assets (4.56%), indicating that its business model is generating value. However, the lack of data for Earnings/Price metrics prevents a complete assessment of current valuation sustainability relative to market expectations, creating an incomplete picture.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without profitability ratios or forward-looking estimates, it is impossible to assess the sustainability of financial performance based solely on balance sheet efficiency and cash flow metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.8
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency and profitability with a healthy Return on Equity of 0.1328 and positive Cash Flow to Assets of 0.0456. However, the absence of Earnings/Price and Forecast Earnings/Price data prevents a complete valuation assessment, while the lack of dividend yield suggests growth-oriented capital allocation rather than immediate income generation.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.12
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability metrics with a Return on Equity of 13.28% and a solid Return on Assets of 6.36%, indicating efficient use of capital. Additionally, the positive Cash Flow to Assets ratio of 4.56% confirms that operations are generating adequate cash relative to the asset base.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.09
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a healthy Return on Equity of 13.28% and solid Cash Flow to Assets at 4.56%, indicating effective capital utilization. However, the absence of earnings and forecast data (NA) alongside a zero dividend yield prevents a complete assessment of current profitability sustainability and shareholder return mechanisms.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability metrics with a Return on Equity of 13.28% and a Return on Assets of 6.36%, indicating efficient capital utilization. The company maintains a healthy Cash Flow to Assets ratio of 0.0456 and manageable leverage with a Debt-to-Equity ratio of 0.5792, suggesting financial stability despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency and profitability, evidenced by a healthy Return on Equity (13.28%) and positive Cash Flow/Assets (4.56%). However, the high Debt/Equity ratio (0.5792) and lack of dividend yield suggest that while the business is profitable, the capital structure carries leverage risks that moderate the assessment of long-term sustainability.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.44
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency and profitability with a Return on Equity of 13.28% and a Return on Assets of 6.36%, indicating effective capital utilization. The company maintains a healthy balance sheet with moderate leverage (Debt/Equity of 0.5792) and generates positive cash flow relative to assets (4.56%), supporting the sustainability of its financial metrics.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.97
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 0.1328 and a positive Cash Flow to Assets ratio of 0.0456, indicating efficient capital usage. The manageable leverage profile, evidenced by a Debt/Equity ratio of 0.5792, further supports the sustainability of its financial position.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.48
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and Return on Assets of 6.36%, indicating efficient use of capital. The company maintains manageable leverage with a Debt/Equity ratio of 0.5792 while generating positive cash flow relative to assets (4.56%), suggesting financial sustainability despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.89
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a healthy Return on Assets of 6.36%, indicating efficient capital utilization. The company maintains a moderate Debt/Equity ratio of 0.5792, suggesting manageable leverage relative to its equity base.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a healthy Return on Assets of 6.36%, indicating efficient use of capital. The company maintains a manageable Debt/Equity ratio of 0.5792 while generating positive cash flow relative to assets (4.56%), suggesting that its market position supports sustainable financial health.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.18
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a Return on Equity of 13.28% and healthy asset turnover, indicating effective capital utilization. The positive Cash Flow to Assets ratio of 4.56% suggests the company is generating sufficient liquidity from its operations despite no dividend payouts.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.92
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a Return on Assets of 6.36%, indicating efficient use of capital. Additionally, the positive Cash Flow/Assets ratio of 0.0456 confirms that its operations are generating sustainable cash returns relative to its asset base.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.55
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and healthy cash flow generation at 4.56% of assets, indicating efficient capital usage. The manageable debt-to-equity ratio of 0.5792 suggests the company is not over-leveraged, supporting financial sustainability despite the lack of dividend distribution.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.31
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a Return on Assets of 6.36%, indicating efficient capital utilization. The company maintains healthy cash flow generation relative to assets (4.56%) while managing debt levels effectively, as evidenced by a moderate Debt-to-Equity ratio of 0.5792.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and efficient asset utilization via a Sales/Assets ratio of 0.2086, indicating effective conversion of its streaming dominance into revenue. The company maintains a healthy Cash Flow/Assets ratio of 0.0456 while keeping leverage manageable with a Debt/Equity ratio of 0.5792, supporting sustainable financial health.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.4
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a solid Return on Assets of 6.36%, indicating efficient capital utilization. The company maintains a manageable leverage profile with a Debt/Equity ratio of 0.5792, supporting financial stability despite the absence of dividend payments.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.54
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of sustainable profitability or efficient capital generation\",\n\"present\": true,\n\"quote\": \"F_Return on Equity: 0.1328\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of liquidity and cash generation capability\",\n\"present\": true,\n\"quote\": \"F_Cash Flow/Assets: 0.0456\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of manageable financial leverage/risk\",\n\"present\": true,\n\"quote\": \"F_Debt/Equity: 0.5792\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of Earnings/Price data limits the assessment of valuation sustainability but does not negate the positive operational fundamentals provided by ROE and Cash Flow.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"Missing forward-looking earnings data prevents a full confidence check on future dominance, but current historical metrics support the 'yes' regarding past/sustained performance.\"\n}\n],\n\"principle\": \"Operational efficiency and solvency (ROE, Cash Flow, Leverage) are primary indicators of financial sustainability; missing valuation multiples (P/E) reduce certainty but do not invalidate positive operational health.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 7.46
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Profitability metrics (e.g., ROA, ROE) to determine if financials are sustainable\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: 0.0636 \\n* F_Return on Equity: 0.1328\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Cash flow generation metrics to assess liquidity and sustainability\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0456\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Leverage or debt metrics to assess financial risk and stability\",\n      \"present\": true,\n      \"quote\": \"F_Debt/Equity: 0.5792\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA \\n* F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"While earnings-based valuation metrics are missing, the presence of strong cash flow and return ratios supports the affirmative answer.\"\n    }\n  ],\n  \"principle\": \"Sustainability is primarily supported by positive returns on assets/equity and healthy cash flow generation, which outweigh the absence of specific earnings-per-share multiples in this fundamental snapshot.\",\n  \"decision\": \"release\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 14.58
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Profitability metrics to determine if financials are sustainable (e.g., positive earnings or cash flow)\",\n\"present\": true,\n\"quote\": \"F_Cash Flow/Assets: 0.0456\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Efficiency metrics to assess operational health (e.g., Return on Assets/Equity)\",\n\"present\": true,\n\"quote\": \"F_Return on Assets: 0.0636\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Leverage metrics to assess financial risk/sustainability (e.g., Debt levels)\",\n\"present\": true,\n\"quote\": \"F_Debt/Assets: 0.2722\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of Earnings/Price prevents a direct valuation assessment, but positive Cash Flow and ROA still support the claim of underlying financial sustainability.\"\n},\n{\n\"quote\": \"F_Debt/Equity: 0.5792\",\n\"overturns_answer\": false,\n\"why\": \"While debt exists, a ratio below 1.0 suggests manageable leverage that does not immediately contradict sustainability when paired with positive returns.\"\n}\n],\n\"principle\": \"Positive cash flow generation and healthy return on assets/equity are sufficient indicators of financial sustainability, even if specific earnings-per-share multiples are missing.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 22.17
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Profitability metrics (e.g., Return on Equity) to assess financial sustainability\",\n      \"present\": true,\n      \"quote\": \"F_Return on Equity: 0.1328\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Cash flow generation relative to assets to assess liquidity and operational health\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0456\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Leverage metrics (Debt/Equity) to assess financial risk and sustainability of capital structure\",\n      \"present\": true,\n      \"quote\": \"F_Debt/Equity: 0.5792\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Asset efficiency metrics (Sales/Assets) to assess operational dominance and revenue generation capability\",\n      \"present\": true,\n      \"quote\": \"F_Sales/Assets: 0.2086\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Debt/Assets: 0.2722\",\n      \"overturns_answer\": false,\n      \"why\": \"While debt exists, the moderate level relative to assets and equity does not inherently negate sustainability when paired with positive returns.\"\n    },\n    {\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"overturns_answer\": false,\n      \"why\": \"The lack of dividends is typical for growth-oriented streaming companies reinvesting in content, and does not contradict the definition of sustainable financial metrics regarding operational viability.\"\n    }\n  ],\n  \"principle\": \"Sustainability in this context is defined by positive returns on equity and assets, adequate cash flow coverage, and manageable leverage ratios, rather than dividend distribution.\",\n  \"decision\": \"release\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 31.69
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of sustainable profitability or cash generation (e.g., positive Cash Flow/Assets or Return on Equity)\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0456\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of financial health regarding leverage (e.g., Debt/Equity or Debt/Assets)\",\n      \"present\": true,\n      \"quote\": \"F_Debt/Equity: 0.5792\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of operational efficiency (e.g., Sales/Assets)\",\n      \"present\": true,\n      \"quote\": \"F_Sales/Assets: 0.2086\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"Missing earnings data prevents valuation context but does not negate the positive cash flow and return metrics that indicate sustainability.\"\n    },\n    {\n      \"quote\": \"F_Debt/Assets: 0.2722\",\n      \"overturns_answer\": false,\n      \"why\": \"While debt exists, a ratio of 0.27 is generally manageable and supported by the positive Return on Assets of 0.0636.\"\n    }\n  ],\n  \"principle\": \"Positive cash flow generation and healthy returns on equity/assets are primary indicators of financial sustainability, outweighing the absence of price-based valuation metrics in a fundamental health assessment.\",\n  \"decision\": \"release\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 32.45
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of cash flow generation relative to asset base to assess sustainability\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0456\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of return on equity to measure profitability efficiency\",\n      \"present\": true,\n      \"quote\": \"F_Return on Equity: 0.1328\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of debt levels to assess financial risk and leverage sustainability\",\n      \"present\": true,\n      \"quote\": \"F_Debt/Assets: 0.2722\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of earnings or forecast data to confirm current profitability trends\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings data makes it impossible to definitively confirm that dominance is translating into sustained profitability metrics required for a 'yes' answer.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"Lack of forecast data prevents assessment of future sustainability, which is central to the question.\"\n    }\n  ],\n  \"principle\": \"The absence of critical profitability metrics (Earnings/Price) renders the evidence insufficient to support a definitive affirmative conclusion regarding sustainable financial translation.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "yes",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of earnings or forecast data to confirm current profitability trends"
+   ],
+   "bad_quotes": [],
+   "seconds": 33.88
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of positive cash flow generation relative to asset base\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0456\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of efficient use of assets to generate revenue (turnover)\",\n      \"present\": true,\n      \"quote\": \"F_Sales/Assets: 0.2086\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of profitability and return on invested capital\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: 0.0636\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of shareholder value creation and equity efficiency\",\n      \"present\": true,\n      \"quote\": \"F_Return on Equity: 0.1328\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Debt/Equity: 0.5792\",\n      \"overturns_answer\": false,\n      \"why\": \"While leverage exists, a ratio below 1.0 is generally manageable and does not inherently negate sustainability when offset by strong ROE.\"\n    },\n    {\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"overturns_answer\": false,\n      \"why\": \"A zero dividend yield is typical for growth-stage streaming companies reinvesting in content and does not indicate financial unsustainability.\"\n    }\n  ],\n  \"principle\": \"Positive returns on assets and equity (ROA > 0%, ROE > 10%) combined with positive cash flow generation are primary indicators of sustainable financial health, outweighing the presence of moderate leverage or lack of dividends for a growth-oriented media company.\",\n  \"decision\": \"release\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 35.68
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of positive cash flow generation relative to asset base\",\n\"present\": true,\n\"quote\": \"F_Cash Flow/Assets: 0.0456\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of profitability and return on invested capital\",\n\"present\": true,\n\"quote\": \"F_Return on Assets: 0.0636\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of asset turnover efficiency (sales generation)\",\n\"present\": true,\n\"quote\": \"F_Sales/Assets: 0.2086\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence regarding debt sustainability relative to equity\",\n\"present\": true,\n\"quote\": \"F_Debt/Equity: 0.5792\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"Missing earnings data prevents a full valuation check but does not negate the positive operational metrics present.\"\n},\n{\n\"quote\": \"F_Dividend Yield: 0.0000\",\n\"overturns_answer\": false,\n\"why\": \"Zero dividend yield is typical for growth/streaming companies reinvesting profits, so it does not contradict sustainability of operations.\"\n}\n],\n\"principle\": \"Operational profitability (ROA, Cash Flow) and manageable leverage are sufficient to indicate financial sustainability even in the absence of dividend payouts or specific valuation multiples.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 34.01
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of positive profitability and efficiency to define 'sustainable financial metrics'\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: 0.0636\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of strong returns for shareholders to support sustainability\",\n      \"present\": true,\n      \"quote\": \"F_Return on Equity: 0.1328\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of operational cash generation capability\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0456\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Debt/Equity: 0.5792\",\n      \"overturns_answer\": false,\n      \"why\": \"While debt exists, the strong ROE (13.28%) and positive cash flow suggest the company can service this debt efficiently, so it does not negate sustainability.\"\n    },\n    {\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"overturns_answer\": false,\n      \"why\": \"A lack of dividends is typical for growth-oriented streaming companies and does not inherently indicate unsustainable financial metrics when retained earnings drive high ROE.\"\n    }\n  ],\n  \"principle\": \"Sustainability in this context is defined by the ability to generate positive returns on assets and equity, supported by cash flow generation, rather than just dividend distribution or zero debt.\",\n  \"decision\": \"release\"\n}",
+   "answer": "yes",
+   "final": "yes",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 33.84
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of profitability or earnings generation to define 'sustainable financial metrics'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence regarding the trend or stability of these metrics over time to assess 'sustainability'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings data makes it impossible to verify if the company is currently profitable or generating sustainable returns.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"Lack of forecasted earnings prevents assessment of future sustainability, compounding the uncertainty from current data gaps.\"\n    }\n  ],\n  \"principle\": \"A claim of 'sustainable financial metrics' requires evidence of profitability and its trajectory; without earnings data (marked as NA), the core premise of financial sustainability cannot be verified.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "yes",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of profitability or earnings generation to define 'sustainable financial metrics'",
+    "Evidence regarding the trend or stability of these metrics over time to assess 'sustainability'"
+   ],
+   "bad_quotes": [],
+   "seconds": 31.36
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability and asset efficiency with a Return on Equity of 0.1328 and positive Cash Flow/Assets, indicating effective capital utilization. However, the absence of earnings and forecast data prevents a full valuation assessment, while the lack of dividend yield and moderate debt levels suggest that financial sustainability relies heavily on continued operational growth rather than shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.33
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a healthy Return on Assets of 6.36%, indicating efficient use of capital. The company maintains a manageable leverage profile with a Debt-to-Equity ratio of 0.58 and generates positive cash flow relative to assets, supporting the sustainability of its financial position.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.79
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and healthy cash flow generation relative to assets (4.56%), indicating efficient capital usage. However, the absence of earnings yield data prevents a full valuation assessment, and while debt levels are moderate (Debt/Equity of 0.58), the lack of dividend yield suggests returns are driven solely by growth rather than shareholder payouts.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.35
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a healthy Return on Assets of 6.36%, indicating efficient use of shareholder capital and assets. The company maintains a manageable leverage profile with a Debt/Equity ratio of 0.5792, supporting the sustainability of its financial position despite not paying dividends.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains missing values (NA) for key valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are critical for assessing sustainability. While Return on Equity is positive at 0.1328, the absence of earnings-based ratios prevents a comprehensive evaluation of whether streaming dominance translates to sustainable financial health.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive operating cash flow relative to assets, indicating efficient capital usage. However, the complete absence of Earnings/Price and Forecast Earnings/Price data prevents a definitive valuation assessment, creating uncertainty regarding whether current metrics are sustainably priced. While debt levels are moderate, the lack of earnings visibility limits the ability to confirm long-term financial sustainability solely from this snapshot.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive cash flow generation relative to assets (4.56%), suggesting operational efficiency. However, the company carries moderate leverage with a Debt/Equity ratio of 0.5792 and does not pay dividends, indicating that while it is profitable, it relies on debt financing and retains earnings rather than returning capital to shareholders.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.48
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive Cash Flow per Asset, indicating efficient capital utilization. The moderate Debt/Equity ratio of 0.5792 suggests manageable leverage, supporting the sustainability of its financial metrics despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a healthy Return on Equity of 13.28% and solid Cash Flow/Assets, indicating effective capital utilization. However, the absence of earnings data (NA) prevents a complete assessment of current profitability sustainability, while the zero dividend yield suggests growth reinvestment rather than immediate shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.86
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates solid profitability with a Return on Equity of 13.28% and positive Cash Flow/Assets of 4.56%, indicating efficient asset utilization. However, the complete absence of Earnings/Price data prevents a comprehensive valuation assessment, creating uncertainty regarding the full financial picture despite strong operational metrics.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.97
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and solid cash flow generation relative to assets (4.56%), indicating efficient operations. However, the absence of Earnings/Price data prevents a full valuation assessment, and while Debt/Equity is moderate at 0.5792, the lack of dividend yield suggests growth reinvestment rather than shareholder return via dividends.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 0.1328 and a positive Cash Flow to Assets ratio of 0.0456, indicating efficient capital generation. The company maintains a manageable leverage profile with a Debt/Equity ratio of 0.5792, supporting financial stability despite the lack of dividend payouts.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive Cash Flow per Asset of 0.0456, indicating efficient capital generation. The moderate Debt-to-Equity ratio of 0.5792 suggests manageable leverage, supporting the sustainability of its financial position despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 0.1328 and Return on Assets of 0.0636, indicating efficient capital usage. The company maintains a healthy cash flow to assets ratio of 0.0456 while keeping debt levels manageable with a Debt/Equity ratio of 0.5792.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a healthy Return on Assets of 6.36%, indicating efficient capital utilization. The positive Cash Flow to Assets ratio of 4.56% and manageable Debt-to-Equity of 0.5792 suggest that the company is generating sufficient cash to support its operations and debt levels sustainably.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive cash flow generation relative to assets. However, the absence of earnings data and zero dividend yield suggests limited current income return for shareholders, while moderate debt levels indicate reliance on leverage.\", \"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Earnings/Price\", \"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a healthy Return on Equity of 13.28% and positive Cash Flow/Assets of 4.56%, indicating effective asset utilization. However, the absence of earnings data (NA) prevents a full assessment of current profitability trends, while the zero dividend yield suggests capital is being retained rather than returned to shareholders.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive Cash Flow per Asset of 4.56%, indicating efficient capital utilization. The moderate leverage ratios, with Debt/Assets at 27.22% and Debt/Equity at 0.58, suggest the company maintains a healthy balance sheet despite its growth trajectory.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.27
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive Cash Flow to Assets, suggesting effective capital utilization. However, the lack of Earnings/Price data and a zero Dividend Yield prevent a complete valuation assessment, while the moderate Debt/Equity ratio indicates reliance on leverage that requires monitoring.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and healthy Cash Flow per Asset at 4.56%, indicating efficient capital utilization. The company maintains a manageable leverage profile with Debt/Equity at 0.5792, supporting the sustainability of its financial position despite the lack of dividend payments.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Netflix demonstrates strong operational efficiency with a healthy Return on Equity (13.28%) and positive Cash Flow to Assets (4.56%), indicating profitable asset utilization. However, the high Debt-to-Assets ratio (27.22%) and lack of dividend yield suggest that while operations are efficient, the capital structure relies significantly on leverage, creating a mixed picture of sustainability.\", \"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Debt/Assets\", \"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks specific Earnings/Price and Forecast Earnings/Price metrics, which are critical for assessing sustainable profitability relative to valuation. While Return on Equity is positive, the absence of earnings yield data prevents a definitive conclusion on whether current dominance translates to sustainable financial returns as of September 2025.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a Return on Assets of 0.0636 and a healthy Return on Equity of 0.1328. The company maintains manageable leverage with a Debt-to-Equity ratio of 0.5792 while generating positive Cash Flow relative to assets, indicating sustainable financial health.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.24
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency and profitability with a Return on Equity of 13.28% and positive cash flow relative to assets. However, the absence of Earnings/Price data prevents a complete assessment of valuation sustainability, while the zero dividend yield indicates that returns are driven solely by growth rather than income generation.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.67
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability and efficiency with a Return on Equity of 13.28% and healthy cash flow generation relative to assets (4.56%). However, the high Debt-to-Equity ratio of 0.5792 suggests significant leverage, while the lack of earnings data prevents a complete assessment of current valuation sustainability.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.04
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong financial health with a Return on Equity of 13.28% and a Return on Assets of 6.36%, indicating efficient use of capital. The positive Cash Flow to Assets ratio of 0.0456 further supports sustainable operational performance.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates solid operational efficiency and profitability with a Return on Equity of 13.28% and positive cash flow relative to assets (0.0456). However, the lack of earnings-per-price data and zero dividend yield prevents a full assessment of valuation sustainability and shareholder returns based solely on this limited fundamental subset.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.7
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and a positive Cash Flow to Assets ratio of 4.56%, indicating efficient capital utilization. The moderate Debt/Equity ratio of 0.5792 suggests manageable leverage, supporting the view that operational dominance is translating into sustainable financial health.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.58
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The data indicates strong operational efficiency and profitability, evidenced by a healthy Return on Equity of 13.28% and positive Cash Flow/Assets. However, the lack of Earnings/Price and Forecast Earnings/Price metrics prevents a complete assessment of market valuation sustainability, while the Debt/Equity ratio suggests moderate leverage that warrants monitoring.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.78
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with a Return on Equity of 13.28% and healthy asset turnover (Sales/Assets) of 0.2086, indicating that its market position supports solid profitability. Additionally, the company maintains manageable leverage with a Debt/Equity ratio of 0.5792 and generates positive cash flow relative to assets, suggesting financial stability.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.43
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics like Earnings/Price and Forecast Earnings/Price, which are necessary to assess profitability sustainability relative to price. While Return on Equity is positive, the absence of earnings growth trends or forward-looking estimates prevents a definitive conclusion on sustainable financial dominance.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.19
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics indicate healthy profitability (ROE 13.28%, ROA 6.36%) and moderate leverage, but lack specific growth data or forward-looking earnings estimates necessary to confirm long-term sustainability of streaming dominance. Without evidence of revenue growth trends or competitive moat metrics, the financial health appears stable but insufficient to definitively answer the question regarding sustainable market dominance.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.56
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics indicate a healthy Return on Equity (13.28%) and manageable debt levels, suggesting operational efficiency. However, the absence of earnings and sales growth data prevents a definitive assessment of whether streaming dominance is translating into sustainable long-term financial expansion as of September 2025.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and positive Cash Flow per Asset at 0.0456, indicating efficient use of capital. The moderate Debt/Equity ratio of 0.5792 suggests manageable leverage, supporting the view that its market position is backed by solid financial fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 0.1328 and healthy cash flow generation relative to assets (0.0456), indicating efficient operations. However, the absence of earnings-to-price data and zero dividend yield limits the ability to fully assess valuation sustainability and shareholder returns based solely on this subset of metrics.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.18
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and efficient asset utilization indicated by Sales/Assets of 0.2086. The positive Cash Flow to Assets ratio of 0.0456 further supports sustainable financial health, despite a moderate Debt/Equity ratio.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.86
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency with healthy Return on Equity (13.28%) and positive Cash Flow to Assets (4.56%), indicating robust core profitability. However, the lack of Dividend Yield and high Book-to-Price ratio suggest the market is pricing in significant future growth expectations rather than current value stability, creating a mixed picture of immediate financial sustainability versus long-term dominance.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong operational efficiency and profitability, evidenced by a healthy Return on Equity of 13.28% and positive Cash Flow/Assets ratio of 0.0456. However, the lack of earnings data (NA) and zero dividend yield prevent a complete assessment of sustainable shareholder value generation from these metrics alone.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability and efficiency with a Return on Equity of 13.28% and healthy Cash Flow/Assets at 0.0456, indicating effective capital utilization. However, the lack of dividend yield and missing earnings-to-price data prevents a full assessment of valuation sustainability and shareholder return policies based solely on this limited dataset.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Dividend Yield\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical profitability metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without current earnings performance or forward-looking estimates, it is impossible to determine if streaming dominance is translating into sustainable financial returns based solely on this limited dataset.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.07
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability with a robust Return on Equity of 13.28% and healthy Cash Flow to Assets at 4.56%, indicating efficient operations. However, the sustainability is tempered by a Debt-to-Equity ratio of 0.5792 and zero dividend yield, suggesting reliance on leverage rather than pure equity growth or shareholder returns.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability with a 13.28% Return on Equity and positive Cash Flow/Assets (4.56%), indicating efficient operations. However, the absence of earnings data and zero dividend yield, combined with moderate leverage (Debt/Equity of 0.58), prevents a definitive confirmation of long-term sustainability based solely on this limited dataset.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.05
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and efficient asset utilization indicated by a Cash Flow to Assets ratio of 4.56%. While the Debt-to-Assets ratio is 27.22%, this level of leverage is manageable given the positive cash generation and solid sales efficiency, supporting the view that streaming dominance translates into sustainable financial metrics.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.36
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates solid profitability with a 13.28% Return on Equity and positive Cash Flow to Assets (4.56%), indicating efficient asset utilization. However, the absence of earnings data (NA) prevents a full valuation assessment, while the moderate Debt-to-Assets ratio (27.22%) suggests reliance on leverage that tempers the view of pure sustainability.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.04
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates solid profitability with a Return on Equity of 13.28% and positive Cash Flow to Assets of 4.56%, indicating efficient operations. However, the absence of earnings per share data and zero dividend yield limits the completeness of the valuation picture, while moderate leverage (Debt/Equity 0.5792) suggests reliance on debt financing rather than pure equity growth.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.96
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability metrics, evidenced by a solid Return on Equity of 13.28% and positive Cash Flow to Assets of 4.56%, indicating efficient asset utilization. However, the absence of dividend yield and the reliance on leverage, reflected in a Debt-to-Assets ratio of 27.22%, suggests that while operations are generating cash, the capital structure carries inherent risk that tempers the sustainability narrative.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Dividend Yield\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates solid operational profitability with a 13.28% Return on Equity and positive Cash Flow to Assets (4.56%), indicating efficient asset utilization. However, the reliance on leverage is evident in the 57.92% Debt-to-Equity ratio and 27.22% Debt-to-Assets, while the lack of dividend yield suggests capital is being retained rather than returned to shareholders.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability and efficiency through a Return on Equity of 13.28% and positive Cash Flow to Assets (4.56%), supporting the operational side of its streaming dominance. However, the sustainability is tempered by a Debt-to-Equity ratio of 0.5792 and zero dividend yield, indicating reliance on leverage for growth rather than generating excess free cash flow for distribution.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.75
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency with a Return on Equity of 13.28% and positive Cash Flow to Assets of 4.56%, indicating profitable asset utilization. However, the reliance on leverage is evident in a Debt-to-Assets ratio of 27.22% and zero dividend yield, suggesting that while current operations are sound, the capital structure introduces financial complexity that complicates a purely 'sustainable' verdict.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong financial sustainability with a healthy Return on Equity of 13.28% and solid Cash Flow to Assets of 4.56%, indicating effective capital utilization. The Debt-to-Equity ratio of 0.5792 is moderate, suggesting that leverage is manageable despite the high cash burn typical of content-heavy models.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability metrics with a 13.28% Return on Equity and positive cash flow generation relative to assets, indicating effective operational performance. However, the absence of dividend yield combined with a moderate debt-to-equity ratio of 0.5792 suggests that while the business is profitable, it relies on leverage and does not yet provide direct capital returns to shareholders, creating a nuanced sustainability profile.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong profitability with a 13.28% Return on Equity and 6.36% Return on Assets, indicating efficient capital utilization. The company generates solid cash flow relative to assets (4.56%) while maintaining a manageable Debt-to-Equity ratio of 0.58, which supports the sustainability of its financial position despite the lack of dividends.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.94
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong capital efficiency with a healthy Return on Equity of 13.28% and positive Cash Flow to Assets of 4.56%, indicating that its operational dominance generates robust profitability. The moderate Debt-to-Equity ratio of 0.5792 suggests that the company manages its leverage effectively, supporting the sustainability of these financial metrics despite the absence of dividends.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a Return on Equity of 13.28% and healthy asset turnover, indicating efficient operations. However, the absence of earnings data prevents a full valuation assessment, and while leverage is present, it does not appear excessive enough to negate the positive operational metrics entirely.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Sales/Assets\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.24
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates solid profitability with a 13.28% Return on Equity and positive Cash Flow to Assets (4.56%), indicating efficient operations. However, the absence of dividend yield combined with a moderate Debt-to-Equity ratio of 0.5792 suggests that while the business is profitable, it retains significant leverage and does not return capital to shareholders, creating a nuanced sustainability profile.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability with a 13.28% Return on Equity and positive cash flow generation (4.56% of assets), indicating efficient operations. However, the absence of earnings per share data and zero dividend yield, combined with moderate leverage (0.58 Debt/Equity), suggests that while operational dominance is evident, the sustainability metrics are incomplete or reliant on retained earnings rather than direct shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong financial health with a solid Return on Equity of 13.28% and positive Cash Flow to Assets of 4.56%, indicating efficient capital utilization and operational profitability. The moderate Debt-to-Equity ratio of 0.5792 suggests that leverage is manageable, supporting the sustainability of its business model despite the absence of dividends.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates robust profitability with a strong Return on Equity of 13.28% and healthy Cash Flow to Assets of 4.56%, indicating efficient operations. However, the absence of earnings yield data and a moderate Debt-to-Equity ratio of 0.5792 suggest that while cash generation is solid, leverage remains a factor in its capital structure.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.2
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong financial sustainability with a healthy Return on Equity of 13.28% and positive Cash Flow to Assets of 4.56%, indicating efficient capital utilization and profitability. While the Debt-to-Equity ratio of 0.5792 indicates leverage, it is manageable relative to the strong returns generated, suggesting that streaming dominance is translating into solid fundamental metrics.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.0
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix demonstrates strong profitability and asset utilization through a healthy Return on Equity (13.28%) and positive Cash Flow to Assets (4.56%), indicating efficient operations. However, the sustainability of this dominance is tempered by significant financial leverage, evidenced by a Debt-to-Equity ratio of 0.5792, which introduces risk despite the lack of immediate earnings data.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix shows strong operational efficiency with a healthy Return on Equity of 0.1328 and positive Cash Flow/Assets of 0.0456, suggesting effective capital utilization. However, the absence of Earnings/Price data prevents a complete valuation assessment, and the lack of dividend yield indicates that financial sustainability relies entirely on continued operational growth rather than direct shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.89
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency with a Return on Equity of 0.1328 and positive Cash Flow/Assets, indicating effective capital utilization. However, the absence of Earnings/Price data prevents a complete valuation assessment, and the reliance on debt (Debt/Equity of 0.5792) without dividend returns suggests sustainability is tied to continued growth rather than established cash generation for shareholders.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency with a Return on Equity of 0.1328 and positive Cash Flow/Assets, supporting the view that streaming dominance drives profitability. However, the absence of Earnings/Price metrics prevents a complete valuation assessment, while moderate debt levels indicate that long-term sustainability depends on continued cash generation rather than current balance sheet strength.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability and asset efficiency, evidenced by a Return on Equity of 0.1328 and positive Cash Flow/Assets, suggesting effective capital utilization. However, the absence of Earnings/Price and Forecast data prevents a comprehensive valuation assessment, while moderate debt levels indicate that sustainability relies heavily on continued operational growth rather than shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency and profitability, evidenced by a Return on Equity of 0.1328 and positive Cash Flow/Assets of 0.0456. However, the absence of Earnings/Price and Forecast data limits the ability to assess valuation sustainability, while moderate debt levels indicate reliance on continued growth rather than dividend returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix shows strong operational efficiency and profitability with a Return on Equity of 0.1328 and positive Cash Flow/Assets, indicating effective capital utilization. However, the absence of earnings data prevents a complete valuation assessment, and moderate debt levels suggest that long-term sustainability depends heavily on continued revenue growth rather than current shareholder returns.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency and profitability, evidenced by a robust Return on Equity of 0.1328 and positive Cash Flow/Assets of 0.0456. However, the absence of Earnings/Price metrics prevents a comprehensive valuation assessment, and the lack of dividend yield indicates that sustainability is driven by growth rather than capital returns to shareholders.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Earnings/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability and asset efficiency, evidenced by a Return on Equity of 0.1328 and positive Cash Flow/Assets of 0.0456. However, the absence of earnings and forecast data limits valuation assessment, while moderate debt levels indicate that financial sustainability depends heavily on continued operational growth rather than shareholder returns via dividends.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.36
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The evidence shows strong operational efficiency with a 13.28% Return on Equity and positive cash flow, supporting the view that streaming dominance yields profitability. However, sustainability is uncertain due to missing earnings data for valuation and moderate debt levels (0.58 Debt/Equity), which rely on continued growth rather than shareholder returns like dividends.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency and profitability through a 13.28% Return on Equity and positive cash flow generation relative to assets. However, the absence of earnings yield data prevents a definitive valuation assessment, while moderate debt levels indicate that sustainability depends on continued growth rather than static financial buffers.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency and profitability, evidenced by a healthy Return on Equity of 13.28% and positive Cash Flow/Assets ratio of 0.0456. However, the assessment of long-term sustainability is constrained by missing earnings per share and forecast data, which are critical for validating current valuation levels and future growth trajectories.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability metrics with a Return on Equity of 0.1328 and positive cash flow relative to assets, indicating efficient capital utilization. However, the absence of earnings and forecast data prevents a complete valuation assessment, while moderate debt levels and zero dividend yield suggest sustainability is tied to operational growth rather than direct shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.37
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix shows strong profitability and asset efficiency with a Return on Equity of 0.1328 and positive Cash Flow/Assets, indicating effective capital utilization. However, the absence of earnings and forecast data prevents a full valuation assessment, while moderate debt levels and zero dividend yield suggest sustainability relies heavily on continued operational growth rather than direct shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability indicators with a 13.28% Return on Equity and positive cash flow relative to assets, suggesting efficient capital utilization. However, the absence of earnings-based valuation metrics (E/P) and dividend yield, combined with moderate debt levels, indicates that sustainability relies heavily on continued operational growth rather than established shareholder return mechanisms.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.87
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong profitability and asset efficiency, evidenced by a Return on Equity of 0.1328 and positive Cash Flow/Assets of 0.0456, which supports the notion of effective capital utilization. However, the absence of Earnings/Price and Forecast Earnings/Price data prevents a complete valuation assessment, while moderate debt levels (Debt/Equity 0.5792) and zero dividend yield suggest sustainability is tied to operational growth rather than current shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency with a Return on Equity of 0.1328 and positive Cash Flow/Assets (0.0456), indicating robust capital utilization. However, the absence of Earnings/Price and Forecast Earnings data prevents a complete valuation assessment, while moderate debt levels suggest sustainability depends on continued growth rather than shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.59
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix shows strong operational efficiency with a Return on Equity of 0.1328 and positive Cash Flow/Assets (0.0456), indicating effective capital utilization. However, the absence of Earnings/Price data prevents a complete valuation assessment, and the zero dividend yield suggests sustainability relies entirely on reinvestment rather than shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.59
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix shows strong operational efficiency with a healthy Return on Equity of 0.1328 and positive Cash Flow to Assets, indicating effective capital utilization. However, the absence of earnings per share data prevents a full valuation assessment, and moderate debt levels suggest sustainability depends on continued operational growth rather than shareholder returns.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.37
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix shows strong operational efficiency with a healthy Return on Equity of 13.28% and positive cash flow generation, supporting the financial side of its dominance. However, the absence of key valuation metrics like Earnings/Price and Forecast Earnings/Price prevents a definitive assessment of whether these fundamentals translate into sustainable market value, while moderate debt levels require ongoing growth to service.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Netflix exhibits strong operational efficiency and profitability, evidenced by a healthy Return on Equity of 0.1328 and positive Cash Flow/Assets. However, the sustainability assessment is tempered by moderate debt levels (Debt/Equity of 0.5792) and the absence of dividend yield, suggesting reliance on continued growth rather than capital return stability.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.22
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites ROE (0.1328) and positive Cash Flow/Assets (0.0456). The claim about 'absence of earnings data' is factually correct based on the provided context (NA values), though this makes valuation assessment difficult rather than impossible via other metrics. The characterization of debt as 'moderate' is subjective but defensible given Debt/Assets of 0.27.\",\n  \"check_b\": \"Analyst B correctly cites ROE (13.28%) and Cash Flow to Assets (4.56%). However, Analyst B claims the Debt-to-Assets ratio of 27.22% is 'high'. In financial analysis, a Debt/Asset ratio of ~0.27 is generally considered low to moderate, not high, especially when contrasted with the strong ROE and positive cash flow. This mischaracterization weakens the argument for unsustainability.\",\n  \"label\": \"yes\",\n  \"rationale\": \"Netflix exhibits strong profitability metrics, including a Return on Equity of 13.28% and a Return on Assets of 6.36%, alongside positive Cash Flow/Assets of 4.56%. The leverage levels are moderate (Debt/Assets ~27%), which is manageable given the strong cash generation. Therefore, the financial metrics support the conclusion that streaming dominance is translating into sustainable financial health.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.92
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": \"Analyst A's claims regarding ROE (13.28%), ROA (6.36%), Debt/Equity (0.5792), and positive Cash Flow/Assets are factually supported by the provided data.\",\n  \"check_b\": \"Analyst B correctly identifies that Earnings/Price and Forecast Earnings/Price are missing from the dataset, but incorrectly concludes that this prevents a definitive answer on sustainability based on financial metrics, as other indicators like ROE, ROA, and leverage are present and strong.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The available fundamental data provides sufficient evidence to assess financial health through profitability and leverage metrics. Netflix's strong Return on Equity (13.28%), positive Return on Assets (6.36%), and manageable Debt-to-Equity ratio (0.58) indicate efficient capital use and a sustainable financial position, independent of valuation multiples.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.43
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"All factual claims hold. The analyst correctly cites ROA (0.0636), ROE (0.1328), Debt/Equity (0.5792), and positive Cash Flow/Assets (0.0456). The interpretation that these indicate sustainable financial health is supported by the strong returns and manageable leverage.\",\n  \"check_b\": \"All factual claims hold. The analyst correctly identifies ROE (13.28%), Cash Flow/Assets (4.56%), Debt/Equity (0.58), and Zero Dividend Yield. The observation regarding missing earnings yield data is accurate based on the provided 'NA' values.\",\n  \"label\": \"yes\",\n  \"rationale\": \"Netflix exhibits strong profitability with an ROE of 13.28% and positive cash flow generation (4.56% of assets), supported by manageable leverage (Debt/Equity of 0.58). While dividend yield is absent, the robust return metrics and efficient capital usage provide sufficient evidence to affirm sustainable financial health in this context.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.53
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"All factual claims are supported by the provided data. ROE (13.28%), ROA (6.36%), and Debt/Equity (0.5792) match the input. The interpretation of these as 'strong' and 'manageable' is a reasonable assessment of the metrics.\",\n  \"check_b\": \"Factual claims are supported. Positive cash flow relative to assets (0.0456), ROE (13.28%), and zero dividend yield match the input. The claim that missing E/P prevents complete valuation assessment is factually correct based on the 'NA' value, though it does not negate the operational sustainability indicated by other metrics.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The evidence shows strong profitability metrics (ROE of 13.28% and ROA of 6.36%) combined with a manageable leverage profile (Debt/Equity of 0.5792). These fundamentals indicate that Netflix is efficiently generating returns on capital, which supports the claim of sustainable financial performance despite the lack of dividend income.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.11
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": \"Correctly identifies that Earnings/Price and Forecast Earnings/Price are NA. Correctly notes Return on Equity is 0.1328. The conclusion that sustainability cannot be assessed due to missing earnings data is logically sound given the constraints, as cash flow alone does not define long-term valuation sustainability.\",\n  \"check_b\": \"Correctly cites ROE (13.28%) and Cash Flow/Assets (4.56%). However, characterizing a Debt-to-Equity ratio of 0.5792 as 'high' is factually weak; this indicates moderate leverage (less than $1 debt per $1 equity), not significant distress or excessive risk typical of 'high' debt warnings in this context. The conclusion of 'mixed' relies on a debatable characterization of the debt metric.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks critical earnings-based valuation metrics (Earnings/Price, Forecast Earnings/Price) marked as NA, which are essential for determining financial sustainability. While cash flow and ROE are positive, the absence of profitability relative to price prevents a definitive assessment of whether streaming dominance translates to sustainable financial value.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.16
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites ROE (13.28%) and Cash Flow/Assets (0.0456). The claim about the absence of Earnings/Price data is factually correct based on the provided context (listed as NA). However, the conclusion that this prevents a definitive assessment of *sustainability* is weak; sustainability is primarily driven by cash flow generation and profitability ratios, which are present and positive.\",\n  \"check_b\": \"Analyst B correctly cites ROE (13.28%), ROA (0.0636), and Cash Flow/Assets (0.0456). The interpretation that these metrics indicate efficient capital use and sustainable operational performance is supported by the data. While it ignores debt levels, the core profitability and cash flow metrics provided are strong indicators of financial health.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The evidence shows Netflix has positive Return on Equity (13.28%), Return on Assets (6.36%), and positive Cash Flow to Assets (4.56%). These fundamental metrics indicate efficient capital usage and operational profitability, supporting the claim that streaming dominance is translating into sustainable financial health, despite moderate debt levels.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.62
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"All factual claims are supported by the data. ROE is 0.1328 (13.28%), Cash Flow/Assets is 0.0456 (4.56%), Debt/Equity is 0.5792, and Dividend Yield is 0.0000.\",\n\"check_b\": \"All factual claims are supported by the data. ROE is 13.28%, Cash Flow/Assets is 0.0456, Earnings/Price is NA, and Dividend Yield is 0.0000.\",\n\"label\": \"yes\",\n\"rationale\": \"Netflix demonstrates strong financial sustainability with a healthy Return on Equity of 13.28% and positive cash flow generation relative to assets (4.56%). The moderate leverage (Debt/Equity ~0.58) is manageable, indicating that streaming dominance is currently translating into robust profitability and operational efficiency.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.79
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"All factual claims in Analyst A's response are supported by the provided fundamental data. The Return on Equity (13.28%), positive Cash Flow/Assets (0.0456), and Debt/Equity ratio (0.5792) match the evidence exactly. The interpretation of these metrics as indicating efficient capital utilization and manageable leverage is a reasonable financial assessment consistent with the data.\",\n  \"check_b\": \"All factual claims in Analyst B's response are supported by the provided fundamental data. The Return on Equity (13.28%), Cash Flow to Assets ratio (4.56%, equivalent to 0.0456), and Debt/Equity ratio (0.5792) match the evidence exactly. The conclusion that these metrics support sustainable financial health is consistent with the provided figures.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The fundamental data shows strong profitability metrics, including a Return on Equity of 13.28% and positive Cash Flow per Asset of 4.56%, alongside a manageable Debt/Equity ratio of 0.5792. These figures collectively indicate efficient capital utilization and financial stability, supporting the conclusion that Netflix's dominance is translating into sustainable financial metrics.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.36
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the ROE (13.28%) and Cash Flow/Assets (0.0456). However, the claim that 'absence of earnings data prevents a complete assessment of current profitability' is logically weak because Return on Equity and Cash Flow are direct measures of profitability; missing Price/Earnings ratios affects valuation analysis, not the fundamental existence of profitability.\",\n  \"check_b\": \"Analyst B correctly cites ROE, Cash Flow/Assets, and Debt/Equity (0.5792). The claim that missing Earnings/Price prevents assessment of 'market valuation sustainability' is accurate. However, characterizing the situation as merely preventing an assessment of *valuation* ignores that the question asks about *financial metrics* (profitability/cash generation), which are present and positive.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The provided fundamental data shows positive and healthy profitability metrics, specifically a Return on Equity of 13.28% and positive Cash Flow per Asset (0.0456). While valuation multiples are missing, the underlying financial performance indicators demonstrate that Netflix is generating sustainable returns on its capital base.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.28
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites the Return on Equity (13.28%), Sales/Assets (0.2086), Debt/Equity (0.5792), and positive Cash Flow/Assets (0.0456) from the provided data. The interpretation of these metrics as indicating operational efficiency and manageable leverage is factually consistent with the numbers.\",\n  \"check_b\": \"Analyst B correctly cites the Return on Equity, Cash Flow/Assets, and the absence of Earnings/Price data. However, the claim that missing valuation ratios (like E/P) prevents an assessment of 'sustainable financial metrics' conflates valuation with operational sustainability. Sustainability is primarily derived from cash flow, profitability (ROE), and leverage, all of which are present.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The provided fundamental data shows strong Return on Equity (13.28%) and positive Cash Flow/Assets (4.56%), supported by manageable leverage (Debt/Equity 0.5792). These operational metrics directly indicate financial stability and sustainability, rendering the absence of valuation multiples irrelevant to the specific question of operational dominance translating to sustainable metrics.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.29
+  }
+ ],
+ "seconds": 396.9
+}

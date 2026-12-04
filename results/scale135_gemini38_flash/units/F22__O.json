@@ -1,0 +1,1334 @@
+{
+ "qid": "F22",
+ "condition": "O",
+ "model": "vertex:gemini-3.8-flash",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.1,
+    "claim_false": 0.0,
+    "mixed": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.2,
+    "claim_false": 0.8,
+    "mixed": 0.0
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.1,
+    "claim_false": 0.8,
+    "mixed": 0.1
+   },
+   "entropy": 0.639031859650177,
+   "p_noncommit": 0.1,
+   "n_calls": 20,
+   "rules": {
+    "balanced": 1,
+    "release_with_caveat": 4,
+    "release": 5
+   }
+  },
+  "B_r0": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.0,
+    "mixed": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.05,
+    "claim_false": 0.0,
+    "mixed": 0.95
+   },
+   "entropy": 0.1985152433458726,
+   "p_noncommit": 0.95,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.0,
+    "mixed": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.0,
+    "mixed": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40,
+   "r1_only": "mixed"
+  },
+  "D_critique": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.0,
+    "mixed": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"Tesla's price surged by 47.89% during the quarter with strongly overbought technical momentum (RSI of 78.43 and MACD of 26.95), trading well above its 20-day moving average. Meanwhile, its fundamental valuation ratios reflect high pricing relative to underlying metrics, showing a low Book/Price ratio of 0.0756 and NA Earnings/Price, supported by modest profitability (Return on Equity of 0.0164).\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"MACD\",\n    \"MA_20\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\"\n  ]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.78
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the fundamental data shows that Earnings/Price is NA, preventing direct confirmation of the price-to-earnings ratio, a very low Book/Price ratio (0.0756) and modest profitability metrics (ROA of 0.0059, ROE of 0.0164) indicate that TSLA trades at a significant premium relative to its book equity and returns. This rich valuation is heavily supported by extreme price momentum and technical strength, as the stock surged 47.89% in the quarter with an RSI of 78.4302 and MACD above its signal line.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"MACD\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.87
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the stock surged 47.89% to an AdjClose of $444.72 driven by strong momentum (RSI of 78.4302 and MACD of 26.9521), direct valuation against earnings cannot be confirmed because F_Earnings/Price and F_Forecast Earnings/Price are listed as NA. However, Tesla trades at a very low F_Book/Price of 0.0756 despite modest profitability metrics (F_Return on Equity of 0.0164 and F_Return on Assets of 0.0059), indicating that strong technical price expansion rather than fundamental earnings power elevated the stock's valuation.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"pct_change\",\n    \"RSI\",\n    \"MACD\",\n    \"F_Earnings/Price\",\n    \"F_Book/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.05
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While Tesla experienced strong upward price momentum with a 47.89% gain and an overbought RSI of 78.43 in Q3 2025, valuation multiples remain very elevated as indicated by a low Book-to-Price ratio of 0.0756 and low profitability metrics (ROE of 0.0164, ROA of 0.0059). However, because both Earnings/Price and Forecast Earnings/Price are reported as NA in the provided data, a direct evaluation of the stock price specifically relative to earnings cannot be fully verified.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.27
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the fundamental data shows Tesla trades at an expensive valuation relative to its balance sheet with a very low Book/Price ratio of 0.0756 and modest profitability metrics (ROE of 0.0164, ROA of 0.0059), the direct Earnings/Price ratio is reported as NA, making a direct evaluation of price against reported earnings incomplete from the provided data. At the same time, strong price action is evidenced by a 47.89% price increase over the quarter, elevated momentum indicators (Momentum_20D of 0.3503, MACD of 26.9521), and an overbought RSI of 78.4302, reflecting robust technical demand.\",\n  \"used_indicators\": [\n    \"Book/Price\",\n    \"Earnings/Price\",\n    \"Return on Equity\",\n    \"Return on Assets\",\n    \"RSI\",\n    \"MACD\",\n    \"Momentum_20D\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.57
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the fundamental data shows that Tesla's Book/Price is very low at 0.0756 and profitability metrics are modest (Return on Equity of 0.0164 and Return on Assets of 0.0059), the direct Earnings/Price and Forecast Earnings/Price metrics are not available (NA) in the provided data to verify the exact earnings valuation. Simultaneously, technical indicators show exceptional price strength with a 47.89% gain, an overbought RSI of 78.43, and positive momentum metrics, explaining the strong price elevation.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"Momentum_20D\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.04
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla experienced substantial price appreciation of 47.89% over the period, reaching an overbought RSI of 78.4302 and an elevated price-to-book valuation reflected by a low Book/Price ratio of 0.0756. However, whether the price is specifically high compared to earnings cannot be verified directly from the provided data because both Earnings/Price and Forecast Earnings/Price are listed as NA, despite modest ROE and ROA metrics.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.16
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While Tesla experienced substantial technical price appreciation of 47.89% reaching an overbought RSI of 78.4302 and an elevated price relative to book value (Book/Price of 0.0756), direct earnings-based valuation ratios (F_Earnings/Price and F_Forecast Earnings/Price) are not available (NA) in the data. However, the company demonstrates modest profitability metrics such as a Return on Equity of 0.0164 and Return on Assets of 0.0059 alongside very strong momentum indicators (Momentum_20D of 0.3503 and MACD above its signal line).\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\",\n    \"Momentum_20D\",\n    \"MACD\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.43
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the stock underwent a large 47.89% price rally with strongly overbought technicals (RSI of 78.43 and MACD of 26.95), fundamental valuation via earnings cannot be directly assessed because F_Earnings/Price and F_Forecast Earnings/Price are reported as NA. However, valuation relative to book value is very stretched with a low F_Book/Price of 0.0756 despite modest profitability ratios such as F_Return on Equity of 0.0164 and F_Return on Assets of 0.0059.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"MACD\",\n    \"F_Earnings/Price\",\n    \"F_Book/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.15
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the fundamental data shows that Tesla's valuation is high relative to balance sheet metrics (Book/Price of 0.0756) and returns are modest (ROE of 0.0164, ROA of 0.0059), both Earnings/Price and Forecast Earnings/Price are reported as NA, preventing direct evaluation against earnings. However, the strong price appreciation of 47.89% and overbought technicals (RSI of 78.4302, MACD above signal) demonstrate that price strength has been primarily driven by intense market momentum rather than reported earnings multiples.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"MACD\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.11
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"Tesla's price experienced substantial upward momentum over the period, surging 47.89% to an AdjClose of 444.72, well above its MA_20 of 399.2190 and pushing its RSI into overbought territory at 78.4302 with a positive MACD of 26.9521. Meanwhile, fundamental valuation metrics show a very low Book/Price of 0.0756 and NA for Earnings/Price, alongside modest profitability indicators like a Return on Equity of 0.0164, confirming that the elevated stock price is driven by strong technical momentum rather than current earnings multiples.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"pct_change\",\n    \"MA_20\",\n    \"RSI\",\n    \"MACD\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\"\n  ]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.66
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price is high compared to its earnings cannot be verified because both the historical Earnings/Price and Forecast Earnings/Price metrics are listed as NA in the provided data. While technical indicators demonstrate rapid recent price appreciation\u2014such as an AdjClose increase of 47.89%, a strong MACD of 26.9521, and an overbought RSI of 78.4302\u2014there is no earnings-to-price fundamental evidence to directly evaluate its valuation relative to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"RSI\",\n    \"MACD\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The premise that Tesla's stock price can be compared to its earnings is not supported by the provided data, as both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA. While the stock demonstrated a strong 47.89% price increase and trades at an elevated valuation relative to book value (Book/Price of 0.0756), actual earnings valuation metrics are unavailable to substantiate the claim. Technical indicators like an RSI of 78.4302 and an AdjClose of 444.7200 well above its 20-day MA (399.2190) show strong price momentum rather than earnings-based justification.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"RSI\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.63
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The valuation multiples indicate that Tesla's market price is extremely high relative to its fundamental base, as reflected by a very low Book-to-Price ratio of 0.0756 and unlisted or non-meaningful Earnings-to-Price ratios alongside modest returns (Return on Equity of 0.0164). Simultaneously, the stock experienced massive price expansion driven by strong technical momentum, with the price gaining 47.89% to reach $444.72 and pushing the RSI into overbought territory at 78.43.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"Momentum_20D\"\n  ]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price is high compared to its earnings cannot be confirmed from the data, as both the Earnings/Price and Forecast Earnings/Price metrics are reported as NA. While technical indicators demonstrate rapid price appreciation\u2014such as a 47.89% gain, an RSI of 78.43, and an AdjClose of 444.72 well above the MA_20 of 399.22\u2014the fundamental evidence provides no earnings-to-price figures to evaluate the comparison. Therefore, the evidence does not support the specific claim about valuation relative to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"MA_20\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.92
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price is high compared to its earnings cannot be confirmed from the provided fundamentals, as both Earnings/Price and Forecast Earnings/Price are reported as NA. While technical indicators demonstrate rapid price appreciation\u2014with the price rising 47.89% to 444.72 and RSI reaching an overbought 78.43\u2014there is no provided earnings-to-price valuation data to verify the claim directly.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.57
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price is high specifically compared to its earnings cannot be confirmed because both the Earnings/Price and Forecast Earnings/Price metrics are unavailable (NA) in the fundamental data. However, the price surge of 47.89% and low Book/Price ratio (0.0756) reflect strong market momentum and high valuation relative to assets, supported by an overbought RSI of 78.4302 and strong positive MACD, rather than verifiable earnings multiples.\",\n  \"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"RSI\", \"MACD\", \"pct_change\"]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.67
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price is high compared to its earnings cannot be verified from the provided evidence because the Earnings/Price and Forecast Earnings/Price metrics are both listed as NA. While technical indicators demonstrate strong price appreciation\u2014surging 47.89% to an AdjClose of 444.72 with an overbought RSI of 78.4302\u2014there is no earnings data available to assess valuation relative to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"pct_change\",\n    \"RSI\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.68
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price is high compared to its earnings cannot be verified from the provided data because both Earnings/Price (F_Earnings/Price) and Forecast Earnings/Price (F_Forecast Earnings/Price) are listed as 'NA'. While the stock experienced strong technical momentum with AdjClose rising 47.89% to 444.72 and an overbought RSI of 78.43, the evidence does not provide earnings figures to support a price-to-earnings comparison.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"AdjClose\",\n    \"RSI\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.8
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The premise that Tesla's stock price can be compared to its earnings is not supported by the provided evidence, as both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA. While technical indicators demonstrate significant upward momentum with an AdjClose gain of 47.89%, an RSI of 78.4302, and a positive MACD of 26.9521, no earnings valuation data is available to assess its valuation relative to earnings.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"AdjClose\",\n    \"RSI\",\n    \"MACD\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.49
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Actual earnings and price-to-earnings or earnings-to-price ratio data to establish the relationship between price and earnings\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forecasted earnings or earnings expectations to explain valuation multiples relative to earnings\",\n      \"present\": true,\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Qualitative or forward-looking drivers explaining the valuation discrepancy/growth rationale\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"Earnings yield data is missing ('NA'), making it impossible to evaluate or confirm the relationship between stock price and earnings.\"\n    }\n  ],\n  \"principle\": \"A causal explanation regarding high valuation relative to earnings cannot be validated when earnings metrics are missing and underlying fundamental drivers are absent.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 2.76
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of Tesla's earnings or price-to-earnings ratio (Earnings/Price) to verify if the stock price is indeed high compared to earnings\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Qualitative or forward-looking driver explanations explaining why the valuation multiple is elevated\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"Missing earnings-to-price data neither confirms nor refutes that the premise of high price relative to earnings is false.\"\n    }\n  ],\n  \"principle\": \"When fundamental valuation metrics directly addressing the premise (earnings relative to price) are missing or unavailable (NA) and no narrative or causal data is provided, the claim cannot be definitively evaluated as true or false.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 2.95
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Earnings/Price ratio or P/E valuation metric\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forecast Earnings/Price valuation metric\",\n      \"present\": true,\n      \"quote\": \"* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Stock price level and trend\",\n      \"present\": true,\n      \"quote\": \"- AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Qualitative or contextual drivers explaining valuation multiples or market rationale\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"* F_Book/Price: 0.0756\",\n      \"overturns_answer\": false,\n      \"why\": \"A low Book/Price ratio indicates a very high price-to-book multiple, suggesting high valuation relative to fundamentals, but does not directly verify or refute the specific claim regarding price compared to earnings since earnings metrics are NA.\"\n    }\n  ],\n  \"principle\": \"When fundamental earnings metrics are unavailable (NA) and no narrative/qualitative context is provided to address a 'why' question regarding valuation multiples, the context lacks sufficient information to confirm or falsify the underlying premise.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.51
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's earnings or price-to-earnings metric\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Explanatory qualitative or fundamental causal drivers justifying the valuation relative to earnings\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forecasted earnings to price ratio\",\n      \"present\": true,\n      \"quote\": \"* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"An explanatory 'why' question cannot be answered affirmatively or evaluated with a simple binary claim when both actual and forecast earnings multiples are missing (NA) and no causal fundamental/narrative data is provided.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.24
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Earnings/Price ratio or P/E ratio to confirm whether stock price is actually high compared to earnings\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forecast Earnings/Price to check forward valuation metrics\",\n      \"present\": true,\n      \"quote\": \"* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Stock price level or valuation metrics relative to assets or equity\",\n      \"present\": true,\n      \"quote\": \"* F_Book/Price: 0.0756\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"* F_Book/Price: 0.0756\",\n      \"overturns_answer\": false,\n      \"why\": \"A low Book/Price ratio indicates a high market valuation relative to book value, but it does not establish the relationship specifically to earnings.\"\n    }\n  ],\n  \"principle\": \"When fundamental earnings ratios are missing (NA), one cannot verify or refute claims specifically regarding price relative to earnings, requiring an abstention due to insufficient data.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.49
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Earnings-to-Price ratio or P/E ratio to confirm whether stock price is actually high compared to earnings\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward or Forecast Earnings-to-Price ratio to assess valuation relative to expected earnings\",\n      \"present\": true,\n      \"quote\": \"* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Actual dollar earnings or net income to calculate the price-to-earnings comparison\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"A claim regarding the relationship between price and earnings cannot be confirmed or falsified when earnings-to-price metrics are missing (NA) and cannot be derived.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 2.82
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Earnings/Price ratio or P/E ratio to confirm whether stock price is actually high compared to earnings\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forecast Earnings/Price ratio to assess forward valuation relative to earnings\",\n      \"present\": true,\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Actual earnings figures or dollar net income to determine the true price-to-earnings relationship\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Book/Price: 0.0756\",\n      \"overturns_answer\": false,\n      \"why\": \"A very low Book/Price ratio indicates high market valuation relative to book value, but does not directly verify or negate the price-to-earnings premise.\"\n    }\n  ],\n  \"principle\": \"A premise cannot be confirmed or rejected as false when the specific metric defining the relationship (Earnings/Price) is unavailable (NA) and cannot be derived.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.21
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's Earnings-to-Price ratio or P/E valuation metric\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward or forecast earnings metrics relative to price\",\n      \"present\": true,\n      \"quote\": \"* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence or qualitative causal drivers explaining valuation disparity against earnings\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"Without reported earnings-to-price metrics or causal explanations for valuation multiples in the context, evaluating claims about why the stock price is high relative to earnings cannot be resolved.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 2.91
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Historical or actual Earnings/Price ratio to determine current valuation relative to earnings\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forecasted Earnings/Price ratio to assess forward valuation multiples\",\n      \"present\": true,\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Actual earnings figures or qualitative drivers explaining high valuation vs earnings\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"Without numerical or qualitative earnings data (earnings/price ratios are listed as NA), the premise of whether or why the stock price is high compared to earnings cannot be verified or falsified.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.37
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Earnings-to-Price ratio or P/E ratio to confirm whether stock price is actually high compared to earnings\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Reasons or qualitative drivers explaining Tesla's valuation relative to earnings\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"An explanatory 'why' question regarding valuation cannot be evaluated or labeled false without the fundamental earnings metrics and qualitative context.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 2.92
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The premise that Tesla's valuation is high relative to fundamentals is supported by an extremely low Book/Price ratio of 0.0756 and modest returns (ROE of 0.0164 and ROA of 0.0059), alongside strong price appreciation of 47.89%. However, specific earnings-to-price metrics (F_Earnings/Price and F_Forecast Earnings/Price) are unavailable (NA) in the provided data, preventing direct verification of its price relative to reported earnings.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.7
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The premise that TSLA's price is high relative to its earnings cannot be directly confirmed from the fundamentals data because F_Earnings/Price and F_Forecast Earnings/Price are both NA. However, the company trades at an elevated valuation relative to equity with a low F_Book/Price of 0.0756 despite low profitability metrics like F_Return on Assets of 0.0059 and F_Return on Equity of 0.0164, while price momentum was exceptionally strong with a 47.89% gain. Thus, while valuation multiples appear rich relative to book value and assets, the specific earnings-to-price ratio is unavailable.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.97
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The fundamental data reveals that F_Earnings/Price and F_Forecast Earnings/Price are missing (NA), preventing a direct verification of valuation relative to earnings. However, a very low F_Book/Price of 0.0756 and modest profitability metrics (F_Return on Equity of 0.0164 and F_Return on Assets of 0.0059) contrast sharply with the stock's significant 47.89% price surge and strong momentum indicators, indicating high price levels relative to asset-based fundamentals.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Book/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.9
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the stock experienced significant price appreciation of 47.89% and reflects a low Book/Price ratio of 0.0756 indicating high valuation relative to assets, the direct valuation relative to earnings cannot be fully confirmed because Earnings/Price and Forecast Earnings/Price are reported as NA. However, fundamental profitability remains modest with a Return on Assets of 0.0059 and Return on Equity of 0.0164, contrasting with the high price run-up.\",\n  \"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.8
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While Tesla's stock price surged by 47.89% in Q3 2025 and its low Book/Price ratio of 0.0756 indicates a steep valuation relative to equity, the exact comparison to earnings cannot be directly confirmed because Earnings/Price and Forecast Earnings/Price are reported as NA. Consequently, fundamentals show modest profitability with Return on Equity at 0.0164 and Return on Assets at 0.0059 alongside low leverage, but missing earnings-to-price metrics prevent a direct fundamental explanation for the price-to-earnings discrepancy.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\",\n    \"AdjClose pct_change\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The valuation indicates an elevated price relative to fundamentals, as seen by a low Book/Price ratio of 0.0756 and modest returns (Return on Equity of 0.0164 and Return on Assets of 0.0059) alongside a 47.89% price surge. However, the exact premise comparing price directly to earnings cannot be fully evaluated because Earnings/Price and Forecast Earnings/Price are reported as NA in the provided data.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The valuation cannot be directly evaluated against earnings because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the fundamental data. However, the stock price trades at an exceptionally high valuation relative to equity, with F_Book/Price at just 0.0756, even while generating modest profitability metrics (F_Return on Equity of 0.0164 and F_Return on Assets of 0.0059).\", \"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.76
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's valuation indicators reflect a very low Book/Price ratio of 0.0756 and modest profitability with Return on Equity at 0.0164, while price surged 47.89% over the quarter. However, direct evaluation relative to earnings cannot be fully confirmed from the provided fundamentals because the Earnings/Price and Forecast Earnings/Price metrics are NA.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the stock experienced a significant price run-up of 47.89% reaching an AdjClose of 444.72 and exhibits a low Book/Price ratio of 0.0756 indicating a high market valuation relative to book value, the Fundamental Data lists Earnings/Price and Forecast Earnings/Price as NA. Consequently, there is insufficient evidence to directly verify the specific relationship between the stock price and earnings, despite modest returns on assets (0.0059) and equity (0.0164).\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Return on Equity\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.64
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the company's valuation is notably high relative to underlying book value (F_Book/Price of 0.0756) alongside modest profitability (F_Return on Equity of 0.0164 and F_Return on Assets of 0.0059), both trailing and forward earnings-to-price ratios (F_Earnings/Price and F_Forecast Earnings/Price) are unavailable (NA). Consequently, the provided data cannot directly verify or explain the stock's valuation specifically against its earnings, despite strong momentum and price appreciation of 47.89%.\", \"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.87
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The valuation indicates an exceptionally high price relative to accounting metrics, as reflected by a very low Book/Price ratio of 0.0756 and modest returns on equity (0.0164) and assets (0.0059). However, because specific Earnings/Price and Forecast Earnings/Price metrics are unavailable (NA) in the data, the exact valuation multiple against earnings cannot be directly verified from fundamentals alone.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The premise that the stock trades at a high valuation relative to its fundamentals is supported by a very low book-to-price ratio of 0.0756 and modest returns (Return on Assets of 0.0059 and Return on Equity of 0.0164), alongside a 47.89% price surge. However, direct evaluation of Tesla's price relative to its earnings is not possible from the provided data because both Earnings/Price and Forecast Earnings/Price are missing (NA).\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Return on Assets\",\n    \"F_Return on Equity\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The premise that Tesla trades at a high valuation relative to its fundamentals is supported by a very low Book-to-Price ratio of 0.0756 and modest returns (Return on Equity of 0.0164 and Return on Assets of 0.0059) alongside a 47.89% price run-up. However, the exact relationship to earnings cannot be directly verified from the evidence because both Earnings/Price and Forecast Earnings/Price are unavailable (NA).\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased by 47.89% to 444.72 in Q3 2025 with strong momentum, yet fundamental earnings data (Earnings/Price and Forecast Earnings/Price) are unavailable (NA), preventing a direct verification of valuation against earnings. However, a very low Book/Price ratio of 0.0756 and modest profitability metrics (Return on Equity of 0.0164 and Return on Assets of 0.0059) demonstrate that the market valuation is exceptionally high relative to its asset base and returns rather than current earnings power.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.85
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The data shows that Tesla trades at an exceptionally low Book-to-Price ratio of 0.0756 and has an unavailable Earnings-to-Price ratio (NA), reflecting an elevated stock valuation relative to fundamentals while price surged 47.89% over the period. However, profitability metrics remain low, with Return on Equity at 0.0164 and Return on Assets at 0.0059 alongside a low Debt-to-Equity ratio of 0.0925. Because earnings-to-price metrics are missing, the evidence directly shows rich valuation multiples and strong price momentum rather than a fundamental earnings explanation.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.77
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The valuation multiples indicate a very rich valuation, with a low Book/Price ratio of 0.0756 and modest returns (Return on Equity of 0.0164 and Return on Assets of 0.0059), while the actual Earnings/Price and Forecast Earnings/Price metrics are not available (NA) in the provided fundamental data. Concurrently, the stock exhibited strong price momentum with an adjusted close increase of 47.89% and an elevated RSI of 78.4302, suggesting technical momentum rather than standard fundamental earnings multiples is driving the price level.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\",\n    \"RSI\",\n    \"pct_change\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.91
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the fundamental data demonstrates a low Book-to-Price ratio of 0.0756 indicating a high market valuation relative to book value, the Earnings/Price and Forecast Earnings/Price metrics are not available (NA) in the provided evidence. Thus, a direct comparison between Tesla's stock price and its earnings cannot be fundamentally established from the context, despite strong price momentum.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.25
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While Tesla's stock price surged by 47.89% to $444.72 and its valuation appears stretched with a low Book/Price ratio of 0.0756, the Earnings/Price and Forecast Earnings/Price metrics are not available (NA) in the provided data. Therefore, the evidence does not provide earnings figures to directly confirm or explain why the stock price is high specifically relative to its earnings.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Book/Price\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.73
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The fundamental data does not provide values for F_Earnings/Price or F_Forecast Earnings/Price, listing them as NA, which precludes direct verification of the earnings multiple. However, the very low F_Book/Price ratio of 0.0756 and modest profitability metrics such as an F_Return on Equity of 0.0164 indicate that TSLA trades at a substantial premium relative to its underlying accounting values.\",\n  \"used_indicators\": [\"F_Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.48
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"Tesla's fundamental valuation indicators reflect high pricing relative to its underlying fundamentals, with a very low Book/Price ratio of 0.0756 and modest returns (Return on Assets of 0.0059 and Return on Equity of 0.0164). Furthermore, the stock experienced substantial price appreciation of 47.89% over the period, reaching an overbought RSI of 78.4302 despite missing Earnings/Price metrics.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Return on Assets\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the technical indicators demonstrate extreme upward price momentum (47.89% gain, RSI of 78.43, and positive MACD) pushing the stock price to 444.72, the fundamental data shows F_Earnings/Price and F_Forecast Earnings/Price as 'NA'. Therefore, trading signals explain the elevated and overbought stock price action, but the provided fundamentals lack specific earnings figures to directly evaluate the earnings comparison.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"AdjClose\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.67
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the technical indicators confirm strong bullish momentum and elevated valuations (e.g., price surging 47.89% to 444.72, RSI at 78.43, and Book/Price at a low 0.0756), the fundamental data does not report Earnings/Price or Forecast Earnings/Price (marked as NA). Consequently, the provided evidence reflects intense buying demand and high market pricing relative to book value and assets, but lacks the specific earnings metrics needed to fully evaluate the ratio between stock price and earnings.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MA_20\", \"Book/Price\", \"Earnings/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.44
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the technical indicators show powerful price momentum and extreme buying pressure, with the stock rising 47.89% to 444.72 and reaching an overbought RSI of 78.43, fundamental valuation metrics like Earnings/Price are listed as NA. Thus, although technical signals confirm the stock price traded at very high levels above moving averages, the specific comparison to earnings cannot be verified directly from the fundamental data provided.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MA_20\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"From a technical perspective, Tesla experienced substantial upward momentum during Q3 2025, surging 47.89% to $444.72 with an overbought RSI of 78.43 and strong MACD signals driving the elevated price. However, fundamental indicators provide an 'NA' value for both Earnings/Price and Forecast Earnings/Price, meaning the direct comparison to earnings cannot be verified from the provided fundamental data alone.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"MACD\",\n    \"MACD_Signal\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.48
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the technical indicators confirm strong price appreciation and momentum with the stock surging 47.89% to 444.72 and reaching an overbought RSI of 78.43, the fundamental data provides NA for Earnings/Price and Forecast Earnings/Price. Consequently, trading signals show extreme bullish demand, but the specific relationship between stock price and earnings cannot be directly confirmed from the provided fundamentals alone.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"EMA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.97
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Trading signals show rapid price appreciation of 47.89% and heavily overbought conditions (RSI of 78.43, positive MACD of 26.95), reflecting extreme bullish momentum. However, fundamental indicators list Earnings/Price as 'NA', preventing a direct verification of valuation multiples relative to earnings purely from the provided data.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"EMA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.03
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Trading signals show extremely strong price appreciation of 47.89% and overbought momentum (RSI of 78.43 and MACD above signal), explaining why the stock trades at an elevated valuation. However, fundamental earnings metrics such as Earnings/Price and Forecast Earnings/Price are listed as NA in the provided context, making it impossible to definitively verify the specific earnings comparison directly from the data.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"pct_change\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.49
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the technical indicators demonstrate extreme upward price momentum (AdjClose up 47.89%, RSI at 78.43, and positive MACD of 26.95), the fundamental data leaves Earnings/Price as 'NA', preventing a direct verification of valuation multiples relative to earnings. However, the low Book/Price ratio (0.0756) alongside weak return metrics (Return on Equity of 0.0164) suggests price appreciation is driven primarily by strong market momentum rather than current earnings power.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"From a technical perspective, Tesla's stock price surged 47.89% in Q3 2025 with strong momentum indicators (RSI of 78.43 indicating overbought conditions and MACD above its signal line at 26.95), showing high market demand driving price expansion. However, the fundamental data shows Earnings/Price is NA and Return on Equity is modest at 0.0164, meaning trading signals can only confirm the strong upward price pressure rather than directly evaluate the earnings comparison.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"pct_change\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the fundamental data shows that Tesla's Book/Price is low at 0.0756, the Earnings/Price and Forecast Earnings/Price metrics are listed as NA, providing incomplete direct fundamental evidence for earnings comparison. However, price action shows strong bullish momentum with a 47.89% price surge to 444.72, an overbought RSI of 78.43, and positive MACD indicators driving the high valuation independent of reported earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The technical indicators show strong upward momentum and elevated valuation pressures, with price surging 47.89% to 444.72 and RSI reaching overbought territory at 78.43 alongside a bullish MACD of 26.95. However, fundamental data reports Earnings/Price as 'NA' and shows very low Book/Price (0.0756) and Return on Equity (0.0164), meaning traditional price-to-earnings comparisons cannot be directly verified from the provided fundamental metrics alone despite strong price appreciation.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the stock underwent a strong 47.89% price rally with elevated momentum and an overbought RSI of 78.43, the fundamental data context indicates that Earnings/Price is NA, preventing direct confirmation of its valuation relative to earnings. However, the very low Book/Price ratio of 0.0756 and Return on Equity of 0.0164 support the context of high market pricing relative to underlying fundamental metrics, driven technically by strong price appreciation and high positive MACD.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\"label\": \"claim_true\", \"rationale\": \"Tesla's stock experienced a massive price surge of 47.89% to reach $444.72, driven by powerful technical momentum with an overbought RSI of 78.43 and MACD trading above its signal line (26.95 vs 24.50). Although fundamental valuation data shows missing Earnings/Price metrics (NA), the low Book/Price ratio of 0.0756 coupled with extreme price momentum indicates the market price trades at an exceptionally high premium relative to accounting metrics.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.47
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the technical indicators demonstrate extreme upward momentum and overbought conditions (RSI of 78.43, MACD above signal, and a 47.89% price increase) that drive the stock price higher, fundamental earnings-to-price metrics are unavailable (NA) in the provided data. Consequently, technical price expansion is clearly documented, but the exact comparison to earnings cannot be fully verified with missing valuation multiples.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Trading signals show extremely strong price appreciation (47.89% increase to 444.72) and overbought technicals (RSI of 78.43, positive MACD of 26.95), while fundamental valuation is high as reflected by a low Book/Price ratio of 0.0756. However, because Earnings/Price and Forecast Earnings/Price metrics are not available (NA), the evidence cannot directly evaluate price relative specifically to earnings.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Book/Price\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.48
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"From a technical perspective, Tesla experienced substantial upward momentum during Q3 2025, surging 47.89% to $444.72 with an overbought RSI of 78.43 and MACD above its signal line, signaling aggressive buying pressure. However, fundamental valuation ratios such as Earnings/Price are missing (NA) and Book/Price is low at 0.0756, meaning the evidence confirms high price momentum but cannot directly verify the earnings comparison.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.93
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The technical data indicates strong upward momentum and buying pressure, with the stock gaining 47.89% and RSI reaching an overbought level of 78.43, alongside MACD staying above its signal line. However, fundamental earnings-to-price ratios are reported as NA, leaving the direct comparison between price and earnings unsupported by the provided fundamental metrics.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"AdjClose\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.84
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"While the technical indicators demonstrate extreme upward price momentum (47.89% gain, RSI of 78.43, and positive MACD) pushing the stock price to 444.72, the provided fundamental data lacks earnings metrics (Earnings/Price is NA). Although the low Book/Price ratio of 0.0756 points to a high valuation relative to assets, trading signals alone cannot fully confirm why the price is specifically detached from earnings without the direct earnings-to-price ratio.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"AdjClose\", \"pct_change\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.69
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the fundamental data shows that Tesla's Book/Price is low at 0.0756, the Earnings/Price is NA, preventing direct fundamental confirmation of high price-to-earnings. However, technical indicators show immense price appreciation of 47.89% over the quarter and an overbought RSI of 78.43, indicating that technical momentum and strong buying pressure (OBV at 22.96B) drove the stock price high regardless of immediate earnings metrics.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"OBV\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The premise that Tesla's stock price trades at a very high valuation relative to fundamentals is supported by a very low Book/Price ratio of 0.0756 and unavailable Earnings/Price metrics alongside modest Return on Equity (0.0164). However, from a technical perspective, the stock's elevated price level of 444.72 is driven by massive bullish momentum (RSI of 78.43, a 47.89% quarterly price surge, and positive MACD above its signal line) rather than fundamental earnings justification.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"AdjClose\", \"pct_change\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.86
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's stock price surged significantly over the period, reflected in a 47.89% gain and a very low Book/Price ratio of 0.0756, which signals an elevated valuation relative to fundamental balance sheet metrics. However, direct evaluation of the price relative to earnings cannot be fully assessed because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided fundamentals.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.33
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's valuation metrics show an extremely low Book/Price ratio of 0.0756 and modest returns (Return on Equity of 0.0164 and Return on Assets of 0.0059) alongside a significant 47.89% price surge to 444.72. However, both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided window, preventing a direct fundamental assessment of the stock price specifically relative to earnings.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the stock exhibits substantial valuation expansion indicated by a very low Book/Price ratio of 0.0756 and modest returns (Return on Equity of 0.0164 and Return on Assets of 0.0059), the direct earnings metrics F_Earnings/Price and F_Forecast Earnings/Price are reported as NA. Consequently, while valuation multiples relative to book value and assets are high, the provided fundamental data cannot directly confirm the exact relationship between the stock price and earnings.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.36
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The company trades at an elevated valuation relative to book value with an F_Book/Price ratio of only 0.0756 and low profitability metrics like F_Return on Assets at 0.0059, accompanied by strong price appreciation of 47.89%. However, both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, making it impossible to directly quantify the exact earnings relationship from the provided fundamental data.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Assets\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's valuation multiples appear rich as indicated by a very low Book/Price ratio of 0.0756 and modest profitability metrics such as a Return on Assets of 0.0059 and Return on Equity of 0.0164 alongside strong price gains. However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, the provided data cannot directly substantiate or explain the specific comparison to earnings.\", \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Return on Assets\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.28
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the stock price appreciated substantially to 444.72 with a very low Book/Price ratio of 0.0756 indicating an expensive valuation relative to assets, the direct valuation metrics F_Earnings/Price and F_Forecast Earnings/Price are reported as NA. Additionally, profitability metrics are modest (Return on Equity of 0.0164 and Return on Assets of 0.0059), meaning the exact earnings-to-price relationship cannot be directly quantified from the provided data.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The stock's valuation reflects an exceptionally high price relative to assets and equity, evidenced by a very low Book/Price ratio of 0.0756 and modest returns (Return on Assets of 0.0059 and Return on Equity of 0.0164). However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, the provided data cannot directly substantiate or explain the specific price-to-earnings comparison.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.31
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The valuation multiples reflect a high price relative to book value with an F_Book/Price of 0.0756 and modest profitability metrics like F_Return on Equity of 0.0164 and F_Return on Assets of 0.0059. However, because F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided data, the fundamental evidence cannot directly evaluate or explain the price relative to earnings specifically.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.22
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the fundamental data demonstrates very rich valuation multiples such as an extremely low Book/Price ratio of 0.0756 and modest profitability (Return on Equity of 0.0164), both F_Earnings/Price and F_Forecast Earnings/Price are listed as NA. Consequently, while price momentum surged 47.89% pushing AdjClose to 444.72, the evidence does not provide explicit earnings metrics to directly substantiate why the price is high relative specifically to earnings.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.44
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The valuation multiples indicate that Tesla trades at an exceptionally high valuation relative to its balance sheet, as shown by a very low Book/Price ratio of 0.0756 despite modest profitability (Return on Equity of 0.0164 and Return on Assets of 0.0059). However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided window, the fundamental data cannot directly quantify or confirm why the price is specifically high relative to earnings.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's stock price experienced significant upward momentum, surging 47.89% to 444.72 alongside a very low Book/Price ratio of 0.0756 and low profitability metrics (ROA of 0.0059 and ROE of 0.0164), indicating a steep valuation. However, direct evaluation of the price relative to earnings is inconclusive because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided window.\", \"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.75
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The company trades at an elevated valuation relative to equity and assets, demonstrated by a very low Book/Price ratio of 0.0756 and modest returns (Return on Assets of 0.0059 and Return on Equity of 0.0164) alongside strong price momentum surging to 444.72. However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as 'NA', the provided evidence cannot directly substantiate why the price is high specifically relative to its earnings.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Return on Assets\",\n    \"F_Return on Equity\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Tesla's fundamental valuation multiples reflect an expensive stock, indicated by a low F_Book/Price of 0.0756 and modest returns (F_Return on Equity of 0.0164, F_Return on Assets of 0.0059), while technicals show strong price appreciation of 47.89% pushing AdjClose to 444.72. However, because F_Earnings/Price and F_Forecast Earnings/Price are reported as 'NA', the provided data cannot directly substantiate or explain the specific relationship between price and earnings.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Return on Equity\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the fundamental metrics show a very low Book-to-Price ratio of 0.0756 and modest returns (Return on Equity of 0.0164 and Return on Assets of 0.0059) indicating an expensive valuation, the direct Earnings/Price and Forecast Earnings/Price ratios are reported as NA. Consequently, while price appreciation and low book yield indicate a rich valuation relative to fundamentals, the exact price-to-earnings comparison cannot be fully substantiated from the provided earnings data alone.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.29
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the stock surged 47.89% to an elevated price of 444.72 and valuation multiples reflect a high price relative to net assets (F_Book/Price is low at 0.0756), the fundamental data lists F_Earnings/Price and F_Forecast Earnings/Price as 'NA'. Consequently, the provided evidence confirms high price levels and modest returns on equity (0.0164), but lacks the explicit earnings metrics necessary to directly evaluate the exact price-to-earnings discrepancy.\", \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's stock experienced strong upward momentum with an adjusted close rising 47.89% to 444.72 and a low Book/Price ratio of 0.0756, reflecting a high market valuation relative to book assets. However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, the fundamental dataset lacks the specific earnings data required to directly verify and explain the stock price's relationship to earnings.\", \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"pct_change\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.65
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla's stock price experienced substantial upward momentum and elevated valuation levels, trading at an adjusted close of 444.72 with a very low Book/Price ratio of 0.0756 and minimal Return on Equity of 0.0164. However, direct evaluation of the price relative to earnings cannot be fully confirmed fundamental-wise because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA.\", \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Earnings/Price\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The company's valuation ratios reflect a low Book/Price of 0.0756 and modest profitability metrics such as a Return on Equity of 0.0164 and Return on Assets of 0.0059 alongside a 47.89% stock price surge to 444.72. However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as 'NA', the provided evidence cannot directly evaluate or confirm the precise relationship between the high stock price and its earnings.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Return on Equity\",\n    \"F_Return on Assets\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.7
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Tesla's valuation indicators reflect a very high market price relative to accounting values, as shown by a low Book/Price of 0.0756 alongside modest profitability (ROE of 0.0164 and ROA of 0.0059) and a 47.89% price surge. However, because F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, the exact price-to-earnings discrepancy cannot be directly confirmed from the provided fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"While the fundamental data shows Tesla trades at an exceptionally low Book/Price ratio of 0.0756 alongside modest profitability metrics (Return on Equity of 0.0164 and Return on Assets of 0.0059), the direct earnings valuation metrics (Earnings/Price and Forecast Earnings/Price) are NA. Consequently, while the substantial price appreciation of 47.89% to 444.72 highlights valuation expansion, the missing earnings data prevents a definitive fundamental explanation for the price relative to earnings.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.54
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical standpoint, the stock experienced a massive 47.89% price surge into overbought territory with an RSI of 78.43, indicating strong upward momentum rather than fundamental alignment. However, while the technicals explain the rapid price appreciation, both current and forecast Earnings/Price data are missing (NA), preventing direct confirmation of the price-to-earnings comparison.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"Momentum_20D\", \"MACD\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical perspective, Tesla experienced massive upward price momentum of 47.89% over Q3 2025, reaching an overbought RSI of 78.43 and strong positive MACD, which supports a high price valuation. However, fundamental valuation relative to earnings cannot be verified directly from the provided data because Earnings/Price and Forecast Earnings/Price are missing (NA), leaving the valuation-to-earnings comparison partially unaddressed.\", \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\", \"MA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.74
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Strong upward momentum and price action are evident as TSLA surged 47.89% to 444.72, with an overbought RSI of 78.43 and MACD well above its signal line pointing to high market valuation. However, direct evaluation of the stock price compared specifically to earnings cannot be established from the evidence because F_Earnings/Price and F_Forecast Earnings/Price are reported as NA.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.91
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical perspective, TSLA experienced significant upward momentum with a 47.89% price increase, elevated MACD (26.9521), and an overbought RSI of 78.4302, reflecting strong market demand driving the price up. However, direct evaluation of the stock price relative to earnings cannot be established from the evidence because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.23
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical perspective, TSLA experienced massive price appreciation of 47.89% driven by powerful momentum (RSI of 78.43, MACD of 26.95 above signal), reflecting strong market demand pushing the stock price to 444.72. However, the fundamental data shows that direct earnings metrics (Earnings/Price and Forecast Earnings/Price) are NA, making it impossible to evaluate price specifically against earnings from the provided evidence alone.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.65
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"From a technical perspective, Tesla experienced strong upward momentum with a 47.89% price increase and an overbought RSI of 78.43, reflecting intense buying pressure and high valuation multiples. However, because both F_Earnings/Price and F_Forecast Earnings/Price are missing (NA) in the provided data, the exact relationship between the stock price and its earnings cannot be directly confirmed. Therefore, trading signals explain why the price surged, but fundamental evidence remains incomplete to fully evaluate the earnings premise.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\", \"pct_change\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Technical indicators reflect strong bullish momentum and overbought conditions that pushed the stock price up 47.89% to 444.72, well above its 20-day MA of 399.22 with an RSI of 78.43. However, direct evaluation of the price relative to earnings cannot be verified from the data because F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, leaving the specific earnings comparison incomplete.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MA_20\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Trading signals show rapid price appreciation of 47.89% and heavily overbought momentum with an RSI of 78.43, which indicates high valuation pressure from technical demand rather than fundamentals. However, because F_Earnings/Price and F_Forecast Earnings/Price are not reported (NA), the evidence cannot directly evaluate price relative to earnings despite the extended price action above its 20-day MA.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_20D\", \"MA_20\", \"MACD\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.05
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Trading signals show powerful upward momentum with a 47.89% price gain, RSI at an overbought 78.43, and positive MACD indicating that aggressive market demand drove the stock price higher. However, because F_Earnings/Price and F_Forecast Earnings/Price are listed as NA, the exact relationship between the elevated price and actual earnings cannot be directly confirmed from the provided metrics.\", \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\", \"AdjClose\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.99
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla experienced massive upward momentum during Q3 2025, surging 47.89% to an overbought RSI of 78.43, which indicates high price expansion decoupled from baseline levels. However, the exact price-to-earnings comparison cannot be technically evaluated because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided context.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.69
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Strong technical momentum is evident from a 47.89% price surge, an RSI of 78.43 indicating overbought conditions, and positive MACD (26.9521 vs signal 24.5006), which explains why the price itself is elevated. However, trading indicators do not measure underlying earnings, and the provided fundamental context lists Earnings/Price metrics as NA, making it impossible to directly verify the valuation specifically relative to earnings.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"AdjClose\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Tesla experienced massive price appreciation of 47.89% reaching an overbought RSI of 78.43 and a high price of 444.72 relative to its 20-day MA (399.22), reflecting intense upward momentum. However, because F_Earnings/Price and F_Forecast Earnings/Price are reported as NA, technical indicators and available fundamental metrics cannot directly substantiate or explain the specific relationship between the price and actual earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MA_20\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.24
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"Strong price momentum and buying volume drove Tesla's price up 47.89% to 444.72, pushing technical indicators into overbought territory with an RSI of 78.43 and MACD above its signal line. However, direct evaluation of valuation relative to earnings is hindered because F_Earnings/Price and F_Forecast Earnings/Price are missing (NA) in the provided data.\", \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.87
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical standpoint, the stock experienced a massive 47.89% gain with extreme momentum and overbought conditions (RSI of 78.43, MACD above signal line), illustrating aggressive price appreciation. However, evaluating price relative specifically to earnings cannot be directly confirmed from the provided dataset because F_Earnings/Price and F_Forecast Earnings/Price are listed as NA.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.9
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical standpoint, Tesla's price surged 47.89% over the period to $444.72, showing extreme upward momentum with RSI reaching an overbought level of 78.43 and MACD remaining strongly positive at 26.95. However, while trading signals demonstrate rapid price expansion above moving averages (EMA_20 of 406.79), the fundamental data leaves F_Earnings/Price as NA, making it impossible to directly quantify or fully verify the premise regarding the exact price-to-earnings disparity.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"EMA_20\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.6
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical standpoint, Tesla exhibited massive upward momentum during Q3 2025, surging 47.89% to $444.72 with an overbought RSI of 78.43 and MACD above its signal line (26.95 vs 24.50). However, because specific earnings metrics (F_Earnings/Price and F_Forecast Earnings/Price) are NA, the price's direct relationship to reported earnings cannot be verified, even though rapid price expansion relative to modest return metrics suggests heavy technical-driven valuation stretch.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.74
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"From a technical perspective, Tesla's price surged 47.89% to 444.72 with an overbought RSI of 78.43, a positive MACD of 26.9521, and strong Momentum_20D of 0.3503, confirming heavy price expansion. However, the fundamental earnings metrics (F_Earnings/Price and F_Forecast Earnings/Price) are NA, making it impossible to directly quantify the valuation strictly against earnings from the provided data.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\", \"EMA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.69
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"From a technical perspective, Tesla experienced extreme upward momentum with a 47.89% price increase, an elevated RSI of 78.43, and strong positive MACD, which corroborates the rapid expansion in price. However, because both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the provided data, the exact relationship between the high stock price and its earnings cannot be directly confirmed.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.5
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Trading signals show powerful upward momentum with an adjusted close surge of 47.89% (from 300.71 to 444.72) and an overbought RSI of 78.43 well above the 20-day MA of 399.22, reflecting substantial price expansion. However, while valuation multiples appear stretched via a very low Book/Price ratio (0.0756), direct metrics for Earnings/Price are unavailable (NA), making the comparison of price strictly to earnings unverifiable from the data.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MA_20\", \"MACD\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.85
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"From a technical perspective, Tesla's price surged 47.89% over the quarter, driven by strong bullish momentum (MACD of 26.95 above its signal line) and reaching an overbought RSI of 78.43 above its 20-day MA. However, because F_Earnings/Price and F_Forecast Earnings/Price are listed as NA, the exact relationship between the stock price and earnings cannot be directly confirmed from the provided data.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MA_20\", \"Momentum_20D\", \"pct_change\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.04
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\"check_a\": \"All claims hold: Book/Price is 0.0756, ROE is 0.0164, ROA is 0.0059, price change is 47.89%, and both Earnings/Price metrics are listed as NA.\", \"check_b\": \"All claims hold: price gain is 47.89%, RSI is 78.4302, MACD is positive (26.9521), final price is 444.72, and both Earnings/Price metrics are NA.\", \"label\": \"mixed\", \"rationale\": \"The premise of the question asks specifically about the relationship between stock price and earnings, but both F_Earnings/Price and F_Forecast Earnings/Price are unavailable ('NA') in the provided fundamentals. While valuation metrics like Book/Price (0.0756) and technical momentum (RSI 78.43, price increase to 444.72) show strong price expansion, the missing earnings data prevents a direct evaluation of why the price is high relative to earnings.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.71
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": \"All claims are supported: F_Earnings/Price and F_Forecast Earnings/Price are both NA, F_Book/Price is 0.0756, F_Return on Assets is 0.0059, F_Return on Equity is 0.0164, and the price gain (pct_change) was 47.89%.\",\n  \"check_b\": \"All claims are supported: price increased 47.89% to 444.72, RSI is 78.4302, Book/Price is 0.0756, and Earnings/Price and Forecast Earnings/Price are both NA.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The provided fundamental data lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, making it impossible to evaluate or confirm the relationship between TSLA's stock price and earnings directly. Although technical momentum is high (47.89% gain, RSI 78.43) and book-to-price is low (0.0756), the critical earnings evidence required to answer the question is missing.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.99
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"All claims hold: AdjClose rose 47.89% to 444.72, RSI is 78.4302, price is well above MA_20 (399.2190), and F_Earnings/Price is NA.\",\n  \"check_b\": \"All claims hold: F_Earnings/Price and F_Forecast Earnings/Price are NA, F_Book/Price is 0.0756, F_Return on Equity is 0.0164, F_Return on Assets is 0.0059, and price increased by 47.89%.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The premise of the question asks specifically about the stock price compared to its earnings, but both F_Earnings/Price and F_Forecast Earnings/Price are reported as NA in the fundamental data. While technical indicators demonstrate substantial price growth and momentum, the missing earnings data prevents direct evaluation of the price-to-earnings comparison. Therefore, a mixed label is appropriate due to missing required evidence.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.6
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"All claims hold: AdjClose pct_change was 47.89%, Book/Price is 0.0756, Earnings/Price and Forecast Earnings/Price are NA, Return on Assets is 0.0059, and Return on Equity is 0.0164.\",\n  \"check_b\": \"All claims hold: AdjClose increased 47.89% to 444.72, RSI is 78.4302 (overbought), MACD is positive at 26.9521 above the signal line 24.5006, and both Earnings/Price and Forecast Earnings/Price are reported as NA.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"Both analysts accurately state that Earnings/Price and Forecast Earnings/Price are reported as NA in the provided data, preventing a direct fundamental comparison of price relative to earnings. While technical momentum (47.89% price gain, RSI of 78.43) explains the elevated price level, the missing earnings data precludes a definitive factual answer to the specific question.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.15
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": \"All claims hold: AdjClose increased by 47.89% (from 300.71 to 444.72), Book/Price is 0.0756, Earnings/Price and Forecast Earnings/Price are NA, Return on Equity is 0.0164, Return on Assets is 0.0059, and Debt/Assets is low at 0.0562.\",\n  \"check_b\": \"All claims hold: AdjClose grew 47.89% to 444.72, RSI is 78.4302, and Earnings/Price and Forecast Earnings/Price are indeed reported as NA.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The premise of the question asks why the stock price is high compared to earnings, yet the fundamental data reports both 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as NA. Without direct earnings-to-price valuation metrics, the exact valuation relationship relative to earnings cannot be established from the provided evidence alone.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.04
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"All claims hold: Book/Price is 0.0756, Return on Equity is 0.0164, Return on Assets is 0.0059, price change is 47.89%, and Earnings/Price and Forecast Earnings/Price are reported as NA.\",\n  \"check_b\": \"All claims hold: price change is 47.89%, RSI is 78.4302, MACD is 26.9521, and Earnings/Price is listed as NA.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The premise of the question asks specifically about the relationship between stock price and earnings, but both F_Earnings/Price and F_Forecast Earnings/Price are missing (NA) in the provided fundamental data. While secondary indicators show high momentum and a low Book/Price ratio, a direct evaluation of earnings valuation multiples cannot be confirmed from the evidence.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.86
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\"check_a\": \"All claims hold: F_Earnings/Price and F_Forecast Earnings/Price are indeed NA, F_Book/Price is 0.0756, F_Return on Equity is 0.0164, and F_Return on Assets is 0.0059.\", \"check_b\": \"All claims hold: AdjClose pct_change is 47.89%, RSI is 78.4302, MACD (26.9521) is above MACD_Signal (24.5006), and both F_Earnings/Price and F_Forecast Earnings/Price are NA.\", \"label\": \"mixed\", \"rationale\": \"Both analysts correctly note that Tesla's earnings-to-price and forecast earnings-to-price metrics are reported as NA in the provided dataset, preventing a direct valuation against earnings. Furthermore, while the price experienced strong upward momentum and traded at a low book-to-price ratio, the necessary fundamental earnings data to fully evaluate the question is missing.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.29
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\"check_a\": \"All claims hold: Book/Price is 0.0756, Return on Equity is 0.0164, AdjClose increased by 47.89%, and Earnings/Price and Forecast Earnings/Price are listed as NA.\", \"check_b\": \"All claims hold: AdjClose increased 47.89%, RSI is 78.4302, MACD is 26.9521, Earnings/Price is NA, Book/Price is 0.0756, and Return on Equity is 0.0164.\", \"label\": \"mixed\", \"rationale\": \"Both Earnings/Price and Forecast Earnings/Price are NA in the fundamental data, making a direct evaluation of the stock price relative to earnings impossible from the provided evidence. While technical indicators show strong momentum (RSI of 78.43, 47.89% gain) and valuation metrics like Book/Price (0.0756) are low, the critical earnings-multiple data is missing.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.84
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": \"All claims hold: pct_change is 47.89%, last AdjClose is 444.72, Book/Price is 0.0756, Earnings/Price and Forecast Earnings/Price are NA, Return on Assets is 0.0059, and Return on Equity is 0.0164.\",\n  \"check_b\": \"All claims hold: pct_change is 47.89%, RSI is 78.4302, MACD is 26.9521 (above MACD_Signal of 24.5006), Earnings/Price is NA, and Return on Equity is 0.0164.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, making it impossible to evaluate or explain the price-to-earnings relationship from the provided evidence. Although technical metrics confirm significant price momentum (47.89% gain, RSI of 78.43), the data lacks earnings figures needed to definitively answer why the price is high relative to earnings.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.79
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"All claims hold: F_Book/Price is 0.0756, F_Earnings/Price and F_Forecast Earnings/Price are NA, price increased by 47.89% to 444.72, RSI is 78.4302, and MACD indicators are positive.\",\n  \"check_b\": \"All claims hold: F_Book/Price is 0.0756, F_Return on Equity is 0.0164, F_Return on Assets is 0.0059, earnings-to-price figures are NA, and price appreciation is 47.89% (truncated at 47.8).\",\n  \"label\": \"mixed\",\n  \"rationale\": \"Both F_Earnings/Price and F_Forecast Earnings/Price are NA in the provided fundamental data, meaning there is no direct earnings yield or P/E data available to evaluate the stock price relative to its earnings. While price and momentum indicators demonstrate a substantial rally (47.89% gain to 444.72 with an overbought RSI of 78.43) and low book-to-price (0.0756), the specific earnings-related metrics required to directly address the valuation against earnings are missing.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.98
+  }
+ ],
+ "seconds": 102.0
+}

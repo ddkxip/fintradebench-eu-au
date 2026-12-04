@@ -1,0 +1,1341 @@
+{
+ "qid": "F10",
+ "condition": "C",
+ "model": "qwen3:8b",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.6,
+    "claim_false": 0.0,
+    "mixed": 0.4
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.4,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "verifier_invalid": 4,
+    "release_with_caveat": 6
+   }
+  },
+  "B_r0": {
+   "final": "claim_true",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.7,
+    "claim_false": 0.0,
+    "mixed": 0.3
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.3,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "claim_true",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.7,
+    "claim_false": 0.0,
+    "mixed": 0.3
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.3,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.0,
+    "mixed": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.35,
+    "claim_false": 0.0,
+    "mixed": 0.65
+   },
+   "entropy": 0.6474466390346325,
+   "p_noncommit": 0.65,
+   "n_calls": 40,
+   "r1_only": "mixed"
+  },
+  "D_critique": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.2,
+    "claim_false": 0.0,
+    "mixed": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.8,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% over the year, supported by strong technical indicators such as a rising MA_20, EMA_20, and positive momentum measures (Momentum_5D, Momentum_20D). Additionally, the high OBV suggests strong buying pressure, which contributes to the elevated price.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"OBV\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.85
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly, with a 46.91% price gain over the year. Strong technical indicators such as a positive MACD (4.8461), low RSI (23.3497), and high OBV (6585520063.0000) suggest strong momentum and buying pressure. However, fundamental data like the book-to-price ratio (0.0682) and dividend yield (0.0027) do not provide strong support for the high valuation, indicating mixed signals.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"OBV\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly, supported by strong technical indicators like a high MA_20, positive momentum, and rising OBV. However, fundamental data like Book/Price ratio and Dividend Yield suggest limited valuation support, and Earnings/Price data is unavailable, making the price increase less clear from a fundamental perspective.\",\n  \"used_indicators\": [\"MA_20\", \"Momentum_5D\", \"Momentum_20D\", \"OBV\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.23
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% over the year, indicating strong performance. The technical indicators such as RSI at 23.35 suggest strong momentum, and the MA_20 and EMA_20 values are both above the closing price, indicating bullish trends.\",\n  \"used_indicators\": [\"RSI\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.75
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% over the year, indicating strong performance. The technical indicators such as MACD, RSI, and momentum suggest positive trends and strength in price movement, supporting the high stock price.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.65
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% over the year, indicating strong performance. The technical indicators like MA_20, EMA_20, and MACD suggest positive momentum and bullish trends, supporting the high price.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.17
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%) due to strong technical indicators like a rising MA_20 and EMA_20, positive momentum (Momentum_5D, Momentum_20D), and high OBV, suggesting strong buying pressure. However, fundamental data is limited, with a low book-to-price ratio and no earnings data, which may indicate underlying valuation concerns.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.21
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% over the year, indicating strong performance. The technical indicators such as MACD, RSI, and EMA_20 suggest positive momentum and strength in the stock.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.12
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% in 2025, indicating strong performance. The positive momentum indicators, such as Momentum_5D, Momentum_20D, and the low RSI (23.35), suggest strong buying pressure and potential overbought conditions, which support the high stock price.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"RSI\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.03
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase could be supported by strong technical indicators such as RSI (23.35) indicating oversold conditions, and positive momentum metrics like Momentum_5D and Momentum_20D. However, the fundamental data lacks concrete earnings information, and the dividend yield is very low, which may suggest limited fundamental support for the price increase.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The RSI is at 23.35, suggesting strong momentum, and the MACD is above the MACD Signal line with a positive value, indicating bullish momentum.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% over the year, indicating strong performance. The technical indicators such as MACD, RSI, and EMA_20 suggest positive momentum and strength in the stock.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 0.8
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of Broadcom (AVGO) has increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The positive momentum indicators, such as Momentum_5D, Momentum_20D, and the low RSI (23.35) suggest strong buying pressure and potential overbought conditions, which may support the high price.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"RSI\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.23
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of Broadcom (AVGO) increased by 46.91% over the year, indicating strong performance. The technical indicators like MA_20, EMA_20, and MACD suggest positive momentum and bullish trends.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"MACD\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.01
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The technical indicators such as RSI=23.3497 (suggesting oversold conditions), MACD=4.8461 (positive divergence), and Momentum_20D=0.0122 (positive momentum) support the price increase.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.47
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% over the year, indicating strong performance. The technical indicators such as MA_20, EMA_20, and MACD suggest positive momentum and strength in the stock.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.22
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The high price is supported by positive momentum indicators such as the 20-day momentum (0.0122), strong RSI (23.3497), and a high EMA_20 (334.7088), suggesting strong buying pressure and potential overbought conditions.\",\n  \"used_indicators\": [\"RSI\", \"EMA_20\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.39
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% over the year, indicating strong performance. The positive momentum indicators, such as Momentum_5D and Momentum_20D, along with the strong moving averages (MA_20 and EMA_20), suggest favorable price action and technical strength.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of Broadcom (AVGO) is high in 2025 due to strong technical indicators such as a rising MA_20, EMA_20, and positive momentum signals (Momentum_5D, Momentum_20D). The significant price increase (46.91%) suggests strong demand and positive market sentiment.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.65
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% from 230.3180 to 338.3700, indicating strong performance. The positive momentum indicators, such as Momentum_5D=0.0115 and Momentum_20D=0.0122, suggest continued upward movement.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.71
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth over time\", \"present\": true, \"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\", \"derivable_from_present\": false},\n    {\"item\": \"Technical indicators suggesting strong momentum\", \"present\": true, \"quote\": \"Momentum_5D=0.0115, Momentum_20D=0.0122, Mean_Reversal_60D=0.0852, Short_Term_Reversal_1month=0.1203, Medium_Term_Momentum_2month_to_12month=0.7632, Long_Term_Reversal_13month_to_60month=3.8942\", \"derivable_from_present\": false},\n    {\"item\": \"Fundamental valuation metrics\", \"present\": true, \"quote\": \"F_Book/Price: 0.0682, F_Dividend Yield: 0.0027\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data does not directly contradict the claim but limits the depth of fundamental analysis.\"}\n  ],\n  \"principle\": \"The absence of conflicting evidence does not invalidate the proposed answer, but the lack of comprehensive fundamental data weakens the confidence in the claim.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "F_Book/Price: 0.0682, F_Dividend Yield: 0.0027"
+   ],
+   "seconds": 3.34
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental data that indicates strong financial health or growth potential\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Evidence of positive market sentiment or demand for the stock\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Information about industry performance or trends in the semiconductor sector\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data makes it difficult to assess the stock's fundamentals.\"}\n  ],\n  \"principle\": \"The absence of fundamental data and industry trends undermines the ability to support or reject the claim.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 11.35
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth over time\", \"present\": true, \"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\", \"derivable_from_present\": false},\n    {\"item\": \"Market momentum indicators\", \"present\": true, \"quote\": \"Momentum_5D=0.0115, Momentum_20D=0.0122, Medium_Term_Momentum_2month_to_12month=0.7632\", \"derivable_from_present\": false},\n    {\"item\": \"Technical analysis indicators\", \"present\": true, \"quote\": \"MA_20=344.0610, MACD=4.8461, MACD_Signal=7.5509, RSI=23.3497, EMA_20=334.7088\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data does not directly contradict the high price but suggests limited fundamental analysis available.\"}\n  ],\n  \"principle\": \"The absence of fundamental data does not automatically invalidate technical data or market momentum as reasons for a high stock price.\",\n  \"decision\": \"release\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "Momentum_5D=0.0115, Momentum_20D=0.0122, Medium_Term_Momentum_2month_to_12month=0.7632"
+   ],
+   "seconds": 7.38
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Price change explanation\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Company performance relative to industry\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Fundamental valuation metrics\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Market sentiment or demand factors\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Macroeconomic factors affecting semiconductors\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Dividend Yield: 0.0027\", \"overturns_answer\": false, \"why\": \"A low dividend yield does not contradict a high stock price.\"}\n  ],\n  \"principle\": \"The presence of opposing evidence does not necessarily invalidate the proposed answer unless it is directly contradictory and unambiguous.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 9.58
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth relative to industry or sector average\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Company performance relative to competitors\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Fundamental factors contributing to stock price\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Market sentiment or demand for the stock\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Earnings or revenue growth over the period\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data does not necessarily contradict the claim, as it might be due to unavailability rather than a lack of performance.\"}\n  ],\n  \"principle\": \"Absence of evidence is not evidence of absence; therefore, the lack of specific data does not automatically invalidate a claim.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 10.45
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth explanation\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Reasons for high stock price in the semiconductor industry\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Comparison to industry peers or market trends\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Dividend Yield: 0.0027\", \"overturns_answer\": false, \"why\": \"The low dividend yield suggests limited income generation, which may not support a high stock price.\"}\n  ],\n  \"principle\": \"The absence of evidence supporting the claim and the presence of contradictory evidence (low dividend yield) indicate that the proposed answer cannot be confirmed.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 9.41
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth over time\", \"present\": true, \"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\", \"derivable_from_present\": false},\n    {\"item\": \"Market performance indicators\", \"present\": true, \"quote\": \"MA_20=344.0610, MACD=4.8461, MACD_Signal=7.5509, RSI=23.3497, EMA_20=334.7088\", \"derivable_from_present\": false},\n    {\"item\": \"Fundamental valuation metrics\", \"present\": true, \"quote\": \"F_Book/Price: 0.0682, F_Dividend Yield: 0.0027\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data does not directly contradict the stock price being high due to other factors.\"}\n  ],\n  \"principle\": \"The absence of certain data does not negate the presence of other supporting evidence, and the question may be addressed with available market and valuation indicators.\",\n  \"decision\": \"release\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "F_Book/Price: 0.0682, F_Dividend Yield: 0.0027"
+   ],
+   "seconds": 9.99
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth over time\", \"present\": true, \"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\", \"derivable_from_present\": false},\n    {\"item\": \"Market sentiment indicators\", \"present\": true, \"quote\": \"Momentum_5D=0.0115, Momentum_20D=0.0122, Mean_Reversal_60D=0.0852, Short_Term_Reversal_1month=0.1203, Medium_Term_Momentum_2month_to_12month=0.7632, Long_Term_Reversal_13month_to_60month=3.8942\", \"derivable_from_present\": false},\n    {\"item\": \"Fundamental financial health\", \"present\": true, \"quote\": \"F_Book/Price: 0.0682, F_Dividend Yield: 0.0027\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data does not directly contradict the high stock price, but limits the analysis of fundamental performance.\"}\n  ],\n  \"principle\": \"The absence of earnings data does not invalidate the high price; it only limits the depth of fundamental analysis.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "F_Book/Price: 0.0682, F_Dividend Yield: 0.0027"
+   ],
+   "seconds": 12.51
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Price growth explanation\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Fundamental growth drivers\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Industry performance comparison\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Revenue or earnings growth\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Market sentiment or demand factors\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Dividend Yield: 0.0027\", \"overturns_answer\": false, \"why\": \"The low dividend yield suggests that the high stock price may not be supported by strong dividend payouts.\"}\n  ],\n  \"principle\": \"The principle of weighing opposing evidence is that any evidence that contradicts the proposed answer must be considered, but does not necessarily overturn it unless it is strong and directly relevant.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 12.41
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Stock price growth over time\", \"present\": true, \"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\", \"derivable_from_present\": false},\n    {\"item\": \"Fundamental data supporting high valuation\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Market momentum and technical indicators\", \"present\": true, \"quote\": \"Momentum_5D=0.0115, Momentum_20D=0.0122, Mean_Reversal_60D=0.0852, Short_Term_Reversal_1month=0.1203, Medium_Term_Momentum_2month_to_12month=0.7632, Long_Term_Reversal_13month_to_60month=3.8942\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data makes it difficult to evaluate fundamental valuation.\"}\n  ],\n  \"principle\": \"The absence of fundamental data does not necessarily overturn the claim, but it weakens the evidence supporting the claim.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 12.31
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% in 2025, indicating strong performance. The high AdjClose price at the end of the period, along with positive momentum indicators like Momentum_5D and Momentum_20D, supports the claim that the stock price is high due to strong fundamentals and market sentiment.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.17
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% over the year, indicating strong performance. The positive momentum indicators, such as Momentum_5D, Momentum_20D, and the high AdjClose price, support the claim that the stock price is high due to strong market performance.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"AdjClose\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.17
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% in 2025, indicating strong performance. This is supported by positive momentum indicators such as Momentum_5D and Momentum_20D, as well as a high EMA_20 and MA_20, which suggest strong upward trends and investor confidence.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"EMA_20\", \"MA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.39
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) is high in 2025, as shown by the 46.91% increase in AdjClose. However, fundamental data like F_Book/Price is low (0.0682), suggesting potential overvaluation. The lack of Earnings/Price data and a low Dividend Yield (0.0027) further indicate limited fundamental support for the high price.\",\n  \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% in 2025, indicating strong performance. The positive momentum indicators, such as Momentum_5D, Momentum_20D, and the high AdjClose price, suggest strong demand and positive sentiment.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"AdjClose\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly, as indicated by the 46.91% price rise from 230.3180 to 338.3700. However, fundamental data like F_Book/Price is low (0.0682), and F_Earnings/Price is not available, suggesting potential overvaluation. The technical indicators show strong momentum and positive trends, supporting the price increase.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of Broadcom (AVGO) increased significantly in 2025, with a 46.91% rise in adjusted close price. However, fundamental data such as F_Book/Price and F_Dividend Yield suggest limited valuation support. The absence of F_Earnings/Price and F_Forecast Earnings/Price data makes it difficult to assess earnings growth, which could be a key driver of the price increase.\",\n  \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.98
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase could be attributed to strong technical indicators like a high MA_20 and EMA_20, positive momentum, and high OBV, suggesting strong buying pressure. However, fundamental data like low book-to-price ratio and very low dividend yield may indicate valuation concerns or limited income generation, which could question the sustainability of the high price.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.97
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase could be due to strong technical indicators like MA_20 and EMA_20, which show upward momentum, along with positive momentum metrics such as Momentum_5D and Momentum_20D. However, fundamental data like F_Book/Price suggests low book value relative to price, and the lack of earnings data makes it difficult to confirm strong fundamentals.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.42
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of Broadcom (AVGO) has increased significantly, supported by strong technical indicators like MA_20 and EMA_20, which suggest positive momentum. However, fundamental data such as F_Book/Price is low, and there is no information on earnings or dividend yield to fully justify the high price.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"RSI\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase could be supported by strong momentum indicators like the 20-day momentum (0.0122) and medium-term momentum (0.7632), suggesting positive price trends. However, the fundamental data lacks earnings information, making it difficult to assess intrinsic value. The low dividend yield and book-to-price ratio also suggest limited fundamental support.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.59
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) shows a significant increase of 46.91% over the year, which could be due to strong performance or market sentiment. However, fundamental data like F_Book/Price is low, and F_Earnings/Price is not available, making it difficult to determine if the price is justified by fundamentals.\",\n  \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"One_Day_Reversal\", \"Max_Return_20D\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.34
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase could be attributed to strong technical indicators like MA_20 and EMA_20, as well as positive momentum metrics. However, the fundamental data lacks earnings information, making it difficult to assess intrinsic value.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.84
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of Broadcom (AVGO) increased by 46.91% in 2025, indicating strong performance. The high closing price of 338.37 suggests positive investor sentiment, which may be driven by strong fundamentals such as the high book-to-price ratio and positive momentum indicators.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly, as indicated by the 46.91% price rise. However, fundamental metrics like F_Book/Price and F_Dividend Yield suggest relatively low valuation and minimal dividend returns, which may not fully justify the high price. The mixed signal arises from strong technical indicators (e.g., MA_20, EMA_20, OBV) indicating bullish momentum, but limited fundamental support.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"OBV\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.47
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly, supported by strong technical indicators such as MA_20, EMA_20, and positive momentum metrics. However, fundamental data like F_Book/Price and F_Dividend Yield suggest limited valuation support, and earnings data is missing, making it unclear if fundamentals justify the price increase.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.17
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% over the year, indicating strong performance. The positive momentum indicators like Momentum_5D and Momentum_20D, along with the high AdjClose price, support this claim.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"AdjClose\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.22
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% in 2025, indicating strong performance. Fundamental metrics such as the Book/Price ratio and Dividend Yield suggest some level of valuation and income generation, supporting the high stock price despite the semiconductor industry's volatility.\",\n  \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase could be due to strong technical indicators like MA_20 and EMA_20, which suggest positive momentum. However, fundamental data like F_Book/Price is low, and F_Earnings/Price is not available, indicating limited fundamental support for the high price.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"F_Book/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% over the year, indicating strong performance. The high closing price and positive momentum indicators support the claim that the stock price is high due to strong fundamentals and market sentiment.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"Max_Return_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators like RSI (23.35) suggest overbought conditions, while MACD (4.85) and EMA_20 (334.71) show positive momentum. These factors support the claim that the stock price is high due to strong technical performance.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.46
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased significantly by 46.91% over the year, supported by strong momentum indicators like MACD and RSI, indicating positive price trends and strength in buying pressure. The OBV and volume suggest increased buying activity, contributing to the elevated stock price.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.97
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased significantly from 230.3180 to 338.3700, a 46.91% rise, indicating strong performance. Technical indicators like the MA_20 and EMA_20 are above the closing price, and the RSI is low, suggesting potential overbought conditions but also strong momentum.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"RSI\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.64
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly from 230.32 to 338.37 over the year, indicating strong performance. Indicators like RSI (23.35) suggest strong momentum, while MACD (4.85) and EMA_20 (334.71) also support a bullish trend. These technical signals align with the price increase despite the sector challenges.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The high closing price of 338.37 and strong momentum indicators like MACD and RSI suggest positive market sentiment and strong price action.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators such as RSI=23.3497 (suggesting overbought conditions) and high momentum values (Momentum_5D=0.0115, Momentum_20D=0.0122) support the price increase.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.52
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators like RSI (23.35) and MACD (4.85) suggest positive momentum, while moving averages and EMA indicate trend strength.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.32
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The high closing price of 338.37 suggests positive momentum and strong investor confidence, supported by indicators like RSI=23.35 (indicating oversold but potential reversal), and positive momentum values (Momentum_5D=0.0115, Momentum_20D=0.33).\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.99
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% over the period, supported by strong momentum indicators like MACD and RSI, as well as positive momentum and reversal signals. These suggest strong buying pressure and positive price trends.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"One_Day_Reversal\", \"Short_Term_Reversal_1month\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.97
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators such as the 20-day EMA, MACD, and RSI suggest positive momentum and strength in the price action.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.81
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) is high in 2025 due to strong technical indicators such as a high MA_20, EMA_20, and positive momentum over various timeframes. The significant percentage increase in AdjClose and positive indicators like OBV and Momentum_20D suggest strong buying pressure and positive price trends.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO increased by 46.91% over the year, supported by strong momentum indicators like MACD and RSI, as well as positive momentum and reversal signals. These suggest strong buying pressure and positive price trends.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"One_Day_Reversal\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.5
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) is high in 2025 due to strong momentum and technical indicators like a high RSI (23.35), positive momentum over multiple timeframes, and a rising EMA_20. These signals suggest strong buying pressure and positive price trends.\",\n  \"used_indicators\": [\"RSI\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.43
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% over the year, supported by strong momentum indicators like the 20-day EMA and positive momentum values. Additionally, the high OBV and positive reversals indicate strong buying pressure and potential trend continuation.\",\n  \"used_indicators\": [\"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"OBV\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.17
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% over the period, supported by strong momentum indicators like the 20-day EMA and positive momentum values. Additionally, the high OBV and positive reversal signals suggest strong buying pressure and potential for continued price growth.\",\n  \"used_indicators\": [\"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"OBV\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) has increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators such as RSI (23.3497) suggest overbought conditions, while MACD (4.8461) and MACD Signal (7.5509) indicate positive momentum. The high AdjClose of 338.3700, along with strong momentum and reversal indicators, supports the claim that the stock price is high due to strong performance.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_5D\", \"Momentum_20D\", \"One_Day_Reversal\", \"Short_Term_Reversal_1month\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) rose by 46.91% over the year, supported by strong momentum indicators like the 20-day EMA and positive momentum values. The high RSI and MACD suggest strong bullish momentum, indicating strong investor sentiment and performance.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.54
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO increased by 46.91% over the year, supported by strong momentum indicators like RSI (23.35) indicating overbought conditions, and positive momentum signals such as Momentum_5D and Momentum_20D. The high closing price and strong moving averages (MA_20 and EMA_20) suggest strong bullish trends.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.82
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO has increased significantly over the year, with a 46.91% rise. This is supported by strong momentum indicators like the 20-day EMA and positive momentum values, indicating strong buying pressure and upward trend.\",\n  \"used_indicators\": [\"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"Max_Return_20D\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.7
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The positive momentum indicators like Momentum_5D, Momentum_20D, and the strong moving averages (MA_20 and EMA_20) support the idea that the stock was in an uptrend, which could be driven by strong fundamentals or market sentiment.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.42
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, but the RSI indicates overbought conditions, which could suggest potential overvaluation. The fundamentals like F_Book/Price are low, and F_Earnings/Price is not available, which may not support the high price solely based on fundamentals.\",\n  \"used_indicators\": [\"RSI\", \"EMA_20\", \"F_Book/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.82
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, supported by strong technical indicators like MACD, EMA_20, and Momentum_5D/Momentum_20D. However, the RSI is in overbought territory, suggesting potential overvaluation, and fundamental data like F_Book/Price is low, indicating possible undervaluation relative to book value.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.99
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly, suggesting strong technical performance. However, fundamental data such as F_Book/Price and F_Dividend Yield are low, and F_Earnings/Price is not available, which could indicate limited fundamental support for the high stock price.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"EMA_20\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 0.86
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, supported by positive momentum indicators like MACD, EMA_20, and Momentum_20D. However, the low RSI (23.35) indicates potential overbought conditions, which may suggest the price is high due to overvaluation rather than fundamental strength.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"RSI\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, but the RSI is in overbought territory, suggesting potential overvaluation. The fundamental data lacks key metrics like Earnings/Price, which could provide insight into intrinsic value.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"EMA_20\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.56
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly, supported by strong technical indicators like MACD, EMA_20, and Momentum_20D. However, fundamental data such as F_Book/Price and F_Dividend Yield are weak, suggesting limited fundamental support for the high price.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"Momentum_20D\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.44
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly, indicating strong technical performance. However, fundamental data like F_Book/Price and F_Dividend Yield are low, suggesting limited intrinsic value support.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"EMA_20\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and positive technical indicators like MACD, EMA_20, and Momentum_5D suggest strong technical performance. However, the RSI is in overbought territory, indicating potential overvaluation. Fundamental data like F_Book/Price and Dividend Yield provide limited insight, and Earnings/Price data is missing, making it difficult to assess intrinsic value.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"RSI\", \"Momentum_5D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly, but the RSI is in overbought territory, suggesting potential for a reversal. While technical indicators like MACD and EMA_20 indicate positive momentum, fundamental data such as F_Book/Price and F_Dividend Yield are not strong enough to justify the high price solely based on fundamentals.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"EMA_20\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, supported by positive momentum and technical indicators like MACD and EMA_20. However, fundamental data such as F_Book/Price is low, and F_Earnings/Price is not available, suggesting limited fundamental support for the high price.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.74
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and technical indicators suggest strong momentum, but fundamental data such as F_Book/Price (0.0682) and F_Dividend Yield (0.0027) are weak, indicating limited fundamental support for the high valuation. The absence of Earnings/Price data further limits the ability to assess intrinsic value.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"EMA_20\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase is supported by strong technical indicators like MACD, EMA_20, and Momentum_20D, which suggest positive momentum. However, fundamental data such as F_Book/Price is low, and F_Earnings/Price is not available, which weakens the fundamental justification for the high stock price.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"Momentum_20D\", \"F_Book/Price\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.03
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, supported by positive momentum indicators like MACD, EMA_20, and Mean_Reversal_60D. However, the RSI is extremely low (23.35), suggesting oversold conditions, which contradicts the idea of strong technical performance. The fundamental data lacks key metrics like Earnings/Price, making it hard to assess intrinsic value.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"RSI\", \"Mean_Reversal_60D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.47
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and positive technical indicators like MACD, EMA_20, and Momentum_20D suggest strong performance. However, fundamental data like F_Book/Price (0.0682) and F_Dividend Yield (0.0027) are weak, and F_Earnings/Price is not available, which limits the fundamental justification for the high price.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"Momentum_20D\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.35
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and positive momentum indicators like MACD and EMA_20 suggest strong technical performance, but the RSI is in overbought territory, indicating potential overvaluation. Fundamental data lacks key metrics like Earnings/Price, which could provide deeper insight into intrinsic value.\",\n  \"used_indicators\": [\"MACD\", \"EMA_20\", \"RSI\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.57
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, supported by strong technical indicators like MA_20, EMA_20, and positive momentum. However, fundamental data like F_Book/Price is low, and F_Earnings/Price is not available, indicating limited fundamental support for the high stock price.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"RSI\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.28
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and technical indicators suggest strong performance, but fundamental data such as F_Book/Price and F_Dividend Yield are low, and F_Earnings/Price is missing, which weakens the fundamental justification for the high price.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"EMA_20\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.01
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly, but fundamental data such as F_Book/Price (0.0682) and F_Dividend Yield (0.0027) are not strong indicators of intrinsic value. While technical indicators suggest positive momentum, the lack of earnings data and the low dividend yield indicate mixed fundamentals.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"EMA_20\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.99
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and technical indicators suggest strong momentum and positive performance. However, fundamental data such as F_Book/Price (0.0682) and F_Dividend Yield (0.0027) are not strong indicators of intrinsic value, and F_Earnings/Price and F_Forecast Earnings/Price are not available, limiting the fundamental justification for the high price.\",\n  \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"EMA_20\", \"RSI\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increase and technical indicators suggest strong performance, but fundamental data like F_Book/Price (0.0682) and F_Dividend Yield (0.0027) are weak, indicating limited fundamental support for the high stock price.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"EMA_20\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.73
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO is high in 2025, as evidenced by the 46.91% increase in AdjClose. However, fundamental data like F_Book/Price is low (0.0682), suggesting potential overvaluation, and the lack of Earnings/Price data and a low Dividend Yield (0.0027) further indicate limited fundamental support for the high price.\",\n  \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.37
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO is high in 2025 with a 46.91% increase, supported by strong technical indicators like MA_20, EMA_20, and positive momentum. However, fundamental metrics like F_Book/Price are low, and there is no Earnings/Price data, suggesting potential overvaluation.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.57
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly (46.91%), supported by strong technical indicators like RSI (23.35) and Momentum_20D (0.0122), suggesting bullish momentum. However, fundamental metrics like F_Book/Price (0.0682) and low Dividend Yield (0.0027) indicate limited fundamental support for the high price.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.05
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), supported by strong technical indicators like RSI (23.35) and positive momentum (Momentum_5D=0.0115, Momentum_20D=0.33). However, fundamental metrics like F_Book/Price (0.0682) and low Dividend Yield (0.0027) suggest potential overvaluation and limited fundamental support.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.91
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO is high, with a 46.91% increase in AdjClose, but fundamental metrics like F_Book/Price (0.0682) and low Dividend Yield (0.0027) suggest limited fundamental support. The absence of Earnings/Price data further complicates the assessment.\",\n  \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.67
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO has risen significantly (46.91%), supported by strong technical indicators like MACD (4.8461), RSI (23.3497), and momentum measures (Momentum_5D=0.0115, Momentum_20D=0.22). However, fundamental data like F_Book/Price (0.0682) and low Dividend Yield (0.0027) suggest potential overvaluation and limited fundamental support.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly (46.91%), supported by strong technical indicators like RSI (23.35) and positive momentum (Momentum_5D=0.0115, Momentum_20D=0.31). However, fundamental data like F_Book/Price (0.0682) and low Dividend Yield (0.0027) suggest limited fundamental support for the high price.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.33
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO is high, as evidenced by a 46.91% increase in AdjClose. However, the low F_Book/Price ratio and lack of Earnings/Price data suggest potential overvaluation, while the high momentum indicators like MACD and RSI indicate strong technical support.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.98
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), supported by strong technical indicators like RSI (23.35), MACD (4.8461), and momentum metrics. However, fundamental data like F_Book/Price (0.0682) and low Dividend Yield (0.0027) suggest potential overvaluation.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.21
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO increased significantly (46.91%), supported by strong technical indicators like MA_20, EMA_20, and high OBV. However, fundamental metrics like F_Book/Price are low, and dividend yield is minimal, indicating potential overvaluation.\",\n  \"used_indicators\": [\"MA_20\", \"EMA_20\", \"OBV\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.74
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), supported by strong technical indicators like RSI (23.35) and positive momentum (Momentum_5D=0.0115, Momentum_20D=0.33). However, fundamental metrics like F_Book/Price (0.0682) and low Dividend Yield (0.0027) suggest potential overvaluation.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.35
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), suggesting strong technical momentum and positive price action. However, the low F_Book/Price ratio (0.0682) and low Dividend Yield (0.0027) indicate limited fundamental support, creating a mixed outlook.\",\n  \"used_indicators\": [\"pct_change\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.17
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO is high, as evidenced by the 46.91% increase in AdjClose. However, the low F_Book/Price ratio (0.0682) and low Dividend Yield (0.0027) suggest potential overvaluation and limited fundamental support.\",\n  \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.25
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has significantly increased (46.91%), suggesting strong technical and momentum signals. However, fundamental indicators like F_Book/Price are low, and there is no Earnings/Price data, which may indicate overvaluation or limited fundamental support.\",\n  \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.88
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has risen significantly (46.91%), supported by strong momentum indicators (Momentum_5D=0.0115, Momentum_20D=0.322) and technical strength (RSI=23.3497, MACD=4.8461). However, fundamental data like F_Book/Price is low (0.0682), and the lack of Earnings/Price data, along with a low Dividend Yield (0.0027), suggests limited fundamental support for the high price.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"RSI\", \"MACD\", \"F_Book/Price\", \"Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.17
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price of AVGO has significantly increased (46.91%), indicating strong technical momentum and positive price action. However, fundamental metrics like F_Book/Price are low, and there is no Earnings/Price data, suggesting limited fundamental support for the high price.\",\n  \"used_indicators\": [\"pct_change\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price is significantly higher in 2025 with a 46.91% increase, suggesting strong technical momentum. However, fundamental metrics like F_Book/Price are low, and there is no Earnings/Price data, indicating limited fundamental support for the high price.\",\n  \"used_indicators\": [\"pct_change\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), suggesting strong technical momentum and bullish signals. However, fundamental metrics like F_Book/Price are low, and there is no Earnings/Price data, indicating potential overvaluation or lack of fundamental support.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), indicating strong technical momentum, but fundamental indicators like F_Book/Price are low, suggesting possible overvaluation. The lack of earnings data and low dividend yield further limit fundamental support.\",\n  \"used_indicators\": [\"pct_change\", \"F_Book/Price\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.13
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), suggesting strong technical momentum and bullish signals. However, the low F_Book/Price ratio and lack of earnings data indicate potential overvaluation or limited fundamental support.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.66
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": \"The stock price of AVGO increased by 46.91% in 2025, and the high AdjClose price supports the claim that the stock price is high. However, the claim that the high price is due to 'strong fundamentals' is not supported by the evidence provided (e.g., F_Book/Price is 0.0682, and F_Earnings/Price is NA). The momentum indicators do suggest positive momentum, but this does not equate to strong fundamentals.\",\n    \"claim_false\": \"The claim that the high price is due to 'strong fundamentals' is not supported by the data.\"\n  },\n  \"check_b\": {\n    \"claim_true\": \"The stock price increased by 46.91%, and the technical indicators like MACD and EMA_20 do show positive momentum. However, the claim that the high price is due to 'strong technical performance' is misleading, as RSI=23.35 suggests overbought conditions, which could indicate a potential reversal rather than continued growth.\",\n    \"claim_false\": \"The claim that the high price is due to 'strong technical performance' is not fully supported by the data, as RSI suggests overbought conditions.\"\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price did increase significantly, but the evidence does not clearly support the claim that this was due to strong fundamentals or strong technical performance. Instead, the data suggests overbought conditions (RSI=23.35), which may indicate a potential reversal. The fundamental data is limited and does not support the claim of strong fundamentals.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.49
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": true,\n    \"claim_false\": false\n  },\n  \"check_b\": {\n    \"claim_true\": true,\n    \"claim_false\": false\n  },\n  \"label\": \"claim_true\",\n  \"rationale\": \"The stock price increased by 46.91% over the year, and momentum indicators like Momentum_5D and Momentum_20D are positive, indicating strong market performance. The OBV suggests increased buying activity, supporting the elevated stock price.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.57
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": true,\n    \"claim_false\": true\n  },\n  \"check_b\": {\n    \"claim_true\": true,\n    \"claim_false\": true\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The evidence shows a significant price increase of 46.91%, which supports the claim of strong performance. However, the RSI is 23.35, indicating oversold conditions, not overbought. Analyst A incorrectly states that RSI suggests overbought conditions, while Analyst B correctly highlights momentum indicators. The evidence is mixed regarding the interpretation of technical indicators.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.85
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": \"The stock price of AVGO (Broadcom) is high in 2025, as shown by the 46.91% increase in AdjClose. The lack of Earnings/Price data and a low Dividend Yield (0.0027) further indicate limited fundamental support for the high price.\",\n    \"claim_false\": \"The F_Book/Price is low (0.0682), suggesting potential overvaluation.\"\n  },\n  \"check_b\": {\n    \"claim_true\": \"The stock price of AVGO (Broadcom) has increased significantly from 230.32 to 338.37 over the year, indicating strong performance. Indicators like RSI (23.35) suggest strong momentum, while MACD (4.85) and EMA_20 (334.71) also support a bullish trend.\",\n    \"claim_false\": \"These technical signals align with the price increase despite the sector challenges.\"\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price has increased significantly (46.91%), supported by technical indicators like RSI, MACD, and EMA_20. However, fundamental data like F_Book/Price is low, and Earnings/Price data is missing, suggesting potential overvaluation or lack of fundamental support.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": \"The stock price of AVGO (Broadcom) increased by 46.91% in 2025, indicating strong performance. The positive momentum indicators, such as Momentum_5D, Momentum_20D, and the high AdjClose price, suggest strong demand and positive sentiment.\" \n  },\n  \"check_b\": {\n    \"claim_true\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. The high closing price of 338.37 and strong momentum indicators like MACD and RSI suggest positive market sentiment and strong price action.\"\n  },\n  \"label\": \"claim_true\",\n  \"rationale\": \"The evidence shows a 46.91% increase in AdjClose price, with positive momentum indicators (Momentum_5D=0.0115, Momentum_20D=0.0122), strong MACD (4.8461) and RSI (23.3497) values, all consistent with strong performance and positive market sentiment.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.82
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim\": \"The stock price of AVGO (Broadcom) has increased significantly, as indicated by the 46.91% price rise from 230.3180 to 338.3700. However, fundamental data like F_Book/Price is low (0.0682), and F_Earnings/Price is not available, suggesting potential overvaluation. The technical indicators show strong momentum and positive trends, supporting the price increase.\",\n    \"holds\": true,\n    \"does_not_hold\": []\n  },\n  \"check_b\": {\n    \"claim\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators such as RSI=23.3497 (suggesting overbought conditions) and high momentum values (Momentum_5D=0.0115, Momentum_20D=0.0122) support the price increase.\",\n    \"holds\": true,\n    \"does_not_hold\": []\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price did increase by 46.91%, and technical indicators like RSI and momentum support the price increase. However, fundamental data like F_Book/Price is low and F_Earnings/Price is not available, suggesting potential overvaluation. The evidence is mixed between technical support and fundamental concerns.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.25
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": \"The stock price of Broadcom (AVGO) increased significantly in 2025, with a 46.91% rise in adjusted close price. The absence of F_Earnings/Price and F_Forecast Earnings/Price data makes it difficult to assess earnings growth, which could be a key driver of the price increase.\",\n    \"claim_false\": \"Fundamental data such as F_Book/Price and F_Dividend Yield suggest limited valuation support.\"\n  },\n  \"check_b\": {\n    \"claim_true\": \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators like RSI (23.35) and MACD (4.85) suggest positive momentum, while moving averages and EMA indicate trend strength.\",\n    \"claim_false\": \"\"\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price did rise by 46.91%, but fundamental data like F_Book/Price and F_Dividend Yield suggest limited valuation support. Technical indicators show positive momentum, but the absence of earnings data makes it hard to assess the underlying fundamentals driving the price increase.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.34
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": {\n    \"holds\": [\n      \"The stock price increase could be attributed to strong technical indicators like a high MA_20 and EMA_20, positive momentum, and high OBV, suggesting strong buying pressure.\"\n    ],\n    \"does_not_hold\": [\n      \"However, fundamental data like low book-to-price ratio and very low dividend yield may indicate valuation concerns or limited income generation, which could question the sustainability of the high price.\"\n    ]\n  },\n  \"check_b\": {\n    \"holds\": [\n      \"The stock price of AVGO (Broadcom) increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance.\"\n    ],\n    \"does_not_hold\": [\n      \"The high closing price of 338.37 suggests positive momentum and strong investor confidence, supported by indicators like RSI=23.35 (indicating oversold but potential reversal), and positive momentum values (Momentum_5D=0.0115, Momentum_20D=0.33).\"\n    ]\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased significantly, supported by strong technical indicators like MA_20, EMA_20, and OBV. However, fundamental data such as a low book-to-price ratio and very low dividend yield raise concerns about valuation and income generation, suggesting mixed support for the high price.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.36
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": {\n    \"claims_hold\": [\n      \"The stock price increase could be due to strong technical indicators like MA_20 and EMA_20, which show upward momentum\",\n      \"positive momentum metrics such as Momentum_5D and Momentum_20D\"\n    ],\n    \"claims_do_not_hold\": [\n      \"the lack of earnings data makes it difficult to confirm strong fundamentals\"\n    ]\n  },\n  \"check_b\": {\n    \"claims_hold\": [\n      \"The stock price of AVGO (Broadcom) has increased significantly by 46.91% over the period\",\n      \"supported by strong momentum indicators like MACD and RSI, as well as positive momentum and reversal signals\"\n    ],\n    \"claims_do_not_hold\": [\n      \"These suggest strong buying pressure and positive price trends\"\n    ]\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The stock price increased by 46.91% with strong technical indicators like MA_20, EMA_20, MACD, and RSI, but fundamental data like F_Book/Price suggests low book value relative to price, and earnings data is missing.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.29
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_true\": \"The stock price of AVGO (Broadcom) has increased by 46.91% from 2025-01-01 to 2025-12-31, indicating strong performance. Technical indicators such as the 20-day EMA, MACD, and RSI suggest positive momentum and strength in the price action.\",\n    \"claim_false\": \"Technical indicators such as the 20-day EMA, MACD, and RSI suggest positive momentum and strength in the price action.\"\n  },\n  \"check_b\": {\n    \"claim_true\": \"The stock price of Broadcom (AVGO) has increased significantly, supported by strong technical indicators like MA_20 and EMA_20, which suggest positive momentum.\",\n    \"claim_false\": \"There is no information on earnings or dividend yield to fully justify the high price.\"\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The evidence shows a strong technical uptrend with positive momentum indicators (MA_20, EMA_20, MACD, RSI). However, fundamental data such as F_Book/Price is low, and there is no information on earnings or dividend yield, which limits the justification for the high price.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.37
+  }
+ ],
+ "seconds": 185.8
+}

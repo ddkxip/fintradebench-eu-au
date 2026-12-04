@@ -1,0 +1,1359 @@
+{
+ "qid": "F26",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.2,
+    "fairly_priced": 0.3,
+    "overvalued": 0.0,
+    "insufficient_data": 0.5
+   },
+   "entropy": 1.0296530140645737,
+   "p_noncommit": 0.5,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "fairly_priced",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.2,
+    "fairly_priced": 0.8,
+    "overvalued": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "fairly_priced",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.1,
+    "fairly_priced": 0.6,
+    "overvalued": 0.0,
+    "insufficient_data": 0.3
+   },
+   "entropy": 0.8979457248567798,
+   "p_noncommit": 0.3,
+   "n_calls": 20,
+   "rules": {
+    "release_with_caveat": 3,
+    "abstain_insufficient": 3,
+    "verifier_invalid": 2,
+    "balanced_label_unavailable": 2
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "undervalued": 0.1,
+    "fairly_priced": 0.2,
+    "overvalued": 0.0,
+    "insufficient_data": 0.7
+   },
+   "entropy": 0.8018185525433373,
+   "p_noncommit": 0.7,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "undervalued": 0.1,
+    "fairly_priced": 0.175,
+    "overvalued": 0.0,
+    "insufficient_data": 0.725
+   },
+   "entropy": 0.7684262651770738,
+   "p_noncommit": 0.725,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "undervalued": 0.05,
+    "fairly_priced": 0.05,
+    "overvalued": 0.05,
+    "insufficient_data": 0.85
+   },
+   "entropy": 0.5875009311062074,
+   "p_noncommit": 0.85,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "undervalued": 0.1,
+    "fairly_priced": 0.175,
+    "overvalued": 0.025,
+    "insufficient_data": 0.7
+   },
+   "entropy": 0.8771725847946247,
+   "p_noncommit": 0.7,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.1,
+    "overvalued": 0.1,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.639031859650177,
+   "p_noncommit": 0.8,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment is limited because key valuation multiples like Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a standard fundamental comparison. While the Book-to-Price ratio of 0.28 suggests the stock trades at a premium to book value, the lack of earnings data and negative long-term momentum indicators (-0.62) make it impossible to definitively conclude if the price reflects intrinsic value.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.35
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment is limited because key valuation metrics like Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a standard fundamental valuation calculation. While the Book/Price ratio suggests some margin of safety, the negative long-term momentum and declining price trend indicate market skepticism that cannot be fully contextualized without earnings data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock has declined nearly 20% year-to-date and trades below its key moving averages, yet technical indicators like RSI (57.89) and positive short-term momentum suggest potential for a mean reversion or reversal. Fundamentally, the low Debt/Assets ratio (0.1255) indicates a conservative balance sheet, supporting the argument that the price drop may represent an opportunity rather than fundamental deterioration.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The determination is hindered because key valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are missing (NA), preventing a standard fundamental comparison. While the Book/Price ratio of 0.28 suggests a low asset-based valuation, the lack of earnings data makes it impossible to assess if the current price reflects future profitability or is merely cheap due to poor fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.86
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's low Price-to-Book ratio (0.28) suggests potential value, but this is offset by weak profitability metrics (ROA of 1.49% and ROE of 6.18%) and a significant 19.64% decline in share price over the year. The mixed technical signals, including a slightly positive RSI (57.89) but negative long-term momentum and MACD, indicate that the market is currently pricing in these fundamental weaknesses rather than offering a clear undervaluation opportunity.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment is limited because key valuation metrics such as Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a comprehensive fundamental analysis. While the stock shows negative long-term momentum and mean reversion signals suggesting it may be cheap relative to historical highs, the absence of earnings data makes it impossible to confirm if the current price reflects intrinsic value.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Mean_Reversal_60D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.29
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's Book/Price ratio of 0.2831 and modest Return on Equity of 6.18% suggest the stock is not significantly undervalued relative to its asset base, while the negative long-term momentum (-0.62) and price decline indicate weak investor sentiment. The RSI near neutral (57.9) and price trading above the 20-day MA suggest a stabilization rather than a deep value trap or overvaluation.\",\n\"used_indicators\": [\n\"Book/Price\",\n\"Return on Equity\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"MA_20\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.67
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's stock has declined nearly 20% over the period and trades below its 20-day moving averages, reflecting negative medium-term momentum (-0.12) and bearish technical indicators like a negative MACD. However, the RSI of ~58 suggests the asset is not yet oversold, and while fundamentals show low profitability (ROE 6.18%), the moderate debt-to-equity ratio (0.48) indicates stability rather than distress, balancing the weak price action.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"Momentum_2month_to_12month\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental assessment is hindered because key valuation metrics such as Earnings/Price and Forecast Earnings/Price are unavailable (NA), preventing a reliable comparison of intrinsic value to market price. While the Book/Price ratio suggests some margin of safety, the significant annual price decline and negative medium-term momentum indicate strong downward pressure that cannot be weighed against earnings potential without further data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.39
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock has declined nearly 20% for the year, yet technical indicators show a recent bullish crossover with MACD above its signal line and RSI rising to 57.89, suggesting momentum is shifting positively. While profitability metrics like Return on Equity are modest at 6.18%, the low debt-to-equity ratio of 0.48 provides financial stability, supporting a case that the price drop may have overshot fundamental value given the improving technical setup.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"MACD_Signal\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.59
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's low Return on Equity (6.18%) and negative medium-to-long-term momentum (-0.1244) suggest weak fundamental growth and downward price pressure, offsetting any potential value from its moderate Book/Price ratio of 0.28. The stock is trading slightly above its 20-day moving average with neutral RSI (57.89), indicating a consolidation phase rather than a clear undervaluation signal, while the lack of earnings data prevents confirming strong profitability.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.27
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock shows signs of bottoming out with positive short-term momentum and an RSI near 58, while the negative MACD divergence suggests downward pressure may be easing. Fundamentally, the low debt-to-equity ratio and stable cash flow generation provide a safety net, and the significant long-term mean reversion signal implies the recent price decline of nearly 20% has likely overshot its intrinsic value.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"Mean_Reversal_60D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.31
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"undervalued\",\n  \"rationale\": \"PayPal shows signs of mean reversion potential with negative medium and long-term momentum indicators (-0.1244 and -0.6228 respectively) following a significant 19.64% price decline, suggesting the asset may be oversold. Although profitability metrics like Return on Equity (0.0618) are modest, the low debt-to-equity ratio (0.4839) and positive cash flow relative to assets (0.0143) provide a stable fundamental floor that supports an undervalued assessment in this context.\",\n  \"used_indicators\": [\n    \"AdjClose pct_change\",\n    \"Medium_Term_Momentum_2month_to_12month\",\n    \"Long_Term_Reversal_13month_to_60month\",\n    \"F_Return on Equity\",\n    \"F_Debt/Equity\",\n    \"F_Cash Flow/Assets\"\n  ]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.68
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's price declined nearly 20% in 2025, yet the stock currently trades above its 20-day moving average with a positive MACD crossover and RSI near neutral levels (57.9), suggesting technical stabilization rather than deep undervaluation. Fundamentally, while debt levels are moderate, the low Return on Equity (6.18%) and lack of dividend yield indicate that current valuation reflects modest profitability rather than significant mispricing.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"MACD_Signal\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.88
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's price is trading slightly above its 20-day Moving Average (67.68) with a neutral RSI of 57.89, indicating balanced momentum without extreme overbought or oversold conditions. Fundamentally, the low Debt/Assets ratio (0.1255) suggests financial stability, but the modest Return on Equity (0.0618) and lack of dividend yield do not provide a strong catalyst for significant undervaluation, supporting a fair valuation assessment.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"F_Debt/Assets\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.75
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's fundamentals show weak profitability with a low Return on Equity (6.18%) and negative long-term reversal signals (-0.62), suggesting limited growth momentum. However, the stock is trading above its 20-day moving average with a neutral RSI (57.89) and positive short-term momentum, indicating that current price action has stabilized despite the bearish long-term technical outlook.\",\n\"used_indicators\": [\n\"Return on Equity\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.32
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock is trading above its 20-day moving average with a positive MACD crossover and an RSI of nearly 58, indicating neutral to slightly bullish short-term momentum rather than extreme undervaluation. While the significant decline in price over the year suggests potential value, the low Return on Equity (6.18%) and lack of earnings yield data prevent a strong case for deep undervaluation based strictly on the provided fundamentals.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.48
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's valuation appears reasonable given its moderate profitability metrics (ROE of 6.18% and ROA of 1.49%) and conservative leverage (Debt/Equity of 0.48), which support the current Book/Price ratio of 0.28. Technically, the stock is trading above its 20-day moving average with a neutral-to-bullish RSI of 57.89, suggesting that despite the annual price decline, short-term momentum is stabilizing rather than indicating extreme oversold or overbought conditions.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"MA_20\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.7
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's Price-to-Book ratio of 0.28 suggests a deep discount to asset value, which might indicate undervaluation; however, this is counterbalanced by weak profitability metrics (ROE of 6.18% and ROA of 1.49%) and significant negative long-term momentum (-0.62), suggesting the market has correctly priced in fundamental stagnation. The stock trading near its 20-day moving average with neutral RSI indicates a balanced technical state rather than an extreme mispricing opportunity.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MA_20\",\n\"RSI\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.98
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal trades near its 20-day moving average with a neutral RSI of 57.89, suggesting the stock is currently in equilibrium rather than being at an extreme valuation level. While long-term momentum indicators are negative, reflecting the significant year-to-date price decline, the lack of extreme technical oversold signals or strong fundamental yield supports a fair pricing assessment.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Dividend Yield\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.05
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric indicating price relative to intrinsic value (e.g., P/E, P/B, or Discounted Cash Flow comparison)\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.2831\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Profitability metric to assess earnings quality relative to price\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": true\n},\n{\n\"item\": \"Growth or Momentum indicator to justify premium/discount\",\n\"present\": true,\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of a direct Earnings/Price ratio prevents a standard valuation check, but the proposed answer 'fairly_priced' is plausible given the mixed signals from other metrics.\"\n},\n{\n\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n\"overturns_answer\": false,\n\"why\": \"A significant price drop might suggest undervaluation, but without fundamental degradation evidence, it does not definitively overturn a 'fairly priced' classification based on remaining strength indicators.\"\n},\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n\"overturns_answer\": false,\n\"why\": \"Negative momentum suggests the stock is underperforming, which could imply it is undervalued if fundamentals are strong, but this is a technical signal that does not strictly contradict a fundamental 'fair' price assessment.\"\n}\n],\n\"principle\": \"Valuation is determined by comparing price to intrinsic value drivers (Book Value, Cash Flow) rather than short-term price action; absence of P/E makes the assessment less precise but not impossible via alternative metrics like Price-to-Book and Cash Flow yields.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "fairly_priced",
+   "final": "fairly_priced",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 10.44
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Earnings-to-price ratio (E/P) or Forward Earnings Yield to determine intrinsic value via earnings-based valuation\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Forward Sales/Price or PEG ratio to assess growth-adjusted valuation for a mature tech company\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Discounted Cash Flow (DCF) output or intrinsic value estimate based on F_Cash Flow/Assets and terminal growth assumptions\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of the primary earnings-based valuation metric (E/P) makes it impossible to rigorously support an 'undervalued' claim using standard fundamental analysis.\"\n},\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n\"overturns_answer\": false,\n\"why\": \"Negative medium-term momentum suggests the price is trending downwards, which could indicate fair pricing or overvaluation rather than a value opportunity.\"\n},\n{\n\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n\"overturns_answer\": false,\n\"why\": \"While extreme long-term reversal metrics often signal undervaluation in mean-reversion strategies, without fundamental anchors like E/P, this is merely a statistical anomaly rather than proof of intrinsic undervaluation.\"\n}\n],\n\"principle\": \"Valuation conclusions require primary fundamental metrics (specifically earnings or cash flow yields) to anchor price comparisons; technical indicators and secondary balance sheet ratios alone are insufficient to definitively classify a stock as undervalued without forward-looking profitability data.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Earnings-to-price ratio (E/P) or Forward Earnings Yield to determine intrinsic value via earnings-based valuation",
+    "Forward Sales/Price or PEG ratio to assess growth-adjusted valuation for a mature tech company",
+    "Discounted Cash Flow (DCF) output or intrinsic value estimate based on F_Cash Flow/Assets and terminal growth assumptions"
+   ],
+   "bad_quotes": [],
+   "seconds": 19.97
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric indicating price relative to fundamentals (e.g., P/E, P/B, or intrinsic value estimate)\",\n      \"present\": true,\n      \"quote\": \"F_Book/Price: 0.2831\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Profitability metric to assess quality of earnings/assets\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: 0.0149\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Growth or momentum indicator to justify forward-looking valuation\",\n      \"present\": true,\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price decline often signals distress or overvaluation correction rather than undervaluation without counterbalancing fundamental strength.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum suggests the stock is underperforming peers or its own history, contradicting the 'undervalued' thesis which usually implies a turnaround or hidden value.\"\n    },\n    {\n      \"quote\": \"F_Return on Assets: 0.0149\",\n      \"overturns_answer\": false,\n      \"why\": \"A very low ROA (1.49%) indicates poor efficiency in generating profits from assets, making the 'undervalued' label questionable unless assets are significantly hidden.\"\n    }\n  ],\n  \"principle\": \"Valuation requires balancing price multiples against profitability and growth; negative momentum and low profitability outweigh a static Book-to-Price ratio in determining if a stock is truly undervalued rather than just cheap due to deterioration.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "undervalued",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 42.03
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric comparing price to fundamentals (e.g., P/E, P/B, or FCF Yield) to determine if the stock is cheap or expensive\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.2831\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Profitability metrics (ROE, ROA, Earnings/Price) to assess quality and justify valuation multiples\",\n\"present\": true,\n\"quote\": \"F_Return on Equity: 0.0618\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Growth or momentum indicators to determine if the price reflects future expectations\",\n\"present\": true,\n\"quote\": \"AdjClose: ... pct_change=-19.64%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Book/Price: 0.2831\",\n\"overturns_answer\": false,\n\"why\": \"A low Book-to-Price ratio (implying a high P/B) suggests the stock is expensive relative to its book value, which contradicts an 'undervalued' claim but supports 'fairly_priced' or 'overvalued' depending on growth.\"\n},\n{\n\"quote\": \"F_Return on Equity: 0.0618\",\n\"overturns_answer\": false,\n\"why\": \"Low ROE relative to the high valuation multiple (implied by low Book/Price) suggests the price may not be fully justified by current earnings power, potentially making it overvalued rather than fairly priced.\"\n},\n{\n\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n\"overturns_answer\": false,\n\"why\": \"Strong negative long-term reversal signals suggest the stock has dropped significantly and might be due for a mean reversion (undervalued), conflicting with the 'fairly_priced' conclusion.\"\n}\n],\n\"principle\": \"Valuation is determined by weighing fundamental multiples (P/B, P/E) against profitability (ROE) and growth/momentum signals. Conflicting signals between cheapness metrics (mean reversion) and expensive metrics (high P/B relative to low ROE) result in a balanced or fairly priced assessment when no clear dominant factor exists.\",\n\"decision\": \"balanced\"\n}",
+   "answer": "fairly_priced",
+   "final": "fairly_priced",
+   "rule": "verifier_invalid",
+   "verifier_decision": "balanced",
+   "bad_quotes": [
+    "AdjClose: ... pct_change=-19.64%"
+   ],
+   "seconds": 31.21
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n\"required_evidence\": [\n{\"item\": \"Valuation metric indicating price relative to intrinsic value (e.g., P/E ratio, P/B ratio, or discounted cash flow comparison)\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": false},\n{\"item\": \"Profitability metrics to assess quality of earnings supporting the valuation (e.g., ROE, ROA)\", \"present\": true, \"quote\": \"F_Return on Equity: 0.0618\", \"derivable_from_present\": false},\n{\"item\": \"Price momentum or trend data to determine if current price reflects recent market sentiment accurately\", \"present\": true, \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"derivable_from_present\": false},\n{\"item\": \"Indicator of short-term technical overbought/oversold conditions that might distort 'fair' price assessment\", \"present\": true, \"quote\": \"RSI=57.8909\", \"derivable_from_present\": false}\n],\n\"opposing_evidence\": [\n{\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\", \"overturns_answer\": true, \"why\": \"A strong long-term reversal signal suggests the stock has significantly underperformed over a multi-year horizon, potentially indicating it is undervalued rather than fairly priced.\"},\n{\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\", \"overturns_answer\": false, \"why\": \"Negative medium-term momentum supports the view that the price has dropped significantly, which often accompanies undervaluation in mean-reversion strategies.\"},\n{\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": true, \"why\": \"The absence of an Earnings-to-Price ratio prevents a direct assessment of earnings yield, making it difficult to confirm 'fair' pricing based on fundamental profitability relative to cost.\"}\n],\n\"principle\": \"Valuation requires both a price-relative metric (like P/B or P/E) and context from profitability and long-term performance trends; significant negative long-term reversal signals combined with missing key earnings multiples cast doubt on the 'fairly priced' classification without further qualitative adjustment.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "fairly_priced",
+   "rule": "balanced_label_unavailable",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 42.57
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric indicating if the stock is cheap or expensive relative to its fundamentals (e.g., P/E ratio, Price-to-Book, or explicit valuation signal)\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.2831\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Momentum or trend indicator to determine if the price action supports a 'fair' assessment versus a correction or continuation\",\n\"present\": true,\n\"quote\": \"MACD=-0.2008, MACD_Signal=-0.4389, RSI=57.8909\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Profitability metrics to assess the quality of earnings supporting the valuation\",\n\"present\": true,\n\"quote\": \"F_Return on Assets: 0.0149, F_Return on Equity: 0.0618\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n\"overturns_answer\": false,\n\"why\": \"A strong negative long-term reversal signal suggests the stock may be oversold due to mean reversion pressures, which often points toward undervaluation rather than fair pricing, though it is outweighed by the neutral RSI and specific book-to-price ratio.\"\n},\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n\"overturns_answer\": false,\n\"why\": \"Negative medium-term momentum indicates downward pressure on the price, which might suggest the stock is becoming undervalued, but this is balanced by the RSI being in neutral territory (57.89) suggesting no extreme overbought or oversold condition currently.\"\n}\n],\n\"principle\": \"Valuation is primarily assessed via fundamental multiples (Book/Price) and profitability (ROE/ROA). While momentum indicators suggest downside pressure, the absence of extreme valuation distortion (e.g., very low P/E or high yield) combined with neutral RSI supports a 'fairly priced' classification over 'undervalued' unless specific contrarian reversal criteria are met.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "fairly_priced",
+   "final": "fairly_priced",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "F_Return on Assets: 0.0149, F_Return on Equity: 0.0618"
+   ],
+   "seconds": 43.83
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric comparing market price to intrinsic value (e.g., P/E, P/B relative to peers or historical norms)\",\n      \"present\": true,\n      \"quote\": \"F_Book/Price: 0.2831\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Profitability metrics to assess if the company is worth its book value or price (e.g., ROE, Earnings)\",\n      \"present\": true,\n      \"quote\": \"F_Return on Equity: 0.0618\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Growth indicators to determine if current valuation reflects future potential\",\n      \"present\": true,\n      \"quote\": \"Momentum_20D=0.0145\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of P/E data prevents a standard earnings-based valuation comparison, making it impossible to confirm if the stock is fairly priced relative to its profitability.\"\n    },\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price drop might suggest the stock became undervalued rather than remaining fairly priced, conflicting with a static 'fairly_priced' label without further context on why the drop occurred.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative long-term reversal signals suggest the stock is cheap relative to its long-term trend, which often indicates undervaluation rather than fair pricing.\"\n    }\n  ],\n  \"principle\": \"Valuation requires a comparison of price to fundamentals (earnings/book value). Without Earnings/Price data and with strong mean-reversion signals suggesting cheapness, 'fairly_priced' is unsupported.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "fairly_priced",
+   "rule": "balanced_label_unavailable",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 43.51
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric indicating price relative to intrinsic value (e.g., P/E ratio, Forward P/E, or discounted cash flow estimate)\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Current Price and Earnings per Share to calculate P/E or comparable multiple\",\n\"present\": true,\n\"quote\": \"AdjClose: first=86.1800, last=69.2500\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Industry average valuation multiples for comparison\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"Without earnings data or a reliable valuation multiple, it is impossible to determine if the stock is undervalued, overvalued, or fairly priced; 'fairly_priced' is an unsupported assumption.\"\n},\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n\"overturns_answer\": false,\n\"why\": \"Negative momentum suggests the market has been pricing in negative sentiment or fundamentals, which might indicate undervaluation rather than fair pricing, but this is speculative without valuation data.\"\n}\n],\n\"principle\": \"Valuation requires a comparison between price and fundamental value (earnings, cash flow, or assets); absence of primary earnings-based valuation metrics renders any specific valuation verdict unsupported.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Industry average valuation multiples for comparison"
+   ],
+   "bad_quotes": [],
+   "seconds": 40.59
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric indicating price relative to intrinsic value or peers\",\n      \"present\": true,\n      \"quote\": \"F_Book/Price: 0.2831\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Profitability metrics to assess earnings power relative to price\",\n      \"present\": true,\n      \"quote\": \"F_Return on Assets: 0.0149\\n  * F_Return on Equity: 0.0618\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings-based valuation ratio (P/E or E/P)\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"The absence of earnings data prevents a definitive valuation based on profitability multiples, which are critical for service-sector companies like PayPal, making 'fairly_priced' difficult to confirm but not necessarily false given other factors.\"\n    },\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price drop could suggest undervaluation if fundamentals remain strong, or it could reflect deteriorating prospects; without earnings context, this trend alone does not prove fair pricing.\"\n    }\n  ],\n  \"principle\": \"Valuation requires multiple inputs; the absence of key earnings data (E/P) limits the ability to definitively label a stock as 'fairly_priced' vs 'undervalued', but the presence of Book/Price and ROE allows for a basic assessment that does not clearly contradict 'fairly_priced' in the absence of contradictory strong signals.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "fairly_priced",
+   "final": "fairly_priced",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 39.39
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Price-to-Earnings (P/E) ratio or Earnings/Price metric to assess earnings-based valuation\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward P/E or Forecast Earnings/Price to assess future earnings expectations\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Book Value per share or Price-to-Book (P/B) ratio context to assess asset-based valuation\",\n      \"present\": true,\n      \"quote\": \"F_Book/Price: 0.2831\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price decline often suggests a stock may become undervalued rather than fairly priced, contradicting the neutral assessment without further valuation context.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum suggests continued downward pressure on price, which could imply the current price is below fair value.\"\n    }\n  ],\n  \"principle\": \"Valuation cannot be determined as 'fair' or 'undervalued' without key earnings-based metrics (P/E) which are missing; the available price decline and negative momentum suggest potential undervaluation, making 'fairly priced' unsupported by the provided data.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Price-to-Earnings (P/E) ratio or Earnings/Price metric to assess earnings-based valuation",
+    "Forward P/E or Forecast Earnings/Price to assess future earnings expectations"
+   ],
+   "bad_quotes": [],
+   "seconds": 37.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price, is missing (NA), making it impossible to assess profitability-based value directly. Additionally, the Return on Equity of 0.0618 is relatively low, and the Book/Price ratio of 0.2831 suggests the stock trades at a significant premium to its book value, but without earnings data or forward forecasts, a definitive undervaluation or overvaluation conclusion cannot be drawn from fundamentals alone.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.77
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price (E/P) and Forecast Earnings/Price, which are marked as NA. Without earnings-based ratios or forward-looking estimates, it is impossible to determine if the stock is undervalued or overvalued relative to its profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's Return on Equity of 6.18% and low Debt/Equity ratio of 0.48 suggest a stable but modestly profitable financial structure with manageable leverage. However, the absence of Earnings/Price data prevents a definitive valuation assessment via traditional multiples, while the negative long-term reversal indicator suggests the current price reflects recent underperformance rather than extreme mispricing.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.8
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price (E/P), is reported as NA in the fundamental data context, making it impossible to assess the stock's price relative to its earnings power. While Return on Equity and Debt/Equity ratios are provided, they describe profitability and leverage rather than determining whether the current market price represents a discount or premium.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.24
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's Return on Equity of 6.18% and low leverage (Debt/Equity 0.48) suggest a stable but modestly profitable business with manageable financial risk. However, the absence of Earnings/Price data prevents precise valuation assessment, while the Book/Price ratio of 0.28 indicates the market prices the stock below its book value, likely reflecting concerns over growth or margin pressure rather than extreme undervaluation.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are missing (NA), preventing a standard earnings-based assessment of whether the stock is cheap or expensive relative to its profitability. While the low Debt/Equity ratio suggests financial stability, the absence of price-to-earnings data makes it impossible to determine if the current price reflects intrinsic value.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.32
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The critical valuation metric F_Earnings/Price is missing (NA), making it impossible to assess the stock's price relative to its earnings power using standard fundamental ratios. While the Return on Equity of 6.18% and Book/Price ratio are available, they are insufficient on their own to determine if the current depressed price represents a bargain or a reflection of poor profitability without context from earnings multiples.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.92
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's Book/Price ratio of 0.2831 suggests a relatively low valuation relative to its book value, while the Debt/Equity ratio of 0.4839 indicates manageable leverage. Although Return on Equity is modest at 6.18%, the combination of positive cash flow generation and a depressed price-to-book multiple supports an undervalued classification based on fundamental metrics.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price (P/E), is reported as NA, making it impossible to assess profitability relative to the stock price. While Book/Price and Debt/Assets provide some context on asset backing and leverage, they are insufficient alone to determine if the equity is undervalued or overvalued without earnings data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.71
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric F_Earnings/Price is missing (NA), which prevents a direct assessment of whether the stock is cheap or expensive relative to its profitability. While Return on Equity and Book/Price provide some context, the absence of earnings-based multiples makes it impossible to definitively conclude if the price reflects intrinsic value.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.26
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The median Book/Price ratio of 0.2831 implies the stock is trading at a significant discount to its book value (approx. 3.5x), suggesting it may be undervalued relative to its asset base. Additionally, the Debt/Equity ratio of 0.4839 indicates manageable leverage, supporting the stability of the balance sheet despite the negative price trend.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.29
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price (E/P), is missing from the fundamental data context, making it impossible to assess profitability relative to price. While Book/Price and Return on Equity are provided, the absence of earnings data prevents a comprehensive determination of whether the stock is undervalued or fairly priced.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.68
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without earnings-based multiples like P/E ratios, it is impossible to accurately determine if the stock is undervalued or overvalued based on standard profitability fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.63
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without earnings-based multiples or forward-looking estimates, it is impossible to determine if the stock is undervalued or overvalued relative to its profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.7
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment cannot be completed because the primary valuation metric, F_Earnings/Price, is missing (NA), and there are no historical earnings benchmarks provided to evaluate the Price-to-Earnings ratio. While Return on Equity is positive at 6.18%, this single profitability metric is insufficient to determine if the stock is undervalued or overvalued without an earnings yield for comparison.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data lacks critical valuation ratios such as Earnings/Price and Forecast Earnings/Price, which are marked as NA, making it impossible to assess profitability-based value. While Book/Price is available, the absence of earnings metrics prevents a comprehensive determination of whether the stock is undervalued or overvalued based on standard fundamental analysis.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.93
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are listed as NA, making it impossible to assess the stock's price relative to its earnings power. While Book/Price is provided, the lack of earnings data prevents a comprehensive fundamental valuation assessment.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.74
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment cannot be completed because the primary valuation metric, Earnings/Price (E/P), is missing from the fundamental data provided. While Book/Price and Return on Equity are available, the absence of earnings-based ratios prevents a robust determination of whether the stock is undervalued or overvalued relative to its profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.68
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics required for a fundamental assessment, specifically F_Earnings/Price and F_Forecast Earnings/Price, are missing (NA). While the Book/Price ratio of 0.2831 suggests the stock is trading below book value, the absence of earnings-based multiples prevents a definitive determination of undervaluation or overvaluation relative to profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.71
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provides metrics for Book-to-Price and Return on Equity, but the critical valuation ratio Earnings/Price is listed as NA. Without earnings-based valuation multiples or forecasted earnings, it is impossible to determine if the stock is undervalued or overvalued relative to its profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.53
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock trades near its 20-day moving average with an RSI of 57.89, indicating neutral momentum without extreme overbought or oversold conditions. Fundamentally, the low Book/Price ratio (0.28) and modest Return on Equity (6.18%) suggest the market is pricing in moderate growth expectations rather than significant undervaluation or overvaluation.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.04
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental analysis is limited because key valuation metrics such as Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a robust assessment of intrinsic value. While the Book/Price ratio suggests some margin of safety, the lack of earnings data makes it impossible to definitively classify the stock as undervalued or overvalued.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price (P/E) and Forecast Earnings/Price, which are essential for determining if the stock is undervalued or overvalued. While the Book/Price ratio suggests the price is above book value, without earnings yield or forward growth expectations, a definitive valuation assessment cannot be made.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data is missing critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are essential for determining if the stock is undervalued or overvalued. While the Book/Price ratio suggests a premium relative to book value, the absence of earnings-based multiples prevents a definitive assessment of intrinsic value.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.03
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are essential for determining if the stock is undervalued or fairly priced relative to its earnings power. While Price-to-Book and Cash Flow ratios are available, they provide an incomplete picture without forward-looking earnings data or peer comparison context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment is hindered by missing critical valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, which are essential for determining if the stock is undervalued or overvalued. While the Book/Price ratio of 0.2831 suggests a low price relative to book value, the absence of earnings data prevents a comprehensive fundamental analysis.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock exhibits a very low Book/Price ratio of 0.28 and a modest Debt/Equity of 0.48, suggesting the market price is significantly below its book value with manageable leverage. Although earnings metrics are missing, the positive Cash Flow/Assets (0.0143) indicates ongoing operational efficiency supporting a valuation floor.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.27
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock trades near its 20-day moving average (67.68 vs close 69.25) with a neutral RSI of 57.89, suggesting the current price reflects recent market equilibrium rather than extreme valuation deviations. While fundamentals show modest returns on equity (6.18%) and no dividend yield, the lack of significant momentum or reversal signals indicates the market has already priced in these moderate financial metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.81
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental analysis is hindered by missing key valuation metrics, as both Earnings/Price and Forecast Earnings/Price are reported as NA. Without earnings data to calculate a P/E ratio or compare against growth rates, it is impossible to determine if the stock is undervalued or overvalued based on the provided evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price (P/E) and Forecast Earnings/Price, which are marked as NA, making it impossible to assess if the stock is undervalued or overvalued relative to its earnings power. While the Book/Price ratio of 0.28 suggests a premium over book value, without earnings context or cash flow multiples for comparison, a definitive valuation conclusion cannot be drawn from the available evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.98
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental valuation is difficult to assess because key metrics like Earnings/Price and Forecast Earnings/Price are missing (NA). While the Book/Price ratio of 0.28 suggests the stock trades below book value, the lack of earnings data prevents a robust determination of whether it is undervalued or fairly priced.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The negative Earnings/Price and Forecast Earnings/Price values indicate that PayPal reported net losses or had negative earnings expectations during this period, making traditional valuation metrics like P/E invalid for determining undervaluation. With the stock trading near its 20-day moving average and showing neutral RSI (57.89), there is no strong technical signal of extreme mispricing, suggesting the current price reflects the fundamental lack of profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"MA_20\",\n\"RSI\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment is hindered because key valuation multiples like Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a standard fundamental analysis. While the Book/Price ratio of 0.28 suggests the stock trades at a discount to book value, this alone is insufficient without profitability context or forward-looking earnings data to determine if it is truly undervalued.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.4
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's Book-to-Price ratio of 0.2831 suggests the stock is trading at a significant premium to its book value, which typically indicates it is not cheap in absolute fundamental terms. However, with a low Debt-to-Equity ratio of 0.4839 and positive Return on Equity (6.18%), the company maintains a healthy balance sheet and profitability, supporting the current valuation rather than signaling distress or extreme overvaluation.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, rendering standard valuation assessments impossible. While the Book/Price ratio of 0.28 suggests a premium over book value, the absence of earnings data prevents a definitive determination of whether the stock is undervalued or appropriately priced.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The assessment is hindered because key valuation metrics such as Earnings/Price and Forecast Earnings/Price are missing (NA), making it impossible to determine if the stock is cheap or expensive relative to its profitability. While the Book/Price ratio of 0.28 suggests a low price-to-book multiple, this metric alone is insufficient for a comprehensive undervaluation thesis without earnings context.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The valuation assessment is severely hindered because key fundamental metrics like Earnings/Price (E/P) and Forecast Earnings/Price are missing (NA), which are critical for determining intrinsic value. While the Book/Price ratio of 0.2831 suggests a premium relative to book value, the lack of earnings data prevents a comprehensive determination of whether the stock is undervalued or appropriately priced.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.03
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental valuation metrics are incomplete, as both Earnings/Price and Forecast Earnings/Price are listed as NA, making it impossible to assess value relative to earnings power. While the Book/Price ratio of 0.2831 suggests a discount to book value, the absence of earnings data prevents a comprehensive determination of whether the stock is undervalued or fairly priced.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.59
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's book-to-price ratio of 0.2831 suggests the stock is trading below its intrinsic book value, while a debt-to-equity ratio of 0.4839 indicates a manageable leverage structure. Although earnings-related metrics are missing, the low valuation relative to assets and reasonable debt levels point towards undervaluation rather than overvaluation.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock trades above its 20-day moving average (69.25 vs 67.68) with a neutral RSI of 57.89, suggesting balanced short-term momentum rather than extreme undervaluation or overvaluation. Fundamental metrics show a low Debt/Assets ratio (0.1255) indicating financial stability, but the absence of earnings and sales-based valuation multiples makes it difficult to definitively claim the stock is cheap.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.51
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a reliable assessment of intrinsic value, as earnings are the primary driver for growth stock valuation. While the Book/Price ratio suggests some margin of safety, the low Return on Equity (0.0618) indicates that the company is not generating strong returns on shareholder capital, making it difficult to justify an undervalued classification without earnings context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment based on profitability multiples, which are critical for determining intrinsic value. While the Book/Price ratio is available, it is insufficient on its own to definitively classify the stock as undervalued or overvalued without context from earnings performance.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a primary valuation assessment based on profitability relative to price, which is critical for determining intrinsic value. While Book/Price and Return on Equity provide some context, they are insufficient alone to definitively classify the stock as undervalued or overvalued without earnings data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.2
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The Book/Price ratio of 0.2831 indicates the stock trades at a significant discount to its book value, suggesting a margin of safety despite missing earnings data. Additionally, the low Debt/Equity ratio of 0.4839 implies a conservative capital structure that supports this valuation assessment.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics (both NA) prevents a standard valuation assessment based on profitability relative to price. While the Book/Price ratio of 0.2831 implies the stock trades below book value, the low Return on Equity (0.0618) suggests weak capital efficiency, making it unclear if the low multiple reflects undervaluation or fundamental quality issues without earnings context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock trades at a Book/Price ratio of 0.2831 and generates a Return on Equity of 6.18%, implying a modest valuation relative to its asset base without clear signs of deep undervaluation or overvaluation. With low leverage (Debt/Equity of 0.4839) and stable cash flow generation, the current price appears consistent with the company's fundamental financial health.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.06
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment based on profitability relative to market price. While the Book/Price ratio of 0.2831 implies the stock trades above book value, the low Return on Equity (0.0618) suggests weak capital efficiency, making it impossible to determine if the current price is justified without earnings data.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price, is missing (NA), which prevents an assessment of earnings yield and intrinsic value relative to the market price. While Book/Price and Return on Equity provide some context, they are insufficient on their own to definitively classify the stock as undervalued or overvalued without earnings data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental analysis is constrained because key valuation metrics like Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a robust assessment of intrinsic value relative to earnings power. While the Book/Price ratio suggests some margin of safety, the low Return on Equity (0.0618) indicates poor capital efficiency, making it difficult to definitively classify the stock as undervalued without earnings data.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"Key valuation metrics such as Earnings/Price and Forecast Earnings/Price are missing (NA), which prevents a robust assessment of intrinsic value relative to earnings power. While the Book/Price ratio provides some context, the absence of earnings data makes it impossible to definitively classify the stock as undervalued or overvalued based on standard fundamental criteria.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.56
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The Book/Price ratio of 0.2831 implies a Price-to-Book multiple of approximately 3.5x, which is a standard valuation for a profitable financial technology company with positive returns on equity (6.18%) and assets (1.49%). While earnings-based metrics are missing, the available balance sheet strength (low Debt/Equity of 0.48) and cash flow generation support a stable, fairly valued assessment rather than an extreme mispricing.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental assessment is severely constrained because key valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are missing (NA), making it impossible to determine intrinsic value relative to earnings power. While the Book/Price ratio of 0.2831 suggests the stock trades below book value, this metric alone is insufficient for a comprehensive valuation without earnings context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.02
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment based on profitability multiples, which are critical for determining intrinsic value relative to the market price. While the Book/Price ratio provides some context, the low Return on Equity (6.18%) combined with missing earnings data makes it impossible to definitively classify the stock as undervalued or overvalued without knowing if the book value is a reliable proxy for future cash flows.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA, making it impossible to assess intrinsic value relative to earnings power. While the Book/Price ratio of 0.2831 suggests a low price-to-book multiple, the extremely low Return on Equity (6.18%) indicates that the asset base is generating minimal returns, preventing a definitive conclusion on whether the stock is undervalued or simply cheap due to poor profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.43
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental analysis is constrained because critical valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are missing (NA), preventing a definitive assessment of intrinsic value relative to earnings power. While the Book/Price ratio of 0.2831 suggests the stock trades at a discount to book value, this alone is insufficient for a tech-focused company like PayPal without context on profitability trends or future growth expectations.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.01
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment based on profitability multiples, which are primary for determining intrinsic value. While the Book/Price ratio provides some context, the low Return on Equity (0.0618) suggests that book value alone is an unreliable proxy for fair value without corresponding earnings data to confirm asset efficiency.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.13
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock trades at a Book/Price ratio of 0.2831, implying a Price-to-Book multiple of approximately 3.5x, which is a moderate valuation for a technology company with low leverage (Debt/Equity of 0.4839). However, the Return on Equity of only 6.18% and Return on Assets of 1.49% are relatively weak, suggesting that the current price reflects modest profitability rather than significant undervaluation or overvaluation.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.32
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The Book/Price ratio of 0.2831 implies a Price-to-Book value of approximately 3.53, which is historically reasonable for a cash-generative tech firm, especially given the negative long-term price trend (-19.64%). With low leverage (Debt/Equity 0.48) and positive Return on Equity (6.18%), the stock appears to offer a margin of safety relative to its book value despite the missing earnings data.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Debt/Equity\", \"F_Return on Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.0
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"undervalued\", \"rationale\": \"The Book/Price ratio of 0.2831 indicates the stock is trading at approximately 3.5x book value, which suggests a margin of safety relative to its asset base. Additionally, the low Debt/Equity ratio of 0.4839 and positive Cash Flow/Assets of 0.0143 support financial stability despite the lack of earnings data.\", \"used_indicators\": [\"F_Book/Price\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.61
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric for determining intrinsic value relative to earnings, F_Earnings/Price, is missing (NA), making it impossible to assess if the stock is cheap or expensive based on profitability. While the Book/Price ratio of 0.2831 suggests a discount to book value, the extremely low Return on Equity (0.0618) indicates poor capital efficiency, but without current earnings data, a definitive undervaluation conclusion cannot be drawn.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a direct assessment of profitability-based valuation, which is critical for determining if the stock is undervalued or overvalued. While technical indicators like RSI (57.89) suggest neutral momentum and the price has declined 19.64%, these signals do not substitute for fundamental earnings data required to judge intrinsic value.\",\n\"used_indicators\": [\n\"RSI\",\n\"AdjClose\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a direct assessment of profitability-based valuation, which is critical for determining if the stock is undervalued or overvalued. While technical indicators like RSI (57.89) suggest neutral momentum and price action shows a significant year-to-date decline (-19.64%), these trading signals cannot substitute for missing fundamental earnings data to establish intrinsic value.\",\n\"used_indicators\": [\n\"Earnings/Price\",\n\"Forecast Earnings/Price\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment based on profitability, which is critical for determining if the stock is undervalued or overvalued. While the Book/Price ratio suggests a premium to book value and Return on Equity is modest, these fundamental signals are insufficient without earnings context to make a definitive pricing judgment.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment, which is critical for determining if the stock is undervalued or overvalued. While the Book/Price ratio of 0.2831 suggests a premium to book value, the lack of profitability context (supported by low ROE) makes it impossible to definitively judge intrinsic value relative to price.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.28
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment, as confirmed by the fundamental data context. While technical indicators show mixed signals with negative long-term momentum (-0.6228) but neutral short-term RSI (57.89), these trading signals cannot definitively determine intrinsic value without profitability data.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a direct assessment of profitability-based valuation, which is critical for determining intrinsic value. While the Book/Price ratio suggests a premium over book value and Return on Equity is modest, these static fundamentals are insufficient to declare the stock undervalued or overvalued without context on earnings growth or forward multiples.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.69
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price data prevents a standard valuation assessment, while the low Return on Equity (0.0618) suggests weak profitability relative to equity. Although technical indicators show a recent mean-reversion bounce with RSI near 58, this short-term price action is insufficient to override the lack of fundamental earnings data needed to determine if the stock is undervalued or overvalued.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_5D\",\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"overvalued\",\n\"rationale\": \"The significant negative long-term price momentum (-62.28%) and declining medium-term trend suggest the market is repricing the stock lower, despite technical indicators like RSI (57.89) indicating a lack of extreme oversold conditions. Fundamentally, the low Return on Equity (0.0618) and high Book/Price ratio imply the current price does not adequately reflect profitability efficiency, supporting a view that the stock remains overvalued relative to its earnings power.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a definitive assessment of profitability-based valuation, as noted by the fundamental analysis. While technical indicators show mixed signals with negative long-term momentum and price trading above moving averages, these are insufficient to override the lack of core earnings data for determining intrinsic value.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Momentum_20D\",\n\"MA_20\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard profitability-based valuation assessment. While the negative long-term momentum and price decline suggest bearish pressure, the low Return on Equity (0.0618) and premium Book/Price ratio (0.2831) indicate weak fundamental support for the current price without clearer earnings visibility.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric Earnings/Price is missing (NA), preventing a direct assessment of profitability-based value. While the Book/Price ratio suggests a premium to book value and ROE is low, the absence of earnings data or forward forecasts makes it impossible to definitively determine if the stock is undervalued or overvalued.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric F_Earnings/Price is missing (NA), preventing a direct assessment of profitability relative to price. While the Book/Price ratio suggests the stock trades at a premium to book value, the absence of forward forecasts and earnings data makes it impossible to determine if this premium is justified or if the stock is undervalued.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.88
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a reliable assessment of profitability-based valuation, which is critical for determining if the stock is undervalued or overvalued. While technical indicators like RSI (57.89) suggest neutral momentum, they do not provide sufficient evidence to override the lack of fundamental earnings data required for a definitive pricing judgment.\",\n\"used_indicators\": [\n\"Earnings/Price\",\n\"Forecast Earnings/Price\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.51
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"overvalued\",\n\"rationale\": \"The stock has declined nearly 20% year-to-date and trades significantly above its 20-day moving averages, suggesting recent downward pressure despite a neutral RSI. Fundamentally, the low Return on Equity (6.18%) combined with a high Price-to-Book ratio (implied by Book/Price of 0.28) indicates the stock is expensive relative to its asset base and profitability generation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.8
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock is trading above its 20-day moving average (69.25 vs 67.68) with a neutral RSI of 57.89, suggesting neither extreme overbought nor oversold conditions despite the year-to-date decline. While long-term momentum indicators are negative, short-term technicals show stabilization and slight positive momentum, aligning more with a fair valuation in the current context than a clear mispricing.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"MACD\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.04
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary earnings-based valuation metrics (Earnings/Price and Forecast Earnings/Price) are missing (NA), preventing a standard profitability assessment. While the Book/Price ratio of 0.2831 implies a high P/B multiple relative to assets, this alone is insufficient for growth stocks like PayPal without earnings context or forward forecasts.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.24
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"While momentum indicators like RSI (57.89) suggest neutral sentiment and recent price declines (-19.64%) might imply a discount, the absence of Earnings/Price and Forecast Earnings/Price metrics prevents a robust valuation assessment. Without profitability data to contextualize the low Return on Equity (0.0618) and high Book/Price ratio (0.2831), it is impossible to determine if the stock is fundamentally undervalued or simply cheap for poor performance reasons.\",\n\"used_indicators\": [\n\"RSI\",\n\"AdjClose\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.86
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents a standard valuation assessment based on profitability, which is critical for determining if the stock is undervalued or overvalued. While price momentum indicators show slight short-term recovery signals (positive Momentum_5D and RSI > 50), the significant negative long-term reversal signal (-0.6228) and low Return on Equity (0.0618) suggest underlying weakness that cannot be fully contextualized without earnings data.\",\n\"used_indicators\": [\n\"Earnings/Price\",\n\"Forecast Earnings/Price\",\n\"Return on Equity\",\n\"Momentum_5D\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.88
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"While technical indicators like the negative MACD and -19.64% price decline suggest recent weakness, the absence of Earnings/Price and Forecast Earnings/Price data prevents a fundamental valuation assessment. The low Return on Equity (0.0618) and high Book/Price ratio imply potential overvaluation relative to book value, but without earnings context, a definitive conclusion on intrinsic value cannot be drawn.\",\n\"used_indicators\": [\n\"Earnings/Price\",\n\"Forecast Earnings/Price\",\n\"Return on Equity\",\n\"Book/Price\",\n\"MACD\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.86
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The absence of Earnings/Price and Forecast Earnings/Price metrics prevents any reliable valuation assessment based on profitability or forward growth expectations. While the Book/Price ratio suggests a premium to book value, this is insufficient to determine fair value for a service-oriented company without earnings context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.5
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA, making standard profitability-based valuation impossible. The claim about low ROE (0.0618) and Book/Price (0.2831) is factually accurate based on the provided fundamentals.\",\n\"check_b\": \"Analyst B correctly notes the price is near the 20-day MA (69.25 vs 67.68) and RSI is neutral (57.89). However, the conclusion that 'moderate growth expectations' are priced in is speculative given the missing earnings data; the low Book/Price actually suggests a premium to book value, not necessarily fair pricing relative to intrinsic value.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics (Earnings/Price and Forecast Earnings/Price) are missing, preventing a calculation of intrinsic value or comparison to historical multiples. While technical indicators suggest neutral short-term momentum, the lack of fundamental earnings data makes it impossible to determine if the stock is undervalued, overvalued, or fairly priced relative to its profitability.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.58
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The claim that this prevents determining undervaluation is logically sound given standard valuation practices.\",\n\"check_b\": \"Analyst B correctly identifies the missing earnings metrics. The comment about Book/Price suggesting a margin of safety is subjective but not factually incorrect based on the provided ratio (0.2831).\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data context explicitly lists 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as NA, which are critical for standard intrinsic value assessment. Without earnings multiples or forward estimates, and given the significant negative long-term reversal indicator (-0.6228) contradicts simple book-value analysis, the evidence does not support a definitive valuation conclusion.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.13
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price and F_Forecast Earnings/Price are NA in the provided data. However, the claim that a definitive valuation assessment 'cannot be made' is incorrect because other metrics like Book/Price (0.2831) and Return on Equity (6.18%) are available and can be used for valuation analysis (e.g., P/B ratio analysis).\",\n\"check_b\": \"Analyst B correctly cites the ROE (0.0618) and Debt/Equity (0.4839) figures. However, the conclusion that the stock is 'fairly_priced' is not strongly supported by the evidence; a Book/Price of 0.28 implies a P/B ratio of ~3.5, which is generally considered high for a company with only 6.18% ROE, suggesting potential overvaluation rather than fair pricing.\",\n\"label\": \"overvalued\",\n\"rationale\": \"The stock trades at a Price-to-Book ratio of approximately 3.5 (inverse of Book/Price 0.2831), which is high relative to its modest Return on Equity of 6.18%. This discrepancy suggests the market price exceeds the intrinsic value implied by current profitability and asset base, indicating overvaluation rather than fair pricing or insufficient data.\"\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA and argues this prevents valuation assessment. However, the claim that it is 'impossible to assess' ignores other available metrics like Book/Price (0.2831) and Cash Flow/Assets (0.0143), which do provide some basis for valuation comparison, even if less precise than P/E.\",\n\"check_b\": \"Analyst B correctly identifies missing E/P and Forecast E/P. The claim that Book/Price suggests a premium relative to book value is technically correct (Price > Book), but this metric alone is often insufficient for tech/payment stocks. The conclusion of insufficient data is reasonable given the lack of earnings metrics, though not strictly 'impossible' as A claimed.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price (F_Earnings/Price), is explicitly listed as NA in the fundamental data context. Without current or forecasted earnings multiples, which are standard for assessing PayPal's intrinsic value relative to its price, a definitive conclusion on whether it is undervalued or overvalued cannot be drawn from the provided evidence alone.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.95
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites ROE (6.18%) and Debt/Equity (0.48). However, the claim that a Book/Price of 0.28 indicates the stock is priced below book value is factually incorrect; a Price-to-Book (P/B) of ~3.53 (1/0.28) means the stock trades at a significant premium to book value.\",\n\"check_b\": \"Analyst B correctly identifies that key valuation metrics like Earnings/Price and Forecast Earnings/Price are missing (NA). The assertion that this prevents a definitive earnings-based valuation is accurate given the provided data constraints.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical earnings-based valuation metrics (E/P, F_E/P), which are standard for determining if a growth or tech stock like PayPal is undervalued. While price-to-book suggests a premium to assets, without earnings context or peer comparisons, a definitive conclusion on overall valuation cannot be drawn from the available evidence.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.7
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The conclusion that this prevents a standard earnings-based assessment is factually supported by the missing data points.\",\n  \"check_b\": \"Analyst B correctly notes the missing earnings metrics but makes a factual error in interpreting the Book/Price ratio. A Book/Price of 0.2831 implies a Price-to-Book ratio of ~3.5 (1/0.2831), which indicates the stock is trading at a premium to book value, not 'low price relative to book value' as claimed.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks critical profitability metrics, specifically Earnings/Price and Forecast Earnings/Price, which are necessary for a comprehensive valuation assessment. While other metrics like Book/Price and Cash Flow/Assets are available, the absence of earnings-based ratios prevents a definitive conclusion on whether the stock is undervalued or overvalued based on standard fundamental analysis.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.55
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA. However, the claim that 'Return on Equity... and Book/Price ratio are insufficient on their own' is a subjective interpretation of valuation methodology rather than a factual error in data reporting. The analyst concludes 'insufficient_data' because key earnings metrics are missing.\",\n\"check_b\": \"Analyst B makes a critical factual error by stating the stock has a 'very low Book/Price ratio... suggesting the market price is significantly below its book value.' A Book/Price ratio of 0.28 means Price is roughly 3.5x Book Value (Price/Book = 1/0.28 \u2248 3.57), meaning the stock is trading at a premium to book value, not below it. Therefore, the premise that it is priced below book value is false.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"Analyst B's claim of undervaluation is based on a mathematically incorrect interpretation of the Book/Price ratio (confusing P/B with B/P). Analyst A correctly notes the absence of earnings data (F_Earnings/Price is NA), which prevents standard valuation assessments. Without earnings multiples or corrected book value analysis indicating a discount, there is insufficient evidence to label the stock as undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.31
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites the Book/Price (0.2831) and Debt/Equity (0.4839) figures from the fundamental data. However, the claim that a Book/Price of 0.28 implies a 'low valuation relative to book value' is factually inverted; it means the stock trades at ~3.5x book value, which is not inherently 'low' without industry context, and more importantly, Analyst A ignores the massive -19.64% price decline and negative long-term momentum, leading to a potentially misleading conclusion of undervaluation based solely on static ratios.\",\n  \"check_b\": \"Analyst B correctly identifies that the current price (69.25) is very close to the MA_20 (67.68) and RSI is neutral (57.89). The analyst accurately interprets these technical indicators as signs of market equilibrium rather than extreme deviation. The conclusion that fundamentals are 'modest' (ROE 6.18%, no dividend) aligns with the provided data.\",\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant -19.64% decline over the year, yet technical indicators show it stabilizing near its 20-day moving average with neutral RSI, suggesting the price drop has been absorbed by the market. While the P/B ratio is elevated relative to book value, the modest ROE (6.18%) and lack of positive momentum signals indicate that current fundamentals do not support a thesis of deep undervaluation, but rather reflect a fair pricing of moderate performance.\"\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.51
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided fundamental data. The claim that Book/Price and Debt/Assets are insufficient alone is a valid methodological stance for equity valuation, though it ignores other potential signals.\",\n  \"check_b\": \"Analyst B correctly identifies the missing earnings metrics. The reasoning that P/E cannot be calculated without this data is factually accurate based on the provided context.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, removing the primary metrics for profitability-based valuation. While technical indicators show a significant year-to-date price decline and mean reversion signals, these are not sufficient to definitively label the intrinsic value of the stock without earnings context or forward-looking estimates.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.72
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price is NA. However, the claim that 'cash flow multiples for comparison' are missing is factually incorrect; F_Cash Flow/Assets (0.0143) is provided in the evidence and can be used alongside Book/Price to assess valuation.\",\n\"check_b\": \"Analyst B correctly identifies that Earnings/Price is NA. The claim that this prevents assessment is partially true for P/E analysis but ignores other available metrics like Book/Price (0.2831) and Cash Flow/Assets, which provide some valuation context, though limited.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary earnings-based valuation metric (Earnings/Price) is missing (NA), preventing a standard P/E analysis. While Book/Price and Cash Flow/Assets are available, they are insufficient on their own to definitively conclude whether the stock is undervalued or overvalued without peer comparisons or historical context not provided in the data.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.34
+  }
+ ],
+ "seconds": 446.0
+}

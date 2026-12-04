@@ -1,0 +1,1379 @@
+{
+ "qid": "F21",
+ "condition": "C",
+ "model": "gemma4:31b-it-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 0.0,
+    "similar": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "AAPL",
+   "n_labels": 10,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 1.0,
+    "similar": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 0.1,
+    "similar": 0.0,
+    "insufficient_data": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 9,
+    "verifier_invalid": 1
+   }
+  },
+  "B_r0": {
+   "final": "AAPL",
+   "n_labels": 20,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 0.5,
+    "similar": 0.0,
+    "insufficient_data": 0.5
+   },
+   "entropy": 0.6931471805599453,
+   "p_noncommit": 0.5,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "AAPL",
+   "n_labels": 40,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 0.5,
+    "similar": 0.0,
+    "insufficient_data": 0.5
+   },
+   "entropy": 0.6931471805599453,
+   "p_noncommit": 0.5,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "MSFT",
+   "n_labels": 20,
+   "dist": {
+    "MSFT": 0.5,
+    "AAPL": 0.0,
+    "similar": 0.0,
+    "insufficient_data": 0.5
+   },
+   "entropy": 0.6931471805599453,
+   "p_noncommit": 0.5,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 0.25,
+    "similar": 0.0,
+    "insufficient_data": 0.75
+   },
+   "entropy": 0.5623351446188083,
+   "p_noncommit": 0.75,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "MSFT": 0.0,
+    "AAPL": 0.0,
+    "similar": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and price action, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without price-to-earnings or other valuation ratios, it is impossible to determine which company is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and price action, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without these valuation ratios or market capitalization data, it is impossible to determine which stock is 'cheaper' or 'more expensive'.\",\n  \"used_indicators\": [\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.82
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA necessary to determine if one stock is 'cheaper' or 'more expensive' than the other. Price action and momentum indicators do not provide a basis for comparative valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.71
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without price-to-earnings or similar valuation metrics, it is impossible to determine which stock is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.65
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains debt ratios and dividend yields, but lacks valuation multiples such as P/E ratios, EV/EBITDA, or Price-to-Sales ratios. Without valuation metrics or share price relative to earnings/book value, it is impossible to determine which company is cheaper.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage (Debt/Assets, Debt/Equity) and price action indicators, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without price-to-earnings or similar valuation metrics, it is impossible to determine which company is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without pricing multiples or fundamental earnings data, it is impossible to determine which company is 'cheaper' in terms of valuation.\",\n  \"used_indicators\": [\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.72
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without price-to-earnings or similar valuation metrics, it is impossible to determine which company is cheaper or more expensive.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.99
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without price-to-earnings or similar valuation metrics, it is impossible to determine which company is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.12
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data contains leverage ratios and price action indicators, but lacks essential valuation metrics such as P/E ratios, EV/EBITDA, or Price-to-Sales. Without valuation multiples or earnings data, a determination of whether one company is 'cheaper' than the other cannot be made.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.24
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449 and a lower Debt/Assets ratio of 0.0979 versus 0.3068. While price action for Apple is stronger (10.84% gain), Microsoft's fundamental balance sheet is more conservative.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.95
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"AAPL\",\n  \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. Furthermore, Apple's price action shows an RSI of 82.77, indicating an overbought condition, whereas Microsoft's RSI is 65.42.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"RSI\"]\n}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.97
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449 and a Debt/Assets ratio of 0.0979 versus Apple's 0.3068. While price action for Apple was stronger in September, Microsoft's fundamental balance sheet is more conservative.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.91
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. Additionally, Microsoft's Debt/Assets ratio (0.0979) is substantially lower than Apple's (0.3068), suggesting a more conservative and fundamentally cheaper risk profile.\", \"used_indicators\": [\"F_Debt/Equity\", \"F_Debt/Assets\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.83
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"While valuation ratios are not provided, MSFT exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to AAPL's 1.5449. Additionally, MSFT's RSI of 65.42 suggests it is less overextended than AAPL, which has reached an overbought RSI of 82.77 following a 10.84% price surge.\", \"used_indicators\": [\"F_Debt/Equity\", \"RSI\", \"pct_change\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.15
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"AAPL\",\n  \"rationale\": \"Comparing leverage, MSFT is significantly cheaper from a risk perspective with a Debt/Equity ratio of 0.1764 compared to AAPL's 1.5449. Additionally, AAPL's RSI of 82.7684 indicates it is technically overbought, whereas MSFT's RSI of 65.4211 suggests more reasonable pricing relative to its recent trend.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"RSI\"]\n}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.53
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449 and a lower Debt/Assets ratio (0.0979 vs 0.3068), suggesting a stronger balance sheet. While price action for Apple is stronger (10.84% gain vs 2.54%), Microsoft is fundamentally 'cheaper' in terms of financial risk and debt burden.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.92
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"AAPL\",\n  \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449 and a Debt/Assets ratio of 0.0979 versus Apple's 0.3068. While the prompt asks which is 'cheaper' (valuation), the provided evidence only contains leverage and yield data, which indicates Microsoft has a stronger, less indebted balance sheet.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.56
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. Additionally, Microsoft's Debt/Assets ratio (0.0979) is much lower than Apple's (0.3068), suggesting a more conservative and fundamentally cheaper capital structure.\", \"used_indicators\": [\"F_Debt/Equity\", \"F_Debt/Assets\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.15
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"AAPL\",\n  \"rationale\": \"Apple is more expensive from a technical perspective, with an RSI of 82.77 indicating an overbought condition compared to Microsoft's 65.42. Fundamentally, Apple carries significantly higher leverage with a Debt/Equity ratio of 1.5449 versus Microsoft's 0.1764.\",\n  \"used_indicators\": [\n    \"RSI\",\n    \"F_Debt/Equity\"\n  ]\n}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.97
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [],\n \"principle\": \"Valuation cannot be determined from price changes or debt ratios alone; specific valuation multiples are required to determine if a stock is 'cheaper' or 'more expensive'.\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 10.05
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics (e.g., P/E ratio, EV/EBITDA, or Price-to-Book) for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics (e.g., P/E ratio, EV/EBITDA, or Price-to-Book) for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"Valuation requires price-to-earnings or similar multiples, which are not provided by price changes or debt ratios.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, EV/EBITDA, or Price-to-Book) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, EV/EBITDA, or Price-to-Book) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 4.79
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"Valuation cannot be determined by price change or debt ratios alone; fundamental valuation multiples are required to determine if a stock is 'cheaper' or 'more expensive'.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 18.87
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"Absence of fundamental valuation metrics makes it impossible to determine if a stock is 'cheaper' or 'more expensive'.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 14.34
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics for MSFT (e.g., P/E ratio, P/S ratio)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics for AAPL (e.g., P/E ratio, P/S ratio)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Price data for MSFT\", \"present\": true, \"quote\": \"[MSFT] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=505.1200, last=517.9500, pct_change=2.54%\", \"derivable_from_present\": false}, {\"item\": \"Price data for AAPL\", \"present\": true, \"quote\": \"[AAPL] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=229.7200, last=254.6300, pct_change=10.84%\", \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The absence of fundamental valuation ratios (like P/E) makes it impossible to determine if a stock is 'cheaper' or 'more expensive' regardless of the nominal share price.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics for MSFT (e.g., P/E ratio, P/S ratio)",
+    "Valuation metrics for AAPL (e.g., P/E ratio, P/S ratio)"
+   ],
+   "bad_quotes": [],
+   "seconds": 22.8
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics for MSFT (e.g., P/E ratio, P/S ratio, or Enterprise Value)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics for AAPL (e.g., P/E ratio, P/S ratio, or Enterprise Value)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The absence of valuation metrics makes it impossible to determine if a stock is 'cheaper' or 'more expensive' regardless of price or debt levels.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics for MSFT (e.g., P/E ratio, P/S ratio, or Enterprise Value)",
+    "Valuation metrics for AAPL (e.g., P/E ratio, P/S ratio, or Enterprise Value)"
+   ],
+   "bad_quotes": [],
+   "seconds": 21.78
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Price-to-Earnings (P/E) ratio or other valuation multiples for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Price-to-Earnings (P/E) ratio or other valuation multiples for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Market Capitalization or Share Price for comparison\", \"present\": true, \"quote\": \"[MSFT] Trading/Price Data 2025-09-01 -> 2025-09-30 - AdjClose: first=505.1200, last=517.9500; [AAPL] Trading/Price Data 2025-09-01 -> 2025-09-30 - AdjClose: first=229.7200, last=254.6300\", \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"Valuation ('cheaper' or 'more expensive') cannot be determined by share price alone; it requires fundamental valuation metrics such as P/E, P/S, or EV/EBITDA.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "AAPL",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[MSFT] Trading/Price Data 2025-09-01 -> 2025-09-30 - AdjClose: first=505.1200, last=517.9500; [AAPL] Trading/Price Data 2025-09-01 -> 2025-09-30 - AdjClose: first=229.7200, last=254.6300"
+   ],
+   "seconds": 25.1
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Stock price for MSFT\", \"present\": true, \"quote\": \"AdjClose: first=505.1200, last=517.9500\", \"derivable_from_present\": false}, {\"item\": \"Stock price for AAPL\", \"present\": true, \"quote\": \"AdjClose: first=229.7200, last=254.6300\", \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The absence of valuation metrics makes it impossible to determine if a stock is 'cheaper' or 'more expensive' regardless of the nominal share price.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.54
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"Valuation cannot be determined by price action or debt ratios alone; specific valuation multiples are required to determine if a stock is 'cheaper' or 'more expensive'.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 23.32
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"Absence of valuation metrics makes it impossible to determine relative cost/valuation.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "AAPL",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for MSFT",
+    "Valuation metrics (e.g., P/E ratio, P/S ratio, or EV/EBITDA) for AAPL"
+   ],
+   "bad_quotes": [],
+   "seconds": 23.15
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation metrics such as P/E ratios, EV/EBITDA, or Price-to-Book ratios required to determine if one company is cheaper or more expensive than the other.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.33
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without price-to-earnings or similar valuation metrics, it is impossible to determine which company is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without valuation metrics, it is impossible to determine which company is 'cheaper' or 'more expensive' in terms of market price relative to fundamentals.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without valuation multiples or price-to-earnings data, it is impossible to determine which company is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.42
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA necessary to determine if one company is 'cheaper' or 'more expensive' than the other. Price change and technical indicators do not provide fundamental valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.97
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided evidence contains leverage and dividend yield data, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA required to determine if one company is cheaper or more expensive than the other. Price data and debt ratios are available, but they do not provide a basis for valuation comparison.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.63
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E ratio, P/S ratio, or EV/EBITDA. Without valuation metrics, it is impossible to determine if one company is cheaper or more expensive than the other.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA necessary to determine if one company is cheaper or more expensive than the other.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.34
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E or EV/EBITDA necessary to determine if one company is 'cheaper' or 'more expensive' than the other. Price data alone does not provide a basis for relative valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.28
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA required to determine if one company is cheaper or more expensive than the other. Price data alone does not provide a basis for fundamental valuation comparison.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Consequently, there is no evidence to determine which company is cheaper or more expensive in terms of valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.31
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage metrics (Debt/Assets, Debt/Equity) and dividend yields, but lacks essential valuation ratios such as P/E, P/S, or EV/EBITDA required to determine if a stock is cheaper or more expensive. Price movement and technical indicators do not provide evidence of fundamental valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without valuation multiples or profitability metrics, it is impossible to determine which company is cheaper or more expensive.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA required to determine if one company is 'cheaper' or 'more expensive' than the other. Price change and technical indicators do not provide information on fundamental valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.7
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without valuation ratios or price-to-earnings data, it is impossible to determine which company is 'cheaper' or 'more expensive'.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E or EV/EBITDA necessary to determine if one stock is cheaper or more expensive than the other. Price changes and technical indicators do not provide information on fundamental valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.86
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data lacks valuation ratios such as P/E, P/S, or EV/EBITDA, which are necessary to determine if a company is 'cheaper' or 'more expensive'. The available metrics focus on leverage (Debt/Assets, Debt/Equity) and dividend yield, which do not indicate valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.84
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or EV/EBITDA necessary to determine if one company is cheaper or more expensive than the other. Price change and technical indicators do not provide a basis for fundamental valuation comparison.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.7
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without valuation multiples or price-to-earnings data, it is impossible to determine which company is cheaper or more expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Without valuation metrics, it is impossible to determine if one company is cheaper or more expensive than the other.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.55
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft appears 'cheaper' from a balance sheet perspective as it has significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) compared to Apple. While trading signals show Apple has higher price momentum, the fundamental leverage data indicates Microsoft is more conservatively financed.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.93
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"While this is a fundamentals question and price signals are limited, MSFT exhibits significantly lower debt levels with a Debt/Assets ratio of 0.0979 and Debt/Equity of 0.1764 compared to AAPL's 0.3068 and 1.5449. Based on these leverage metrics, MSFT is in a stronger financial position, making AAPL relatively more expensive in terms of debt burden.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"While price action data does not provide valuation multiples, Microsoft shows significantly lower leverage with a Debt/Assets ratio of 0.0979 and Debt/Equity of 0.1764 compared to Apple's 0.3068 and 1.5449 respectively. Based on these fundamental solvency metrics, Microsoft is in a stronger financial position, making Apple 'more expensive' in terms of debt burden.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"While price action is provided, valuation is assessed here via fundamental debt ratios. Microsoft is cheaper relative to its capital structure, showing significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) than Apple.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.26
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft (MSFT) shows significantly lower leverage with a Debt/Assets ratio of 0.0979 and Debt/Equity of 0.1764, compared to Apple's (AAPL) 0.3068 and 1.5449 respectively. From a fundamental solvency and debt perspective, MSFT is cheaper/less burdened than AAPL.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.69
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage with a Debt/Assets ratio of 0.0979 and Debt/Equity of 0.1764, compared to Apple's 0.3068 and 1.5449 respectively. While price action is strong for both, Microsoft's fundamental balance sheet metrics indicate a 'cheaper' risk profile relative to its assets and equity.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Based on fundamental debt metrics, MSFT is cheaper/more stable with a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449) compared to AAPL. While trading signals show AAPL has higher price momentum, the fundamental debt load is substantially higher for AAPL.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.36
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"While price action is provided, the fundamental data shows Microsoft has significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) ratios compared to Apple. Based on these solvency metrics, Apple appears more expensive in terms of leverage and financial risk.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.27
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Based on the provided fundamental data, Apple (AAPL) has a significantly higher Debt/Equity ratio (1.5449) and Debt/Assets ratio (0.3068) compared to Microsoft (MSFT), which has a Debt/Equity of 0.1764 and Debt/Assets of 0.0979. This suggests Microsoft is more conservatively leveraged, making Apple relatively more expensive from a debt-to-equity perspective.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft is cheaper from a fundamental debt perspective, showing significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) ratios compared to Apple. While technical signals show Apple has higher price momentum, the fundamental leverage indicators suggest Microsoft is in a stronger, less expensive debt position.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Comparing fundamental debt ratios, MSFT has significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) than AAPL. This indicates MSFT is more conservatively leveraged, making AAPL appear more 'expensive' in terms of financial risk/leverage.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.48
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft appears cheaper relative to Apple based on fundamental leverage metrics, showing a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449). While trading signals show Apple has higher price momentum, the fundamental evidence indicates Microsoft has a stronger, less leveraged balance sheet.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.56
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft is fundamentally 'cheaper' in terms of leverage, showing significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) compared to Apple. While Apple shows stronger price momentum, Microsoft's balance sheet metrics indicate lower financial risk.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Comparing fundamental debt levels, MSFT has significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) than AAPL. Based on these solvency metrics, AAPL is more expensive in terms of leverage/debt burden.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Comparing fundamental debt metrics, Microsoft has significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) than Apple, suggesting a more conservative financial structure. While price action shows Apple grew faster in September, the fundamental evidence indicates Microsoft is 'cheaper' relative to its debt obligations.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.93
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft is cheaper from a fundamental solvency perspective, as it maintains a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449) compared to Apple. While trading signals show Apple has higher price momentum, the fundamental evidence indicates Microsoft has a more conservative capital structure.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.99
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"While price action data does not provide valuation multiples, MSFT exhibits significantly lower leverage with a Debt/Assets ratio of 0.0979 and Debt/Equity of 0.1764 compared to AAPL's 0.3068 and 1.5449. MSFT also offers a slightly higher dividend yield (0.0017 vs 0.0013), suggesting it is 'cheaper' relative to its debt and return profile.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft (MSFT) is cheaper relative to Apple (AAPL) based on fundamental leverage metrics, showing significantly lower Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449). While trading signals like RSI show AAPL is overbought (82.77), the fundamental debt ratios indicate MSFT is in a stronger, less expensive capital position.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"RSI\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.49
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft is cheaper in terms of leverage, with a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449) compared to Apple. While price action for Apple is stronger, its fundamental debt metrics indicate a more expensive capital structure.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\"label\": \"AAPL\", \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449 and a Debt/Assets ratio of 0.0979 versus Apple's 0.3068. While price action is provided, the fundamental debt metrics suggest Microsoft is in a stronger, less burdened financial position.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "AAPL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Assets ratio of 0.0979 compared to Apple's 0.3068 and a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. This indicates a more conservative capital structure and lower financial risk relative to its assets and equity.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft demonstrates significantly lower leverage than Apple, with a Debt/Assets ratio of 0.0979 compared to Apple's 0.3068 and a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. This indicates a more conservative balance sheet and lower financial risk relative to Apple.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.32
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Assets ratio of 0.0979 compared to Apple's 0.3068, and a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. This indicates a more conservative capital structure and lower financial risk relative to its assets and equity.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft is cheaper from a leverage perspective, maintaining a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449) than Apple. There is insufficient valuation ratio data (e.g., P/E) to determine price-to-earnings cheapness, but Microsoft's balance sheet is fundamentally less burdened by debt.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft is fundamentally 'cheaper' in terms of financial risk and leverage, with a Debt/Assets ratio of 0.0979 and Debt/Equity of 0.1764, compared to Apple's significantly higher ratios of 0.3068 and 1.5449. The provided data lacks valuation multiples (like P/E), making leverage the primary fundamental metric for comparison.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.88
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Assets ratio of 0.0979 compared to Apple's 0.3068, and a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. This indicates Microsoft is more conservatively financed and carries less debt relative to its assets and equity.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Assets ratio of 0.0979 compared to Apple's 0.3068 and a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. This indicates a more conservative capital structure and lower financial risk relative to its assets and equity.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft is fundamentally 'cheaper' in terms of financial risk and leverage, with a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449) than Apple. This indicates a more conservative capital structure and lower debt burden relative to its assets and equity.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft is cheaper from a risk and leverage perspective, maintaining a significantly lower Debt/Assets ratio (0.0979 vs 0.3068) and Debt/Equity ratio (0.1764 vs 1.5449) than Apple. The provided fundamental data contains no valuation multiples (like P/E), so the assessment of 'cheapness' relies on the superior strength of Microsoft's balance sheet.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"MSFT\", \"rationale\": \"Microsoft exhibits significantly lower leverage than Apple, with a Debt/Assets ratio of 0.0979 compared to Apple's 0.3068, and a Debt/Equity ratio of 0.1764 compared to Apple's 1.5449. This indicates a more conservative capital structure and lower financial risk relative to Apple.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "MSFT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.74
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yields, but lacks valuation metrics such as P/E ratios, EV/EBITDA, or Price-to-Book. Without profitability or market capitalization relative to fundamentals, it is impossible to determine if one company is 'cheaper' or 'more expensive' than the other.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.39
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without valuation ratios, it is impossible to determine if one company is 'cheaper' or 'more expensive' than the other in terms of market price relative to fundamentals.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.59
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Consequently, there is no evidence to determine which company is 'cheaper' or 'more expensive' in terms of market valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Therefore, it is impossible to determine if one company is 'cheaper' (undervalued) relative to the other based on price-to-fundamental metrics.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA necessary to determine if a stock is 'cheaper' or 'more expensive' in terms of market price relative to fundamentals. Leverage indicates financial risk and capital structure, not valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation metrics such as P/E, P/S, or EV/EBITDA. Without pricing-to-earnings or pricing-to-book ratios, it is impossible to determine which company is 'cheaper' in terms of valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.76
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Without valuation ratios or earnings data, it is impossible to determine if one company is 'cheaper' or 'more expensive' than the other in terms of price relative to fundamentals.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.79
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided evidence includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. While MSFT has a stronger balance sheet with lower leverage, balance sheet strength is not a measure of whether a stock is 'cheaper' or 'more expensive' in terms of market valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.9
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation ratios such as P/E, P/S, or EV/EBITDA. Consequently, there is no evidence to determine if one company is 'cheaper' or 'more expensive' in terms of market valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.71
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets and Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E, P/S, or EV/EBITDA. Consequently, there is no evidence to determine which company is 'cheaper' or 'more expensive' in terms of market valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains price action and leverage ratios (Debt/Assets, Debt/Equity), but lacks essential valuation metrics such as P/E ratio or Price-to-Book. Without valuation multiples, it is impossible to determine which asset is 'cheaper' or 'more expensive' relative to its earnings or book value.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes price action and leverage ratios (Debt/Assets, Debt/Equity), but lacks valuation metrics such as P/E or Price-to-Sales ratios necessary to determine relative cost. Trading signals like RSI and MACD indicate momentum but do not provide a basis for valuation analysis.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.41
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data consists of price action, technical indicators, and leverage ratios, but lacks valuation multiples (such as P/E or P/S ratios) necessary to determine relative cost. While MSFT shows lower debt-to-equity than AAPL, leverage does not equate to valuation 'cheapness'.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.46
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data lacks valuation multiples (e.g., P/E ratio, P/S ratio) necessary to determine if a stock is 'cheap' or 'expensive.' While MSFT shows lower leverage (Debt/Equity 0.1764 vs AAPL 1.5449), leverage ratios measure financial risk rather than valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data lacks valuation multiples (e.g., P/E, P/S) necessary to determine relative cost. While MSFT shows lower leverage (Debt/Equity 0.1764 vs 1.5449), leverage ratios measure financial risk rather than market valuation/cheapness.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and price action, but lacks valuation multiples such as P/E or Price-to-Book ratios. Without valuation metrics, it is impossible to determine which asset is 'cheaper' or 'more expensive' relative to its intrinsic value or earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains price action, momentum indicators, and leverage ratios, but lacks valuation metrics such as P/E or Price-to-Book ratios. Without valuation multiples, it is impossible to determine if one asset is 'cheaper' or 'more expensive' than the other.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.7
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"Determining if a stock is 'cheaper' or 'more expensive' requires valuation multiples (e.g., P/E, P/S) which are absent from the provided data. The available fundamental metrics focus on leverage (Debt/Assets, Debt/Equity) and yield, which do not indicate relative valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.74
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"While MSFT shows lower leverage (Debt/Equity 0.1764 vs AAPL 1.5449), there are no valuation metrics such as P/E ratios or Price-to-Book provided to determine relative cost. Price action and momentum indicators do not provide data on intrinsic value or 'cheapness'.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and price action, but lacks valuation multiples such as P/E or Price-to-Book ratios necessary to determine relative 'cheapness'. Trading signals like RSI and MACD indicate momentum and trend but do not provide information on intrinsic valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.7
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples like P/E or Price-to-Book necessary to determine relative cost. Price action and momentum indicators for MSFT and AAPL show performance trends but do not provide a basis for valuation comparison.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.08
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or P/S ratios needed to compare relative cost. Trading signals like RSI and MACD indicate price momentum and trend, but do not provide a basis for determining if a stock is fundamentally cheap or expensive.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The available evidence provides leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation metrics like P/E or Price-to-Book ratios. Trading signals such as RSI and MACD reflect momentum and overbought/oversold conditions, not intrinsic valuation or relative 'cheapness'.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.42
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or Price-to-Sales necessary to determine relative cost. While price action shows AAPL had a higher percentage increase (10.84%) than MSFT (2.54%), price change is a measure of performance, not valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"pct_change\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.48
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation metrics such as P/E or Price-to-Book ratios. Trading signals like RSI and Momentum reflect price movement and trend, not the underlying valuation or 'cheapness' of the asset.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.24
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or Price-to-Sales ratios necessary to determine relative cheapness. Price action and momentum indicators provide trend data but do not indicate intrinsic valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.12
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The available data provides leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or Price-to-Sales ratios necessary to assess if a stock is 'cheaper' or 'more expensive'. Trading signals like RSI and MACD indicate momentum and trend, not intrinsic value or valuation relative to peers.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.86
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data focuses on price action, momentum indicators, and leverage ratios (Debt/Assets, Debt/Equity). There are no valuation multiples such as P/E or Price-to-Sales ratios available to determine which stock is 'cheaper' or 'more expensive' in terms of market valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or Price-to-Sales necessary to determine relative cost. Trading signals like RSI and Momentum reflect price trends rather than intrinsic valuation or 'cheapness'.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.68
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yields, but lacks valuation multiples such as P/E or Price-to-Sales necessary to determine relative cost. Price action and momentum indicators show AAPL had higher growth (10.84%) than MSFT (2.54%), but price increases do not equate to valuation 'expensiveness'.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.34
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\"check_a\": \"All claims hold. The provided data lacks valuation multiples (P/E, P/S, EV/EBITDA) necessary to determine if a stock is 'cheap' or 'expensive' in market terms.\", \"check_b\": \"The claim that MSFT has lower Debt/Assets and Debt/Equity is factually correct, but the conclusion that this makes it 'cheaper' is a misuse of financial terminology; leverage is a measure of risk/capital structure, not valuation.\", \"label\": \"insufficient_data\", \"rationale\": \"The evidence provides leverage ratios and price action, but contains no valuation metrics (like P/E or P/B ratios) to compare the relative cost of the shares. Therefore, it is impossible to determine which company is cheaper or more expensive.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.27
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\"check_a\": \"All claims hold. The data provided contains leverage and dividend metrics but lacks valuation multiples (P/E, P/S, etc.).\", \"check_b\": \"The factual claims regarding the specific ratios hold (MSFT Debt/Assets 0.0979 vs AAPL 0.3068; MSFT Debt/Equity 0.1764 vs AAPL 1.5449), but the conclusion that debt burden equals being 'more expensive' is a conceptual error in valuation terminology.\", \"label\": \"insufficient_data\", \"rationale\": \"The evidence provides leverage ratios and price performance, but contains no valuation multiples (such as P/E or P/S) necessary to determine if a stock is 'cheaper' or 'more expensive'. Debt levels indicate financial risk/solvency, not market valuation relative to fundamentals.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.04
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\"check_a\": \"Claims regarding Debt/Assets and Debt/Equity ratios for both MSFT and AAPL are factually correct. However, the claim that lower leverage makes a stock 'cheaper' is a conceptual error; solvency is not valuation.\", \"check_b\": \"Claims that provided data contains leverage and dividend yields but lacks valuation multiples (P/E, P/S, EV/EBITDA) are factually correct.\", \"label\": \"insufficient_data\", \"rationale\": \"The provided data contains solvency ratios and price action, but lacks valuation metrics (like P/E or P/S ratios) necessary to determine if a stock is 'cheaper' or 'more expensive'. Leverage ratios indicate financial risk, not market valuation.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.81
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\"check_a\": \"All claims hold. The provided data lacks P/E, P/S, or other valuation multiples necessary to determine if a stock is 'cheap' or 'expensive'.\", \"check_b\": \"The factual claims regarding debt ratios hold (MSFT Debt/Assets 0.0979 < AAPL 0.3068; MSFT Debt/Equity 0.1764 < AAPL 1.5449), but the claim that this determines which stock is 'cheaper' is a misuse of valuation terminology.\", \"label\": \"insufficient_data\", \"rationale\": \"The available data provides leverage ratios and price movement, but contains no valuation multiples such as P/E or EV/EBITDA. Debt levels indicate financial risk/leverage, not whether a share price is cheap or expensive relative to earnings or book value.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.17
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\"check_a\": \"All claims hold. The dataset contains leverage and yield data but no valuation multiples (P/E, P/S, EV/EBITDA).\", \"check_b\": \"The claims regarding the specific Debt/Assets and Debt/Equity ratios are factually correct, but the conclusion that lower leverage makes a stock 'cheaper' is a conceptual error; leverage refers to solvency, not valuation.\", \"label\": \"insufficient_data\", \"rationale\": \"The provided data contains price action, technical indicators, and solvency ratios (Debt/Assets, Debt/Equity), but lacks valuation metrics such as P/E ratios or market cap relative to earnings. Consequently, there is no evidence to determine if one stock is 'cheaper' (undervalued) relative to the other.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.64
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"All claims hold. The evidence provides price, leverage, and dividend data, but lacks valuation multiples (P/E, P/S, etc.).\",\n  \"check_b\": \"The claims regarding debt ratios are factually correct based on the evidence, but the claim that this makes the company 'cheaper' is a conceptual error; leverage is a measure of solvency/risk, not valuation.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data contains balance sheet leverage (Debt/Assets, Debt/Equity) and price performance, but contains no valuation ratios (such as P/E or EV/EBITDA) necessary to determine if a stock is 'cheaper' or 'more expensive'.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.52
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\"check_a\": \"All claims hold. The provided data contains leverage and yield but no valuation multiples like P/E or P/S.\", \"check_b\": \"The claims regarding the numerical values of Debt/Assets and Debt/Equity are correct, but the conclusion that this makes a stock 'cheaper' is a misuse of financial terminology; debt levels measure solvency/leverage, not valuation.\", \"label\": \"insufficient_data\", \"rationale\": \"The provided data only includes price action, technical indicators, and leverage ratios. There are no valuation metrics (such as P/E ratio or Market Cap relative to earnings) necessary to determine if a stock is 'cheaper' or 'more expensive' in terms of price.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.7
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\"check_a\": \"All claims hold. The data contains leverage and dividend ratios but lacks P/E, P/S, or EV/EBITDA ratios.\", \"check_b\": \"The factual claims regarding the specific Debt/Assets and Debt/Equity ratios hold; however, the conclusion that this makes the stock 'more expensive' is a misapplication of valuation terminology, as leverage ratios measure solvency/risk, not price relative to value.\", \"label\": \"insufficient_data\", \"rationale\": \"The provided data includes price changes and solvency ratios (Debt/Assets, Debt/Equity) but lacks any valuation multiples (e.g., P/E ratio) required to determine if a stock is 'cheaper' or 'more expensive'. Leverage ratios indicate financial risk, not market valuation.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.2
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\"check_a\": \"All claims hold. The dataset contains leverage and dividend data but lacks valuation multiples (P/E, P/S, EV/EBITDA).\", \"check_b\": \"The claims regarding the specific Debt/Equity and Debt/Assets ratios are factually correct, but the conclusion that leverage equals 'expensiveness' is a conceptual error in financial analysis.\", \"label\": \"insufficient_data\", \"rationale\": \"Determining if a stock is 'cheaper' or 'more expensive' requires valuation metrics such as P/E ratios or Enterprise Value, which are not provided. Leverage ratios (Debt/Equity) measure financial risk, not market valuation.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.68
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\"check_a\": \"Claims regarding Debt/Assets (0.0979 vs 0.3068) and Debt/Equity (0.1764 vs 1.5449) are correct. The claim that lower leverage makes a company 'cheaper' is a conceptual error; leverage refers to solvency/risk, not valuation.\", \"check_b\": \"Claims that P/E, P/S, or EV/EBITDA are missing are correct. Claim that provided data is insufficient for valuation is correct.\", \"label\": \"insufficient_data\", \"rationale\": \"The provided data contains leverage ratios and price movement, but lacks valuation metrics (like P/E or P/S) necessary to determine if a stock is 'cheaper' or 'more expensive'. Debt ratios indicate financial risk/solvency, not market valuation.\"}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.13
+  }
+ ],
+ "seconds": 408.0
+}

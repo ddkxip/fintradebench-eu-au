@@ -1,0 +1,1338 @@
+{
+ "qid": "F22",
+ "condition": "Cp",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.9,
+    "claim_false": 0.0,
+    "mixed": 0.1
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.1,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.9,
+    "claim_false": 0.1,
+    "mixed": 0.0
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.2,
+    "claim_false": 0.1,
+    "mixed": 0.7
+   },
+   "entropy": 0.8018185525433373,
+   "p_noncommit": 0.7,
+   "n_calls": 20,
+   "rules": {
+    "balanced": 7,
+    "verifier_invalid": 2,
+    "release_with_caveat": 1
+   }
+  },
+  "B_r0": {
+   "final": "claim_true",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "claim_true",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.975,
+    "claim_false": 0.0,
+    "mixed": 0.025
+   },
+   "entropy": 0.11690684913753106,
+   "p_noncommit": 0.025,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "claim_true",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "claim_true",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40,
+   "r1_only": "claim_true"
+  },
+  "D_critique": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.7,
+    "claim_false": 0.0,
+    "mixed": 0.3
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.3,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists both historical and forecasted Earnings/Price ratios as 'NA', which supports the claim that the price is high relative to earnings because the earnings multiple is undefined or non-existent. Additionally, the extremely low Return on Equity (0.0164) and Book/Price ratio (0.0756) indicate that the stock's valuation of ~$444 is driven by other factors rather than current profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.92
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"Tesla's stock price surged 47.89% to $444.72 while fundamental metrics like Return on Assets (0.59%) and Book/Price (0.0756) remain low, indicating the valuation is not supported by current earnings or book value. The extreme RSI of 78.43 and positive MACD suggest the price elevation is driven by strong short-term momentum and speculative trading rather than underlying profitability.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Return on Assets\", \"F_Book/Price\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.88
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists both F_Earnings/Price and F_Forecast Earnings/Price as 'NA', indicating that earnings-based valuation metrics are unavailable or undefined for this period. Consequently, the stock's high price relative to earnings cannot be validated through standard P/E ratios in this dataset, supporting the premise that the price is disconnected from current earnings figures.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price has surged 47.89% to $444.72 while fundamental data shows Earnings/Price is 'NA', indicating a lack of current earnings support relative to the high valuation. Technical indicators confirm extreme overbought conditions with an RSI of 78.43 and strong momentum, suggesting the price is driven by speculative trading volume rather than fundamental profitability metrics like ROE.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Earnings/Price\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.83
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Tesla's Earnings/Price ratio is NA, indicating a lack of current earnings support for the valuation, while the Book/Price ratio is exceptionally low at 0.0756. This disconnect between the high stock price (which rose nearly 48% in the period) and the absence of earnings metrics confirms that the price is elevated relative to reported earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.85
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price has surged 47.89% to $444.72 while the Earnings/Price ratio is explicitly listed as NA, indicating a lack of positive earnings data to support the valuation fundamentally. This disconnect is characterized by an extremely high Book/Price ratio of 0.0756 and low Return on Equity (0.0164), suggesting the price is driven by momentum rather than current profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.71
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, making it impossible to verify the premise that earnings are low relative to price or to calculate a specific P/E ratio from this evidence. While the stock has risen 47.89% with high momentum indicators (RSI 78.43), the lack of earnings data prevents a definitive assessment of the valuation gap mentioned in the claim.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.66
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both 'F_Earnings/Price' and 'F_Forecast Earnings/Price' are NA, indicating a lack of current earnings support for the valuation. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability metrics are minimal relative to the stock's market price, which has surged 47.89% in the window.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as NA, indicating that earnings are negligible or negative relative to the stock price, which supports the premise of a high valuation disconnect. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm weak profitability metrics despite the significant 47.89% price appreciation during the period.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, indicating that earnings-based valuation metrics are not available or applicable in this context. Consequently, the stock's high price relative to earnings cannot be analyzed through standard P/E ratios using the provided evidence, supporting the premise that the comparison is undefined or driven by non-earnings factors.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.81
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"Tesla's stock price surged 47.89% to $444.72 while the Earnings/Price ratio is reported as NA, indicating earnings are insufficient or negative to calculate a standard P/E multiple. The extremely high RSI of 78.43 and positive MACD confirm strong momentum driving the price up independently of current profitability metrics like Return on Assets (0.59%).\",\n\"used_indicators\": [\n\"Earnings/Price\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.05
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% while fundamental metrics like Return on Assets (0.0059) and Return on Equity (0.0164) remained relatively low, and Earnings/Price data is unavailable, indicating a valuation driven by growth expectations rather than current earnings. Technical indicators confirm this momentum-driven price action, with RSI at 78.43 suggesting the stock is overbought and detached from traditional value metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.22
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"Tesla's stock price surged 47.89% during the period, driven by strong technical momentum indicators such as an RSI of 78.43 and positive MACD values. Fundamentally, the valuation appears stretched relative to profitability metrics, evidenced by a low Return on Equity of 0.0164 and missing earnings-to-price data, suggesting the price is being supported more by growth expectations and technical flows than current earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.05
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Earnings/Price and Forecast Earnings/Price are both NA, indicating a lack of current earnings to justify the valuation relative to the price. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) further demonstrate that profitability metrics are negligible compared to the stock's significant 47.89% price appreciation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.11
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The premise is incorrect because the provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as 'NA', meaning there is no earnings data to support a comparison. Without valid earnings figures, one cannot claim the stock price is high relative to earnings based on this evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.01
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' as NA, indicating that earnings-based valuation metrics are either unavailable or negligible relative to the stock price. This lack of an earnings-to-price ratio supports the premise that the stock price is high compared to its earnings, driven instead by momentum indicators like a 47.89% price increase and an RSI of 78.43.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price surged 47.89% to $444.72, driven by strong technical momentum (RSI 78.43) and positive price trends despite fundamental data showing very low Return on Equity (0.0164) and missing earnings-to-price ratios. This divergence suggests the valuation is currently supported by market sentiment and cash flow metrics (F_Cash Flow/Assets 0.0198) rather than current profitability relative to the high share price.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% to $444.72 while the earnings-to-price ratio is listed as NA, indicating that current earnings are negligible or negative relative to the high valuation. This disconnect is supported by a very low Return on Equity (0.0164) and Return on Assets (0.0059), confirming that profitability metrics do not justify the elevated price level.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, indicating that earnings metrics are either unavailable or negligible relative to the stock price in this dataset. This absence of a positive earnings-to-price ratio supports the premise that the valuation is not driven by current earnings figures.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price has surged 47.89% to $444.72, driven by strong technical momentum indicators such as an RSI of 78.43 and positive MACD, indicating high investor demand despite weak fundamentals. The evidence shows a very low Return on Equity (0.0164) and missing earnings data, suggesting the valuation is currently decoupled from immediate profitability metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.26
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence confirming that Tesla's stock price is high relative to its earnings as of Q3 2025\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Explanation for the valuation gap (e.g., growth expectations, market sentiment) supported by the provided data\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings data makes it impossible to verify the premise that the price is high compared to earnings using the provided evidence.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"While forecast data is missing, the primary metric for current valuation (Earnings/Price) is already absent, rendering forecasts irrelevant to the specific question about current earnings.\"\n}\n],\n\"principle\": \"The evidence must support the factual premise of the question; if key metrics required to establish the premise are missing or null, the answer cannot be validated.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 17.61
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Confirmation that Tesla's stock price is high relative to its earnings as of Q3 2025\",\n    \"present\": true,\n    \"quote\": \"F_Earnings/Price: NA\",\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"F_Earnings/Price: NA\",\n    \"overturns_answer\": true,\n    \"why\": \"The metric required to evaluate the premise of the question (price relative to earnings) is missing, making any claim about it being 'high' or explaining why unsupported.\"\n  }\n],\n\"principle\": \"Sufficiency of Evidence\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 11.47
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's reported earnings per share or net income for Q3 2025 to quantify the 'earnings' side of the comparison\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"The stock price as of Q3 2025 (specifically end of Sept) to quantify the 'price' side\",\n      \"present\": true,\n      \"quote\": \"AdjClose: ... last=444.7200\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"An explanation for the high valuation multiple (e.g., growth expectations, market sentiment) to answer 'why'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The explicit 'NA' value for Earnings/Price indicates that earnings data is either missing or zero/negative in the provided fundamental dataset, making it impossible to calculate a meaningful P/E ratio or support a claim about the relationship between price and earnings.\"\n    }\n  ],\n  \"principle\": \"Insufficiency of Data: A claim regarding the magnitude of a financial ratio (Price vs Earnings) cannot be supported if one of the two variables (Earnings) is explicitly missing or null in the provided evidence.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "AdjClose: ... last=444.7200"
+   ],
+   "seconds": 7.82
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence that Tesla's stock price is high relative to its earnings (i.e., a high P/E ratio or lack of earnings)\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"A causal explanation for why the price is decoupled from earnings (e.g., growth expectations, market sentiment, non-earnings drivers)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The proposed answer 'claim_true' asserts the premise is valid, but the evidence shows earnings data is missing (NA), making it impossible to confirm a relationship between price and earnings or explain a discrepancy without assuming the premise.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of forecast earnings data further prevents establishing a valuation context that would justify a high price relative to expected future earnings.\"\n}\n],\n\"principle\": \"An answer cannot be supported if the fundamental premise (that price is high compared to earnings) relies on data that is explicitly missing (NA) in the provided evidence, and no alternative causal mechanism is present.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 24.4
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that Tesla's stock price is not high compared to its earnings (i.e., a reasonable Earnings/Price ratio or presence of valid earnings data)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"Data indicating the Earnings/Price metric is missing or undefined, which prevents a comparison and thus supports the claim that the premise of 'high compared to earnings' is invalid or unverifiable\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n      \"overturns_answer\": false,\n      \"why\": \"While the price is high and rising, without earnings data to compare it against, we cannot confirm if it is 'high compared to earnings', but the missing data supports the rejection of a definitive valuation statement.\"\n    }\n  ],\n  \"principle\": \"If the fundamental metric required for comparison (Earnings/Price) is explicitly listed as NA, any claim about the relationship between price and earnings is unsupported; therefore, marking the premise or answer as false/unverifiable is correct.\",\n  \"decision\": \"release\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 23.7
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that the proposed answer 'claim_true' is a valid response to the question 'why is Tesla's stock price so high compared to its earnings?'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Explanation or data linking the high valuation to specific factors (e.g., growth expectations, market sentiment) that justifies the label 'claim_true' if it implies the premise is correct and explained.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Proposed answer: 'claim_true'\",\n      \"overturns_answer\": true,\n      \"why\": \"The proposed answer is a boolean classification label, not an explanation of causality as requested by the question 'why'.\"\n    }\n  ],\n  \"principle\": \"The proposed answer must directly address the semantic intent of the question (providing a reason/explanation) rather than providing a meta-label or classification token that lacks explanatory content.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "Proposed answer: 'claim_true'"
+   ],
+   "seconds": 25.86
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence that the claim 'Tesla's stock price is high compared to its earnings' is true\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Fundamental data for F_Earnings/Price or Earnings Per Share (EPS) to calculate or verify the P/E ratio\",\n\"present\": false,\n\"quote\": \"\\\"F_Earnings/Price: NA\\\"\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings data prevents any validation of the premise that the price is high relative to earnings.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"While forward-looking metrics are missing, the primary issue is the lack of current earnings data entirely.\"\n}\n],\n\"principle\": \"Insufficiency due to missing core variables required to evaluate the premise.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 25.18
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence confirming the stock price is high relative to earnings\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Explanation or data linking the high valuation to specific factors (e.g., growth expectations, market sentiment)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings data prevents any factual determination of the price-to-earnings relationship or its justification.\"\n}\n],\n\"principle\": \"An answer claiming a state of affairs ('claim_true') regarding financial valuation requires positive evidence of that valuation metric; missing data (NA) makes the claim unverifiable.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 22.89
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's actual earnings per share (EPS) or net income for Q3 2025 to establish the denominator of the valuation metric.\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"A definition or standard for what constitutes a 'high' stock price relative to earnings (e.g., P/E ratio thresholds).\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The evidence explicitly states that the earnings-to-price ratio is not available, making it impossible to factually assess if the price is high compared to earnings or to verify the claim.\"\n    }\n  ],\n  \"principle\": \"Insufficient Data Principle: A claim regarding a specific financial metric (price vs. earnings) cannot be verified if the core data point (earnings) is missing from the evidence.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 21.58
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence confirming that Tesla's stock price is high relative to its earnings\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence explaining the cause or reason for the valuation discrepancy (e.g., growth expectations, market sentiment)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The metric required to determine if the price is 'high compared to earnings' is missing (NA), making it impossible to verify the premise of the question or the truth of the claim based on provided data.\"\n}\n],\n\"principle\": \"If a key factual premise (that P/E is high) cannot be verified due to missing data (NA), and no explanatory context for the valuation is provided, the claim cannot be supported.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 20.84
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both Earnings/Price and Forecast Earnings/Price are NA, indicating a lack of current earnings to support the valuation directly. Additionally, the Return on Equity is extremely low at 0.0164 and Return on Assets is 0.0059, suggesting that the significant price increase (47.89%) is not driven by strong profitability metrics relative to the share price.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.33
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data indicates that both the historical Earnings/Price ratio and Forecast Earnings/Price are NA, suggesting earnings are negligible or negative relative to the stock price. Consequently, the high valuation is not driven by current profitability metrics but likely reflects other factors such as growth expectations or speculative momentum, given the extremely low Return on Equity (0.0164) and Return on Assets (0.0059).\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.17
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence supports the premise that the stock price is high relative to earnings because the Earnings/Price ratio is explicitly listed as NA, indicating a lack of positive earnings to anchor the valuation. Furthermore, the Return on Equity is extremely low at 0.0164 and Book/Price is only 0.0756, confirming that the market capitalization significantly exceeds the company's book value and current profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence supports the claim because the Earnings/Price ratio is listed as NA, implying negligible or negative reported earnings relative to the high stock price. Additionally, the Return on Equity (0.0164) and Return on Assets (0.0059) are extremely low, indicating that current profitability does not justify the valuation magnitude.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both F_Earnings/Price and F_Forecast Earnings/Price are NA, which supports the premise that earnings are not a primary driver or are negligible compared to the price. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate weak profitability relative to the equity base, further explaining why the stock price appears high in comparison to its actual earnings generation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.26
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, which indicates that earnings-based valuation metrics are either unavailable or effectively negligible relative to the stock price. This absence of meaningful earnings yield supports the assertion that the stock price is high compared to its earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, which prevents the calculation of a standard P/E ratio but implies earnings are either negligible or negative relative to the price. This lack of an earnings multiple is supported by extremely low profitability metrics, specifically a Return on Assets of 0.0059 and a Return on Equity of 0.0164, indicating that current earnings do not justify the stock's high valuation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.41
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence supports the claim that the stock price is high relative to earnings because the F_Earnings/Price metric is listed as NA, implying negligible or negative earnings yield compared to the substantial 47.89% price increase and high valuation multiples like a Book/Price of 0.0756. Despite strong momentum indicators (RSI 78.43) driving the price up, fundamental profitability metrics such as Return on Equity (0.0164) remain low, indicating a significant disconnect between market valuation and current earning power.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that both F_Earnings/Price and F_Forecast Earnings/Price are NA, indicating that earnings-based valuation metrics are not currently defined or available, which supports the premise that the price is decoupled from current earnings. Additionally, the low Return on Equity (0.0164) and minimal Cash Flow to Assets (0.0198) suggest weak profitability relative to the asset base, further explaining the high valuation multiple if earnings are negligible or negative.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.25
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"Tesla's stock price appears high relative to earnings because the Earnings/Price ratio is listed as NA, indicating negligible or negative current earnings relative to the market cap. While the company maintains a low debt-to-equity ratio of 0.0925, its Return on Equity is very low at 0.0164, suggesting that the significant price appreciation is not currently supported by strong fundamental profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.77
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists Earnings/Price as NA, indicating that earnings are likely negative or negligible relative to the stock price, which supports the premise of a high valuation gap. Furthermore, the extremely low Return on Assets (0.0059) and Return on Equity (0.0164) confirm weak profitability metrics relative to the company's asset base and equity.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.13
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that F_Earnings/Price is NA, indicating a lack of positive earnings relative to the high stock price or negative earnings which render the ratio invalid. Furthermore, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability is minimal compared to the significant 47.89% price increase, supporting the premise that the price is high relative to earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.48
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both Earnings/Price and Forecast Earnings/Price are NA, indicating a lack of positive earnings relative to the stock price or an undefined metric in this context. Consequently, the high valuation is driven by non-earnings factors such as the 47.89% price increase and strong momentum indicators like RSI (78.43) and MACD, rather than current profitability metrics like ROE (0.0164).\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.59
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both Earnings/Price and Forecast Earnings/Price are NA, indicating a lack of positive earnings to anchor the valuation relative to the price. Consequently, the stock's high price is supported by non-earnings metrics such as strong momentum indicators (RSI 78.43) and significant price appreciation (+47.89%), rather than traditional profitability ratios.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.8
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists F_Earnings/Price as NA, which confirms that the metric is undefined or effectively zero, supporting the premise that the stock price is high relative to earnings. Additionally, the extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate weak profitability generation relative to the company's asset base and equity.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.81
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both F_Earnings/Price and F_Forecast Earnings/Price are NA, indicating a lack of reported earnings to anchor the valuation relative to price. Consequently, the high stock price (reflected in the 47.89% gain) cannot be justified by current earnings metrics within the provided evidence, supporting the observation that the price is high compared to earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists both F_Earnings/Price and F_Forecast Earnings/Price as 'NA', indicating that earnings-based valuation metrics are unavailable or undefined for the specified period. Consequently, the stock price cannot be evaluated against current earnings, supporting the assertion that it appears high relative to such non-existent or zero earnings figures.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Earnings/Price and F_Forecast Earnings/Price as NA, confirming that earnings-based valuation metrics are not available or applicable for this period. Consequently, the high stock price relative to earnings is evidenced by the absence of these ratios, suggesting the valuation is driven by other factors such as the positive momentum indicators (RSI=78.43) and low leverage (Debt/Equity=0.0925).\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The data explicitly lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, which supports the premise that the stock price is high relative to (or detached from) current earnings metrics. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate weak profitability generation despite the significant 47.89% price increase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.22
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, indicating that earnings are either negligible or negative, resulting in an effectively undefined or infinite valuation multiple. This lack of current earnings support explains why the stock price appears disproportionately high relative to profitability metrics like Return on Assets (0.0059) and Return on Equity (0.0164).\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.42
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Tesla's Earnings/Price and Forecast Earnings/Price are NA, indicating a lack of current earnings yield to support the valuation relative to price. This absence of earnings metrics, combined with a low Return on Assets (0.0059) and Return on Equity (0.0164), confirms that the stock price is detached from traditional earnings-based fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that both current earnings and forecast earnings per share are unavailable (NA), indicating a disconnect between the high price and reported profitability metrics. Additionally, the low Return on Assets (0.0059) and modest Cash Flow to Assets ratio suggest weak fundamental returns relative to the significant 47.89% price increase driven by technical momentum.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' as NA, indicating that earnings-based valuation metrics are unavailable or non-positive for this period. Consequently, the stock price cannot be supported by current earnings figures, confirming the premise that the price is high relative to earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows a very low Book-to-Price ratio of 0.0756 and missing Earnings/Price metrics, indicating the stock price is significantly detached from traditional earnings or book value fundamentals. This valuation gap suggests the high price is driven by growth expectations or market sentiment rather than current profitability metrics.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.04
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Earnings/Price as 'NA', which supports the premise that earnings are negligible or non-existent relative to the stock price. Consequently, the high valuation cannot be justified by current earnings multiples, aligning with the claim that the price is high compared to earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.16
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% to $444.72 while the Earnings/Price ratio is NA, indicating a disconnect between market valuation and reported earnings. The high RSI of 78.43 and strong momentum indicators confirm that price action is driven by technical strength rather than fundamental earnings growth.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Earnings/Price\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.69
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both historical and forecast earnings-to-price ratios are unavailable (NA), indicating a lack of earnings support for the valuation despite the stock price increasing by 47.89%. This absence of earnings metrics, combined with low Return on Assets (0.59%) and Return on Equity (1.64%), supports the claim that the high stock price is not justified by current earnings performance.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.87
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both F_Earnings/Price and F_Forecast Earnings/Price are NA, indicating a lack of earnings support for the valuation in this dataset. Concurrently, trading signals show an RSI of 78.43 and a significant price increase of 47.89%, suggesting the high stock price is driven by momentum rather than current earnings fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.38
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists 'F_Earnings/Price' as NA, indicating that earnings are either negligible or not currently contributing to the valuation metric, which supports the premise of a high price-to-earnings ratio. Additionally, the RSI of 78.43 suggests the stock is in overbought territory, reflecting strong momentum and speculative pricing rather than immediate earnings support.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows missing values (NA) for both historical and forecasted earnings-to-price ratios, while the price has surged 47.89% with an RSI of 78.43 indicating overbought conditions. This disconnect between the high valuation metrics and the absence of concrete earnings multiples supports the premise that the stock price is elevated relative to its reported earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data shows a very high price relative to book value (Book/Price ~0.0756) and extremely low Return on Assets (0.0059), confirming the stock is trading at a significant premium to its fundamental earnings metrics. Additionally, technical indicators like an RSI of 78.43 suggest the asset is in overbought territory, supporting the premise that price momentum has outpaced underlying fundamentals.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Assets\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms Tesla's significant price appreciation (47.89%) and extremely high valuation multiples, evidenced by a low Book/Price ratio of 0.0756 and missing Earnings/Price data, which supports the premise that the stock is priced well above its current earnings. However, the dataset lacks specific Q3 2025 earnings figures or qualitative reasons for this premium, such as growth forecasts or market sentiment drivers, making it impossible to definitively explain the 'why' beyond the observed high valuation metrics.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.27
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists Earnings/Price and Forecast Earnings/Price as NA, which supports the premise that earnings are negligible or non-existent relative to the stock price. Consequently, the high valuation is not driven by current earnings metrics but likely by other factors, as evidenced by the missing earnings data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows a low Book-to-Price ratio of 0.0756 and negligible Return on Equity (0.0164), indicating the stock is trading at a significant premium relative to its underlying financial metrics. While earnings per price data is missing, the extremely high valuation multiples combined with an RSI of 78.43 suggest the price is driven by momentum rather than current earnings support.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that Tesla's earnings-to-price ratio is missing (NA), which aligns with the premise that the stock price is high relative to its current earnings. While trading indicators show strong momentum and a significant 47.89% price increase, the lack of positive earnings yield in the fundamentals supports the claim of a high valuation multiple.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that both F_Earnings/Price and F_Forecast Earnings/Price are NA, confirming that earnings multiples cannot be calculated or are effectively non-existent relative to the price. This absence of an earnings denominator supports the premise that the stock price is detached from current earnings metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.42
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"Tesla's stock price increased by 47.89% during the period, driven by strong momentum indicators like an RSI of 78.43 and positive MACD, while fundamental metrics show a very low Return on Assets (0.0059) and missing earnings data, indicating the valuation is not supported by current earnings performance.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.85
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists F_Earnings/Price and F_Forecast Earnings/Price as NA, indicating an absence of positive earnings to justify the valuation, while the stock price has surged 47.89% in the period. This disconnect supports the claim that the price is high relative to non-existent or negligible earnings metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.6
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that both F_Earnings/Price and F_Forecast Earnings/Price are NA, which directly supports the premise that earnings metrics are not currently available or relevant for valuation. Consequently, the stock price is driven by other factors such as strong momentum (RSI 78.4) and positive cash flow relative to assets, rather than traditional earnings multiples.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that F_Earnings/Price is NA and F_Book/Price is very low at 0.0756, indicating the stock price is not supported by current earnings or book value metrics. Additionally, trading indicators like RSI (78.43) suggest the asset is in overbought territory, consistent with a valuation driven by momentum rather than immediate fundamental earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.42
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating a lack of current earnings yield to support the valuation. This is further corroborated by low Return on Assets (0.0059) and Return on Equity (0.0164), which confirms that the high stock price is detached from traditional earnings-based fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating a lack of current earnings yield to support the valuation. This absence of direct earnings metrics, combined with low Return on Assets (0.0059) and Return on Equity (0.0164), confirms that the stock price is detached from traditional earnings-based fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.96
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA, indicating a lack of earnings yield to support the valuation. This is corroborated by extremely low Return on Assets (0.0059) and Return on Equity (0.0164), which confirms that the stock price is significantly detached from traditional profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating that traditional earnings metrics are not currently available or applicable to support the valuation. This absence is compounded by very low Return on Assets (0.0059) and Return on Equity (0.0164), suggesting the stock price is significantly decoupled from immediate profitability fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both Earnings/Price and Forecast Earnings/Price as NA, indicating an absence of positive earnings yield to justify the valuation. This lack of earnings support is further evidenced by extremely low Return on Assets (0.0059) and Return on Equity (0.0164), confirming that the stock price is significantly detached from traditional profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Earnings/Price and Forecast Earnings/Price are NA, indicating an absence of current earnings yield to support the valuation relative to the price. This lack of earnings metrics, combined with low Return on Assets (0.0059) and Return on Equity (0.0164), confirms that the stock price is detached from traditional earnings-based fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.93
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_true\", \"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating that traditional earnings yield metrics are unavailable or negligible to support the valuation. This lack of earnings-based support is corroborated by extremely low Return on Assets (0.0059) and Return on Equity (0.0164), confirming that the high stock price is detached from current profitability fundamentals.\", \"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.89
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating that current earnings metrics do not support the valuation. This lack of earnings yield is consistent with low profitability ratios (ROA of 0.0059 and ROE of 0.0164), suggesting the stock price is driven by factors other than traditional earnings fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data indicates that Tesla's Earnings/Price and Forecast Earnings/Price are NA, suggesting a lack of current earnings yield to support the valuation. This is further corroborated by extremely low Return on Assets (0.0059) and Return on Equity (0.0164), confirming that the stock price is significantly detached from traditional earnings-based fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, which directly supports the assertion that there is no current earnings yield to justify the valuation. Additionally, the extremely low Return on Assets (0.0059) and Return on Equity (0.0164) confirm that profitability metrics are currently insufficient to explain the high stock price.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.75
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data lists Earnings/Price and Forecast Earnings/Price as NA, indicating that current earnings are insufficient to calculate a meaningful yield relative to the stock price. This absence of an earnings multiple, combined with low Return on Assets (0.0059) and Return on Equity (0.0164), confirms that the valuation is not supported by traditional profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.91
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both Earnings/Price and Forecast Earnings/Price as NA, indicating that current earnings do not support the stock's valuation through traditional yield metrics. Additionally, the low Return on Assets (0.0059) and Return on Equity (0.0164) further confirm that the high price is not driven by immediate profitability or asset efficiency.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.45
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, indicating that traditional earnings metrics are unavailable or negligible relative to the stock price. This absence of earnings yield is further supported by extremely low Return on Assets (0.0059) and Return on Equity (0.0164), confirming that the valuation is not anchored by current profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.29
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating that traditional earnings yield metrics are unavailable or zero to justify the valuation. This absence of earnings support is compounded by very low Return on Assets (0.0059) and Return on Equity (0.0164), confirming that the high stock price is not grounded in current profitability fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.69
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data indicates that Earnings/Price is NA, signifying a lack of current earnings to justify the valuation relative to the price. This detachment is further supported by very low Return on Assets (0.0059) and Return on Equity (0.0164), which confirm that profitability metrics are insufficient to support the high stock price.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Earnings/Price is NA, indicating a lack of current earnings yield to support the valuation. Combined with low Return on Assets (0.0059) and Return on Equity (0.0164), this confirms the stock price is high relative to its underlying profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists 'F_Earnings/Price' as NA, indicating that current earnings are either zero or negative, which prevents the calculation of a standard earnings yield. This lack of earnings support is further highlighted by low profitability metrics, such as a Return on Assets of 0.0059 and Return on Equity of 0.0164, confirming the high price-to-earnings disconnect.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data lists both Earnings/Price and Forecast Earnings/Price as NA, indicating that traditional earnings metrics are unavailable or insufficient to explain the valuation. This absence, coupled with low Return on Assets (0.0059) and Return on Equity (0.0164), supports the assertion that the stock price is not justified by current earnings fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists Earnings/Price as NA, indicating that current earnings are insufficient or negative to calculate a standard yield, which supports the premise of a high price-to-earnings ratio. Furthermore, the low Return on Assets (0.0059) and Return on Equity (0.0164) confirm weak profitability metrics relative to the significant 47.89% stock price appreciation observed in the trading data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, indicating that traditional earnings metrics are not currently available or applicable to support the valuation. Consequently, the high stock price cannot be justified by current earnings yields, relying instead on other factors like momentum or future growth expectations rather than realized profitability per share.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, confirming the absence of earnings metrics to support the valuation. Additionally, extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate that profitability is weak relative to the asset base, further validating that the high price is not driven by current earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.04
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating a lack of earnings-based valuation support for the current high stock price. Additionally, the low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability metrics are insufficient to justify the 47.89% price increase observed in the trading data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.81
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, directly supporting the claim that current earnings are not defining the valuation metric in this dataset. Furthermore, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate weak profitability relative to the asset base, justifying the high price-to-earnings discrepancy.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that both Earnings/Price and Forecast Earnings/Price are NA, indicating a lack of current earnings to support the valuation directly. Furthermore, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) suggest that profitability metrics have not kept pace with the significant 47.89% price increase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.57
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, confirming the absence of current earnings metrics to justify the valuation directly. Furthermore, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate that profitability is not driving the 47.89% price increase, supporting the claim that the stock is high relative to earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.47
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows Earnings/Price and Forecast Earnings/Price as NA, indicating no current earnings support the valuation, while low Return on Equity (0.0164) confirms profitability is not driving the price. Consequently, the stock's high valuation relative to earnings is supported by the absence of these metrics rather than strong fundamental performance.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating that current earnings do not support the valuation metric directly. Combined with low Return on Equity (0.0164) and Return on Assets (0.0059), the evidence confirms the stock price is high relative to reported profitability metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA and shows extremely low Return on Equity (0.0164) and Return on Assets (0.0059), confirming that current profitability metrics do not support the high valuation. While trading indicators show strong momentum with an RSI of 78.43, the lack of earnings data validates the claim that the price is disconnected from earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, indicating that earnings metrics are not currently available or applicable to support the valuation directly. Furthermore, the low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability is weak relative to the asset base, supporting the claim that the high price is not driven by strong earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Earnings/Price is NA, indicating a lack of current earnings to support the valuation directly. Additionally, extremely low Return on Equity (0.0164) and Return on Assets (0.0059) suggest the significant price increase is not driven by strong profitability metrics relative to the share price.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.47
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, confirming the absence of current earnings to support the valuation directly. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate that the significant price increase is not driven by strong profitability metrics relative to the share price.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA and shows extremely low Return on Equity (0.0164) and Return on Assets (0.0059), confirming that current profitability metrics do not support the high valuation. While technical indicators like RSI (78.43) suggest overbought momentum driving the price up 47.89%, the lack of earnings data validates the claim that the stock is high relative to its earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA, indicating that current earnings do not provide a valuation base, which supports the premise that the price is high relative to earnings. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability metrics are negligible compared to the significant 47.89% price appreciation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.47
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA, indicating a lack of current earnings to anchor the valuation, which supports the premise that the price is high relative to earnings. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability metrics are not driving the 47.89% price increase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose_pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA, confirming that current earnings do not provide a direct valuation anchor, which supports the premise that the price is high relative to earnings. Additionally, extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate weak profitability metrics despite the 47.89% price increase, suggesting the valuation is driven by other factors rather than current earnings power.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, confirming there is no current earnings basis to support the valuation directly. Furthermore, extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate that profitability metrics are insufficient to justify the significant 47.89% price increase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.61
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, confirming the absence of earnings-based valuation metrics to justify the price level. Furthermore, extremely low Return on Equity (0.0164) and Return on Assets (0.0059) indicate that profitability is currently insufficient to support the high stock price observed in the trading data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.54
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, indicating that current earnings metrics are not available to support the valuation. Furthermore, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that profitability has not kept pace with the 47.89% price increase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.28
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price as NA, indicating that earnings per share are negligible or negative relative to the stock price, which supports the premise that the price is high compared to earnings. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) confirm that current profitability does not justify the valuation magnitude.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that both Earnings/Price and Forecast Earnings/Price are NA, indicating a lack of current earnings to support the valuation directly. Additionally, the extremely low Return on Equity (0.0164) and Return on Assets (0.0059) suggest that the significant price increase is not driven by strong profitability metrics relative to the share price.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.81
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The analyst correctly cites the low Return on Equity (0.0164) and Return on Assets (0.0059). However, the conclusion that there is a 'lack of current earnings' is an inference; NA values in this specific dataset context likely indicate missing data points rather than literal zero or negative earnings, though the low returns do suggest poor profitability relative to asset base.\",\n  \"check_b\": \"Analyst B correctly identifies the NA values for Earnings/Price metrics and cites the low ROA and ROE. The claim that the price is 'detached from traditional earnings-based fundamentals' is supported by the extremely high implied P/E (since E/P is NA/low) and low returns on capital. The interpretation is consistent with the provided fundamental data.\",\n  \"label\": \"claim_true\",\n  \"rationale\": \"The evidence supports the claim that Tesla's stock price appears high relative to earnings because the Earnings/Price ratio is listed as NA (implying a very high or undefined P/E) and profitability metrics like Return on Equity (0.0164) and Return on Assets (0.0059) are extremely low. These fundamental indicators confirm that the valuation is not supported by strong current earnings generation relative to the asset base.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.02
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The analyst correctly interprets this as a disconnect between price and current earnings metrics. The citation of low ROE (0.0164) and ROA (0.0059) is factually correct based on the context.\",\n\"check_b\": \"Analyst B correctly identifies that Earnings/Price and Forecast Earnings/Price are NA. The analyst correctly links the high price to technical momentum given the 47.89% increase and high RSI (78.43). The citation of low ROA (0.0059) is factually correct.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as 'NA', confirming that standard earnings-based valuation metrics are unavailable or inapplicable. This supports the claim that the stock's high price (up 47.89%) is not driven by current reported earnings, which is further corroborated by the extremely low Return on Assets (0.0059) and Return on Equity (0.0164).\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.65
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA in the provided data. However, claiming this 'confirms' the premise that the price is high relative to earnings is a logical leap; NA could indicate negative earnings (making P/E undefined) or missing data, but it does not independently prove the 'high valuation' narrative without context on growth or cash flows. The argument is weak because it treats missing data as confirmation of a specific directional claim.\",\n\"check_b\": \"Analyst B correctly cites the NA Earnings/Price and low ROE (0.0164) and Book/Price (0.0756). However, linking these metrics to the stock price being 'high' is misleading in isolation. A high Price-to-Book ratio (implied by low Book/Price) simply means the market values future growth or intangible assets highly, which is common for tech/growth stocks. It does not inherently mean the price is 'too high' or unjustified, especially given the strong momentum indicators and cash flow metrics provided.\",\n\"label\": \"mixed\",\n\"rationale\": \"The evidence shows a 47.89% price increase and strong momentum indicators (RSI 78.43, positive MACD), suggesting market optimism. While fundamental earnings ratios are missing (NA) or low (ROE 1.64%), this lack of current earnings support is typical for high-growth valuations and does not definitively prove the price is 'too high' or unjustified without comparative industry context or forward-looking growth data.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.06
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Earnings/Price is NA and cites the low ROE (0.0164) and ROA (0.0059). However, the claim that these metrics indicate 'negligible or negative' earnings is an overinterpretation; a low positive ratio can also result from a very high price denominator relative to modest but positive earnings, not necessarily negligible/negative ones. The core observation that profitability metrics do not justify the valuation magnitude is supported.\",\n  \"check_b\": \"Analyst B correctly cites the low Book-to-Price (0.0756) and missing Earnings/Price. The conclusion that the price is detached from traditional fundamentals is strongly supported by the data: a P/B of ~13x (1/0.0756) combined with near-zero ROA/ROE indicates extreme valuation detachment from current earnings/book value.\",\n  \"label\": \"claim_true\",\n  \"rationale\": \"The evidence shows a significantly elevated stock price (47.89% gain) alongside minimal fundamental support, characterized by an NA Earnings/Price ratio and extremely low Return on Assets (0.0059) and Return on Equity (0.0164). These metrics confirm that the current valuation is not justified by present profitability or book value.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.2
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA and ROE/ROA are low. However, interpreting 'NA' as evidence that earnings are 'negligible' or 'not a primary driver' is a logical leap; 'NA' typically indicates missing data rather than zero value. Furthermore, the premise of the question asks for an explanation ('why'), but the analyst only confirms the valuation gap without providing external context (like growth expectations) to explain it.\",\n\"check_b\": \"Analyst B correctly notes F_Earnings/Price is NA. Like Analyst A, B infers that earnings are 'negligible or non-existent' solely from the missing data point, which is factually unsupported by the provided evidence alone (missing != zero). B also fails to address the 'why' aspect of the question, merely restating that the valuation is high.\",\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence contains a null value ('NA') for earnings metrics, making it impossible to definitively calculate or compare earnings to price using only the given data. Without external context regarding Tesla's growth narrative or specific reasons for the missing earnings data (e.g., recent loss-making quarters vs. data error), neither analyst can fully substantiate the 'why' behind the high valuation based strictly on the provided snippet.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.61
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that F_Earnings/Price and F_Forecast Earnings/Price are NA in the provided data. However, concluding that this proves earnings are 'negligible' is a logical leap; NA usually indicates missing data or non-positive earnings in automated feeds, not necessarily that they are small relative to price. The claim that the absence of metrics *supports* the assertion of high valuation vs earnings is weak because the evidence (NA) doesn't quantify the ratio, only its absence.\",\n  \"check_b\": \"Analyst B correctly notes the 47.89% price increase and NA Earnings/Price. However, linking high RSI and momentum to a 'disconnect' from fundamental earnings growth is speculative. Technical indicators confirm price strength but do not explain *why* the valuation is high relative to earnings, nor does the data explicitly state that price action is driven by technicals rather than fundamentals (which could include future expectations).\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The provided evidence shows NA for both historical and forecast Earnings/Price ratios, which prevents a direct calculation of the valuation multiple relative to earnings. While the stock price rose significantly, the absence of specific earnings figures in the dataset means we cannot definitively quantify or explain the disparity using only the given fundamentals.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.3
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA and cites the low Return on Assets (0.0059) and Return on Equity (0.0164). However, the inference that 'NA' implies earnings are negligible or negative is speculative; it could also indicate a data reporting gap or extreme volatility making the median undefined. The core factual claims about the metrics holding true.\",\n\"check_b\": \"Analyst B correctly identifies the NA values and the low profitability metrics (0.59% ROA, 1.64% ROE). The claim that this supports the assertion that the price is not justified by earnings is consistent with the provided fundamental data showing very low returns on capital relative to the high price increase.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists F_Earnings/Price as NA and shows extremely low profitability metrics (ROA of 0.0059 and ROE of 0.0164). These figures indicate that current earnings generation is minimal relative to the asset base and equity, supporting the claim that the high stock price is not justified by current earnings performance.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.69
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA and cites the low ROE (0.0164) as evidence of weak profitability relative to price. However, the claim that Book/Price of 0.0756 represents a 'high valuation multiple' is factually reversed; a low Book-to-Price ratio implies a high Price-to-Book ratio, but stating the metric itself is a 'high multiple' is semantically confused. The core argument holds: price is high relative to weak fundamentals.\",\n\"check_b\": \"Analyst B correctly notes that F_Earnings/Price and F_Forecast Earnings/Price are NA, indicating no earnings support in the dataset. It also correctly links the high price (47.89% increase) and overbought RSI (78.43) to momentum-driven valuation rather than fundamental earnings. The reasoning is sound and directly supported by the provided data.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows that Tesla's Earnings/Price and Forecast Earnings/Price metrics are NA, while Return on Equity is extremely low (0.0164), indicating negligible earnings support for the stock price. Concurrently, technical indicators like RSI (78.43) and a 47.89% price increase suggest the valuation is driven by momentum rather than fundamental profitability.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.99
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price is NA and that ROE (0.0164) and Cash Flow/Assets (0.0198) are low. The inference that these metrics suggest weak profitability relative to the asset base is supported by the data.\",\n\"check_b\": \"Analyst B correctly identifies F_Earnings/Price as NA. However, citing RSI (a technical momentum indicator) as evidence for why price is high compared to earnings is logically flawed; technical indicators describe price action/momentum, not the fundamental valuation disconnect between price and earnings.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence confirms that F_Earnings/Price is NA, implying earnings are negligible or negative, which mathematically results in an undefined or infinite P/E ratio. The low Return on Equity (0.0164) and Cash Flow/Assets (0.0198) further substantiate the claim that current profitability does not justify the high stock price.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.7
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The analyst also correctly cites the 47.89% price increase and RSI of 78.43. However, the reasoning that 'absence of concrete earnings multiples' supports the premise is weak; NA usually implies missing data or zero/negative earnings, not just an absence of a metric. But factually, the claims about the data values are correct.\",\n\"check_b\": \"Analyst B correctly identifies Earnings/Price as NA and interprets this as negligible or negative earnings relative to market cap, which is a valid inference given the context of high price. The analyst correctly cites Debt/Equity (0.0925) and Return on Equity (0.0164). The conclusion that price appreciation is not supported by strong fundamental profitability metrics is consistent with the low ROE and missing EPS data.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows Tesla's stock price increased significantly while fundamental profitability metrics like Return on Equity are very low (0.0164) and Earnings/Price ratios are unavailable (NA), indicating a high valuation relative to reported earnings.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.28
+  }
+ ],
+ "seconds": 393.6
+}

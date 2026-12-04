@@ -1,0 +1,1366 @@
+{
+ "qid": "T22",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "none_clear",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.0,
+    "KLAC": 0.0,
+    "ASML": 0.3,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 0.7
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.7,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "ASML",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.0,
+    "KLAC": 0.0,
+    "ASML": 1.0,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "ASML",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.0,
+    "KLAC": 0.0,
+    "ASML": 1.0,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "release_with_caveat": 3,
+    "verifier_invalid": 4,
+    "release": 3
+   }
+  },
+  "B_r0": {
+   "final": "none_clear",
+   "n_labels": 20,
+   "dist": {
+    "APP": 0.05,
+    "KLAC": 0.0,
+    "ASML": 0.25,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 0.7
+   },
+   "entropy": 0.7460326647147849,
+   "p_noncommit": 0.7,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "none_clear",
+   "n_labels": 40,
+   "dist": {
+    "APP": 0.025,
+    "KLAC": 0.0,
+    "ASML": 0.325,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 0.65
+   },
+   "entropy": 0.7375081632249736,
+   "p_noncommit": 0.65,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "none_clear",
+   "n_labels": 20,
+   "dist": {
+    "APP": 0.0,
+    "KLAC": 0.0,
+    "ASML": 0.0,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "none_clear",
+   "n_labels": 40,
+   "dist": {
+    "APP": 0.025,
+    "KLAC": 0.0,
+    "ASML": 0.2,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 0.775
+   },
+   "entropy": 0.6116510623019807,
+   "p_noncommit": 0.775,
+   "n_calls": 40,
+   "r1_only": "none_clear"
+  },
+  "D_critique": {
+   "final": "none_clear",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.0,
+    "KLAC": 0.0,
+    "ASML": 0.0,
+    "LRCX": 0.0,
+    "AAPL": 0.0,
+    "none_clear": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial ratios and does not contain any price action, technical indicators (such as RSI or MACD), or volume data required to assess market exhaustion. Without trading signals or recent price history from Q3 2025, it is impossible to determine which stock has shown signs of momentum fatigue.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.49
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only stock in the group showing negative Cash Flow to Assets (-0.0013), which suggests operational strain or exhaustion relative to its asset base compared to the positive cash flow generation of peers like APP and LRCX. While it maintains low leverage, the inability to generate positive cash flow per unit of assets amidst high valuations (implied by Book/Price) indicates potential momentum fatigue.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.21
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only company in the group showing negative Cash Flow/Assets (-0.0013), which indicates a lack of fundamental momentum or potential exhaustion compared to the positive cash generation of its peers like APP and LRCX. While it has low leverage, the absence of positive operating cash flow relative to assets suggests weakness after prior moves.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.59
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML shows negative Cash Flow to Assets (-0.0013), indicating a breakdown in fundamental momentum and potential exhaustion compared to the positive cash generation of its peers like APP and LRCX. While it maintains low leverage (Debt/Assets: 0.0809), the lack of cash flow generation suggests the stock may have lost steam after prior moves, contrasting with the robust ROE seen in high-leverage names like APP.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.3
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial metrics such as cash flow, debt ratios, and returns on equity, with no technical indicators (e.g., RSI, MACD, volume) or price action data available. Without technical signals or price history, it is impossible to assess momentum exhaustion or recent market moves for any of the listed NASDAQ names.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.51
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial ratios (e.g., Debt/Equity, Return on Equity, Cash Flow/Assets) and does not contain any price action, technical indicators (such as RSI, MACD, or moving averages), or volume data required to identify 'exhaustion' after a price move. Therefore, no conclusion regarding market exhaustion can be drawn from the given dataset.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.41
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (such as ROE, Debt/Equity, and Cash Flow) and explicitly lacks any price action, technical indicators (like RSI or MACD), or volume data required to assess exhaustion after a specific price move. Consequently, it is impossible to determine which stock is showing signs of technical exhaustion based solely on the given evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.6
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data contains only fundamental metrics (cash flow, debt ratios, returns) and lacks any price action or technical indicators such as RSI, MACD, volume, or moving averages required to assess exhaustion after a move. Additionally, the earnings and forecast data are missing (NA), preventing a complete valuation assessment.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Return on Equity\", \"RSI\", \"MACD\", \"Volume\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.35
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial metrics such as cash flow, debt ratios, and returns on assets/equity. There is no price action, volume data, or technical indicators (such as RSI, MACD, or moving averages) available to assess momentum exhaustion or recent price movements in Q3 2025.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data lacks the necessary technical indicators (such as RSI, MACD, or moving averages) and price action history required to identify signs of momentum exhaustion. Additionally, there is no specific information regarding Q3 2025 price movements for these tickers in the given context.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.27
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only entity in the provided dataset showing negative Cash Flow/Assets (-0.0013), which serves as a fundamental signal of operational strain or exhaustion after a period of activity. While other peers like APP and LRCX maintain strong positive cash flow generation, ASML's inversion suggests it may be running out of steam relative to its fundamentals.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.34
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits negative Cash Flow/Assets (-0.0013), indicating a lack of operating cash generation support for its price relative to peers like APP and LRCX which show positive flows above 0.11. This fundamental weakness in cash conversion, combined with a low Book/Price ratio compared to the group, suggests potential exhaustion or undervaluation risks rather than strong momentum sustainability.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.8
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits negative Cash Flow/Assets (-0.0013), indicating a breakdown in cash generation relative to its asset base compared to peers with positive flow. Combined with the lowest Book/Price ratio among the group (excluding APP's high leverage anomaly) and no dividend yield support, these fundamentals suggest underlying weakness or exhaustion following price moves.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.08
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits signs of operational exhaustion with a near-zero or negative Cash Flow/Assets ratio (-0.0013), indicating an inability to generate cash from its asset base compared to peers. This lack of cash generation support, combined with the lowest Sales/Assets efficiency (0.1702) among the group, suggests weakening fundamental momentum after prior moves.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.76
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits negative Cash Flow/Assets (-0.0013), indicating a lack of operational cash generation support for its valuation compared to peers. This deterioration in fundamental cash flow health, despite having the highest Book/Price ratio among the group, suggests potential exhaustion or underlying weakness after recent moves.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.41
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML shows signs of fundamental exhaustion with a negative Cash Flow/Assets ratio of -0.0013, indicating cash generation issues despite having the lowest leverage among the peers. While it has a modest dividend yield, the lack of positive cash flow relative to assets contrasts sharply with the other companies' positive ranges.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.2
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only name among the group with a negative Cash Flow/Assets (-0.0013), indicating a breakdown in cash generation efficiency that often precedes or accompanies price exhaustion. While it maintains low leverage, the inability to generate positive cash flow relative to assets suggests fundamental weakening after potential prior gains.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.99
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only name in the set showing negative Cash Flow/Assets (-0.0013), indicating a fundamental breakdown or exhaustion of cash generation capability compared to its peers. While it maintains low leverage, the negative cash flow metric stands out as a primary sign of stress or exhaustion relative to the positive cash flows of APP, KLAC, LRCX, and AAPL.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.34
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits negative Cash Flow to Assets (-0.0013), indicating a deterioration in cash generation efficiency compared to its peers which all show positive values. This fundamental weakness, combined with the highest Book/Price ratio among the group (0.0717), suggests the stock may be losing momentum and showing signs of exhaustion after previous gains.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.55
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML shows signs of fundamental exhaustion with a negative Cash Flow/Assets ratio (-0.0013), indicating an inability to generate cash from operations relative to its asset base. While it maintains low leverage, the lack of positive cash flow generation contrasts sharply with peers like APP and LRCX, suggesting weakening operational momentum despite any prior price moves.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.72
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Price action or technical indicators indicating 'exhaustion' (e.g., volume drops, momentum divergence) for ASML in Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of a 'big move' in ASML's price during Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"[ASML] Fundamentals (median in window): * F_Cash Flow/Assets: -0.0013\",\n\"overturns_answer\": false,\n\"why\": \"Negative cash flow is a fundamental weakness but does not technically define market exhaustion after a price move.\"\n}\n],\n\"principle\": \"Fundamental financial ratios (like Cash Flow/Assets) describe company health and valuation, whereas 'exhaustion' is a technical trading concept requiring price/volume/momentum data which is entirely absent from the provided context.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 13.63
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of 'big moves in Q3 2025' for ASML\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of 'exhaustion signals' (e.g., volume drop, momentum divergence) for ASML\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[ASML] Fundamentals (median in window): ... F_Cash Flow/Assets: -0.0013\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative cash flow is a fundamental weakness but does not directly prove technical exhaustion after a price move.\"\n    }\n  ],\n  \"principle\": \"Fundamental data (medians) cannot substitute for missing technical/price action data required to identify 'exhaustion' or specific timing ('Q3 2025 moves').\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[ASML] Fundamentals (median in window): ... F_Cash Flow/Assets: -0.0013"
+   ],
+   "seconds": 19.06
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of a 'big move' in price for ASML during Q3 2025\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence indicating 'exhaustion' (e.g., momentum divergence, volume drying up, or specific technical signal) for ASML\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"The provided evidence consists solely of fundamental financial ratios (Cash Flow, Book/Price, Debt, etc.) and contains no price action, volume, or technical momentum data required to assess 'exhaustion' after a 'big move'.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 8.25
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Data regarding price momentum or magnitude of moves in Q3 2025\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Indicators or signals specifically identifying 'exhaustion' (e.g., volume divergence, RSI extremes, specific trading signal labels)\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [],\n\"principle\": \"Fundamental accounting ratios cannot substitute for technical momentum or exhaustion indicators required to answer a question about price action fatigue.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.98
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence linking specific fundamentals to 'signs of exhaustion'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Price movement data for Q3 2025 indicating a 'big move' prior to the current state\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Cash Flow/Assets: -0.0013\",\n\"overturns_answer\": false,\n\"why\": \"Negative cash flow could indicate weakness rather than exhaustion after a rally, but without price context, it is ambiguous.\"\n},\n{\n\"quote\": \"F_Debt/Equity: 0.2103\",\n\"overturns_answer\": false,\n\"why\": \"Low debt suggests financial health, which might contradict the idea of a company running out of steam due to leverage issues, though exhaustion is primarily a price/momentum concept.\"\n}\n],\n\"principle\": \"The question requires temporal price action data (big moves in Q3 2025) and momentum indicators to determine 'exhaustion', but the provided evidence contains only static fundamental snapshots with no price history or momentum metrics.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 21.36
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Evidence of a 'big move' in stock price for ASML during Q3 2025\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Technical indicators or volume data indicating 'exhaustion' for ASML\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [\n  {\n   \"quote\": \"[ASML] Fundamentals (median in window): ... F_Cash Flow/Assets: -0.0013\",\n   \"overturns_answer\": true,\n   \"why\": \"The provided evidence contains only fundamental accounting data, which is insufficient to determine technical market conditions like price exhaustion or recent price trends.\"\n  }\n ],\n \"principle\": \"Fundamental financial ratios (such as Cash Flow/Assets) are not proxies for technical price action signals (such as momentum exhaustion or trend reversals). Without price history or technical indicators, the question cannot be answered.\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[ASML] Fundamentals (median in window): ... F_Cash Flow/Assets: -0.0013"
+   ],
+   "seconds": 22.57
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Trading data or price action indicators showing 'exhaustion' (e.g., volume drops, RSI levels, momentum decay) for ASML in Q3 2025.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Confirmation that ASML had a 'big move' in Q3 2025 to contextualize the exhaustion signal.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[APP] Fundamentals (median in window): ... F_Return on Equity: 0.8270\",\n      \"overturns_answer\": false,\n      \"why\": \"While APP has higher ROE, without trading data, we cannot determine if it is also showing exhaustion or if ASML's fundamentals make it a better candidate for technical exhaustion.\"\n    }\n  ],\n  \"principle\": \"The proposed answer relies on technical market conditions ('exhaustion after big moves') which are completely absent from the provided fundamental financial data. Fundamental metrics cannot derive technical trading signals.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[APP] Fundamentals (median in window): ... F_Return on Equity: 0.8270"
+   ],
+   "seconds": 23.3
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of price movement magnitude in Q3 2025 for ASML to confirm a 'big move'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicators or trading signals defining 'exhaustion' for ASML\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"The provided context contains only Fundamental Data (ratios like Cash Flow/Assets, Book/Price) and no Trading Signals or Price History.\",\n      \"overturns_answer\": true,\n      \"why\": \"Fundamental ratios cannot determine technical market states such as 'exhaustion' after a price move without accompanying price data.\"\n    }\n  ],\n  \"principle\": \"Technical analysis questions regarding market exhaustion require price action and volume data; fundamental static ratios are insufficient to answer them.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "The provided context contains only Fundamental Data (ratios like Cash Flow/Assets, Book/Price) and no Trading Signals or Price History."
+   ],
+   "seconds": 23.09
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of 'big moves' (price action/volatility) for ASML in Q3 2025\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence of 'exhaustion' signals (e.g., momentum indicators, volume divergence, or specific technical patterns) for ASML\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"F_Cash Flow/Assets: -0.0013\",\n    \"overturns_answer\": false,\n    \"why\": \"While negative cash flow might suggest weakness, it does not specifically indicate 'exhaustion after a big move' without price context.\"\n  }\n],\n\"principle\": \"Fundamental data alone cannot confirm technical states like 'exhaustion' or define the magnitude of past price moves ('big moves') required by the question.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 22.15
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of price movement or trend in Q3 2025 to establish 'big moves'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicators or metrics defining 'exhaustion' (e.g., volume decline, RSI divergence) for ASML\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"Fundamental data ratios alone cannot determine technical market conditions such as 'exhaustion' or confirm the timing and magnitude of specific quarterly price moves without corresponding price/volume history.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "ASML",
+   "final": "ASML",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 20.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data consists of static financial ratios (such as leverage and returns) and lacks any price action, volume, or momentum indicators necessary to identify technical exhaustion following a specific market move in Q3 2025. Without evidence of recent price trends or trading dynamics, it is impossible to assess which stock shows signs of fatigue based solely on these fundamental metrics.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.95
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data consists of static financial ratios (e.g., Debt/Equity, ROE) and does not contain price action, volume, or momentum indicators necessary to identify technical exhaustion or recent 'big moves' in Q3 2025. While ASML shows negative Cash Flow/Assets, this is a long-term fundamental metric and cannot confirm short-term trading signal exhaustion without additional market context.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibits extreme leverage with a Debt/Equity ratio of 3.01 and very low Book/Price (0.0098), suggesting high financial risk that often accompanies price exhaustion after speculative moves. While its ROE is high, the combination of significant debt burden and minimal valuation margin indicates potential vulnerability compared to peers like ASML or LRCX.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.9
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data consists of static financial ratios such as leverage, profitability, and valuation metrics, which do not contain information about recent price momentum or trading volume necessary to identify technical 'exhaustion' after a big move in Q3 2025. Without data on recent price trends or overbought indicators, it is impossible to determine which stock shows signs of exhaustion based solely on these fundamentals.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.42
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only company in the group with a negative Cash Flow to Assets ratio (-0.0013), indicating a breakdown in cash generation efficiency relative to its asset base. While it maintains low debt levels, this negative cash flow signal amidst high valuation multiples (implied by low Book/Price) suggests potential fundamental exhaustion compared to the positive cash flows of peers like APP and LRCX.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only company in the group showing negative Cash Flow/Assets (-0.0013), which suggests a deterioration in operational efficiency or cash generation capability compared to its peers. This weakness in fundamental cash flow, despite a relatively high Book/Price ratio, indicates potential exhaustion in its upward momentum driven by fundamentals.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data consists of static financial ratios (e.g., Debt/Equity, Return on Assets) and does not contain price action, momentum indicators, or volume metrics necessary to identify technical exhaustion after a move. While ASML shows negative Cash Flow/Assets, this is a profitability metric rather than evidence of trading exhaustion.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.02
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only stock in the group showing negative cash flow per asset (-0.0013), which suggests a lack of operational momentum or liquidity stress compared to its peers. While it has low leverage, the negative cash generation amidst a potential price move indicates weaker fundamental support than the positive cash flows seen in APP, KLAC, LRCX, and AAPL.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only company in the group showing negative Cash Flow/Assets (-0.0013), which suggests a depletion of operational cash generation relative to its asset base compared to peers with strong positive cash flows. While it has low leverage, the lack of positive cash flow generation amid high valuation multiples (implied by high Book/Price) may indicate fundamental exhaustion or a shift in capital efficiency.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.74
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only name in this group showing negative Cash Flow/Assets (-0.0013), which suggests a deterioration in operational cash generation amidst high valuation multiples (lowest Book/Price relative to its debt structure). While other names like APP and LRCX show strong positive cash flow and returns, ASML's negative cash flow indicator is the most distinct sign of fundamental weakness or exhaustion among the provided options.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.25
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data focuses on profitability ratios, leverage, and valuation metrics (e.g., Return on Equity, Debt/Equity), which do not contain price action or volume information necessary to identify technical exhaustion. While APP shows high leverage (Debt/Equity 3.01) and ASML shows negative Cash Flow/Assets, these indicators reflect financial health rather than short-term trading momentum or exhaustion signals.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML shows signs of exhaustion with a negative Cash Flow/Assets ratio (-0.0013), indicating a breakdown in cash generation relative to its asset base compared to peers. While it maintains low leverage, the deterioration in cash flow efficiency suggests momentum fatigue after prior price appreciation.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.36
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data (profitability, leverage, and valuation ratios) does not contain price momentum or volume indicators necessary to identify technical exhaustion after a specific market move in Q3 2025. While metrics like Debt/Equity and Return on Assets vary among the companies, they reflect financial health rather than short-term trading sentiment or trend fatigue.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits the weakest fundamental momentum among the group with a negative Cash Flow/Assets ratio (-0.0013), suggesting an inability to generate cash relative to its asset base despite high valuation multiples (Book/Price of 0.0717). This lack of cash generation support often signals exhaustion in price advances that are not backed by underlying operational performance.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML shows signs of operational exhaustion with a negative Cash Flow/Assets ratio (-0.0013), indicating an inability to generate cash from assets relative to peers. While its leverage is low, the lack of positive cash flow generation amidst high valuation multiples (implied by Book/Price) suggests fundamental weakness compared to the strong cash conversion seen in APP and LRCX.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.65
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only candidate showing negative cash flow per asset (-0.0013), which indicates a breakdown in operational efficiency or significant capital expenditure pressure that could signal momentum exhaustion. While it maintains low leverage, the inability to generate positive cash flow relative to its asset base contrasts sharply with the robust positive cash flows of its peers.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.89
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only ticker showing negative F_Cash Flow/Assets (-0.0013), indicating a deterioration in cash generation capability compared to the positive flows of its peers. While it maintains low leverage, the lack of cash flow support amidst high valuation multiples (low Book/Price) suggests potential fundamental exhaustion or strain after price appreciation.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.9
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML exhibits negative Cash Flow/Assets (-0.0013), which is the only negative value among the peers, suggesting a potential break in momentum or operational strain relative to its asset base. While it maintains low leverage (Debt/Equity: 0.2103), the lack of positive cash flow generation amidst high valuation multiples (implied by low Book/Price) may indicate exhaustion compared to the stronger cash converters like APP and LRCX.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only company in the group showing negative Cash Flow to Assets (-0.0013), which suggests a depletion of cash generation capability relative to its asset base. While it maintains low leverage, the lack of positive operating cash flow conversion amidst high valuation multiples (implied by moderate Book/Price) indicates potential fundamental exhaustion compared to peers like LRCX and APP.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"Among the listed names, ASML is the only company showing negative Cash Flow/Assets (-0.0013), which can indicate a lack of operational momentum or exhaustion in generating cash relative to its asset base. While it has low leverage (Debt/Equity 0.2103), the inability to generate positive cash flow per asset, contrasted with peers like APP and LRCX who show strong positive figures, suggests potential weakness after price moves.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.97
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists entirely of fundamental financial metrics (such as Return on Equity and Debt/Equity) rather than technical indicators like momentum, RSI, or volume required to assess price exhaustion. Without data on recent price action, moving averages, or MACD divergences, it is impossible to determine which names are showing signs of technical exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.41
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (such as ROE, Debt/Equity, and Cash Flow) and lacks the necessary technical indicators like RSI, MACD, or price action data required to assess trading signals or exhaustion. Without momentum or volume evidence, it is impossible to determine if any of these names are showing signs of exhaustion after Q3 moves.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics (such as P/E, ROA, and Debt/Equity ratios) and does not include any technical indicators like RSI, MACD, volume, or price action data. Without momentum or price-based evidence, it is impossible to identify signs of exhaustion following a big move.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.19
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and explicitly lacks the price action, momentum, RSI, MACD, or volume data required to assess technical signs of exhaustion. Without trading signal evidence, it is impossible to determine which names are showing technical weakness after price moves.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial metrics such as cash flow, debt ratios, and returns on assets/equity. There is no technical data available, such as price action, RSI, MACD, or volume, which are required to assess trading signals or signs of momentum exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.48
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data consists exclusively of fundamental metrics such as cash flow, book-to-price ratios, and debt levels, lacking any technical indicators like RSI, MACD, or moving averages required to assess price exhaustion. Without evidence of recent price action or momentum divergence, it is impossible to determine which stocks are showing signs of exhaustion based on the given information.\",\n\"used_indicators\": [\"none\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.52
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and does not contain any technical indicators such as RSI, MACD, volume, or price action data required to assess trading signals or exhaustion. Without technical data, it is impossible to determine if any specific name is showing signs of exhaustion after a move.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial metrics such as cash flow, debt ratios, and returns on assets/equity. There is no price action, volume data, or technical indicators (such as RSI, MACD, or moving averages) available to assess trading signals or signs of momentum exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.58
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and lacks the necessary technical indicators (such as RSI, MACD, volume, or price action data) required to assess trading signals or signs of exhaustion. Consequently, it is impossible to determine which names are showing technical exhaustion based solely on this evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.86
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data consists solely of fundamental financial metrics (such as cash flow, debt ratios, and returns) and lacks any technical indicators like price action, RSI, MACD, or volume required to identify exhaustion signals. Without trading signal evidence, it is impossible to determine which names are showing signs of exhaustion after Q3 2025 moves.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.86
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (such as Cash Flow/Assets and Debt/Equity) and lacks any technical indicators like RSI, MACD, or volume data required to assess price exhaustion. Without price action evidence, it is impossible to determine which names are showing signs of exhaustion after their Q3 2025 moves.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.78
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics such as cash flow, debt ratios, and return on equity. It lacks the necessary technical indicators (price action, RSI, MACD, volume) required to assess signs of exhaustion or momentum shifts after a big move.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.6
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental data metrics (e.g., Cash Flow/Assets, Debt/Equity) and lacks the necessary price action, momentum indicators (RSI, MACD), or volume data required to assess technical exhaustion. Without trading signals or historical price movements from Q3 2025, it is impossible to identify signs of market exhaustion for any of the listed names.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics (such as Cash Flow/Assets and Debt/Equity) and lacks the necessary technical indicators (RSI, MACD, Volume, Price Action) required to identify trading signals or momentum exhaustion. Without price data or technical oscillators, it is impossible to assess if any of these names are showing signs of exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental data (financial ratios like ROE and Debt/Equity) and lacks the necessary technical indicators such as price action, RSI, MACD, or volume required to identify trading signals of exhaustion. Without evidence of recent big moves in Q3 2025 or momentum divergence, no conclusion can be drawn regarding technical exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics such as cash flow, debt ratios, and return on equity, with no technical indicators like RSI, MACD, or volume data available to assess price momentum or exhaustion. Without trading signal data or price action history for Q3 2025, it is impossible to determine which names are showing signs of technical exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.23
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists entirely of fundamental financial metrics (e.g., Cash Flow/Assets, Book/Price, Debt/Equity) and does not contain any price action, momentum indicators, RSI, MACD, or volume data required to identify technical exhaustion. Without trading signals or historical price context from Q3 2025, it is impossible to assess whether any of the listed names are showing signs of exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.38
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial data (ratios like Debt/Equity and Return on Assets) for the specified NASDAQ names. There is no price action, technical indicator data (such as RSI, MACD, or volume), or historical move information available to assess signs of exhaustion after Q3 2025 moves.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.31
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics (such as cash flow, debt ratios, and returns) and lacks any technical indicators like RSI, MACD, or volume data required to assess trading signals or momentum exhaustion. Without price action history or technical oscillators, it is impossible to determine if any specific name is showing signs of exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (such as Debt/Assets and Return on Equity) and lacks the necessary technical indicators like price action, volume, RSI, or MACD. Without this trading signal data, it is impossible to assess momentum exhaustion or recent price moves for any of the listed names.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial metrics such as Return on Equity and Debt/Equity, which do not capture price momentum or technical divergences. Identifying 'exhaustion' after a price move requires technical indicators like RSI or volume trends, which are absent from the dataset.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental metrics such as Return on Equity and Debt/Equity, which do not capture technical momentum or price action dynamics. Identifying signs of exhaustion after a big move requires technical indicators like RSI, volume divergence, or moving average crossovers, none of which are present in the dataset.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists entirely of fundamental financial metrics such as Return on Equity and Debt/Equity, which do not reflect short-term price momentum or technical exhaustion. Without data on recent price action, volume, or technical indicators like RSI, it is impossible to assess signs of market exhaustion after a big move.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.41
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data (e.g., F_Cash Flow/Assets, F_Debt/Equity) reflects long-term financial health and valuation but lacks the technical indicators necessary to assess short-term price exhaustion. Metrics such as momentum, relative strength, or volume divergences are required to identify signs of trend fatigue after a big move, which are absent here.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.41
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data (e.g., Return on Equity, Debt/Equity) reflects financial health and valuation but lacks the technical indicators such as RSI, momentum divergence, or volume analysis necessary to identify price exhaustion. Without evidence of recent price action or trading dynamics, it is impossible to determine which stocks are showing signs of a trend reversal or exhaustion.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of static fundamental metrics such as Return on Equity and Debt/Equity, which measure financial health rather than short-term price momentum or technical exhaustion. Assessing signs of exhaustion after a big move requires technical indicators like RSI, volume divergence, or recent price action trends, none of which are present in the dataset.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial metrics such as Return on Equity and Debt/Equity, which do not capture price momentum or technical indicators like RSI required to identify exhaustion. Without data on recent price action, moving averages, or volume divergences, it is impossible to assess technical signs of market fatigue from these static fundamentals.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial metrics such as Return on Equity and Debt/Equity, which do not reflect short-term price momentum or technical exhaustion signals like RSI divergences or volume spikes. Without data on recent price action or technical indicators, it is impossible to determine if any specific name is showing signs of exhaustion after Q3 2025 moves.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data consists exclusively of fundamental financial metrics such as Debt/Equity and Return on Assets, which reflect long-term financial health rather than short-term price momentum or technical exhaustion. Assessing 'exhaustion after big moves' requires technical indicators like RSI, volume divergence, or moving average crossovers, none of which are present in the evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.11
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data (e.g., Debt/Equity, Return on Assets) measures financial health and valuation but lacks the technical indicators such as RSI, MACD, or volume trends necessary to identify price exhaustion. Without evidence of recent price action or momentum divergence, it is impossible to assess whether any specific name is showing signs of trading exhaustion.\",\n\"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Assets\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.15
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental metrics such as Return on Assets, Debt/Equity, and Book/Price, which measure financial health rather than technical momentum. Assessing 'exhaustion' after a price move requires technical indicators like RSI, volume divergence, or moving average crossovers, none of which are present in the dataset.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Debt/Assets\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.77
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental data (e.g., ROE, Debt/Equity) measures financial health and valuation but contains no technical indicators such as RSI, MACD, or volume divergence required to identify price exhaustion. Without evidence of recent price action or momentum decay, it is impossible to determine which names are showing signs of exhaustion after their moves.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.5
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided fundamental metrics (e.g., ROE, Debt/Equity) do not contain technical indicators like RSI or volume necessary to identify price exhaustion. Furthermore, the data reflects median values over a window rather than specific Q3 2025 price action trends.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.59
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial metrics such as Return on Equity and Debt/Equity, which do not capture price momentum, volume, or technical indicators like RSI required to assess market exhaustion. Without data on recent price action or trading volume, it is impossible to determine if any specific name is showing signs of technical fatigue after a big move.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial metrics such as Return on Equity and Debt/Equity ratios, which do not capture price momentum or technical indicators like RSI required to assess exhaustion. Without data on recent price action, trading volume, or moving averages, it is impossible to determine if any specific name is showing signs of technical exhaustion after a big move.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data consists solely of static fundamental metrics like ROE and Debt/Equity, which do not capture short-term momentum or price velocity required to identify 'exhaustion' after a move. Without technical indicators such as RSI, volume divergence, or recent price trends, it is impossible to assess the specific trading signal requested from these financial statements.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.21
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data contains only fundamental metrics such as Return on Equity and Debt/Equity, which do not capture short-term price momentum or technical exhaustion signals like RSI or volume divergence. Without evidence of recent price action or trading volume, it is impossible to determine which names are showing signs of exhaustion after a move.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data consists solely of fundamental financial metrics such as Return on Equity and Debt/Equity ratios, which reflect long-term financial health rather than short-term price momentum or technical exhaustion. Without technical indicators like RSI, MACD, or volume divergence, it is impossible to assess signs of trading exhaustion from this evidence alone.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.95
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence contains only static fundamental metrics such as Debt/Equity and Return on Assets, which do not reflect short-term price momentum or technical exhaustion. Assessing 'exhaustion after big moves' requires technical indicators like RSI, volume divergences, or recent price trends, none of which are present in the data.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.43
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence contains only fundamental financial metrics such as Return on Equity and Debt/Equity ratios, which do not reflect short-term price momentum or technical exhaustion indicators like RSI or volume divergence. Without data on recent price action or moving averages, it is impossible to determine if any of the named stocks are showing signs of trading exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.93
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics (e.g., Cash Flow/Assets, Debt/Equity) and lacks the specific price action and technical indicators required to assess market exhaustion. Without data on momentum oscillators like RSI or MACD, volume trends, or moving average crossovers, it is impossible to determine if any of the listed stocks are technically exhausted after their Q3 2025 moves.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental data (cash flow, debt, ROE) and lacks the technical indicators (momentum, RSI, MACD, volume) required to identify price action exhaustion or trading signals. Without evidence of recent price moves or technical overbought conditions, it is impossible to determine which name is showing signs of exhaustion based on the specified criteria.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists entirely of fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and lacks the required technical indicators such as RSI, MACD, volume, or moving averages. Consequently, it is impossible to assess price action or identify signs of technical exhaustion based on the given data.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.43
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental data (cash flow, debt, returns) and lacks any price action or technical indicators such as RSI, MACD, volume, or moving averages required to assess 'exhaustion' after a big move. Technical exhaustion is determined by momentum divergence and price structure, which are absent from this dataset.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.33
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental data (cash flow, debt, returns) and lacks the price action, momentum, RSI, MACD, or volume indicators required to assess technical exhaustion. Without trading signals or evidence of recent big moves in Q3 2025, it is impossible to determine which names are showing signs of technical exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.03
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial data (cash flow, debt ratios) and lacks the required technical indicators such as RSI, MACD, volume, or price action trends. Therefore, it is impossible to assess signs of exhaustion based on trading signals or momentum divergence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.42
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and contains no technical indicators such as RSI, MACD, or volume data required to assess price action exhaustion. While ASML shows negative cash flow, this is a fundamental metric that does not directly confirm technical exhaustion from a recent big move without accompanying chart data.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.48
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains exclusively fundamental financial ratios (cash flow, debt, ROE) and lacks any price action or technical indicators (RSI, MACD, volume) required to assess trading signals or momentum exhaustion. Without technical data, it is impossible to determine if any specific name shows signs of technical exhaustion following a move.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.51
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided data consists exclusively of fundamental metrics (cash flow, debt ratios, returns) and contains no technical indicators such as RSI, MACD, volume, or price action required to assess trading signals or exhaustion. Therefore, it is impossible to determine signs of technical exhaustion from the given evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists entirely of fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and contains no technical indicators such as RSI, MACD, or Volume. Since trading signals for exhaustion must be derived from price action and momentum metrics rather than fundamentals, the available data is insufficient to identify technical exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.54
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and explicitly lacks the price action and technical indicators (momentum, RSI, MACD, moving averages, volume) required to identify trading signals or signs of exhaustion. Without technical evidence of a 'big move' or subsequent momentum divergence, no conclusion can be drawn regarding market exhaustion.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only entity in the provided dataset with a negative Cash Flow/Assets ratio (-0.0013), signaling a breakdown in cash generation efficiency relative to its asset base. While it maintains low debt levels, this negative cash flow amidst high valuation multiples suggests potential fundamental exhaustion compared to peers like APP and LRCX which show positive cash flows.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.81
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists solely of fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and contains no technical indicators such as RSI, MACD, volume, or price action data required to assess trading signals or exhaustion. Without technical data, it is impossible to determine if any asset shows signs of momentum exhaustion based on the agent's defined reasoning framework.\",\n\"used_indicators\": [\"none\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.79
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics (ratios like Cash Flow/Assets and Debt/Equity) and lacks the necessary price action and technical indicators (RSI, MACD, moving averages, volume) required to identify trading signals or signs of technical exhaustion. Without momentum or trend data, it is impossible to assess if any name is showing signs of exhaustion after a move.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"Among the listed peers, ASML is the only company exhibiting negative Cash Flow to Assets (-0.0013), which serves as a primary indicator of fundamental exhaustion in cash generation efficiency. This contrasts sharply with the positive cash flow metrics of APP (0.1296) and LRCX (0.1197), suggesting ASML's recent price moves may lack underlying operational support compared to its competitors.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.86
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics (e.g., Cash Flow/Assets, Debt/Equity) and lacks the necessary technical indicators such as RSI, MACD, volume, or moving averages. Without price action data or momentum indicators, it is impossible to assess trading signals for 'exhaustion' after a move, rendering the question unanswerable based strictly on the provided evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.15
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial metrics and explicitly lacks the price action, momentum, RSI, MACD, or volume data required to identify technical exhaustion signals. Without evidence of recent price moves or technical indicator divergences, it is impossible to assess which name shows signs of exhaustion based on trading signals.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"ASML\",\n\"rationale\": \"ASML is the only entity in the provided dataset with a negative Cash Flow to Assets ratio (-0.0013), which serves as a primary indicator of fundamental exhaustion and deteriorating cash generation efficiency compared to peers. While other stocks show positive cash flow metrics, ASML's negative figure suggests that despite its low debt levels, the underlying operational momentum is weakening relative to its asset base.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "ASML",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental data metrics (ratios like Cash Flow/Assets and Debt/Equity) and explicitly lacks the price action and technical indicators (RSI, MACD, Moving Averages, Volume) required to assess 'exhaustion' or signal strength. Without technical evidence of a recent price move or momentum divergence, no conclusion about trading signals can be drawn.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.5
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and lacks the necessary price action data (such as RSI, MACD, volume, or moving averages) required to assess technical exhaustion. Without these trading indicators, it is impossible to determine if any of the listed stocks are showing signs of momentum divergence or trend fatigue.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.15
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that the provided data contains only fundamental ratios (leverage, returns, cash flow) and lacks the technical indicators (price action, volume, momentum) necessary to assess 'exhaustion' following a price move.\",\n  \"check_b\": \"Analyst B correctly states that the evidence consists of fundamental metrics like ROE and Debt/Equity, which are insufficient for determining technical exhaustion without data on recent price trends or oscillators.\",\n  \"label\": \"none_clear\",\n  \"rationale\": \"The provided context lists only static fundamental financial ratios such as Return on Equity, Debt/Equity, and Cash Flow/Assets for the specified stocks. Determining 'exhaustion' after a big move is a technical analysis concept requiring price history, volume, or momentum indicators, none of which are present in the evidence.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.18
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided data consists solely of fundamental ratios (e.g., Debt/Equity, ROE) and lacks technical indicators like price action, volume, or momentum metrics necessary to assess 'exhaustion' or recent 'big moves'. The claim that negative Cash Flow/Assets is a long-term metric insufficient for short-term trading signals is factually accurate in this context.\",\n\"check_b\": \"Analyst B correctly states that the context contains only fundamental financial ratios and lacks technical indicators such as RSI, MACD, or price action data required to assess trading signals or exhaustion. The conclusion that it is impossible to determine exhaustion without momentum or volume evidence is supported by the absence of such data in the provided text.\",\n\"label\": \"none_clear\",\n\"rationale\": \"The provided evidence consists exclusively of fundamental financial ratios (such as Debt/Equity, ROE, and Cash Flow/Assets) for the listed companies. Identifying 'exhaustion' after a 'big move' requires technical analysis data like price trends, volume, or momentum indicators (e.g., RSI), which are completely absent from the context. Therefore, the evidence is insufficient to support any specific stock selection regarding trading signal exhaustion.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.02
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that the provided context contains only fundamental metrics (e.g., Debt/Equity, ROA) and lacks technical indicators (e.g., RSI, volume) or price action data required to assess 'exhaustion after big moves.'\",\n  \"check_b\": \"Analyst B's factual claims about APP's ratios are correct (Debt/Equity 3.01, Book/Price 0.0098). However, the inference that these fundamentals indicate 'price exhaustion' is unsupported by the evidence. High leverage and low book-to-price are static fundamental risks, not technical signals of momentum decay or exhaustion following a price move.\",\n  \"label\": \"none_clear\",\n  \"rationale\": \"The question asks for signs of 'exhaustion after big moves,' which is a technical analysis concept requiring price history, volume, or momentum indicators. The provided evidence consists solely of fundamental financial ratios (e.g., ROE, Debt/Equity) and contains no data regarding price action or market momentum. Therefore, it is impossible to determine exhaustion from the given context.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.39
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided fundamental data (ratios like Debt/Equity, ROA) lacks the necessary technical indicators (price momentum, volume, RSI) to assess 'exhaustion' following a price move.\",\n\"check_b\": \"Analyst B also correctly identifies that the context contains only fundamental financial ratios and explicitly lacks the price action or trading signal evidence required to answer the question about technical exhaustion.\",\n\"label\": \"none_clear\",\n\"rationale\": \"The question asks for signs of technical exhaustion, which requires data on recent price trends, momentum, or volume. The provided evidence consists solely of static fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) for the listed companies. Therefore, it is impossible to determine any stock's technical status based on the given information.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.08
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that ASML has a negative Cash Flow/Assets ratio (-0.0013) while peers are positive. However, the claim that low Book/Price implies high valuation is factually incorrect; a low Book/Price (0.0717 for ASML vs 0.0098 for APP) actually indicates a higher price-to-book multiple relative to assets, but in this context, it is simply a fundamental metric, not necessarily proof of 'exhaustion'. More critically, cash flow inefficiency does not equate to trading exhaustion.\",\n  \"check_b\": \"Analyst B correctly identifies that the provided evidence consists solely of fundamental metrics. Signs of 'trading exhaustion' after 'big moves' are technical concepts requiring price action, volume, or momentum indicators (like RSI), which are absent from the dataset. Therefore, the evidence is insufficient to answer the specific question about trading signals.\",\n  \"label\": \"none_clear\",\n  \"rationale\": \"The question asks for signs of 'exhaustion after big moves,' which is a technical analysis concept requiring data on price trends, volume, or momentum indicators. The provided context contains only fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity), which do not capture recent trading dynamics or momentum status. Consequently, there is no evidence in the dataset to support identifying any specific stock as showing trading exhaustion.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.43
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that ASML has a negative Cash Flow/Assets ratio (-0.0013) and is the only one in the group with this characteristic. However, the claim that this specifically indicates 'exhaustion' after 'big moves in Q3 2025' is unsupported; negative cash flow can indicate investment cycles or operational issues but does not inherently signal technical market exhaustion without price/momentum data.\",\n\"check_b\": \"Analyst B correctly identifies that the provided data consists solely of fundamental metrics and lacks any technical indicators (such as RSI, MACD, or moving averages) or historical price action required to assess 'exhaustion.' The assertion that exhaustion cannot be determined from this data is factually accurate given the definition of the term in trading contexts.\",\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (e.g., Cash Flow/Assets, Debt/Equity) and lacks any technical analysis data or price history. Since 'exhaustion' is a concept derived from price momentum and volume trends, it cannot be assessed using the given fundamental metrics alone.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.66
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided data consists of fundamental ratios and lacks technical indicators like price action or volume. The claim that negative Cash Flow/Assets is a profitability metric rather than evidence of trading exhaustion is factually accurate.\",\n\"check_b\": \"Analyst B correctly states that the evidence excludes technical indicators such as RSI, MACD, or volume required to assess trading exhaustion. The conclusion that it is impossible to determine exhaustion from this data alone is supported by the absence of price and momentum data.\",\n\"label\": \"none_clear\",\n\"rationale\": \"The provided context contains only fundamental financial ratios (e.g., Debt/Equity, Return on Assets) for five specific stocks. Identifying 'trading signals' or 'exhaustion after big moves' requires technical analysis metrics such as price momentum, RSI, or trading volume, none of which are present in the evidence.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.7
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that ASML has negative Cash Flow/Assets (-0.0013) while peers have positive values. However, the analyst incorrectly infers 'exhaustion after big moves' solely from this fundamental metric; negative cash flow does not inherently signal price exhaustion or lack of momentum without price/volume context.\",\n  \"check_b\": \"Analyst B correctly states that the provided data consists exclusively of fundamental metrics (cash flow, debt, returns) and lacks technical indicators (RSI, volume, price action) required to assess 'trading signals' or 'exhaustion'.\",\n  \"label\": \"none_clear\",\n  \"rationale\": \"The question asks for signs of 'exhaustion' following 'big moves,' which are technical/market-based concepts requiring price and volume data. The provided evidence contains only fundamental financial ratios, which cannot determine market momentum or exhaustion levels.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.45
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that ASML has a negative Cash Flow/Assets ratio (-0.0013), which is the only negative value in the dataset. However, the claim that this indicates 'exhaustion' after a 'big move' is unsupported because the provided data lacks price history, volume, or technical indicators necessary to define market momentum or exhaustion.\",\n\"check_b\": \"Analyst B correctly identifies that the provided context consists solely of fundamental ratios and lacks the technical indicators (RSI, MACD, volume) required to assess trading signals or signs of 'exhaustion' following a price move. The term 'exhaustion' is a technical analysis concept, not a fundamental one.\",\n\"label\": \"none_clear\",\n\"rationale\": \"The question asks for signs of 'exhaustion after big moves,' which implies a need for technical analysis data such as price trends, volume, or momentum indicators (e.g., RSI). The provided evidence contains only static fundamental financial ratios (Cash Flow/Assets, Debt/Equity, etc.) and no time-series price data. Therefore, it is impossible to determine if any stock is experiencing technical exhaustion based on the given information.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.47
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that the provided context contains only fundamental data and explicitly lacks the technical indicators (RSI, MACD, volume) required to identify 'exhaustion' signals following price moves.\",\n  \"check_b\": \"Analyst B incorrectly interprets negative Cash Flow/Assets as a sign of market exhaustion or weakness; in capital-intensive industries like semiconductor equipment (ASML), this often reflects heavy CapEx rather than distress. Furthermore, the question asks about technical exhaustion after Q3 moves, which cannot be answered using only fundamental ratios.\",\n  \"label\": \"none_clear\",\n  \"rationale\": \"The question specifically asks for signs of 'exhaustion after big moves,' which is a technical analysis concept requiring price action, volume, or momentum indicators. The provided context consists exclusively of fundamental financial metrics (ratios like Book/Price and Cash Flow/Assets), which do not contain the necessary evidence to determine short-term trading exhaustion.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.64
+  }
+ ],
+ "seconds": 325.1
+}

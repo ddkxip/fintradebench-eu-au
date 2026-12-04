@@ -1,0 +1,1380 @@
+{
+ "qid": "F26",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.4,
+    "fairly_priced": 0.0,
+    "overvalued": 0.0,
+    "insufficient_data": 0.6
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.6,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "undervalued",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.6,
+    "fairly_priced": 0.4,
+    "overvalued": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.0,
+    "overvalued": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 10
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "undervalued": 0.2,
+    "fairly_priced": 0.1,
+    "overvalued": 0.0,
+    "insufficient_data": 0.7
+   },
+   "entropy": 0.8018185525433373,
+   "p_noncommit": 0.7,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "undervalued": 0.15,
+    "fairly_priced": 0.05,
+    "overvalued": 0.05,
+    "insufficient_data": 0.75
+   },
+   "entropy": 0.799902779427117,
+   "p_noncommit": 0.75,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.0,
+    "overvalued": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "undervalued": 0.1,
+    "fairly_priced": 0.05,
+    "overvalued": 0.0,
+    "insufficient_data": 0.85
+   },
+   "entropy": 0.5181862130502128,
+   "p_noncommit": 0.85,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.0,
+    "overvalued": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields, which are necessary to determine if the stock is undervalued or overvalued relative to its fundamentals. While leverage ratios indicate a healthy balance sheet and technical indicators show mixed momentum signals, these factors alone cannot establish an intrinsic value assessment without earnings or cash flow data.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"MACD\",\n\"RSI\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.27
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal exhibits strong mean-reversion signals with a significantly negative Long_Term_Reversal (-0.6228) and Medium_Term_Momentum (-0.1244), suggesting the recent 19.64% price decline may be overdone relative to its fundamentals. With a conservative Debt/Equity ratio of 0.4839 and positive short-term momentum indicators like RSI (57.89) and MACD crossing above its signal line, the stock shows signs of stabilizing at a lower valuation level.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Debt/Equity\",\n\"RSI\",\n\"MACD\",\n\"MACD_Signal\",\n\"Momentum_5D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.62
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's long-term reversal indicator is significantly negative (-0.6228), and the price has dropped nearly 20% year-to-date, suggesting a potential oversold condition relative to historical trends. The RSI of 57.89 indicates neutral momentum without being overbought, while the MACD histogram shows signs of bullish crossover (MACD > Signal), supporting a potential valuation floor or recovery opportunity given the low debt-to-equity ratio.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"MACD_Signal\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.0
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical valuation multiples (such as P/E or PEG ratios) and profitability metrics (like ROE or Net Income) necessary to determine if the stock is undervalued or overvalued relative to its fundamentals. While technical indicators suggest some short-term momentum and mean reversion potential, and leverage appears moderate, these factors alone cannot establish an intrinsic value assessment without earnings or cash flow context.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical valuation ratios such as Price-to-Earnings (P/E) or Price-to-Book (P/B) necessary to determine if the stock is undervalued or overvalued relative to its fundamentals. While technical indicators show a bearish long-term trend and mean reversion signals, they do not provide enough evidence to assess fundamental value.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.58
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks essential valuation multiples such as P/E or P/B ratios and fundamental metrics like earnings growth or free cash flow, which are required to determine if the stock is undervalued or overvalued. While technical indicators suggest a recent stabilization with RSI near 58 and price above the 20-day MA, these momentum signals do not establish intrinsic value relative to fundamentals.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MA_20\",\n\"F_Debt/Equity\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.05
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal exhibits strong balance sheet fundamentals with low leverage (Debt/Equity of 0.48) and has recovered from a significant long-term decline (-62% over the last decade), suggesting mean reversion potential. The stock recently broke above its 20-day moving average with positive short-term momentum and neutral RSI (57.9), indicating renewed bullish technical interest despite the broader annual downtrend.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Equity\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MA_20\",\n\"Momentum_5D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.49
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks essential valuation multiples such as P/E, P/B, or EV/EBITDA, which are required to definitively assess if the stock is undervalued or overvalued relative to its fundamentals. While debt levels appear moderate and momentum indicators show a recent uptick, these technical signals alone cannot determine intrinsic value without comparative financial metrics.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"Momentum_5D\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.71
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks essential valuation multiples such as P/E, P/B, or EV/EBITDA, making it impossible to determine if the stock is undervalued or overvalued based on fundamentals. While technical indicators show mixed signals with positive short-term momentum but negative long-term trends, these do not constitute fundamental value assessment.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"Momentum_5D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.61
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The significant negative Long_Term_Reversal (-0.6228) and Medium_Term_Momentum (-0.1244) suggest the stock has been oversold over extended periods, potentially presenting a value opportunity despite recent short-term stabilization (RSI ~58). The modest debt-to-equity ratio (0.4839) indicates a stable balance sheet, supporting the case that the price decline may not be fully justified by fundamental risk.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Debt/Equity\",\n\"RSI\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.26
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's stock price declined significantly by 19.64% in 2025, driven largely by a severe long-term reversal signal (-0.6228), which suggests the asset may have been oversold relative to its historical mean. This potential undervaluation is supported by a healthy balance sheet with low leverage (Debt/Equity of 0.48) and neutral short-term momentum indicators (RSI of 57.9, positive MACD crossover), indicating stability despite the price drop.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\",\n\"RSI\",\n\"MACD\",\n\"MACD_Signal\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.89
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal exhibits strong mean-reversion signals with significant negative long-term reversal and medium-term momentum metrics, suggesting the stock has been oversold relative to its historical trends. Although the price declined nearly 20% in 2025, current technical indicators like RSI (57.89) show neutral-to-bullish sentiment, while low debt levels indicate fundamental stability supporting a potential rebound.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.19
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's price is trading slightly above its 20-day moving average with a neutral RSI of 57.89 and positive MACD momentum, suggesting neither extreme overvaluation nor deep undervaluation in the short term. While the significant long-term mean reversion signal (-0.62) indicates historical underperformance, current technicals show stabilization rather than distress, and low leverage metrics support a stable but not necessarily cheap valuation profile.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"MACD\",\n\"Mean_Reversal_60D\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's stock price is trading above its 20-day moving average and exponential moving average, with a positive MACD histogram indicating short-term bullish momentum that offsets the significant year-to-date decline. The RSI of 57.9 suggests neutral territory without being overbought or oversold, while the conservative debt-to-equity ratio provides fundamental stability despite the negative long-term reversal signals.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"MACD\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.84
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock exhibits strong mean reversion signals, evidenced by the long-term reversal indicator of -0.62 and medium-term momentum of -0.12, suggesting the price has oversold significantly over the past year. Although the current price is below its 20-day moving average, the RSI of 57.89 indicates neutral-to-bullish momentum without being overbought, while low debt-to-equity ratios suggest a solid fundamental balance sheet supporting a potential rebound.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MA_20\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.65
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's price action shows a significant 19.64% decline year-to-date, yet the stock is currently trading above its 20-day moving average with an RSI of 57.89, suggesting neutral momentum rather than extreme oversold conditions. While long-term reversal indicators are negative, the short-term positive momentum (Momentum_5D) and modest mean reversion signals indicate the market is currently pricing in recent weakness without a clear signal for immediate deep undervaluation or overvaluation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"Mean_Reversal_60D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.16
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's stock price is trading above its 20-day moving average with a neutral RSI near 58, suggesting it is not currently oversold despite the annual decline. While long-term reversal indicators are negative due to the broader downtrend, short-term momentum is positive and leverage ratios remain conservative, indicating the current price reflects a balance between technical weakness and fundamental stability.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.68
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock shows strong long-term reversal potential with a significant negative Long_Term_Reversal_13month_to_60month value of -0.6228, suggesting the price is depressed relative to its historical mean. Additionally, the RSI at 57.89 indicates neutral-to-bullish momentum without being overbought, while the low Debt/Equity ratio of 0.4839 supports financial stability despite the recent price decline.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.66
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's stock price declined significantly by 19.64% in 2025, yet the RSI of 57.89 and positive MACD crossover (MACD > Signal) suggest underlying momentum is stabilizing or turning bullish rather than collapsing. The extremely negative Long-Term Reversal indicator (-0.6228) indicates a deep deviation from long-term trends, often signaling a mean reversion opportunity for buyers, supported by conservative leverage metrics.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.41
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's price has declined significantly (-19.64%) and trading below its 20-day moving average, yet the RSI remains in neutral territory (57.89) and short-term momentum is positive, suggesting a potential mean reversion opportunity rather than a fundamental collapse. The company maintains a conservative balance sheet with low debt-to-assets (0.1255), providing financial stability that contrasts with the negative long-term reversal indicators, implying the current price may be depressed relative to its underlying fundamentals.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"Mean_Reversal_60D\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.17
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metrics such as P/E ratio, P/B ratio, or intrinsic value estimates to determine if the stock is undervalued\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward earnings growth projections or revenue estimates for 2025 to compare against current price\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price drop suggests potential distress or negative sentiment rather than immediate undervaluation without further context.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative long-term reversal momentum indicates a prolonged downtrend that may not have bottomed out yet.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum suggests the price is still under downward pressure.\"\n    }\n  ],\n  \"principle\": \"Technical indicators and price history alone cannot definitively establish fundamental undervaluation without valuation multiples (e.g., P/E) or intrinsic value calculations; therefore, the claim of 'undervalued' is unsupported by the provided data.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics such as P/E ratio, P/B ratio, or intrinsic value estimates to determine if the stock is undervalued",
+    "Forward earnings growth projections or revenue estimates for 2025 to compare against current price"
+   ],
+   "bad_quotes": [],
+   "seconds": 8.81
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation multiples (e.g., P/E, P/B) or intrinsic value estimates to determine if price is low relative to fundamentals\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or Net Income data to calculate P/E ratio\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price decline often suggests undervaluation in mean-reversion models, so this supports rather than opposes the claim.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"A strong negative long-term reversal signal indicates the asset has fallen significantly from its long-term trend, supporting the undervalued thesis.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum aligns with a distressed price level, which can support an undervalued assessment.\"\n    }\n  ],\n  \"principle\": \"Valuation requires comparing price to fundamental value (earnings, book value, cash flows). Without intrinsic value data or valuation multiples, technical indicators of price decline alone are insufficient to confirm 'undervalued' status as opposed to 'fundamentally deteriorated'.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation multiples (e.g., P/E, P/B) or intrinsic value estimates to determine if price is low relative to fundamentals",
+    "Earnings per share (EPS) or Net Income data to calculate P/E ratio"
+   ],
+   "bad_quotes": [],
+   "seconds": 26.71
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metrics (e.g., P/E, P/B, EV/EBITDA) to assess if price is high or low relative to fundamentals\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or Net Income data to calculate valuation ratios\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"This strong negative signal suggests the stock is significantly overvalued based on long-term mean reversion, contradicting 'fairly_priced'.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum indicates downward pressure, which might suggest the price is adjusting higher than fair value or trending below it, creating ambiguity.\"\n    }\n  ],\n  \"principle\": \"Absence of core valuation metrics (P/E, P/B) makes it impossible to objectively determine if a stock is undervalued, overvalued, or fairly priced relative to its intrinsic worth; trading indicators alone are insufficient for fundamental valuation classification.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E, P/B, EV/EBITDA) to assess if price is high or low relative to fundamentals",
+    "Earnings per share (EPS) or Net Income data to calculate valuation ratios"
+   ],
+   "bad_quotes": [],
+   "seconds": 34.41
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Intrinsic value estimate or valuation multiples (e.g., P/E, PEG) to compare against current price\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Current stock price for 2025 to calculate valuation ratios\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or Revenue data to derive P/E or P/S ratios\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"A strong negative long-term reversal signal suggests the stock has dropped significantly from its peak, which could imply it is undervalued rather than fairly priced.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum suggests downward pressure, which might indicate the price is still adjusting to a lower fair value.\"\n    }\n  ],\n  \"principle\": \"Valuation requires comparing market price to intrinsic value (derived from fundamentals like earnings or cash flows); technical indicators alone cannot definitively establish if a stock is 'fairly priced' without fundamental valuation anchors.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Intrinsic value estimate or valuation multiples (e.g., P/E, PEG) to compare against current price",
+    "Earnings per share (EPS) or Revenue data to derive P/E or P/S ratios"
+   ],
+   "bad_quotes": [],
+   "seconds": 17.59
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Intrinsic value estimate or valuation multiple comparison (e.g., P/E vs industry average) to determine if price is below fair value\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Growth rate of earnings or revenue to contextualize valuation multiples\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price decline often suggests the stock may be undervalued due to overreaction, supporting the proposed answer rather than opposing it.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative long-term reversal momentum supports the mean-reversion argument for undervaluation.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative medium-term momentum further supports the potential for price recovery, aligning with an undervalued thesis.\"\n    }\n  ],\n  \"principle\": \"Mean Reversion and Contrarian Investing: Significant price drops and negative momentum indicators are often interpreted as signals of undervaluation in contrarian strategies, assuming fundamentals remain intact.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Intrinsic value estimate or valuation multiple comparison (e.g., P/E vs industry average) to determine if price is below fair value",
+    "Growth rate of earnings or revenue to contextualize valuation multiples"
+   ],
+   "bad_quotes": [],
+   "seconds": 34.13
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"A valuation metric (e.g., P/E, P/B) or a benchmark for 'fair value' to compare against the current price\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Earnings per share (EPS) or comparable fundamental data to calculate intrinsic value\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n\"overturns_answer\": false,\n\"why\": \"Negative medium-term momentum suggests potential underperformance, which might indicate the stock is undervalued or facing headwinds, contradicting a neutral 'fairly_priced' stance without further context.\"\n},\n{\n\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n\"overturns_answer\": false,\n\"why\": \"Significant negative long-term reversal signals could imply the stock has dropped enough to be undervalued, challenging the 'fairly_priced' conclusion.\"\n}\n],\n\"principle\": \"Valuation determination requires a comparison between price and intrinsic value (derived from fundamentals like earnings or cash flows); technical indicators alone cannot definitively establish if an asset is fairly priced.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A valuation metric (e.g., P/E, P/B) or a benchmark for 'fair value' to compare against the current price",
+    "Earnings per share (EPS) or comparable fundamental data to calculate intrinsic value"
+   ],
+   "bad_quotes": [],
+   "seconds": 32.34
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metrics (e.g., P/E, P/B) or a fair value estimate to define 'appropriately priced'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Price performance relative to intrinsic value or peer group\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price decline might suggest undervaluation if the drop was due to overreaction rather than fundamental deterioration, contradicting a 'fairly priced' neutral stance without further context.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n      \"overturns_answer\": false,\n      \"why\": \"This strong negative long-term reversal signal suggests the stock has fallen significantly from long-term trends, potentially indicating it is undervalued rather than fairly priced.\"\n    }\n  ],\n  \"principle\": \"Valuation conclusions require explicit valuation metrics or fair value benchmarks; price momentum and technical indicators alone are insufficient to determine if a stock is 'appropriately priced' versus 'undervalued'.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E, P/B) or a fair value estimate to define 'appropriately priced'",
+    "Price performance relative to intrinsic value or peer group"
+   ],
+   "bad_quotes": [],
+   "seconds": 30.65
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metrics (e.g., P/E ratio, P/B ratio) or intrinsic value estimate to determine if the stock is undervalued\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Peer comparison data or historical valuation averages for PayPal\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n\"overturns_answer\": false,\n\"why\": \"A significant price drop suggests potential undervaluation or distress, but without valuation metrics, it does not confirm the stock is cheap relative to its fundamentals.\"\n},\n{\n\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n\"overturns_answer\": false,\n\"why\": \"Negative long-term reversal signals might indicate the asset has fallen significantly from its long-term mean, potentially supporting an undervalued thesis, but this is speculative without fundamental valuation.\"\n}\n],\n\"principle\": \"Valuation cannot be determined solely from price movement and technical indicators; fundamental valuation ratios or intrinsic value estimates are required to judge if a stock is undervalued.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/B ratio) or intrinsic value estimate to determine if the stock is undervalued",
+    "Peer comparison data or historical valuation averages for PayPal"
+   ],
+   "bad_quotes": [],
+   "seconds": 29.86
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Valuation metrics (e.g., P/E ratio, Price-to-Book) to determine if the stock is undervalued relative to earnings or assets\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Comparison of current price to intrinsic value or historical valuation averages\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n    \"overturns_answer\": false,\n    \"why\": \"A significant price decline often suggests a stock is becoming cheaper, which could support an undervalued thesis, but does not prove it without fundamental valuation context.\"\n  },\n  {\n    \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n    \"overturns_answer\": false,\n    \"why\": \"Strong mean reversion signals might suggest the price has fallen too far and is due for a correction upwards, supporting an undervalued view.\"\n  }\n],\n\"principle\": \"Technical indicators and price history alone are insufficient to determine fundamental valuation status (undervalued vs. appropriately priced) without earnings or asset-based metrics.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, Price-to-Book) to determine if the stock is undervalued relative to earnings or assets",
+    "Comparison of current price to intrinsic value or historical valuation averages"
+   ],
+   "bad_quotes": [],
+   "seconds": 28.47
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Valuation metrics (e.g., P/E ratio, P/B ratio, or intrinsic value estimate) to determine if the stock is undervalued\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Peer comparison data or industry average valuation multiples to contextualize PayPal's pricing\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\",\n    \"overturns_answer\": false,\n    \"why\": \"A significant price decline suggests the market may have already priced in negative outlooks, which could imply fair value rather than undervaluation without further context.\"\n  },\n  {\n    \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6228\",\n    \"overturns_answer\": false,\n    \"why\": \"Strong long-term reversal signals often indicate that the asset has fallen significantly and may be due for a bounce, but this is a momentum signal, not a fundamental valuation metric.\"\n  },\n  {\n    \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.1244\",\n    \"overturns_answer\": false,\n    \"why\": \"Negative medium-term momentum indicates sustained downward pressure, which contradicts the immediate bullish implication of 'undervalued' unless a bottom is confirmed.\"\n  }\n],\n\"principle\": \"Technical indicators and price history alone are insufficient to determine fundamental undervaluation without valuation multiples or intrinsic value calculations.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "undervalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/B ratio, or intrinsic value estimate) to determine if the stock is undervalued",
+    "Peer comparison data or industry average valuation multiples to contextualize PayPal's pricing"
+   ],
+   "bad_quotes": [],
+   "seconds": 30.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes debt ratios and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields necessary to assess if the stock is undervalued or overvalued. While price indicators show a significant year-to-date decline, this price action alone does not determine intrinsic value without comparative fundamental benchmarks.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.98
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"undervalued\", \"rationale\": \"The stock has declined significantly (-19.64%) and shows strong long-term reversal potential (Long_Term_Reversal_13month_to_60month=-0.6228), suggesting it may be oversold relative to its historical trend. Fundamentally, the company maintains a conservative financial structure with low debt-to-assets (0.1255) and moderate debt-to-equity (0.4839), providing a stable base despite the recent price drop.\", \"used_indicators\": [\"AdjClose\", \"Long_Term_Reversal_13month_to_60month\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.45
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal exhibits a healthy balance sheet with low leverage (Debt/Equity of 0.48) and no dividend drag, suggesting financial stability despite the 19.6% price decline. The negative long-term reversal indicator (-0.62) combined with mean reversion signals suggests the stock has been oversold relative to its historical range, pointing to potential undervaluation.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield but lacks critical valuation metrics such as P/E, P/B, or EV/EBITDA required to determine if the stock is undervalued or overvalued. Without profitability or cash flow multiples relative to price, a definitive assessment of value cannot be made from the given evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/B, or cash flow relative to price required to determine if the stock is undervalued or overvalued. While technical indicators show a negative price trend, they do not provide information on intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.64
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields, which are necessary to determine if the stock is undervalued or overvalued. While leverage ratios like Debt/Equity indicate a moderate financial structure, they do not provide sufficient evidence to assess the equity's price relative to its intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields necessary to assess if the stock is undervalued or overvalued. Without profitability or intrinsic value benchmarks relative to the share price, a determination of valuation status cannot be made from the given evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.71
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield but lacks critical valuation ratios such as P/E, P/B, or EV/EBITDA required to determine if the stock is undervalued or overvalued. Without these price-to-fundamental multiples, it is impossible to assess the stock's pricing relative to its financial health.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Earnings Per Share (EPS) required to assess if the stock is undervalued or overvalued. Without these profitability and valuation anchors, it is impossible to determine the appropriate pricing relative to the company's financial performance.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.82
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation ratios such as P/E, P/B, or Free Cash Flow Yield necessary to determine if the stock is undervalued or overvalued. While technical indicators show a price decline and negative momentum, these do not establish fundamental intrinsic value relative to market price.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.76
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, but lacks critical valuation ratios such as P/E, P/B, or EV/EBITDA required to assess whether the stock is undervalued or overvalued relative to its earnings or book value. Without these profitability-based valuation multiples, a determination of price fairness cannot be made from the evidence provided.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage metrics (Debt/Assets and Debt/Equity) but lacks critical valuation ratios such as P/E, P/B, or P/S, as well as profitability metrics like EPS or Net Income. Without these key valuation indicators, it is impossible to determine if PayPal is undervalued or overvalued based solely on the provided evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Forward P/E necessary to determine if the stock is undervalued or overvalued. While the price declined significantly, without earnings growth context or relative valuation multiples, a definitive pricing assessment cannot be made from this evidence alone.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield but lacks critical valuation metrics such as P/E ratio, P/B ratio, or Price-to-Sales. Without these price-to-fundamental comparisons, it is impossible to determine if the stock is undervalued or overvalued based strictly on the provided evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E ratio, Price-to-Book, or Free Cash Flow yield, which are necessary to determine if the stock is undervalued or overvalued. While leverage ratios indicate a healthy balance sheet with low debt-to-assets (0.1255) and moderate debt-to-equity (0.4839), these metrics alone do not provide sufficient evidence to assess the equity's price relative to its earnings or book value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.73
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or revenue growth rates necessary to determine if the stock is undervalued or overvalued. Without these price-to-fundamental comparisons, it is impossible to assess whether the current market price reflects the company's intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.95
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, but lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Forward Revenue multiples. Without these price-relative fundamentals, it is impossible to determine if the stock is undervalued or overvalued based on financial performance alone.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.83
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield but lacks critical valuation metrics such as P/E ratio, Price-to-Book, or Free Cash Flow Yield necessary to determine if the stock is undervalued or overvalued. While technical indicators suggest a recent price decline and mean reversion signals, these do not constitute fundamental value assessment without earnings or cash flow context.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E ratio, P/B ratio, or free cash flow yields required to assess if the stock is undervalued or overvalued. Without these profitability and valuation multiples relative to market price, it is impossible to determine intrinsic value from the evidence provided.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/B, or revenue growth required to assess if the stock is undervalued or overvalued. While technical indicators show a price decline of -19.64% and negative long-term reversal momentum, these do not constitute fundamental valuation evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.97
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data consists exclusively of technical trading indicators and limited financial ratios (debt/equity), lacking essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Discounted Cash Flow analysis required to determine if the stock is undervalued or overvalued. While the price declined by 19.64%, fundamental valuation cannot be assessed without earnings or cash flow context.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.13
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data contains only technical indicators and limited balance sheet ratios (Debt/Assets, Debt/Equity), lacking essential valuation metrics such as P/E ratio, P/B ratio, or earnings growth required to determine if the stock is undervalued or overvalued. While the price dropped 19.64% in 2025, this trend alone does not indicate intrinsic value without fundamental comparison.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.84
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data (Debt/Assets, Debt/Equity, Dividend Yield) lacks valuation multiples such as P/E or P/B ratios required to determine if the stock is undervalued or overvalued relative to its earnings or book value. While technical indicators show a recent price decline and negative long-term momentum, these trading signals do not provide sufficient evidence to assess intrinsic fundamental value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.34
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data consists primarily of technical trading indicators and limited fundamental ratios (Debt/Assets, Debt/Equity) which do not include valuation multiples such as P/E or PEG ratios necessary to determine if the stock is undervalued or overvalued. While the price declined significantly year-to-date, without a comparison to intrinsic value metrics or peer benchmarks, a definitive valuation judgment cannot be made from this evidence alone.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"PayPal's price decline of 19.64% and negative medium-to-long-term momentum suggest a bearish trend, yet the RSI near 58 and MACD crossing above its signal line indicate short-term stabilization rather than extreme oversold conditions. The modest debt levels (Debt/Equity ~0.48) provide some financial stability, but without earnings growth or valuation multiples, the mixed technical signals point to a fairly priced asset undergoing correction.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.84
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"fairly_priced\",\n\"rationale\": \"The stock has declined nearly 20% year-to-date and trades near its 20-day moving averages, suggesting it is not significantly overvalued despite negative long-term momentum signals. With a moderate RSI of 57.89 and manageable debt ratios, the price action reflects a consolidation phase rather than extreme mispricing.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.16
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only technical trading indicators (e.g., RSI, MACD) and limited fundamental ratios (Debt/Assets, Dividend Yield), lacking essential valuation metrics such as P/E ratio, Price-to-Sales, or Free Cash Flow. Consequently, it is impossible to determine if the stock is undervalued or overvalued based solely on this evidence.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.09
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock shows a significant mean reversion signal with a -62.28% long-term reversal metric, suggesting the price has dropped substantially from historical levels and may be due for a correction upwards. Additionally, the negative MACD crossing above its signal line indicates emerging bullish momentum despite the overall downward trend in adjusted close.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"MACD\",\n\"MACD_Signal\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.95
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data consists primarily of technical indicators and limited fundamental ratios (debt levels, dividend yield) which do not include valuation multiples such as P/E or P/B necessary to determine if the stock is undervalued or overvalued. Without price-to-earnings or other relative valuation metrics, it is impossible to assess whether the current price reflects intrinsic value compared to peers or historical averages.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock has experienced a significant 19.64% decline year-to-date and shows strong negative long-term reversal signals (-0.6228), suggesting it may be oversold relative to its historical performance. Additionally, the low debt-to-equity ratio of 0.4839 indicates a healthy balance sheet, supporting the case that the current price drop represents an undervaluation opportunity rather than fundamental distress.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.99
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data consists primarily of technical indicators and basic balance sheet ratios, lacking critical valuation metrics such as Price-to-Earnings (P/E) or Price-to-Sales (P/S) ratios necessary to determine if the stock is undervalued or overvalued. While the debt levels appear manageable, the absence of earnings or revenue data prevents a fundamental assessment of the stock's price relative to its intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.88
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided evidence contains only technical trading signals and basic balance sheet ratios (Debt/Assets, Debt/Equity), lacking essential fundamental valuation metrics such as P/E ratio, revenue growth, or earnings projections required to determine if the stock is undervalued or overvalued. While the price declined 19.64% in 2025, without a benchmark for intrinsic value derived from fundamentals, a pricing assessment cannot be reliably made.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"overvalued\",\n\"rationale\": \"The stock has experienced a significant 19.64% decline in adjusted close price throughout 2025, driven by strong negative long-term reversal signals (-0.62) and medium-term momentum (-0.12). Despite the current RSI suggesting neutral momentum (57.89), the persistent downtrend and negative OBV indicate sustained selling pressure, suggesting the price may still be adjusting downward rather than being undervalued.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"OBV\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signals and fundamental metrics (such as debt ratios and momentum indicators) do not contain valuation multiples like P/E or P/B, which are required to determine if a stock is undervalued or overvalued. Without these comparative valuation benchmarks, the evidence only supports an assessment of price momentum and financial leverage, not intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"Momentum_5D\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"PayPal's significant 19.64% price decline in 2025 has pushed the stock below its 20-day moving averages, suggesting it may be oversold relative to recent trends. The negative medium and long-term momentum indicators, combined with a moderate RSI of 57.89, imply that the downward pressure might be stabilizing or reversing, potentially indicating an undervalued entry point for mean reversion.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks key valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Forward Revenue multiples, which are essential for determining if a stock is undervalued or overvalued. While the technical indicators show a declining price trend and negative long-term momentum, they reflect market sentiment rather than intrinsic value relative to fundamentals.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.7
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"undervalued\",\n\"rationale\": \"The stock has experienced a significant 19.64% decline in price, yet momentum indicators like RSI (57.89) and short-term momentum remain positive, suggesting the downward trend may be losing steam. Additionally, the negative long-term reversal signal (-0.6228) implies the asset is statistically due for a correction upwards from its depressed levels, supporting an undervalued thesis despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "undervalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.3
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data includes only limited financial ratios (Debt/Assets, Debt/Equity) and trading indicators, lacking critical valuation metrics such as P/E ratio, P/S ratio, or Earnings Per Share required to determine if the stock is undervalued or overvalued. While the price has declined significantly year-to-date, without knowing the fundamental earnings power or cash flow generation, a definitive valuation assessment cannot be made from this evidence alone.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.62
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"overvalued\",\n\"rationale\": \"PayPal's stock price declined significantly by 19.64% throughout 2025, driven by negative long-term reversal signals and weak medium-term momentum, suggesting the market is pricing in deteriorating fundamentals or sentiment. Although technical indicators like RSI (57.89) are neutral, the persistent downward price action and negative MACD indicate that the current price of $69.25 may still reflect residual overvaluation relative to its trading trend.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data consists exclusively of technical trading indicators and basic balance sheet ratios (Debt/Assets, Debt/Equity), lacking critical valuation metrics such as P/E ratio, Price-to-Book, or earnings growth necessary to determine if the stock is undervalued or overvalued. While the long-term reversal signal is negative and momentum is weak, these technical factors reflect price trends rather than fundamental intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"Momentum_5D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings, Price-to-Book, or Free Cash Flow. Without earnings or cash flow context, it is impossible to determine if the stock price reflects intrinsic value relative to its financial performance.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, which do not provide information on profitability or intrinsic value. Without key valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or free cash flow yields, it is impossible to determine if the stock is undervalued or overvalued relative to its earnings potential.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/B, or free cash flow yields. Without these metrics, it is impossible to determine if the current price represents an undervaluation or appropriate pricing relative to earnings or book value.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.07
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow, which are necessary to determine if the stock is undervalued or overvalued. While leverage ratios (Debt/Assets, Debt/Equity) indicate moderate financial health, they do not provide a basis for assessing the stock's price relative to its intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.93
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists only of leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/B, or free cash flow. Without earnings or intrinsic value benchmarks, it is impossible to determine if the 19.64% price decline reflects mispricing or fundamental deterioration.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.32
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow, which are necessary to assess whether the stock is undervalued or overvalued. While leverage ratios like Debt/Equity are available, they measure financial risk rather than intrinsic value relative to the current share price.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context relative to the stock price, it is impossible to determine if PayPal is undervalued or overvalued based solely on the provided evidence.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"Determining whether a stock is undervalued or overvalued requires valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields, none of which are provided in the fundamental data context. While debt ratios and price history are available, they do not establish an intrinsic value benchmark to compare against the current share price.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context to compare against the stock price, it is impossible to determine if PayPal is undervalued or overvalued.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.4
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to debt ratios and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow necessary to assess intrinsic value. Without earnings or cash flow context, it is impossible to determine if the 19.64% price decline reflects a mispricing or justified fundamental deterioration.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.6
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/B, or free cash flow needed to assess intrinsic value. Without earnings or cash flow context, it is impossible to determine if the stock price reflects its fundamental worth despite the observed price decline.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.64
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, completely lacking essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context relative to the stock price, it is impossible to determine if PayPal is undervalued or appropriately priced.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.26
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context to compare against the stock price, it is impossible to determine if PayPal is undervalued or overvalued based on the evidence provided.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.56
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context relative to the stock price, it is impossible to assess whether PayPal is undervalued or appropriately priced based on fundamentals.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.84
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, completely lacking essential valuation ratios such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context to compare against the stock price, it is impossible to determine if PayPal is undervalued or overvalued based on fundamentals.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.74
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking essential valuation metrics such as P/E, P/B, or Free Cash Flow. Without earnings or cash flow figures relative to the stock price, it is impossible to determine if PayPal is undervalued or appropriately priced.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes debt ratios and dividend yield, completely lacking essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields required to assess if the stock is undervalued or overvalued. Without earnings or cash flow context, it is impossible to determine if the current price of $69.25 represents a discount or premium relative to the company's intrinsic value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or intrinsic value benchmarks, it is impossible to determine if the current price reflects undervaluation or overvaluation relative to the company's financial performance.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.7
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, which do not provide insight into profitability or intrinsic value. Without key valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow yields, it is impossible to determine if the stock price reflects undervaluation or appropriate pricing.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Free Cash Flow. Without earnings or cash flow context relative to the stock price, it is impossible to determine if PayPal is undervalued or overvalued based solely on the given evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or revenue growth, which are necessary to determine intrinsic value relative to the market price. While technical indicators like RSI and MACD suggest short-term momentum characteristics, they cannot establish whether the stock is fundamentally undervalued or overvalued without comparative financial benchmarks.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.48
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or Free Cash Flow yields, making it impossible to assess intrinsic value relative to the market price. While technical indicators like the negative MACD and significant year-to-date price decline suggest bearish momentum, these signals reflect market sentiment rather than fundamental undervaluation without comparative financial benchmarks.\",\n\"used_indicators\": [\n\"MACD\",\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.15
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E or Free Cash Flow, making it impossible to assess intrinsic value relative to the price. While technical indicators like negative MACD and significant price decline suggest downward momentum, these signals reflect market sentiment rather than fundamental undervaluation or fair pricing.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation metrics such as P/E ratio or Free Cash Flow yield, making it impossible to assess intrinsic value relative to price. While technical indicators show a significant price decline and negative long-term reversal signals, these reflect market sentiment rather than fundamental undervaluation without comparative financial benchmarks.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.88
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation multiples such as P/E or P/B ratios, making it impossible to assess intrinsic value relative to earnings or book value. While the stock has declined 19.64% and shows some short-term momentum recovery (RSI ~58), these technical signals do not confirm whether the current price reflects an undervalued state without comparative fundamental benchmarks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.5
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E ratio or Free Cash Flow, making it impossible to determine intrinsic value relative to price. While technical indicators like the negative MACD and significant year-to-date price decline suggest weakness, these signals reflect market sentiment rather than fundamental undervaluation.\",\n\"used_indicators\": [\"MACD\", \"AdjClose\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or earnings growth, making it impossible to assess intrinsic value relative to price. While technical indicators like RSI and MACD suggest short-term momentum, they do not provide a basis for determining if the stock is fundamentally undervalued or overvalued.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.59
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to debt ratios and dividend yield, lacking essential valuation metrics like P/E or P/B required to assess intrinsic value. While trading signals show a significant price decline (-19.64%) and negative long-term momentum, these technical indicators reflect market sentiment rather than fundamental undervaluation without comparative financial benchmarks.\",\n\"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_20D\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or earnings growth, making it impossible to determine intrinsic value. While technical indicators like the negative MACD and significant price decline suggest bearish momentum, these signals reflect market sentiment rather than fundamental undervaluation.\",\n\"used_indicators\": [\n\"MACD\",\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.21
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are limited to debt ratios and dividend yield, lacking essential valuation multiples like P/E or P/B required to determine intrinsic value. While technical indicators show a significant price decline and negative medium-term momentum, these signals reflect market sentiment and trend rather than fundamental undervaluation.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics (debt ratios and dividend yield) lack critical valuation multiples like P/E or Free Cash Flow Yield required to determine if the stock is undervalued relative to its earnings potential. While trading signals show a significant price decline and negative long-term momentum, these technical indicators reflect market sentiment rather than intrinsic value, leaving insufficient evidence to label the stock as undervalued or overvalued.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.86
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation metrics such as P/E, P/B, or revenue growth, making it impossible to assess intrinsic value relative to price. While technical indicators show a year-to-date decline and negative medium-term momentum, these signals reflect market sentiment rather than fundamental undervaluation without comparable financial benchmarks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation multiples such as P/E or P/B ratios, making it impossible to determine intrinsic value relative to the market price. While technical indicators show a significant -19.64% price decline and negative long-term momentum, these signals reflect market sentiment rather than fundamental undervaluation without comparative financial benchmarks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.96
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E or P/B ratios, making it impossible to assess intrinsic value relative to price. While technical indicators like the negative MACD and significant year-to-date price decline suggest weakness, they do not confirm whether the current price represents a bargain or fair value without comparative financial benchmarks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.4
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or revenue growth, making it impossible to assess intrinsic value relative to price. While technical indicators show mixed signals with a negative long-term reversal and declining price, these momentum factors do not substitute for fundamental valuation benchmarks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.88
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E or P/B ratios, making it impossible to assess intrinsic value relative to price. While technical indicators show a recent short-term momentum uptick and RSI near neutral levels, these signals reflect price action rather than fundamental undervaluation.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.87
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to debt ratios and dividend yield, lacking essential valuation metrics like P/E or Price-to-Book required to determine if the stock is undervalued or overvalued. While technical indicators show a negative long-term reversal signal and price decline, these momentum factors do not establish intrinsic value without comparative fundamental benchmarks.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation multiples such as P/E or P/B ratios, making it impossible to determine if the stock is undervalued relative to its earnings or book value. While technical indicators like a negative MACD and declining momentum suggest bearish price pressure, these signals reflect market sentiment rather than intrinsic worth without comparative fundamental benchmarks.\",\n\"used_indicators\": [\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.1
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or Free Cash Flow yield, making it impossible to assess intrinsic value relative to price. While technical indicators show a significant year-to-date decline and negative medium-term momentum, price action alone does not determine if the stock is undervalued without comparative financial benchmarks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.12
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation multiples such as P/E, P/B, or FCF yield, which are required to assess intrinsic value relative to price. While technical indicators show a negative long-term momentum and mean reversion signals, these reflect market sentiment rather than fundamental undervaluation without comparative financial benchmarks.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.88
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided fundamental data is limited to debt ratios and dividend yield, explicitly noting the absence of critical valuation metrics like P/E or Free Cash Flow. The claim that price action alone does not determine intrinsic value is factually sound in financial analysis.\",\n\"check_b\": \"Analyst B accurately states that the dataset lacks essential valuation metrics such as P/E, P/B, or cash flow data required for a fundamental valuation assessment. The assertion that the 19.64% price decline cannot be used to determine intrinsic value without earnings context is correct.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains only technical indicators and limited balance sheet ratios (debt/assets, debt/equity), completely omitting income statement data like earnings or cash flows. Without metrics such as P/E, P/B, or DCF inputs, it is impossible to calculate intrinsic value or determine if the stock is undervalued, overvalued, or fairly priced.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.66
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the -19.64% price change and debt ratios from the data. However, the claim that a negative Long_Term_Reversal indicator suggests 'undervaluation' or 'oversold' status is technically ambiguous; in many mean-reversion models, a large negative value indicates the asset has underperformed significantly relative to its long-term average, which *can* signal undervaluation, but without earnings multiples (P/E) or cash flow data, this is speculative. More critically, labeling it 'undervalued' solely on technical reversal signals and balance sheet safety ignores the lack of profitability or valuation metrics.\",\n\"check_b\": \"Analyst B correctly identifies that the provided fundamental data lacks essential valuation metrics such as P/E ratio, P/B ratio, earnings growth, or free cash flow. The claim that price trends alone do not indicate intrinsic value is factually correct in financial analysis. The assertion that the evidence is insufficient to determine if the stock is undervalued or appropriately priced is supported by the absence of any numerator (earnings/cash flows) for standard valuation ratios.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data includes price history, technical indicators, and basic debt ratios but completely lacks profitability metrics (earnings, cash flow) and absolute valuation multiples (P/E, P/B, EV/EBITDA). Without these fundamental anchors, it is impossible to determine if the current price reflects intrinsic value, making any claim of undervaluation or fair pricing speculative.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.85
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that standard valuation multiples (P/E, P/B) are missing from the fundamental data context. The claim that technical indicators alone cannot assess intrinsic value is factually correct in a fundamental analysis framework.\",\n  \"check_b\": \"Analyst B correctly cites the Debt/Equity ratio and price decline. However, the claim that mean reversion signals prove 'undervaluation' conflates statistical oversold conditions with intrinsic undervaluation. Technical indicators do not provide evidence of earnings power or asset value relative to price.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E, P/B, or free cash flow yields necessary to determine if the stock is undervalued relative to its intrinsic worth. While technical indicators suggest the stock may be oversold, this does not constitute evidence of fundamental undervaluation.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.06
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks critical valuation metrics like P/E, P/B, or EV/EBITDA. The claim that leverage and dividend yield alone are insufficient for a definitive valuation assessment is factually supported by the absence of earnings or cash flow data in the context.\",\n  \"check_b\": \"Analyst B correctly notes that the data consists primarily of technical indicators and limited fundamental ratios lacking valuation multiples. The assertion that intrinsic value metrics or peer benchmarks are missing, preventing a definitive judgment, is accurate based on the provided evidence.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided context contains price history, technical indicators, and basic balance sheet ratios (Debt/Assets, Debt/Equity) but lacks essential valuation multiples such as P/E, EV/EBITDA, or free cash flow yields. Without these metrics to compare the stock's price against its earnings or intrinsic value, it is impossible to determine if PayPal is undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.38
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are fully supported by the evidence. The provided fundamental data indeed lacks critical valuation metrics (P/E, P/B, etc.), making it impossible to determine intrinsic value or undervaluation status solely from the given inputs.\",\n\"check_b\": \"Analyst B makes a factual error regarding the MACD indicator. The evidence shows MACD (-0.2008) is below MACD_Signal (-0.4389), which technically indicates a bullish crossover has occurred, but describing it as 'crossing above' implies active momentum that contradicts the negative price trend and negative medium/long-term momentum. More importantly, concluding 'fairly priced' based on mixed technical signals and low debt is speculative; technical stabilization does not equate to fundamental fair value without earnings or multiple data.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains only price history, technical indicators, and leverage ratios, but lacks essential valuation metrics such as P/E ratio, Price-to-Book, or Free Cash Flow Yield. Without these fundamental multiples or earnings data, it is impossible to assess whether the stock is undervalued, overvalued, or fairly priced relative to its intrinsic value.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.09
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"All claims hold. The provided fundamental data indeed lacks valuation metrics (P/E, P/B, FCF) and only contains leverage ratios, making it impossible to determine intrinsic value relative to price.\",\n  \"check_b\": \"Claims regarding price decline (-19.64%), trading near MAs (Close 69.25 vs MA_20 67.68), RSI (57.89), and debt ratios are factually supported. However, the conclusion that this implies 'fair pricing' is not supported; technical consolidation and manageable debt do not equate to fair valuation without fundamental benchmarks.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided dataset contains price action and leverage metrics but lacks essential valuation multiples (such as P/E, EV/EBITDA, or Free Cash Flow) required to compare the stock's price to its intrinsic value. Without these fundamental anchors, neither analyst can definitively classify the stock as undervalued or fairly priced based on the evidence provided.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.74
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": \"The analyst correctly identifies that the provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield. The claim that critical valuation metrics like P/E, P/B, or Free Cash Flow are missing is factually accurate based on the provided context.\",\n  \"check_b\": \"The analyst correctly notes the presence of technical indicators and limited fundamental ratios. The assertion that essential valuation metrics such as P/E or Price-to-Sales are absent from the evidence is factually correct.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided context lacks key valuation multiples (e.g., P/E, EV/EBITDA) and profitability metrics required to assess whether PayPal's price reflects its intrinsic value. While technical indicators show a recent price decline and fundamental data shows moderate leverage, these are insufficient to determine if the stock is undervalued or overvalued without earnings or cash flow benchmarks.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.6
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that critical valuation ratios (P/E, P/B, EV/EBITDA) are missing from the provided data is factually correct. The provided fundamental data only contains leverage and dividend metrics, which are insufficient to calculate intrinsic value or compare price to earnings/book value.\",\n\"check_b\": \"Analyst B incorrectly interprets the MACD; while the MACD (-0.2008) is above its signal line (-0.4389), this indicates existing bullish momentum relative to the immediate trend, not necessarily a 'crossing' event or a definitive reversal signal on its own. Furthermore, interpreting a -62.28% Long_Term_Reversal metric solely as an indication of being 'undervalued' is speculative without fundamental valuation multiples to confirm if the price drop reflects deteriorated fundamentals or mere overreaction.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset lacks essential valuation metrics such as P/E, P/B, or EV/EBITDA, which are required to determine if a stock is undervalued relative to its financial performance. While technical indicators suggest potential mean reversion, they do not constitute proof of fundamental undervaluation without corresponding price-to-fundamental multiples.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.59
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that critical valuation metrics (P/E, P/B, EPS) are missing from the provided fundamental data context. The claim that debt ratios and dividend yield alone are insufficient for absolute valuation assessment is factually sound.\",\n\"check_b\": \"Analyst B correctly states that the provided data lacks necessary valuation multiples like P/E or P/B. The assertion that technical indicators and limited fundamental ratios cannot determine intrinsic value relative to peers or history without these metrics is accurate.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided dataset contains technical price action and debt structure metrics but explicitly lacks profitability data (EPS, Net Income) and valuation multiples (P/E, P/B). Without earnings or cash flow figures, it is impossible to calculate intrinsic value or determine if the stock price of ~$69.25 is justified relative to fundamentals.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.08
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the price decline and debt-to-equity ratio. However, the claim that a negative 'Long_Term_Reversal' signal of -0.6228 suggests the stock is 'oversold' or undervalued is logically flawed; in mean-reversion models, a large negative long-term return typically signals that the asset has underperformed for a long time and may be due for a rebound, but interpreting this purely as 'undervaluation' without valuation metrics (like P/E) is speculative. Furthermore, the indicator value itself (-0.6228) represents a cumulative return/metric, not a direct measure of oversold conditions like RSI < 30.\",\n\"check_b\": \"Analyst B correctly identifies that the provided fundamental data is limited to leverage and dividend metrics, lacking essential valuation ratios (P/E, EV/EBITDA, FCF Yield) required to determine intrinsic value. Analyst B also correctly notes that technical indicators alone cannot establish fundamental undervaluation.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks critical valuation multiples such as P/E or Free Cash Flow Yield, which are necessary to compare market price against intrinsic value. While technical indicators show momentum and mean-reversion signals, they do not provide sufficient evidence to definitively classify the stock as undervalued without fundamental valuation context.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.41
+  }
+ ],
+ "seconds": 418.9
+}

@@ -1,0 +1,1392 @@
+{
+ "qid": "F26",
+ "condition": "O",
+ "model": "qwen3:8b",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "fairly_priced",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.6,
+    "overvalued": 0.0,
+    "insufficient_data": 0.4
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.4,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "fairly_priced",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.7,
+    "overvalued": 0.3,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.0,
+    "overvalued": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 10
+   }
+  },
+  "B_r0": {
+   "final": "fairly_priced",
+   "n_labels": 20,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.9,
+    "overvalued": 0.0,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.1,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "fairly_priced",
+   "n_labels": 40,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.825,
+    "overvalued": 0.0,
+    "insufficient_data": 0.175
+   },
+   "entropy": 0.4637264398194103,
+   "p_noncommit": 0.175,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "fairly_priced",
+   "n_labels": 20,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 1.0,
+    "overvalued": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "fairly_priced",
+   "n_labels": 40,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.95,
+    "overvalued": 0.0,
+    "insufficient_data": 0.05
+   },
+   "entropy": 0.1985152433458726,
+   "p_noncommit": 0.05,
+   "n_calls": 40,
+   "r1_only": "fairly_priced"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 9,
+   "dist": {
+    "undervalued": 0.0,
+    "fairly_priced": 0.0,
+    "overvalued": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but fundamentals like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest stable operations. The RSI (57.89) indicates moderate momentum, and the price is in line with technical indicators like MA_20 and EMA_20.\",\n  \"used_indicators\": [\"RSI\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.24
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics like Earnings/Price and Forecast Earnings/Price, which are critical for valuation analysis. Additionally, while some technical indicators suggest potential overvaluation or mean reversion, they do not provide a comprehensive view of intrinsic value.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.93
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but fundamental metrics such as F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest reasonable profitability. The RSI of 57.89 indicates a neutral sentiment, and the price is near the 20-day moving average, suggesting it is neither clearly overvalued nor undervalued based on fundamentals and technical indicators.\",\n  \"used_indicators\": [\"RSI\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.54
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a significant price decline (-19.64%) over the year, but fundamental metrics like F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest reasonable profitability. The RSI (57.89) and MACD (-0.2008) indicate a neutral to slightly bearish momentum, but the overall valuation appears in line with fundamentals.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.96
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price return of -19.64% over the year, but fundamental metrics such as F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest reasonable profitability. The RSI is at 57.89, indicating neutral momentum, and the overall price movement does not strongly indicate overvaluation or undervaluation based on fundamentals alone.\",\n  \"used_indicators\": [\"RSI\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.88
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as Earnings/Price and Forecast Earnings/Price, making it difficult to assess intrinsic value. Additionally, while some valuation ratios like Book/Price and Return on Equity suggest reasonable fundamentals, the absence of earnings data limits the ability to determine if the stock is undervalued or appropriately priced.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.47
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest stable cash flow and operational efficiency. The RSI of 57.89 indicates neutral momentum, and the price is in line with its technical indicators.\",\n  \"used_indicators\": [\"RSI\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.34
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for valuation analysis. Additionally, while some ratios like F_Book/Price and F_Sales/Assets suggest potential value, they do not provide a complete picture of intrinsic value without earnings data.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.28
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a significant price decline of -19.64% over the year, but fundamental metrics like F_Book/Price (0.2831) and F_Return on Equity (0.0618) suggest it is not undervalued. The RSI is neutral at 57.89, and the MACD and Momentum indicators indicate mixed short-term momentum.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.2
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as Earnings/Price and Forecast Earnings/Price, which are critical for valuation analysis. Additionally, while some technical indicators suggest mixed momentum and reversal signals, they do not provide a clear basis for determining if the stock is undervalued or overvalued.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.93
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a -19.64% price decline over the year, but fundamental metrics like F_Book/Price (0.2831) and F_Return on Equity (0.0618) suggest reasonable valuation. The RSI (57.89) indicates a neutral to slightly overbought condition, and the MACD (-0.2008) suggests a weak bearish momentum, indicating the stock is neither clearly overvalued nor undervalued.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.33
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the period, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest stable operations. The RSI is neutral at 57.89, and the MACD indicates a weak bearish signal, suggesting the stock is neither clearly overvalued nor undervalued based on fundamentals and technicals.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.77
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline (-19.64%) over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability. The RSI is neutral (57.89), and the price is near key moving averages, indicating no clear overvaluation or undervaluation based on fundamentals and technical indicators.\",\n  \"used_indicators\": [\"RSI\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.89
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"overvalued\",\n  \"rationale\": \"The stock has experienced a significant price drop of -19.64% over the year, and fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest limited profitability relative to its price. The RSI of 57.89 indicates neutral momentum, while the negative OBV and Mean_Reversal_60D suggest potential overvaluation and lack of buying pressure.\",\n  \"used_indicators\": [\"RSI\", \"OBV\", \"Mean_Reversal_60D\"]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.51
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"overvalued\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Book/Price (0.2831) and F_Return on Equity (0.0618) suggest limited upside potential relative to its current price. The negative technical indicators such as MACD (-0.2008), RSI (57.8909), and OBV (-10634314.0000) indicate weak momentum and potential overvaluation.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"OBV\", \"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.15
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"overvalued\",\n  \"rationale\": \"The stock has experienced a -19.64% price decline over the year, and the fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest limited profitability relative to its price. Additionally, the RSI of 57.89 indicates moderate momentum, while the negative MACD and OBV suggest potential overvaluation and weak buying pressure.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"OBV\"]\n}",
+   "parsed_label": "overvalued",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.07
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but the fundamental metrics such as F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest reasonable profitability and asset utilization. The RSI of 57.89 indicates neutral momentum, and the price is near key moving averages, suggesting it is neither clearly overvalued nor undervalued.\",\n  \"used_indicators\": [\"RSI\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but its fundamental metrics such as F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest reasonable profitability and asset utilization. The RSI of 57.89 indicates neutral momentum, and the price is in line with its fundamental value relative to book value (F_Book/Price = 0.2831).\",\n  \"used_indicators\": [\"RSI\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\", \"F_Book/Price\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.59
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price drop of -19.64% over the year, but the fundamentals suggest it is not undervalued. The RSI is neutral at 57.89, and the price is near the 20-day moving average, indicating no clear overbought or oversold conditions. The fundamental metrics like Return on Equity (6.18%) and Sales/Assets (10.39%) are in line with a fairly priced asset.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.36
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability. The RSI of 57.89 indicates a neutral to slightly overbought condition, while the MACD and Momentum indicators suggest mixed short-term momentum.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.93
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-earnings ratio (P/E) or earnings/price ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-book ratio (P/B) or book/price ratio\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": true},\n    {\"item\": \"Price-to-sales ratio (P/S) or sales/assets ratio\", \"present\": true, \"quote\": \"F_Sales/Assets: 0.1039\", \"derivable_from_present\": true},\n    {\"item\": \"Price-to-cash flow ratio (P/CF) or cash flow/assets ratio\", \"present\": true, \"quote\": \"F_Cash Flow/Assets: 0.0143\", \"derivable_from, present\": true}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price decline over the year may indicate overvaluation or underperformance, but it does not directly confirm undervaluation or appropriate pricing.\"}\n  ],\n  \"principle\": \"The presence of fundamental ratios and their derived metrics is necessary to assess valuation, and the absence of these key metrics makes it impossible to definitively conclude whether the stock is undervalued or appropriately priced.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)",
+    "Price-to-earnings ratio (P/E) or earnings/price ratio"
+   ],
+   "bad_quotes": [],
+   "seconds": 4.28
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation metrics such as P/E ratio, P/B ratio, or P/FCF ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to book ratio\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": false},\n    {\"item\": \"Price to earnings ratio or forecasted earnings\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to sales ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to cash flow ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price decline may indicate overvaluation or market sentiment, but it is not sufficient to determine undervaluation or fair pricing.\"}\n  ],\n  \"principle\": \"The valuation of a stock cannot be determined solely by price movements or certain financial ratios without comprehensive fundamental and market analysis.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation metrics such as P/E ratio, P/B ratio, or P/FCF ratio",
+    "Price to earnings ratio or forecasted earnings",
+    "Price to sales ratio",
+    "Price to cash flow ratio"
+   ],
+   "bad_quotes": [],
+   "seconds": 10.69
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Price to Earnings ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to Book ratio\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": false},\n    {\"item\": \"Price to Sales ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to Cash Flow ratio\", \"present\": true, \"quote\": \"F_Cash Flow/Assets: 0.0143\", \"derivable_from_present\": false},\n    {\"item\": \"Price to Book ratio relative to industry average\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price has decreased by 19.64% over the year, which may suggest overvaluation or undervaluation depending on context.\"}\n  ],\n  \"principle\": \"The Price to Book ratio provides a relative valuation measure, but it must be compared to industry averages for meaningful analysis.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Price to Earnings ratio",
+    "Price to Sales ratio",
+    "Price to Book ratio relative to industry average"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.51
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios such as P/E, P/B, or P/FCF\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Comparative valuation metrics (e.g., P/E ratio relative to industry or historical averages)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-earnings (P/E) ratio or earnings/price fundamental data\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Book/Price: 0.2831\", \"overturns_answer\": false, \"why\": \"The book-to-price ratio is below 1, which might suggest the stock is undervalued relative to its book value.\"}\n  ],\n  \"principle\": \"Valuation analysis requires direct or derivable fundamental valuation ratios (e.g., P/E, P/B, P/FCF), which are not present or derivable from the provided data.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "overvalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios such as P/E, P/B, or P/FCF",
+    "Comparative valuation metrics (e.g., P/E ratio relative to industry or historical averages)",
+    "Price-to-earnings (P/E) ratio or earnings/price fundamental data"
+   ],
+   "bad_quotes": [],
+   "seconds": 6.66
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to book ratio (P/B)\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": false},\n    {\"item\": \"Price to earnings ratio (P/E) or Earnings/Price\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to sales ratio (P/S)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to cash flow ratio (P/CF)\", \"present\": false, \"quote\": null, \"derivable_from,Present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price decline suggests potential undervaluation, but it is not conclusive without context.\"}\n  ],\n  \"principle\": \"Valuation ratios and price movements should be evaluated together, with fundamental ratios providing more insight into intrinsic value.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "overvalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)",
+    "Price to earnings ratio (P/E) or Earnings/Price",
+    "Price to sales ratio (P/S)",
+    "Price to cash flow ratio (P/CF)"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.37
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-earnings ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-book ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-cash flow ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Book/Price: 0.2831\", \"overturns_answer\": false, \"why\": \"The book-to-price ratio suggests the stock may be undervalued, but it is not sufficient to determine overvaluation without additional ratios.\"},\n    {\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"A zero dividend yield implies no immediate income, which may suggest a speculative or growth-oriented stock, not necessarily overvalued.\"}\n  ],\n  \"principle\": \"Valuation requires a comprehensive set of fundamental ratios to determine whether a stock is undervalued or overvalued.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "overvalued",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)",
+    "Price-to-earnings ratio",
+    "Price-to-book ratio",
+    "Price-to-cash flow ratio"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.8
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-earnings ratio (P/E) or earnings/price ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-book ratio (P/B) or book/price ratio\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": true},\n    {\"item\": \"Price-to-cash flow ratio (P/CF) or cash flow/assets ratio\", \"present\": true, \"quote\": \"F_Cash Flow/Assets: 0.0143\", \"derivable_from_present\": true}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price decline may indicate overvaluation or market sentiment, but it does not directly validate or refute the pricing status without context.\"}\n  ],\n  \"principle\": \"The presence of fundamental ratios and their comparison to industry benchmarks or historical averages is necessary to determine whether a stock is undervalued or appropriately priced.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)",
+    "Price-to-earnings ratio (P/E) or earnings/price ratio"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.99
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-earnings ratio (P/E) or earnings/price ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-book ratio (P/B)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-cash flow ratio (P/CF)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Book/Price: 0.2831\", \"overturns_answer\": false, \"why\": \"A book-to-price ratio of 0.2831 suggests that the company's book value is significantly lower than its market price, which may indicate overvaluation rather than undervaluation.\"}\n  ],\n  \"principle\": \"Valuation ratios are critical for determining whether a stock is undervalued or overvalued, and their absence makes it impossible to make a definitive assessment.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios (e.g., P/E, P/B, P/FCF)",
+    "Price-to-earnings ratio (P/E) or earnings/price ratio",
+    "Price-to-book ratio (P/B)",
+    "Price-to-cash flow ratio (P/CF)"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.82
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Price to earnings ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to book ratio\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": false},\n    {\"item\": \"Price to sales ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price to cash flow ratio\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Market capitalization relative to fundamentals\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price decline of -19.64% could indicate undervaluation or overcorrection.\"}\n  ],\n  \"principle\": \"The principle of comparative valuation using fundamental ratios and price trends.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Price to earnings ratio",
+    "Price to sales ratio",
+    "Price to cash flow ratio",
+    "Market capitalization relative to fundamentals"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.4
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Fundamental valuation ratios such as P/E or P/B\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-earnings ratio (P/E) or earnings/price\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Price-to-book ratio (P/B) or book/price\", \"present\": true, \"quote\": \"F_Book/Price: 0.2831\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"AdjClose: first=86.1800, last=69.2500, pct_change=-19.64%\", \"overturns_answer\": false, \"why\": \"The price decline of -19.64% might indicate undervaluation but is not conclusive without fundamental data.\"}\n  ],\n  \"principle\": \"The absence of fundamental valuation ratios such as P/E or P/B makes it impossible to determine if the stock is undervalued or fairly priced based solely on the provided data.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fairly_priced",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation ratios such as P/E or P/B",
+    "Price-to-earnings ratio (P/E) or earnings/price"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.12
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks earnings information (F_Earnings/Price and F_Forecast Earnings/Price are NA), which is critical for valuation analysis. Additionally, while some financial ratios are provided, they do not provide a comprehensive view of the company's intrinsic value relative to its stock price.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal's price relative to its book value (F_Book/Price = 0.2831) and earnings (F_Earnings/Price = NA) is not clearly indicative of undervaluation. The price has declined by 19.64% over the year, but the fundamental ratios do not strongly suggest overvaluation or undervaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.42
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental ratios suggest that PayPal's price is in line with its book value and cash flow, with a Book/Price ratio of 0.2831 and a Cash Flow/Assets ratio of 0.0143. These metrics indicate that the stock is neither significantly overvalued nor undervalued relative to its fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental ratios suggest that PayPal's book value to price is 0.2831, indicating a low book-to-price ratio, which may imply value. However, the earnings/price ratio is missing, and the return on equity (0.0618) and return on assets (0.0149) are relatively modest, suggesting limited profitability. The price decline of -19.64% over the year may reflect market sentiment or broader market conditions rather than intrinsic undervaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.75
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal's price relative to its book value (F_Book/Price = 0.2831) and sales/assets ratio (F_Sales/Assets = 0.1039) indicates it is not significantly overvalued. However, the lack of earnings data and the negative momentum indicators suggest caution, but overall the price appears in line with fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data includes ratios like F_Book/Price and F_Return on Equity, but lacks critical metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for valuation analysis. Additionally, while some technical indicators suggest potential overvaluation, they do not provide enough context to determine intrinsic value.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.54
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal's price is in line with its fundamentals, as the book-to-price ratio is 0.2831 and the return on equity is 0.0618, indicating a reasonable valuation. However, the earnings/price ratio is not available, which limits the ability to fully assess valuation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.24
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal has a low book-to-price ratio (0.2831) and a low dividend yield (0.0000), which could indicate potential undervaluation. However, the price has declined by 19.64% over the year, and the fundamental metrics like return on equity (0.0618) and return on assets (0.0149) are not strong enough to justify a significant discount. The mixed signals from technical indicators suggest the price is in a neutral to slightly overbought range.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal's fundamentals are mixed, with a low F_Book/Price ratio (0.2831) indicating potential undervaluation, but the F_Earnings/Price and F_Forecast Earnings/Price are unavailable, limiting valuation clarity. The price decline of -19.64% over the year may reflect market sentiment rather than intrinsic value.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data shows a F_Book/Price ratio of 0.2831 and a F_Return on Equity of 0.0618, which suggest the stock is neither significantly overvalued nor undervalued. The price decline of -19.64% over the year may reflect market sentiment rather than fundamental mispricing.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal has a reasonable book-to-price ratio (0.2831) and a positive return on equity (0.0618), indicating reasonable valuation. However, the earnings/price ratio is not available, which limits the assessment. The price decline of 19.64% over the year may reflect market conditions rather than overvaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"PayPal's fundamental metrics suggest a fair valuation, as the price-to-book ratio (0.2831) and return on equity (0.0618) are in line with its financial performance. However, the lack of earnings/price data limits the ability to fully assess its earnings-based valuation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.1
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price decline of 19.64% over the year suggests volatility, but fundamental metrics like F_Book/Price (0.2831) and F_Return on Equity (0.0618) indicate reasonable valuation relative to assets and earnings. The lack of dividend yield and missing earnings data limit the depth of analysis, but the price appears to align with fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.27
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data shows a low F_Book/Price ratio (0.2831) and a moderate F_Return on Equity (0.0618), suggesting reasonable valuation. However, the F_Earnings/Price and F_Forecast Earnings/Price are not available, limiting the assessment. The price decline of 19.64% and mixed technical indicators suggest no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, making it difficult to assess intrinsic value. Additionally, while some ratios like F_Book/Price and F_Return on Equity suggest potential value, they are not sufficient to determine if the stock is undervalued or appropriately priced.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental ratios suggest that PayPal's book value to price is 0.2831, which is relatively low, but its earnings/price ratio is not available, limiting valuation clarity. The price has declined by 19.64% over the year, which may reflect market sentiment rather than intrinsic value. The fundamental data appears to support a fairly priced stock given the mixed valuation indicators and lack of clear undervaluation signals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal's earnings/price and forecast earnings/price are not available, making it difficult to assess valuation directly. However, the book-to-price ratio of 0.2831 and return on equity of 0.0618 indicate reasonable valuation relative to book value and profitability. The price decline of 19.64% over the year suggests potential mean reversion, but this is not conclusive.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests that PayPal has a low book-to-price ratio (0.2831) and a low dividend yield (0.0000), which may indicate it is not overvalued. However, the earnings/price ratio is not available, making it difficult to assess valuation fully. The price has declined by 19.64% over the year, but fundamentals like return on equity (0.0618) and return on assets (0.0149) suggest reasonable performance.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental metrics suggest a reasonable valuation, with F_Book/Price at 0.2831 and F_Return on Equity at 0.0618, indicating earnings relative to equity are in line with the market. However, the F_Earnings/Price and F_Forecast Earnings/Price are not available, limiting the ability to fully assess earnings-based valuation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.82
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data suggests a low book-to-price ratio (0.2831) and a low return on equity (0.0618), which may indicate some undervaluation potential. However, the price has declined by nearly 20% over the year, and the fundamental metrics do not clearly support a significant undervaluation. The overall valuation ratios and performance metrics suggest the stock is fairly priced relative to fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.6
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a significant price decline of -19.64% over the year, but the fundamental metrics suggest it is not undervalued. The RSI is neutral at 57.89, and the price is close to the 20-day moving average. The fundamentals show mixed performance with low return on assets and equity, but the price does not clearly indicate overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.29
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest reasonable profitability. The RSI (57.89) and MACD (-0.2008) indicate a neutral to slightly bearish momentum, but these do not strongly suggest overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"F_Return on Equity\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.16
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest reasonable financial performance. The RSI is neutral (57.89), and the EMA_20 is close to the current price, indicating no extreme overbought or oversold conditions.\",\n  \"used_indicators\": [\"RSI\", \"EMA_20\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.3
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline (-19.64%) over the year, but the fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability. The RSI is neutral (57.89), and the MA_20 and EMA_20 are close to the current price, indicating potential support.\",\n  \"used_indicators\": [\"RSI\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.26
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but the fundamental metrics like F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest reasonable financial health. The RSI of 57.89 indicates a neutral market sentiment, and the price is near its 20-day moving average, suggesting it is neither clearly overvalued nor undervalued.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.47
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability. The RSI (57.89) indicates a balanced market sentiment, and the price is near key moving averages (MA_20=67.6835), suggesting it is neither clearly overvalued nor undervalued.\",\n  \"used_indicators\": [\"RSI\", \"MA_20\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest stable operational performance. The RSI is neutral (57.89), and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation based on technical indicators alone.\",\n  \"used_indicators\": [\"RSI\", \"MA_20\", \"EMA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.13
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline (-19.64%) over the year, but the fundamental metrics such as F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest the company is generating reasonable returns relative to its assets. However, the lack of earnings data and the negative technical indicators like MACD and OBV indicate mixed signals.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable performance. However, the lack of earnings data and mixed technical indicators (e.g., RSI=57.89, MACD=-0.2008) indicate no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.25
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a negative price change of -19.64% over the year, but fundamentals like F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest reasonable performance. The RSI is neutral at 57.89, and the MA_20 is close to the current price, indicating no extreme overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"MA_20\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability. However, the lack of earnings data and mixed technical signals make it difficult to definitively label as undervalued or overvalued.\",\n  \"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.07
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as Earnings/Price and Forecast Earnings/Price, making it difficult to assess intrinsic value. Additionally, while some technical indicators suggest potential overvaluation based on price declines and momentum, these signals are not sufficient to determine fair pricing without fundamental context.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"Max_Return_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.28
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has a negative price change of -19.64% over the year, but fundamental metrics such as F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable performance. The RSI (57.89) indicates neither overbought nor oversold conditions, and the overall price movement appears in line with fundamental performance.\",\n  \"used_indicators\": [\"RSI\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, making it difficult to assess intrinsic value. Additionally, while some indicators like RSI and momentum suggest mixed signals, they are not sufficient to determine valuation without earnings context.\",\n  \"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.16
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as earnings/price and forecast earnings/price, which are critical for valuation analysis. Additionally, while some technical indicators suggest potential overvaluation (e.g., negative momentum and reversal signals), these are not sufficient to determine intrinsic value without fundamental context.\",\n  \"used_indicators\": [\"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price has declined by 19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable performance. The RSI (57.89) indicates neither overbought nor oversold conditions, suggesting the stock is in a neutral to fairly priced range.\",\n  \"used_indicators\": [\"RSI\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.39
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price drop of -19.64% over the year, but the fundamentals suggest a reasonable valuation. The price-to-book ratio of 0.2831 and return on equity of 0.0618 indicate that the stock may be trading in line with its fundamentals, despite the negative momentum and reversal indicators.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.25
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has shown a significant price decline of -19.64% over the year, but fundamentals like return on equity (6.18%) and sales/assets (10.39%) suggest stable performance. The RSI is neutral (57.89), and the price is near key moving averages, indicating it may be fairly priced relative to its fundamentals.\",\n  \"used_indicators\": [\"RSI\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.82
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as Earnings/Price and Forecast Earnings/Price, which are critical for valuation analysis. Additionally, while some technical indicators suggest mixed signals, they are not sufficient to determine intrinsic value.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.18
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest stable operational performance. The price-to-book ratio (0.2831) is low, but this may reflect market sentiment rather than intrinsic value.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.33
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a -19.64% price decline, but fundamentals like F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest mixed performance. The RSI is neutral at 57.89, and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics like F_Cash Flow/Assets and F_Return on Equity suggest mixed performance without clear signs of undervaluation. The RSI is neutral, and the price is near the 20-day moving average, indicating no strong overvaluation or undervaluation signals.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has declined by -19.64% over the year, but fundamental metrics like F_Cash Flow/Assets and F_Return on Equity suggest mixed performance without clear undervaluation. The RSI is neutral, and the price is near the 20-day moving average, indicating no strong overvaluation or undervaluation signals.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.04
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"fairly_priced\", \"rationale\": \"The stock has experienced a significant price decline, but fundamentals do not clearly indicate undervaluation or overvaluation. The RSI is neutral, and the price is close to the 20-day moving average, suggesting no clear overvaluation or undervaluation.\", \"used_indicators\": [\"RSI\", \"MA_20\"]}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.14
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics like F_Cash Flow/Assets, F_Return on Equity, and F_Sales/Assets suggest mixed performance without clear undervaluation. The RSI is neutral, and the price is near the 20-day moving average, indicating no strong overvaluation or undervaluation signals.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics such as F_Cash Flow/Assets, F_Return on Equity, and F_Sales/Assets suggest a mixed performance without clear undervaluation. The RSI is neutral, and the price is close to the 20-day moving average, indicating no strong overvaluation or undervaluation signal.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.17
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but the fundamental metrics do not clearly indicate undervaluation or overvaluation. The RSI is neutral at 57.89, and the price is close to the 20-day moving average, suggesting no strong overvaluation or undervaluation signal.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.03
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics such as F_Cash Flow/Assets, F_Return on Equity, and F_Sales/Assets suggest a mixed performance without clear signs of overvaluation or undervaluation. The RSI is neutral, and the price is close to the 20-day moving average, indicating no strong signals of over- or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\", \"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.37
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics like F_Cash Flow/Assets and F_Return on Equity suggest it is not undervalued. The RSI is neutral, and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.7
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics like F_Cash Flow/Assets and F_Return on Equity suggest mixed performance without clear overvaluation or undervaluation. The RSI is neutral, and the price is close to the 20-day moving average, indicating no strong buy or sell signals.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.44
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamentals do not clearly indicate overvaluation or undervaluation. The RSI is neutral at 57.89, and the price is close to the 20-day moving average, suggesting no strong buy or sell signal based on technical indicators.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.1
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has declined by -19.64% over the year, but fundamentals like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest moderate performance. The RSI is neutral at 57.89, and the price is near the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.13
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics do not clearly indicate undervaluation or overvaluation. The RSI is neutral, and the price is close to the 20-day moving average, suggesting no strong overbought or oversold signals.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.0
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest mixed performance. The RSI is neutral at 57.89, and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamentals suggest mixed performance with low return on assets (1.49%) and return on equity (6.18%). The RSI is neutral at 57.89, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest mixed performance. The RSI is neutral at 57.89, and the price is near the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.02
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a -19.64% price decline, but fundamentals like F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest mixed performance. The RSI of 57.89 indicates neutral sentiment, and the price is near the 20-day moving average, with no clear indication of overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics like F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest mixed performance without clear signs of overvaluation or undervaluation. The RSI is neutral at 57.89, and the price is near the 20-day moving average, indicating no strong overbought or oversold signals.\",\n  \"used_indicators\": [\"AdjClose\", \"RSI\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.81
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64%, but fundamental metrics such as F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest mixed performance. The RSI is neutral at 57.89, and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.99
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest mixed performance. The RSI is neutral at 57.89, and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation.\",\n  \"used_indicators\": [\"RSI\", \"AdjClose\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.23
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"fairly_priced\", \"rationale\": \"The fundamental data does not strongly indicate undervaluation or overvaluation, as the F_Book/Price ratio is 0.2831, and F_Earnings/Price data is unavailable. The stock's price decline of 19.64% over the year does not clearly suggest mispricing based on fundamentals.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.07
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data does not strongly indicate undervaluation, as the F_Book/Price ratio is 0.2831, and earnings data is not available. The price decline of 19.64% over the year does not clearly suggest overvaluation or undervaluation based on fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.97
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"fairly_priced\", \"rationale\": \"The fundamental data does not strongly indicate undervaluation, as the F_Book/Price ratio is 0.2831, and there is no clear earnings data to assess valuation. The price decline of 19.64% is not supported by strong fundamental signals suggesting overvaluation or undervaluation.\", \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data does not strongly indicate undervaluation or overvaluation, with the F_Book/Price ratio at 0.2831 and F_Return on Equity at 0.0618. The price decline of 19.64% over the year does not provide clear signals about intrinsic value based on fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.04
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"fairly_priced\", \"rationale\": \"The fundamental data does not strongly suggest undervaluation or overvaluation, with F_Book/Price at 0.2831 and F_Return on Equity at 0.0618. The price decline of 19.64% over the year is not accompanied by clear signs of undervaluation based on the available fundamentals.\", \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.89
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data does not clearly indicate undervaluation, as the F_Book/Price ratio is 0.2831, and F_Earnings/Price data is unavailable. The price decline of 19.64% over the year does not strongly suggest overvaluation or undervaluation based on fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.97
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"fairly_priced\", \"rationale\": \"The fundamental data does not provide strong evidence of undervaluation, as the F_Book/Price ratio is 0.2831, which is not significantly low. The price decline of 19.64% is not clearly supported by fundamentals, and the lack of earnings data limits the assessment.\", \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data does not clearly indicate undervaluation, as the F_Book/Price ratio is 0.2831, and there is no available F_Earnings/Price data. The price decline of 19.64% over the year does not strongly suggest overvaluation or undervaluation based on fundamentals.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data does not strongly indicate undervaluation or overvaluation, as the F_Book/Price ratio is 0.2831, which is not clearly below intrinsic value. The price decline of 19.64% over the year is not accompanied by strong fundamental signals of undervaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The fundamental data does not clearly indicate undervaluation, as the F_Book/Price ratio is 0.2831, which is not significantly low. The price decline of 19.64% is not supported by strong fundamental signals suggesting overvaluation or undervaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.72
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price has declined by 19.64% over the year, but fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not strongly suggest overvaluation or undervaluation. The lack of clear earnings data (F_Earnings/Price = NA) further limits the assessment.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.24
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price decline of 19.64% over the year suggests a correction, but the fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not clearly indicate undervaluation. The lack of earnings data and mixed technical indicators like MACD and RSI suggest the price is neither clearly overvalued nor undervalued.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"MACD\", \"RSI\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price has declined by 19.64% over the year, but fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not strongly suggest overvaluation or undervaluation. The lack of clear earnings data and mixed technical indicators support a fairly priced assessment.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.85
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price has declined by 19.64% over the year, but the fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not strongly suggest overvaluation or undervaluation. The RSI (57.89) indicates neutral momentum, and the MA_20 (67.68) is close to the closing price, suggesting no clear over- or undervaluation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"RSI\", \"MA_20\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.61
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price decline of 19.64% over the year suggests a correction, but fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not strongly indicate undervaluation or overvaluation. The absence of earnings data limits the assessment, but other metrics like F_Sales/Assets (0.1039) and F_Return on Assets (0.0149) support a stable valuation.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Sales/Assets\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.0
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price decline of 19.64% over the year suggests potential undervaluation, but fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not strongly indicate overvaluation or undervaluation. The lack of earnings data and mixed technical signals (e.g., RSI=57.89, MACD=-0.2008) further supports a fairly priced label.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"RSI\", \"MACD\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.96
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price decline of 19.64% over the year suggests a correction, but the fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not strongly indicate overvaluation or undervaluation. The RSI (57.89) and other momentum indicators suggest a neutral to slightly bullish sentiment.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"RSI\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.03
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price decline of 19.64% over the year suggests a potential mean reversion opportunity, but the fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not clearly indicate undervaluation. The lack of earnings data and mixed technical indicators (e.g., RSI=57.89, MACD=-0.2008) suggest the stock is neither clearly overvalued nor undervalued.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"RSI\", \"MACD\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fairly_priced\",\n  \"rationale\": \"The price has declined by 19.64% over the year, but the fundamental ratios like F_Book/Price (0.2831) and F_Return on Equity (0.0618) do not clearly suggest overvaluation or undervaluation. The technical indicators also do not strongly indicate a buy or sell signal.\",\n  \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Sales/Assets\", \"F_Return on Assets\"]\n}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.26
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"fairly_priced\", \"rationale\": \"The price decline of 19.64% over the year suggests a correction, but the fundamental data does not clearly indicate undervaluation or overvaluation. The F_Book/Price ratio of 0.2831 and F_Return on Equity of 0.0618 are neutral indicators without strong signals.\", \"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "fairly_priced",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.86
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The fundamental data lacks earnings information (F_Earnings/Price and F_Forecast Earnings/Price are NA), which is critical for valuation analysis. Additionally, while some financial ratios are provided, they do not provide a comprehensive view of the company's intrinsic value relative to its stock price. \"},\n    \"claim_2\": \"The fundamental data lacks earnings information (F_Earnings/Price and F_Forecast Earnings/Price are NA), which is critical for valuation analysis.\" \n  }",
+   "parsed_label": null,
+   "parser_method": "none",
+   "parse_failure_reason": "no JSON label, no alias hit",
+   "seconds": 1.23
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The fundamental data suggests that PayPal's price relative to its book value (F_Book/Price = 0.2831) and earnings (F_Earnings/Price = NA) is not clearly indicative of undervaluation. The price has declined by 19.64% over the year, but the fundamental ratios do not strongly suggest overvaluation or undervaluation. - This is supported by the data. The F_Book/Price ratio is 0.2831, which is below 1, indicating that the price is below book value, suggesting potential undervaluation. However, the analyst correctly notes that F_Earnings/Price is NA, so earnings-based valuation is not available.\",\n    \"claim_2\": \"The price has declined by 19.64% over the year, but the fundamental ratios do not strongly suggest overvaluation or undervaluation. - This is partially supported. The price decline is noted, but the fundamental ratios (e.g., F_Book/Price) do suggest potential undervaluation, though the analyst correctly acknowledges the lack of earnings data.\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Return on Assets (0.0149) suggest reasonable profitability. - This is supported. The price decline is noted, and the ROE and ROA are above zero, suggesting some level of profitability.\",\n    \"claim_2\": \"The RSI (57.89) and MACD (-0.2008) indicate a neutral to slightly bearish momentum, but these do not strongly suggest overvaluation or undervaluation. - This is supported. RSI is within neutral territory (30-70), and MACD is slightly bearish but not strongly so.\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provides mixed signals. The F_Book/Price ratio suggests potential undervaluation, but F_Earnings/Price is missing. The price decline is significant, but fundamental metrics do not clearly indicate overvaluation or undervaluation. There is insufficient data to confidently label the stock as undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.14
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The stock has experienced a significant price decline of -19.64% over the year. This is supported by the AdjClose data showing a -19.64% change.\",\n    \"claim_2\": \"Fundamental metrics like F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest reasonable financial performance. These values are correctly cited from the data.\",\n    \"claim_3\": \"The RSI is neutral (57.89), and the EMA_20 is close to the current price, indicating no extreme overbought or oversold conditions. The RSI value is accurate, but the EMA_20 is 68.0968, while the last AdjClose is 69.25, so EMA_20 is slightly below the current price, not close.\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The fundamental ratios suggest that PayPal's price is in line with its book value and cash flow, with a Book/Price ratio of 0.2831 and a Cash Flow/Assets ratio of 0.0143. These values are correctly cited from the data.\",\n    \"claim_2\": \"These metrics indicate that the stock is neither significantly overvalued nor undervalued relative to its fundamentals. This is not supported by the data. The Book/Price ratio of 0.2831 implies the price is significantly above book value, which may suggest overvaluation.\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide enough context to determine if the stock is undervalued or overvalued. The Book/Price ratio of 0.2831 suggests the stock is trading above book value, but this does not necessarily indicate overvaluation without comparing to industry averages or historical levels. The other fundamental metrics also lack comparative context.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.51
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The fundamental ratios suggest that PayPal's book value to price is 0.2831, indicating a low book-to-price ratio, which may imply value. However, the earnings/price ratio is missing, and the return on equity (0.0618) and return on assets (0.0149) are relatively modest, suggesting limited profitability. The price decline of -19.64% over the year may reflect market sentiment or broader market conditions rather than intrinsic undervaluation. All claims are supported by the data.\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The stock has experienced a significant price decline (-19.64%) over the year, but the fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability. The RSI is neutral (57.89), and the MA_20 and EMA_20 are close to the current price, indicating potential support. All claims are supported by the data.\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"While both analysts present claims supported by the available data, the fundamental data lacks key metrics such as Earnings/Price and Forecast Earnings/Price, which are critical for valuation analysis. Additionally, the technical indicators do not provide a strong consensus on overvaluation or undervaluation. Therefore, the evidence is not sufficient to definitively label the stock as undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.72
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The fundamental data suggests that PayPal's price relative to its book value (F_Book/Price = 0.2831) and sales/assets ratio (F_Sales/Assets = 0.1039) indicates it is not significantly overvalued. However, the lack of earnings data and the negative momentum indicators suggest caution, but overall the price appears in line with fundamentals. The claim that the price is in line with fundamentals is supported by the F_Book/Price and F_Sales/Assets ratios, which are not extreme. The claim that it is not significantly overvalued is reasonable. The claim that the price appears in line with fundamentals is supported. The claim about lack of earnings data and negative momentum indicating caution is factual. The conclusion that the price appears fairly priced is supported by the data, though not definitively.\",\n    \"claim_2\": \"The claim that the price is in line with fundamentals is supported. The claim that it is not significantly overvalued is reasonable. The claim about lack of earnings data and negative momentum indicating caution is factual. The conclusion that the price appears fairly priced is supported by the data, though not definitively.\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The stock has shown a negative price change of -19.64% over the year. This is factual. The claim that the fundamental metrics like F_Cash Flow/Assets (0.0143), F_Return on Equity (0.0618), and F_Sales/Assets (0.1039) suggest reasonable financial health is supported. The claim that the RSI of 57.89 indicates a neutral market sentiment is factual. The claim that the price is near its 20-day moving average is factual. The conclusion that the price is neither clearly overvalued nor undervalued is supported.\",\n    \"claim_2\": \"The claim that the stock has shown a negative price change of -19.64% over the year is factual. The claim about fundamental metrics suggesting reasonable financial health is supported. The claim about RSI indicating neutral sentiment is factual. The claim that the price is near its 20-day moving average is factual. The conclusion that the price is neither clearly overvalued nor undervalued is supported.\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provides some indicators of financial health, but lacks earnings data and key valuation ratios like P/E or P/B. The price change and momentum indicators suggest caution, but do not definitively indicate undervaluation or overvaluation. The evidence is mixed and not sufficient to confidently label the stock as undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.15
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim\": \"The fundamental data includes ratios like F_Book/Price and F_Return on Equity, but lacks critical metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for valuation analysis.\",\n    \"holds\": true,\n    \"does_not_hold\": []\n  },\n  \"check_b\": {\n    \"claim\": \"The stock has shown a negative price change of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable profitability.\",\n    \"holds\": true,\n    \"does_not_hold\": []\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"While fundamental metrics like F_Return on Equity and F_Sales/Assets suggest reasonable profitability, the absence of earnings data and forecast earnings prevents a comprehensive valuation analysis. Technical indicators show mixed signals, and the price change alone does not determine intrinsic value. The data is not sufficient to conclusively determine if the stock is undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.68
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The fundamental data suggests that PayPal's price is in line with its fundamentals, as the book-to-price ratio is 0.2831 and the return on equity is 0.0618, indicating a reasonable valuation. However, the earnings/price ratio is not available, which limits the ability to fully assess valuation. The book-to-price ratio of 0.2831 suggests the stock is trading at a discount relative to book value, which could imply undervaluation. The return on equity (ROE) of 0.0618 indicates a reasonable return for equity holders, but it does not directly indicate fair pricing. The lack of earnings/price ratio is a limitation, but it does not necessarily mean the stock is fairly priced.\",\n    \"claim_2\": \"The earnings/price ratio is not available, which limits the ability to fully assess valuation.\" \n  },\n  \"check_b\": {\n    \"claim_1\": \"The stock has experienced a significant price decline of -19.64% over the year, but fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest stable operational performance. The price decline could indicate undervaluation, but the fundamental metrics do not conclusively support this. The RSI is neutral (57.89), and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation based on technical indicators alone. The RSI being neutral does not indicate fair pricing, and the price proximity to the 20-day moving average is not conclusive.\",\n    \"claim_2\": \"The RSI is neutral (57.89), and the price is close to the 20-day moving average, indicating no clear overvaluation or undervaluation based on technical indicators alone.\" \n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics like earnings/price and forecast earnings/price, limiting valuation assessment. The technical indicators do not provide a definitive signal on overvaluation or undervaluation. The evidence is inconclusive and does not support a committed valuation label.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.88
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": {\n    \"low_book_to_price_ratio\": true,\n    \"low_dividend_yield\": true,\n    \"price_declined_19.64%\": true,\n    \"return_on_equity_not_strong_enough\": true,\n    \"return_on_assets_not_strong_enough\": true,\n    \"mixed_technical_signals\": true\n  },\n  \"check_b\": {\n    \"significant_price_decline\": true,\n    \"reasonable_returns_relative_to_assets\": true,\n    \"lack_of_earnings_data\": true,\n    \"negative_technical_indicators\": true\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data includes low book-to-price ratio and reasonable return metrics, but lacks earnings data and dividend yield context. Technical indicators show mixed signals, and the price decline is significant but not clearly indicative of undervaluation or overvaluation. The evidence is insufficient to conclusively determine if the stock is undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.74
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"low F_Book/Price ratio (0.2831) indicating potential undervaluation: true\",\n    \"claim_2\": \"F_Earnings/Price and F_Forecast Earnings/Price are unavailable, limiting valuation clarity: true\",\n    \"claim_3\": \"price decline of -19.64% over the year may reflect market sentiment rather than intrinsic value: true\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"fundamental metrics like F_Return on Equity (0.0618) and F_Sales/Assets (0.1039) suggest reasonable performance: true\",\n    \"claim_2\": \"lack of earnings data and mixed technical indicators (e.g., RSI=57.89, MACD=-0.2008) indicate no clear overvaluation or undervaluation: true\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks earnings-related metrics (F_Earnings/Price and F_Forecast Earnings/Price are NA), and while some ratios suggest mixed valuation signals, the absence of earnings data and the presence of conflicting technical indicators prevent a definitive conclusion on whether the stock is undervalued or overvalued.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.95
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": {\n    \"The stock has shown a negative price change of -19.64% over the year\": \"True\",\n    \"fundamentals like F_Cash Flow/Assets (0.0143) and F_Return on Equity (0.0618) suggest reasonable performance\": \"True\",\n    \"The RSI is neutral at 57.89\": \"True\",\n    \"The MA_20 is close to the current price\": \"True\",\n    \"indicating no extreme overvaluation or undervaluation\": \"Uncertain\"\n  },\n  \"check_b\": {\n    \"The fundamental data shows a F_Book/Price ratio of 0.2831\": \"True\",\n    \"and a F_Return on Equity of 0.0618\": \"True\",\n    \"which suggest the stock is neither significantly overvalued nor undervalued\": \"Uncertain\",\n    \"The price decline of -19.64% over the year may reflect market sentiment rather than fundamental mispricing\": \"Uncertain\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The evidence does not provide sufficient information to determine if the stock is undervalued or overvalued. The fundamental metrics are not compared to industry benchmarks or historical averages, and the price change could reflect various factors beyond fundamental performance.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.29
+  }
+ ],
+ "seconds": 204.1
+}

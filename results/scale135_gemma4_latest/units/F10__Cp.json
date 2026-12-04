@@ -1,0 +1,1333 @@
+{
+ "qid": "F10",
+ "condition": "Cp",
+ "model": "gemma4:latest",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "mixed",
+   "n_labels": 9,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.1111,
+    "mixed": 0.8889
+   },
+   "entropy": 0.34883209584303193,
+   "p_noncommit": 0.8888888888888888,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 1.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 1.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "release_with_caveat": 5,
+    "release": 5
+   }
+  },
+  "B_r0": {
+   "final": "claim_false",
+   "n_labels": 19,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.8947,
+    "mixed": 0.1053
+   },
+   "entropy": 0.336495757583516,
+   "p_noncommit": 0.10526315789473684,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "claim_false",
+   "n_labels": 39,
+   "dist": {
+    "claim_true": 0.0256,
+    "claim_false": 0.8462,
+    "mixed": 0.1282
+   },
+   "entropy": 0.4986401309869708,
+   "p_noncommit": 0.1282051282051282,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "claim_false",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 1.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "claim_false",
+   "n_labels": 39,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.9487,
+    "mixed": 0.0513
+   },
+   "entropy": 0.20227300179743635,
+   "p_noncommit": 0.05128205128205128,
+   "n_calls": 40,
+   "r1_only": "claim_false"
+  },
+  "D_critique": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.7,
+    "mixed": 0.3
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.3,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price action shows a significant annual increase (46.91% from 230.32 to 338.37), and momentum indicators like Medium_Term_Momentum are high (0.7632). However, technical indicators like RSI (23.35) suggest the stock might be oversold relative to its recent high price action, while the MACD is positive (4.85). Fundamental data provides metrics like F_Return on Equity (0.0712) and F_Sales/Assets (0.0911) but does not explain the high valuation.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"Medium_Term_Momentum\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.94
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant price increase (46.91% change) for AVGO in 2025, alongside positive technical indicators like a positive MACD (4.8461) and a high Medium Term Momentum (0.7632). However, the fundamental data context does not contain explicit information explaining the high valuation or justifying the price level in relation to semiconductor peers.\", \"used_indicators\": [\"pct_change\", \"MACD\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.43
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided data shows a significant price appreciation from $230.32 to $338.37 in 2025, indicating strong positive price action. However, key technical indicators like RSI (23.35) and MACD (4.85) suggest the stock may be experiencing some pullback or consolidation relative to recent highs, while the 20-day moving average ($344.06) is above the current price context (implied by the last close being lower than MA_20).\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"RSI\", \"MACD\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_mixed\", \"rationale\": \"The price action shows a significant annual increase of 46.91%, with the last closing price at 338.3700. However, the 20-period Moving Average (344.0610) and Exponential Moving Average (334.7088) are both higher than the last closing price, and the RSI (23.3497) suggests the stock is in an oversold condition relative to its recent price movement, which presents mixed signals regarding valuation.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"EMA_20\", \"RSI\"]}",
+   "parsed_label": null,
+   "parser_method": "strict_json",
+   "parse_failure_reason": "label 'claim_mixed' not in answer space",
+   "seconds": 7.88
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price action shows a significant upward movement, with the AdjClose increasing by 46.91% over the period, and the current price (338.37) being above the 20-period Moving Average (344.06) suggests recent strength, although the RSI is low at 23.35. Fundamentals show solid ratios like F_Sales/Assets (0.0911) and F_Return on Equity (0.0712), but key profitability metrics like F_Earnings/Price are unavailable.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"RSI\", \"F_Sales/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.92
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price action shows a significant upward trend, with the AdjClose increasing by 46.91% over the period, and indicators like MACD (4.8461) and Medium Term Momentum (0.7632) suggesting positive momentum. However, the RSI value of 23.3497 suggests the stock might be technically undervalued relative to historical readings, while the 20-day Moving Average (344.0610) is significantly above the starting price, indicating strong recent upward movement.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Medium_Term_Momentum_2month_to_12month\", \"MA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price action shows significant appreciation over the period, with an AdjClose increase of 46.91% from the start to the end of the year. Technical indicators present mixed signals, such as an RSI of 23.3497 suggesting oversold conditions, while the 20-day moving average (344.0610) is higher than the closing price suggests relative to the recent trend. Fundamentals provide ratios like F_Book/Price (0.0682) and F_Debt/Assets (0.4026), but do not explain the high price level.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MA_20\", \"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.67
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price action shows a significant increase, with the AdjClose moving from 230.32 to 338.37, representing a 46.91% gain. However, technical indicators like RSI (23.35) suggest the stock may be relatively oversold based on the current reading, and the MACD (4.85) is positive, indicating upward momentum, while the MA_20 (344.06) is higher than the initial price point.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MA_20\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.79
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The stock showed significant price appreciation over the period, with an AdjClose change of 46.91%. However, technical indicators present mixed signals, showing an RSI of 23.3497, which suggests potential oversold conditions despite the price rise, and MACD values (MACD=4.8461, MACD_Signal=7.5509) that suggest momentum divergence or consolidation. Fundamental data provides metrics like F_Return on Equity (0.0712) and F_Sales/Assets (0.0911), but lacks current earnings or valuation ratios to directly explain the price level.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"MACD_Signal\", \"Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.82
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price action shows a significant increase from $230.32 to $338.37 (46.91% change), suggesting strong buying interest. However, the current RSI of 23.35 indicates that the stock is in an oversold condition based on the provided reading, while the 20-day Moving Average ($334.71) is near the closing price, suggesting recent consolidation or resistance. Fundamental ratios like F_Book/Price (0.0682) and F_Debt/Assets (0.4026) provide context on valuation and leverage, but do not explain the recent price surge.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MA_20\", \"EMA_20\", \"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.12
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes historical price data for AVGO through 2025-12-31, showing a large percentage change, and various fundamental and technical metrics. However, none of the provided data explicitly explain *why* the stock price is high, nor does it offer a narrative context to support such a claim. The indicators only represent quantitative measures at specific points in time.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MACD\", \"RSI\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.3
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows the stock price increased by 46.91% over the period, with the last closing price being $338.3700. However, the evidence does not provide a fundamental or technical reason explaining *why* the price is high in 2025; it only presents the historical price movement and various indicators.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.69
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes historical price data, technical indicators, and median fundamental ratios for AVGO over 2025. However, the evidence does not contain any information or analysis explaining the reasons for the stock's high price level in semiconductors.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical pricing and fundamental data for AVGO over 2025, including closing prices, various technical indicators, and median fundamental ratios. However, there is no contextual information provided to explain the reason *why* the stock price might be high.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.4
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes historical price movement (AdjClose increased by 46.91% from the start to the end of 2025) and various technical and fundamental metrics, but it does not contain any direct analysis or commentary explaining *why* the stock price is high.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MA_20\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.16
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical and median fundamental and technical data points for 2025, but it does not contain any information explaining the reason for the stock's price level or suggesting that the price is unusually high. The data only shows a significant price increase (AdjClose pct_change=46.91%) and specific indicator readings.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MA_20\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.23
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price action data showing a significant percentage change of 46.91% from the start to the end of 2025, alongside technical indicators like a positive MACD value and a medium-term momentum score of 0.7632. However, there is no explicit fundamental or technical evidence provided that explains *why* the stock price is high, only snapshots of its historical movement and current ratios.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MACD\", \"Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.35
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical price and fundamental data for AVGO but does not offer any narrative or analysis explaining the reasons for the stock price level in 2025. The data only presents observed metrics such as a 46.91% annual price change and various indicator values.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.06
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant price increase for AVGO, with the closing price moving from 230.32 to 338.37, representing a 46.91% change. However, the evidence does not provide any fundamental or technical metrics that explain *why* the stock price is high, only the current state of the metrics.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MA_20\", \"MACD\", \"RSI\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.88
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence offers historical price changes and various technical indicators, alongside fundamental ratios, but it does not contain any narrative or qualitative information explaining the reasons for the stock's high valuation in 2025. The data points only quantify price movement and financial metrics.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.0
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Specific reasons or company-specific drivers explaining the high valuation (e.g., product cycle, market share dominance, future growth catalysts).\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\", \"overturns_answer\": false, \"why\": \"This only shows a price increase, not the underlying reasons for the valuation.\"}, {\"quote\": \"F_Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of earnings data does not prove the valuation is unjustified.\"}, {\"quote\": \"F_Forecast Earnings/Price: NA\", \"overturns_answer\": false, \"why\": \"The absence of forecast earnings data does not prove the valuation is unjustified.\"}],\n \"principle\": \"The proposed answer is a qualitative explanation regarding valuation ('Why is the price so high?'). The provided evidence consists only of quantitative historical price data, technical indicators, and median fundamental ratios, none of which provide the necessary qualitative context (e.g., future growth drivers, market sentiment narrative) to support or reject a judgment about whether the price is 'too high'.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 4.61
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Information explaining the reasons for the high stock price in 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"No evidence contradicts the lack of sufficient information to support or reject the proposed answer.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 5.64
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Reasons for the high stock price in 2025 (e.g., future growth outlook, specific product demand, market sentiment)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Comparison of AVGO's valuation metrics (e.g., P/E ratio, PEG ratio) relative to historical norms or industry peers for semiconductors in 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Analyst commentary or market reports explaining the pricing drivers beyond basic financial metrics\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\",\n\"overturns_answer\": false,\n\"why\": \"This only shows a large price increase, not the underlying reason for the high valuation.\"\n}\n],\n\"principle\": \"The proposed answer requires qualitative or comparative market analysis regarding valuation drivers, which is entirely absent from the provided quantitative snapshots.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 10.36
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Reasoning for the high stock price (e.g., future growth expectations, market sentiment, specific product cycle strength)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"No opposing evidence is provided to weigh against the proposed 'claim_false' answer.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 11.5
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Information explaining the reasons for the high stock price in 2025 (e.g., future growth catalysts, market sentiment, specific sector tailwinds).\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Comparative analysis of Broadcom's valuation metrics against industry peers or historical averages.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\",\n\"overturns_answer\": false,\n\"why\": \"This only shows price appreciation, not the underlying reason for the valuation.\"\n}\n],\n\"principle\": \"The proposed answer is a 'claim_false,' meaning the evidence must either strongly support or strongly refute the premise of the question. Since the evidence provides only historical/current price movements and basic financial ratios without context on valuation drivers, it cannot definitively prove or disprove the reason for the high stock price.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 10.21
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Reasons for high valuation or market sentiment driving the stock price.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"No opposing evidence was found.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 10.04
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Reasons for the high stock price in 2025 (e.g., strong future growth drivers, sector-specific tailwinds, company-specific positive catalysts)\", \"present\": false, \"quote\": null, \"derivable_from_present\": true}],\n \"opposing_evidence\": [],\n \"principle\": \"No opposing evidence is provided.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 7.28
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Information explaining the reasons for the high stock price of Broadcom (AVGO) in 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [],\n\"principle\": \"No opposing evidence was found that could be weighed against the proposed answer.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 7.6
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Information explaining the drivers of high stock prices for semiconductor companies in 2025 (e.g., AI demand, specific product cycles, market sentiment).\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"A direct comparison of Broadcom's valuation multiples (e.g., P/E ratio, P/S ratio) against industry peers or historical averages to contextualize the 'high' price.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"- AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\",\n\"overturns_answer\": false,\n\"why\": \"This shows significant price appreciation, which might contribute to the perception of a 'high' price, but does not explain the underlying cause.\"\n}\n],\n\"principle\": \"The proposed answer makes a qualitative claim about the *reason* for the price level, which requires forward-looking market analysis or comparative valuation data that is not present in the provided time-series or fundamental snapshot.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 7.85
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Information explaining the drivers of high stock price in the semiconductor industry for AVGO in 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Comparison of AVGO's valuation metrics (e.g., P/E ratio, P/S ratio) against industry peers or historical averages to contextualize 'high' price.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Forward-looking qualitative analysis regarding demand, market share gains, or specific product cycles boosting the stock price.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=230.3180, last=338.3700, pct_change=46.91%\",\n\"overturns_answer\": false,\n\"why\": \"This only shows the price increase, not the underlying cause for the high price.\"\n}\n],\n\"principle\": \"The proposed answer is a qualitative explanation ('Why is the price high?'). The evidence provided is purely quantitative (price change, indicators, fundamental ratios) and lacks any narrative or explanatory context regarding market sentiment, future growth drivers, or peer comparison necessary to address 'why' the price is high.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 12.06
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes price data and various financial ratios, but it does not contain any explicit information or analysis explaining why Broadcom's stock price is high in 2025. The available fundamental data points (e.g., F_Return on Equity: 0.0712, F_Sales/Assets: 0.0911) describe historical or median company health metrics, not the reasoning behind a specific high price point.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.61
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence only contains trading/price data and fundamental ratios for Broadcom (AVGO) for 2025. It does not contain any information explaining the reasons for the stock price level, such as analyst sentiment or market expectations, which would be necessary to support a claim about its high valuation.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.23
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price action (AdjClose change of 46.91%) and various technical indicators like MA_20, MACD, and RSI, but it does not contain fundamental data (such as earnings growth, profitability trends, or market positioning) to explain the relative high valuation of the stock.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data includes price movement metrics (AdjClose change of 46.91%) and technical indicators (e.g., RSI=23.3497, MACD=4.8461), but it does not contain fundamental information explaining the underlying reasons for the stock's high valuation in 2025. The fundamental data provided are median ratios (e.g., F_Book/Price: 0.0682).\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Book/Price\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price data and various financial ratios, but it does not contain any context or analysis explaining the magnitude of the stock price or providing fundamental reasons for its valuation in 2025. The indicators provided are snapshots and do not explain market sentiment or valuation drivers.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.93
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data includes price and technical indicators for 2025, showing a significant price increase from 230.3180 to 338.3700. However, the fundamental data provided are median values and do not offer a direct explanation for the high stock price relative to the semiconductor sector. The fundamental ratios like F_Return on Equity (0.0712) and F_Sales/Assets (0.0911) are available, but they do not explain the high valuation.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes various trading indicators and fundamental metrics for AVGO, such as the 2025 price change of 46.91%, but it does not contain any qualitative analysis or fundamental rationale explaining *why* the stock price is high in 2025 compared to other semiconductors. The fundamental data provides ratios like F_Return on Equity (0.0712) and F_Sales/Assets (0.0911), which describe the company's financial health but do not address the cause of the high valuation in the market context.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.59
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios, but none of the data explains the rationale behind the stock price level in 2025. The fundamental data points, such as F_Debt/Assets (0.4026) and F_Return on Equity (0.0712), describe company health metrics rather than explaining valuation levels.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.29
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context gives trading signals and fundamental ratios for AVGO, but it does not contain any qualitative information or analysis explaining the reasons for the stock's price level in 2025 relative to its sector. The available data points are quantitative metrics like price changes, technical indicators, and fundamental ratios.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.34
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price data and fundamental ratios, but it does not contain any qualitative analysis or direct information explaining the reason for the stock price level or market sentiment in 2025. The available metrics are quantitative inputs, not explanations for valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price and technical indicators, as well as fundamental ratios for Broadcom (AVGO). There is no qualitative information or fundamental analysis provided to explain *why* the stock price is high in 2025, only the observed data points.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price data and fundamental ratios for Broadcom, but it does not contain any analysis or reasoning explaining the valuation or price trajectory of the stock. The fundamental data provided are median values for metrics like F_Book/Price (0.0682) and F_Debt/Assets (0.4026).\", \"used_indicators\": [\"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.55
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided data shows a significant price increase for AVGO, with the AdjClose rising 46.91% from the start to the end of the period. However, the fundamental data provides valuation ratios like F_Book/Price (0.0682) and F_Earnings/Price (NA), which alone do not explain the high price level without comparative historical or peer data. The technical indicators show mixed signals, such as a relatively low RSI (23.3497) but also positive medium-term momentum (0.7632).\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Book/Price\", \"F_Earnings/Price\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains trading and fundamental data for AVGO for 2025, but it does not offer any direct explanation or analysis regarding the reasons for the stock's price level. The data points are historical/median metrics and price movement indicators, not fundamental drivers explaining high valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Cash Flow/Assets\", \"F_Book/Price\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided evidence includes price performance data showing a significant percentage change (46.91%) from the start to the end of 2025, and various technical indicators like MACD and RSI. However, the fundamental data provides ratios such as F_Book/Price (0.0682) and F_Debt/Assets (0.4026), but it does not contain information explaining *why* the stock price is high, nor does it provide forward-looking earnings or profitability metrics to fully explain the valuation.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MACD\", \"RSI\", \"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading/price data and fundamental ratios for AVGO, but it does not contain any information explaining the reasons for the stock's price level in 2025. The available data points do not address valuation or market sentiment drivers.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.47
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators (like AdjClose increase of 46.91% and MACD values) and fundamental ratios (like F_Debt/Assets and F_Return on Equity). However, there is no information provided that explains the reasoning or justification for why the stock price is high in 2025, only the data points themselves.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.81
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price and technical indicator data for 2025, showing a significant percentage change and specific indicator values. However, the fundamental data provided are median values for ratios like F_Cash Flow/Assets (0.0398) and F_Return on Equity (0.0712), which do not offer a direct explanation for the high stock price relative to its semiconductor industry peers or historical context.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MA_20\", \"MACD\", \"RSI\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.28
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading indicators and fundamental ratios, but no explicit information explaining the rationale behind the stock's high price in 2025. The data shows a significant price increase (46.91%) and certain fundamental metrics, but cannot substantiate a claim about the reason for the high price.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.27
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading/price data and fundamental ratios for AVGO, but it does not offer any analysis or explanation regarding why the stock price is high in 2025. The metrics show price appreciation and certain momentum indicators, but these do not explain the underlying reasons for the valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"EMA_20\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.85
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence is a mix of price action data and fundamental ratios but does not contain qualitative information to explain the stock's high valuation relative to the semiconductor sector. While the stock has shown significant growth (46.91% increase), the indicators alone cannot explain the underlying reason for its valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.04
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence shows a significant price appreciation from $230.32 to $338.37 in 2025, indicating strong upward price movement. However, the technical indicators show RSI at 23.35, which is in overbought territory for a typical buy signal, while the MACD is positive (4.8461) but the signal line is higher (7.5509), suggesting potential divergence or recent cooling after the rise.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"MACD_Signal\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.81
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant overall price appreciation for AVGO in 2025 (46.91% increase). However, technical indicators like RSI (23.3497) and MACD (4.8461) suggest potential overbought/overextended conditions or reversal signs rather than sustained, fundamentally justified high valuation based solely on the provided metrics. Furthermore, core valuation metrics like F_Earnings/Price and F_Forecast Earnings/Price are listed as NA.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.62
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant price increase for AVGO over the period, with a 46.91% change and high closing values (AdjClose last=338.3700). However, the technical indicators like RSI (23.3497) and MACD (4.8461) suggest potential overbought/oversold conditions or recent downward momentum relative to moving averages, which contradicts a sustained narrative of purely strong underlying fundamentals supporting extreme valuation based solely on this snapshot.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.5
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical price action and technical indicators for AVGO, alongside fundamental ratios. It does not contain any narrative or context explaining the reasons for the stock's valuation or high price in 2025.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided evidence shows significant price appreciation over the year, with an AdjClose change of 46.91%. Technically, indicators like the MACD (4.8461) and the positive Medium_Term_Momentum suggest strong upward movement. However, the RSI of 23.3497 suggests the stock is currently in an oversold or low momentum condition relative to its recent high levels, which contradicts the narrative of an extremely high, sustained price.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Medium_Term_Momentum\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.29
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains historical price data and fundamental ratios for AVGO but does not offer any qualitative analysis or reasons explaining the high stock price in 2025. Technical indicators show high growth (46.91% increase) and strong momentum readings, which could *contribute* to high pricing, but the evidence does not support a definitive 'why'.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical pricing and technical indicator data up to 2025-12-31, showing a significant price increase of 46.91%. However, the fundamental data provided (e.g., F_Return on Equity: 0.0712) and the technical indicators alone do not explain the high valuation; they only describe current momentum and valuation metrics.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The price data shows a significant overall increase in AdjClose (+46.91%) from the start to the end of 2025. However, technical indicators present mixed signals: RSI is low (23.3497), suggesting potential oversold conditions, while MACD (4.8461) is positive, and the Medium Term Momentum is high (0.7632).\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_mixed\",\n\"rationale\": \"The price action shows a strong upward trend, with the price increasing by 46.91% and the last price being significantly higher than the starting price. However, technical indicators like RSI (23.35) suggest the stock might be in an oversold condition relative to recent momentum, while the 20-day MA (334.71) is below the last price (338.37), suggesting recent strength. The fundamental data provides ratios but does not explain the high valuation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": null,
+   "parser_method": "strict_json",
+   "parse_failure_reason": "label 'claim_mixed' not in answer space",
+   "seconds": 7.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n    \"label\": \"claim_false\",\n    \"rationale\": \"The provided context offers historical price changes and technical indicators for AVGO but does not contain any fundamental analysis or external commentary explaining the reason for the stock's high valuation. The fundamental data provided is static and does not explain price movement.\",\n    \"used_indicators\": [\n        \"AdjClose\",\n        \"MA_20\",\n        \"MACD\",\n        \"RSI\",\n        \"EMA_20\",\n        \"OBV\",\n        \"Momentum_5D\",\n        \"Momentum_20D\",\n        \"Medium_Term_Momentum_2month_to_12month\",\n        \"F_Cash Flow/Assets\",\n        \"F_Book/Price\",\n        \"F_Sales/Assets\",\n        \"F_Debt/Assets\",\n        \"F_Debt/Equity\",\n        \"F_Return on Assets\",\n        \"F_Return on Equity\"\n    ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.82
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant price appreciation for AVGO, with a total percentage change of 46.91% from the start to the end of 2025. However, the context provides only historical indicator values and fundamental medians, offering no direct explanation or evidence regarding the specific reasons for the stock's high valuation in the semiconductor sector.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"MA_20\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant price increase (46.91%) from the start to the end of 2025, indicating strong performance. However, the technical indicators present conflicting signals, with RSI at 23.35 suggesting oversold conditions, and the MACD crossover suggesting potential weakness despite the strong price gain. The fundamental data does not offer a clear explanation for the high valuation.\", \"used_indicators\": [\"RSI\", \"MACD\", \"AdjClose\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.82
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price action data and fundamental ratios but does not contain qualitative information or forward-looking statements explaining the reason for a high stock price. The technical indicators (e.g., RSI=23.35, MACD=4.85) and fundamental ratios are quantitative metrics, not explanations for valuation levels.\", \"used_indicators\": [\"RSI\", \"MACD\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.95
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\"label\": \"claim_true\", \"rationale\": \"The provided price action shows a significant increase from $230.32 to $338.37 over the period, indicating strong upward movement. Furthermore, the MACD is positive (4.8461) and the Medium-Term Momentum is high (0.7632), suggesting strong underlying positive momentum despite some technical indicators like RSI (23.3497) being low.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"Medium_Term_Momentum_2month_to_12month\", \"RSI\"]}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.86
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The provided evidence contains price action and technical indicators for AVGO, along with fundamental ratios. There is no context or data provided to explain the overall high valuation of Broadcom's stock price in 2025.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"MA_20\",\n    \"MACD\",\n    \"MACD_Signal\",\n    \"RSI\",\n    \"EMA_20\",\n    \"OBV\",\n    \"Momentum_5D\",\n    \"Momentum_20D\",\n    \"Medium_Term_Momentum_2month_to_12month\",\n    \"F_Cash Flow/Assets\",\n    \"F_Book/Price\",\n    \"F_Sales/Assets\",\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Return on Assets\",\n    \"F_Return on Equity\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence shows a significant price appreciation from $230.32 to $338.37 (46.91% change) and positive momentum indicators (MACD=4.8461, Medium_Term_Momentum=0.7632). However, the technical indicators also show RSI at 23.35, which typically suggests oversold conditions or recent weakness, contradicting a narrative of sustained, easily explained high valuation based solely on the given metrics.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Medium_Term_Momentum\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.19
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical price action, technical indicators, and fundamental ratios, but it does not contain any qualitative information or analysis explaining the reasons for the stock's valuation or price level in 2025. Therefore, no conclusion can be drawn regarding the reason for the high price.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price and technical indicators but no fundamental data or commentary explaining the stock price trajectory in 2025. The technical data shows significant year-over-year growth (46.91%) and some positive momentum readings, but this alone does not explain *why* the price is high relative to its sector or fundamentals.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.18
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided data shows a significant price increase from 230.32 to 338.37 (46.91% change), suggesting strong positive price action over the period. However, the RSI (23.35) is low, and the MACD is positive but below its signal line (4.85 vs 7.55), indicating mixed momentum signals despite the strong upward price trend.\", \"used_indicators\": [\"RSI\", \"MACD\", \"MACD_Signal\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.89
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The evidence provides quantitative financial metrics like F_Return on Equity (0.0712) and growth data (46.91% increase), but it lacks qualitative information or industry comparisons to explain *why* the stock price is high relative to the broader semiconductor sector.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"pct_change\",\n    \"F_Return on Equity\",\n    \"F_Sales/Assets\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.63
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence consists of quantitative financial ratios and technical indicators, such as F_Return on Equity (0.0712) and a 46.91% price increase, but it lacks any qualitative information or sector comparison data to explain the reason for the stock's valuation relative to the semiconductor industry.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes several ratios such as F_Cash Flow/Assets (0.0398), F_Sales/Assets (0.0911), and F_Return on Equity (0.0712). However, none of the evidence provides qualitative context or comparative sector data to explain why the stock price is high relative to the semiconductor sector, only listing the numerical fundamentals.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes metrics such as F_Cash Flow/Assets (0.0398), F_Book/Price (0.0682), and F_Return on Equity (0.0712), which are quantitative measures of profitability and asset use. However, none of the provided fundamental metrics or the trading indicators offer a qualitative explanation for why the stock price might be high relative to its sector peers.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.13
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data offers ratios like F_Book/Price (0.0682) and F_Earnings/Price (NA), but it lacks direct comparative metrics or qualitative context to explain why the valuation is high relative to the broader semiconductor sector. The available metrics show profitability (F_Return on Assets: 0.0335) and leverage (F_Debt/Assets: 0.4026), which are quantitative snapshots, not an explanation for high valuation.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Assets\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The fundamental data provides various ratios like F_Book/Price (0.0682) and F_Debt/Assets (0.4026), which quantify the company's financial structure, but they do not offer qualitative reasons for the stock's high valuation relative to the semiconductor sector. The provided evidence lacks the necessary context or analysis to explain the magnitude of the stock's price level.\", \"used_indicators\": [\"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.68
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The fundamental data provides median ratios like F_Book/Price (0.0682) and F_Debt/Assets (0.4026), but these metrics alone do not explain the underlying reason for the high stock price relative to the entire semiconductor sector. The provided evidence lacks qualitative context or sector comparisons needed to substantiate a claim about the valuation premise.\", \"used_indicators\": [\"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence consists only of quantitative financial metrics, including price changes (46.91% increase), technical indicators (RSI=23.3497, MACD=4.8461), and fundamental ratios (e.g., F_Book/Price: 0.0682). None of this data explains the *reason* for the high valuation relative to the semiconductor sector, as it lacks qualitative industry context or forward-looking narrative.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains only quantitative financial data (profitability, leverage, cash flow, valuation ratios) and technical indicators, such as an AdjClose increase of 46.91% and various momentum/MACD readings. There is no qualitative information or fundamental context provided that explains *why* the stock price is high relative to its sector peers.\", \"used_indicators\": [\"AdjClose\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.2
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains various financial ratios (e.g., F_Return on Equity: 0.0712, F_Debt/Assets: 0.4026) and price/momentum indicators, but it lacks qualitative information or comparative sector data to explain *why* the valuation is perceived as high relative to the semiconductor sector.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes ratios such as F_Return on Equity (0.0712) and F_Cash Flow/Assets (0.0398), which are quantitative measures of profitability and cash generation. However, none of the evidence contains qualitative information explaining the *reason* for the stock's high price relative to its sector peers, which is required to answer the question.\", \"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.85
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price performance (AdjClose increase of 46.91%) and various valuation metrics like F_Book/Price (0.0682) and F_Return on Equity (0.0712). However, the fundamental data only provides ratios and does not contain qualitative information or sector comparison data to explain *why* the stock price is high relative to the semiconductor sector.\", \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.65
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators like a 46.91% price increase and various ratios such as F_Book/Price (0.0682) and F_Return on Equity (0.0712), but it lacks any qualitative information to explain the fundamental drivers or market perception causing the high stock price relative to the semiconductor sector.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"F_Book/Price\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.42
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence consists only of quantitative data, including price changes (AdjClose increased by 46.91%) and various fundamental ratios (e.g., F_Book/Price=0.0682, F_Debt/Assets=0.4026). There is no qualitative information provided to explain *why* the stock price might be considered high relative to its sector peers.\", \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.25
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence consists solely of quantitative financial metrics, including price changes, technical indicators (like RSI, MACD), and fundamental ratios (like F_Debt/Assets, F_Return on Equity). There is no qualitative information in the context to explain the underlying reasons for the stock's valuation relative to its sector.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The evidence provides quantitative financial metrics such as F_Debt/Assets (0.4026) and F_Return on Equity (0.0712), alongside price performance data like a 46.91% increase. However, none of the provided fundamental or technical indicators offer a qualitative explanation for why the stock price might be high relative to its sector peers.\", \"used_indicators\": [\"AdjClose\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.51
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data contains quantitative metrics like price change (46.91%), various technical indicators (RSI, MACD, etc.), and fundamental ratios (F_Debt/Assets, F_Return on Equity). However, none of this evidence offers qualitative context or sector comparison data to explain *why* the stock price is high relative to the semiconductor sector.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading indicators and median fundamental ratios for AVGO, but it lacks qualitative information or sector comparisons necessary to explain the stock's perceived high valuation relative to the semiconductor industry.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.13
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price change data (46.91% increase) and various fundamental ratios such as F_Return on Equity (0.0712) and F_Sales/Assets (0.0911). However, none of the provided fundamental data or technical indicators offer a qualitative explanation for why the stock price might be high relative to its sector peers.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence consists only of quantitative data, including price changes (AdjClose pct_change=46.91%), various technical indicators (RSI=23.3497, MACD=4.8461), and fundamental ratios (F_Return on Equity: 0.0712). There is no qualitative information provided to explain the underlying drivers or rationale behind the stock's high valuation relative to the semiconductor sector.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.93
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price movements (AdjClose change of 46.91%) and various technical indicators, along with several fundamental ratios. However, none of the provided data explicitly explains the *reason* for the high stock price in 2025, as the fundamental data only offers median ratios, not market valuation drivers.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes historical/median fundamental ratios (e.g., F_Return on Equity: 0.0712) and technical indicators (e.g., AdjClose: last=338.3700), but it offers no explicit analysis or reasoning to explain *why* the stock price might be high in 2025. The data describes metrics but not the underlying market driver for the price level.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.08
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context offers technical indicators (e.g., AdjClose increase of 46.91%, MACD value) and fundamental ratios (e.g., F_Return on Equity: 0.0712), but it does not contain any narrative or explicit analysis explaining the underlying reasons for a high stock price in 2025. The data supports price movement and financial health metrics, not a causal explanation for the valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.04
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical indicators (e.g., AdjClose, MACD, RSI) and fundamental ratios, but none of this data offers an explanation or rationale for the stock price being 'so high' in 2025. The data supports observations about price movement (46.91% increase) and valuation metrics, not the underlying cause for the high price level.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes price data showing a substantial increase (46.91%) and various technical indicators, but it offers no explicit fundamental reasoning or narrative explaining *why* the stock price is high in 2025. The fundamental data points provided are median ratios, not an explanation for valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context offers historical and median fundamental ratios (e.g., F_Return on Equity: 0.0712, F_Sales/Assets: 0.0911) and technical indicators, but it does not contain any qualitative analysis or explicit data explaining the reasoning behind a high stock price in 2025.\", \"used_indicators\": [\"N/A\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.23
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context details price movement (AdjClose increased by 46.91%) and various technical indicators (RSI=23.3497, MACD=4.8461), as well as median fundamental ratios. However, none of this evidence explicitly explains the *reason* for the high stock price in 2025, only describing its recent performance and underlying metrics.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.28
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided trading data shows a significant price increase (AdjClose pct_change=46.91%) and positive momentum indicators (Medium_Term_Momentum_2month_to_12month=0.7632). However, the fundamental data only provides median ratios (e.g., F_Return on Equity: 0.0712) and does not offer any explicit explanation or causal link for the high stock price level in 2025.\", \"used_indicators\": [\"AdjClose\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.54
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes price action data showing a significant price increase (pct_change=46.91%) and various technical indicators, but it offers no fundamental reasoning or narrative to explain *why* the stock price is high in 2025.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The evidence provides price movement data (AdjClose increased by 46.91%) and various technical indicators, but it offers no qualitative or quantitative rationale explaining *why* the stock price is high in 2025. The fundamental data points are median ratios that describe company health, not the driver for the high price.\", \"used_indicators\": [\"AdjClose\", \"pct_change\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.36
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price data and fundamental ratios for AVGO over a period, but it offers no explicit reasoning or analysis explaining *why* the stock price is high in 2025. The indicators and fundamentals describe valuation metrics, not the causation for the observed price level.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.25
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price action data (AdjClose change of 46.91%) and several financial ratios, but it offers no qualitative analysis or fundamental drivers to explain *why* the stock price is high in 2025. The available data points only describe historical metrics or price movement, not the underlying reasons for high valuation.\", \"used_indicators\": [\"AdjClose\", \"F_Return on Equity\", \"F_Sales/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price performance data showing a significant increase (pct_change=46.91%) and various technical indicators (MACD, RSI, Momentum), alongside fundamental ratios like F_Return on Equity (0.0712). However, none of this data explains the *reason* why the stock price might be high in 2025; it only presents the metrics themselves.\", \"used_indicators\": [\"pct_change\", \"RSI\", \"MACD\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.72
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes price action data showing a substantial price increase (46.91%) and various technical indicators (MACD, RSI, Momentum), but it lacks any qualitative or quantitative fundamental information that explains the *reason* for the high stock price in 2025. The fundamental ratios provided are median values and do not offer a narrative explanation for valuation.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes trailing price data, technical indicators (like RSI=23.3497 and MACD=4.8461), and median fundamental ratios. However, none of this evidence offers a rationale or explanation for why the stock price might be considered 'high' in 2025, thus preventing a determination of the claim's truthfulness.\", \"used_indicators\": [\"RSI\", \"MACD\", \"AdjClose\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.43
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data shows a significant price increase for AVGO (46.91% change) and strong momentum indicators (Medium_Term_Momentum_2month_to_12month=0.7632). However, none of the technical indicators or fundamental ratios explain *why* the price is high, only what the current status metrics are.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.18
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes price action data (AdjClose: first=230.3180, last=338.3700, pct_change=46.91%) and various fundamental ratios, but no analysis directly explains the *reason* for the high price level in 2025. The available indicators describe historical performance metrics, not the underlying drivers for the current elevated valuation.\", \"used_indicators\": [\"AdjClose\", \"pct_change\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.56
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains price action data showing a significant increase (46.91%) and technical indicators, but it offers no qualitative or quantitative explanation for *why* the stock price is high in 2025. The fundamental data provides ratios like F_Return on Equity (0.0712) and F_Sales/Assets (0.0911), which are descriptive metrics, not causal explanations for valuation.\", \"used_indicators\": [\"pct_change\", \"RSI\", \"MACD\", \"EMA_20\", \"OBV\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.69
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context offers price action metrics like a 46.91% percentage change and indicator values (RSI=23.3497, MACD=4.8461), alongside median fundamental ratios. However, none of this data explains the underlying *reason* for the high price level in 2025, which requires qualitative or forward-looking narrative context.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"pct_change\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.77
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price data, technical indicators (like RSI=23.3497 and MACD=4.8461), and several fundamental ratios (like F_Return on Equity: 0.0712). However, none of this data explains the *reason* for a high stock price in 2025; the indicators only reflect past or current price momentum, and the fundamentals are static ratios.\", \"used_indicators\": [\"RSI\", \"MACD\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.09
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided context contains quantitative data (price changes, ratios, indicators) but lacks the qualitative explanation needed to justify *why* the stock price is high relative to the semiconductor sector. The evidence only presents the data, not the reasoning for the valuation.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.13
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_false\", \"label\": \"mixed\", \"rationale\": \"Analyst A correctly notes the lack of qualitative data (sentiment, expectations). Analyst B incorrectly interprets the RSI value of 23.35 as overbought; typically, RSI above 70 is overbought, and 23.35 is in oversold territory, contradicting the analyst's conclusion about the technical indicators.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.79
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\"check_a\": \"Mixed. The claim about 46.91% appreciation is true, but the interpretation of RSI/MACD suggesting overbought/reversal signs is a technical assessment, not a definitive factual claim verifiable as fact. The statement that core valuation metrics are NA is factually correct based on the provided data.\", \"check_b\": \"True. The evidence confirms price action and technical indicators are present, but it lacks fundamental data like earnings growth or market positioning to explain valuation.\", \"label\": \"mixed\", \"rationale\": \"Analyst B correctly points out the absence of fundamental drivers for valuation, which is a limitation of the provided data. Analyst A correctly notes the missing fundamental data (F_Earnings/Price and F_Forecast Earnings/Price are NA), but its conclusion mixes factual observation with technical interpretation.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.49
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly point out that the provided data is a snapshot of historical price movements and median fundamental ratios, not a narrative or qualitative explanation for a high valuation. The data itself does not explain *why* the price is high, only *what* the price movement was.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.37
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly state that the provided evidence consists only of quantitative data (price changes, technical indicators, and fundamental ratios) and lacks any qualitative analysis or narrative explaining the valuation drivers for the stock price in 2025.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.72
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\"check_a\": \"Claims that the fundamental data does not offer a direct explanation for the high stock price relative to the semiconductor sector are true. Claims that the fundamental ratios like F_Return on Equity (0.0712) and F_Sales/Assets (0.0911) are available but do not explain the high valuation are also true.\", \"check_b\": \"Claim that the AdjClose change of 46.91% is true. Claim that MACD (4.8461) and positive Medium_Term_Momentum suggest strong upward movement is true. Claim that the RSI of 23.3497 suggests the stock is currently in an oversold or low momentum condition relative to its recent high levels is true, but the conclusion that this 'contradicts the narrative of an extremely high, sustained price' is an interpretation not fully supported by the pure data.\", \"label\": \"mixed\", \"rationale\": \"The evidence confirms significant price appreciation (46.91% change) and strong momentum indicators. However, the analysis is split between acknowledging the high historical price movement and pointing to technical indicators (RSI=23.3497) that suggest a potential pullback or lower current momentum, making a definitive 'true' or 'false' conclusion impossible based solely on the provided data.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.86
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided data consists only of quantitative metrics (price changes, ratios, indicators) and lacks qualitative information or explicit explanations regarding the underlying reasons for the high 2025 valuation compared to other semiconductors. Therefore, neither analyst can definitively prove the premise of the question using only the provided evidence.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.97
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\"check_a\": \"Both claims hold. Analyst A correctly notes that fundamental ratios describe health, not valuation rationale. Analyst B correctly points out the price increase and notes that technical/fundamental data alone cannot explain high valuation.\", \"check_b\": \"Both claims hold. Analyst B accurately cites the 46.91% price change and correctly points out the limitation of the provided data (technical/fundamental ratios) in explaining valuation.\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided data\u2014a closing price increase, technical indicators (MACD, RSI), and fundamental ratios (ROE, Debt/Assets)\u2014describes the stock's performance and health metrics but offers no inherent explanation for *why* the price reached a 'high' valuation in 2025.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.77
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"mixed\", \"label\": \"claim_false\", \"rationale\": \"Analyst A correctly notes the lack of qualitative reasoning for the price level. Analyst B correctly identifies the significant price increase (+46.91%) and the mixed technical signals (low RSI vs. positive MACD/high momentum). Neither analyst can definitively explain *why* the price is high based solely on the provided quantitative context.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.85
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\"check_a\": \"Mixed. The claim that the price increased by 46.91% and the last price is significantly higher than the starting price is true based on AdjClose data (230.3180 to 338.3700, 46.91%). The claim that RSI (23.35) suggests an oversold condition is a misinterpretation of the data, as RSI values close to 30 are typically considered oversold, and 23.35 is low but the technical interpretation is questionable without context. The claim that the 20-day MA (334.71) is below the last price (338.37) is false; 334.71 < 338.37, so the MA is below the last price, suggesting strength. The claim that fundamental data does not explain high valuation is true.\", \"check_b\": \"Claim true. The evidence only provides quantitative data (price, indicators, ratios) and lacks qualitative information or explicit reasoning for the 2025 valuation level.\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided evidence is purely quantitative (price action, indicators, fundamental ratios) and lacks the qualitative context needed to explain *why* the stock price is high in 2025. Analyst A's technical interpretation regarding RSI and MA crossover is mixed, but the core conclusion of Analyst B is more accurate given the limited scope of the data.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.5
+  }
+ ],
+ "seconds": 229.6
+}

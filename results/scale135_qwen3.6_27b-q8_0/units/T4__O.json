@@ -1,0 +1,1366 @@
+{
+ "qid": "T4",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "SHOP": 0.0,
+    "WBD": 0.8,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.2
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.2,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "SHOP": 0.3,
+    "WBD": 0.7,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.0
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "SHOP": 0.0,
+    "WBD": 0.7,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.3
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.3,
+   "n_calls": 20,
+   "rules": {
+    "release_with_caveat": 2,
+    "verifier_invalid": 5,
+    "balanced": 3
+   }
+  },
+  "B_r0": {
+   "final": "WBD",
+   "n_labels": 20,
+   "dist": {
+    "SHOP": 0.05,
+    "WBD": 0.8,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.15
+   },
+   "entropy": 0.6128694524619496,
+   "p_noncommit": 0.15,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "WBD",
+   "n_labels": 40,
+   "dist": {
+    "SHOP": 0.025,
+    "WBD": 0.8,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.175
+   },
+   "entropy": 0.5757564557894752,
+   "p_noncommit": 0.175,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "WBD",
+   "n_labels": 20,
+   "dist": {
+    "SHOP": 0.0,
+    "WBD": 0.95,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.05
+   },
+   "entropy": 0.1985152433458726,
+   "p_noncommit": 0.05,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "WBD",
+   "n_labels": 40,
+   "dist": {
+    "SHOP": 0.025,
+    "WBD": 0.9,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.075
+   },
+   "entropy": 0.38131648785332906,
+   "p_noncommit": 0.075,
+   "n_calls": 40,
+   "r1_only": "WBD"
+  },
+  "D_critique": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "SHOP": 0.0,
+    "WBD": 0.7,
+    "XEL": 0.0,
+    "INTC": 0.0,
+    "none_clear": 0.3
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.3,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of breaking out of a long-term downtrend, indicated by a significant positive Medium_Term_Momentum (0.1841) and a massive negative Long_Term_Reversal (-0.6518), which suggests a mean-reversion move from deeply depressed levels. This is corroborated by the highest monthly price gain (20.38%) among the group, signaling a shift in trend dynamics.\",\n\"used_indicators\": [\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"While WBD and XEL show strong monthly price gains and positive medium-term momentum, their long-term reversal indicators remain negative, suggesting they are in short-term rallies rather than confirmed breakouts from multi-year downtrends. INTC is clearly in a downtrend with negative momentum across all timeframes, and SHOP's high long-term reversal value (-0.2862) indicates it has not yet overcome its longer-term downward pressure despite recent strength.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Momentum_20D\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.0
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of a trend reversal with a 20.38% price increase and positive Medium_Term_Momentum (0.1841), signaling an exit from its long-term downtrend indicated by Long_Term_Reversal (-0.6518). While SHOP also has strong medium-term momentum, WBD's sharper price appreciation combined with high RSI suggests a more aggressive breakout phase despite overbought conditions.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.38
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibited a strong 20.38% price increase in July 2025, supported by positive medium-term momentum (0.1841) and high RSI (74.16), suggesting a reversal from its significant long-term reversal value of -0.6518. While SHOP also showed gains, WBD's magnitude of change and technical indicators point more strongly to a breakout attempt from a deeper historical decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.01
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest signs of a breakout from a long-term downtrend, evidenced by a massive 20.38% price increase in July and a highly positive Medium-Term Momentum (0.1841) that contrasts sharply with its negative Long-Term Reversal (-0.6518). While SHOP also shows strong momentum, WBD's combination of high short-term velocity and deep historical reversal indicators best fits the profile of breaking out of a prolonged decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.66
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"None of the stocks exhibit a clear breakout from a long-term downtrend based on the provided evidence. SHOP shows strong positive medium-term momentum (0.79) and price appreciation, but its negative long-term reversal indicator (-0.2862) suggests it is not emerging from a multi-year decline. INTC is in a severe downtrend with negative momentum across all horizons. WBD and XEL show short-to-medium term strength, but their negative long-term reversal indicators (-0.6518 and -0.1035 respectively) indicate they remain within broader bearish or neutral long-term contexts rather than confirmed breakouts from multi-year downtrends.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Momentum_20D\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.64
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest technical breakout signal with a 20.38% price increase and positive momentum across multiple timeframes (Momentum_20D=0.1844, Medium_Term_Momentum=0.1841), significantly outperforming peers despite negative long-term reversal indicators suggesting it is emerging from a deep downtrend. While SHOP also shows positive momentum, WBD's magnitude of price action and volume-backed move (OBV) more clearly characterizes a breakout attempt after a prolonged decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"OBV\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.34
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest potential for a breakout from a long-term downtrend, evidenced by its significant 20.38% price increase and positive Medium-Term Momentum (0.1841). While its Long-Term Reversal indicator is deeply negative (-0.6518), suggesting it is emerging from a severe prolonged decline, the strong recent momentum and high RSI (74.16) indicate a powerful short-term reversal attempt that outpaces SHOP and XEL in terms of breakout intensity.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.65
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of breaking out of a long-term downtrend, with the highest positive Medium-Term Momentum (0.1841) and a massive negative Long-Term Reversal score (-0.6518), indicating it is recovering from a deep extended decline. While INTC also has a negative long-term reversal signal, its recent price action is deeply negative (-13.35%) with bearish momentum, whereas WBD posted a strong 20.38% gain.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"pct_change\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.7
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest technical evidence of a trend reversal with a 20.38% monthly gain and a highly negative Long-Term Reversal score (-0.6518), indicating it is emerging from a significant multi-year downtrend. While XEL also shows positive momentum, WBD's combination of extreme long-term contrarian signals and robust short-term price action best fits the definition of breaking out of a long-term decline.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.65
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows a substantial 20.38% price increase in July 2025, accompanied by strong positive medium-term momentum (0.1841) and a high RSI of 74.16, indicating aggressive upward price action that contrasts with its negative long-term reversal indicator (-0.6518). This combination suggests the stock is potentially breaking out of a prolonged downtrend driven by recent strong buying pressure.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.36
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and positive medium-term momentum (0.1841), reversing its long-term downtrend indicated by the negative Long_Term_Reversal metric (-0.6518). The stock is trading significantly above its 20-day moving average, supported by high RSI (74.16) and strong volume accumulation (OBV), signaling a decisive shift in trend despite being technically overbought.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MA_20\",\n\"RSI\",\n\"OBV\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.43
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"SHOP\",\n\"rationale\": \"SHOP exhibits the strongest bullish case for breaking a long-term downtrend, evidenced by its high Medium-Term Momentum (0.7909) and positive Return on Equity (19.30%). While other stocks show signs of exhaustion or weakness, SHOP's price action remains above its moving averages with healthy RSI levels, suggesting sustained upward pressure rather than a short-term spike.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"F_Return on Equity\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "SHOP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.46
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"SHOP\",\n\"rationale\": \"SHOP exhibits strong bullish momentum with an 8.47% price increase and a MACD that remains positive, indicating upward pressure despite being slightly below its signal line. Its RSI of 64 suggests strength without being overbought, while high Return on Equity (19.30%) supports fundamental quality amidst the technical breakout.\",\n\"used_indicators\": [\n\"MACD\",\n\"RSI\",\n\"pct_change\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "SHOP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.83
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% gain in July and a positive Medium-Term Momentum indicator (0.1841), suggesting a shift from its long-term reversal trend (-0.6518). The stock is trading above its 20-day moving average, confirming short-term strength despite the bearish long-term context.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.0
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest technical breakout characteristics with a 20.38% price increase and high positive momentum indicators (Momentum_20D=0.1844, Medium_Term_Momentum=0.1841) despite its negative long-term reversal history, indicating a potential reversal of a downtrend. While SHOP also shows strength, WBD's more extreme price action and higher short-term mean reversion scores suggest a more aggressive break from previous negative trends.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Mean_Reversal_60D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.85
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of breaking out of a long-term downtrend, indicated by a massive 20.38% price increase and positive Medium-Term Momentum (0.1841) which contrasts sharply with its negative Long-Term Reversal (-0.6518). The stock is trading above both its MA_20 and EMA_20, confirming short-term strength despite the historical downward trend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MA_20\",\n\"EMA_20\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"SHOP\",\n\"rationale\": \"SHOP demonstrates the strongest long-term bullish momentum with a Medium_Term_Momentum_2month_to_12month value of 0.7909, significantly outperforming its peers. While other stocks show mixed signals or bearish long-term trends, SHOP's price appreciation and positive medium-term momentum indicate it is effectively breaking out of previous constraints.\",\n\"used_indicators\": [\n\"Medium_Term_Momentum_2month_to_12month\",\n\"AdjClose_pct_change\",\n\"MACD\"\n]\n}",
+   "parsed_label": "SHOP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.02
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest reversal signal with a significant Long_Term_Reversal indicator of -0.6518 and a 20.38% price increase in July, suggesting a breakout from its extended downtrend. While XEL also shows positive momentum, WBD's combination of extreme oversold conditions (high negative long-term reversal) and strong recent price action best fits the definition of breaking out of a long-term decline.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.0
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest breakout characteristics with a 20.38% price increase and positive Medium-Term Momentum (0.1841), significantly outperforming its peers in July 2025. While it faces extreme short-term overbought conditions (RSI > 74) and negative long-term reversal signals, the magnitude of the recent uptrend and momentum metrics best fits the description of breaking out of a prior downtrend compared to SHOP's steady growth or XEL/INTC's weaker performances.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"pct_change\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.04
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence of a long-term downtrend for WBD\",\n    \"present\": true,\n    \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6518\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence of a breakout (significant upward momentum or reversal) for WBD in July 2025\",\n    \"present\": true,\n    \"quote\": \"pct_change=20.38%\",\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"RSI=74.1611\",\n    \"overturns_answer\": false,\n    \"why\": \"An RSI above 70 indicates the stock is overbought, which suggests caution rather than a healthy breakout, but does not disprove the price movement itself.\"\n  },\n  {\n    \"quote\": \"MACD=0.6832, MACD_Signal=0.6939\",\n    \"overturns_answer\": false,\n    \"why\": \"The MACD line is below the signal line, indicating bearish momentum within the indicator despite the price rise, suggesting the breakout might be weak or failing.\"\n  }\n],\n\"principle\": \"A breakout from a long-term downtrend is primarily defined by significant price appreciation and reversal indicators relative to historical trends; while overbought conditions and mixed technical indicators suggest risk, they do not negate the occurrence of the price breakout itself.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 8.3
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence that WBD was in a long-term downtrend prior to July 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": true\n},\n{\n\"item\": \"Evidence that the price action in July 2025 constitutes a 'breakout' from that trend (e.g., crossing above long-term moving averages or resistance).\",\n\"present\": true,\n\"quote\": \"AdjClose: first=10.9400, last=13.1700, pct_change=20.38%\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Comparison with other stocks to ensure WBD is the primary or only candidate fitting the description.\",\n\"present\": true,\n\"quote\": \"[SHOP] ... pct_change=8.47% ... [XEL] ... pct_change=6.88% ... [INTC] ... pct_change=-13.35%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=0.1841\",\n\"overturns_answer\": false,\n\"why\": \"A positive medium-term momentum suggests the downtrend may have already been reversing or weakening prior to July, but does not contradict a breakout occurring in July.\"\n},\n{\n\"quote\": \"RSI=74.1611\",\n\"overturns_answer\": false,\n\"why\": \"An RSI above 70 indicates overbought conditions, which might suggest a pullback rather than sustained breakout strength, but does not negate the initial breakout event.\"\n}\n],\n\"principle\": \"A stock is considered to be breaking out of a long-term downtrend if it exhibits significant positive price momentum and reverses negative long-term indicators or crosses key trend lines after a period of decline. WBD shows the highest positive return (20.38%) among the group, while its long-term reversal indicator (-0.6518) suggests a deep prior value/downtrend context from which it is recovering.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "[SHOP] ... pct_change=8.47% ... [XEL] ... pct_change=6.88% ... [INTC] ... pct_change=-13.35%"
+   ],
+   "seconds": 18.41
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that SHOP is currently in a long-term downtrend to establish the context for a 'breakout'.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"Evidence of a price action or technical indicator confirming a breakout (reversal from down to up) for SHOP.\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=112.6700, last=122.2100, pct_change=8.47%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.2862\",\n      \"overturns_answer\": true,\n      \"why\": \"The negative value indicates a long-term reversal signal suggesting the stock is still in or returning to a mean from a high, or simply that the long-term trend metric is negative (down), contradicting the idea of breaking out of a downtrend which usually implies positive momentum overriding negative history; however, more critically, without prior price data showing a 'downtrend', we cannot confirm a breakout.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=0.7909\",\n      \"overturns_answer\": false,\n      \"why\": \"This positive momentum supports the 'breakout' aspect but does not confirm the prior state was a 'long-term downtrend'.\"\n    }\n  ],\n  \"principle\": \"A breakout is defined as a move out of a specific previous trend. Without evidence establishing that SHOP was in a long-term downtrend prior to July 2025, one cannot verify it is 'breaking out' of such a trend, only that it is rising.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "SHOP",
+   "final": "none_clear",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 28.14
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence that SHOP is in a long-term downtrend prior to July 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence that the price action of SHOP in July 2025 constitutes a breakout from that specific trend\",\n\"present\": true,\n\"quote\": \"[SHOP] Trading/Price Data 2025-07-01 -> 2025-07-31 - AdjClose: first=112.6700, last=122.2100, pct_change=8.47%\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Comparative evidence for other stocks to ensure SHOP is the primary or only correct answer among the choices\",\n\"present\": true,\n\"quote\": \"[INTC] Trading/Price Data 2025-07-01 -> 2025-07-31 - AdjClose: first=22.8500, last=19.8000, pct_change=-13.35%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"Long_Term_Reversal_13month_to_60month=-0.2862\",\n\"overturns_answer\": true,\n\"why\": \"A negative long-term reversal signal indicates the stock is not in a position to break out of a downtrend via mean reversion, and without prior trend data, the 'breakout' claim is unsubstantiated.\"\n}\n],\n\"principle\": \"An answer claiming a specific technical event (breaking out of a long-term downtrend) requires evidence defining the pre-existing long-term trend. Without historical context establishing a 'long-term downtrend' for SHOP prior to July 2025, the claim cannot be verified.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "SHOP",
+   "final": "none_clear",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 37.41
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of a long-term downtrend for WBD (e.g., negative long-term momentum or reversal indicators indicating a prior decline that is now reversing)\",\n      \"present\": true,\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6518\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of a breakout or upward price movement in July 2025 for WBD\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=10.9400, last=13.1700, pct_change=20.38%\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that the breakout is significant enough to be characterized as breaking out of the trend (e.g., high momentum or crossing above key moving averages)\",\n      \"present\": true,\n      \"quote\": \"Momentum_20D=0.1844\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"RSI=74.1611\",\n      \"overturns_answer\": false,\n      \"why\": \"While an RSI above 70 indicates the stock is overbought and potentially due for a pullback, it confirms strong upward momentum consistent with a breakout rather than contradicting the event itself.\"\n    },\n    {\n      \"quote\": \"MACD=0.6832, MACD_Signal=0.6939\",\n      \"overturns_answer\": false,\n      \"why\": \"The MACD is slightly below its signal line, which suggests weakening momentum within the uptrend, but this does not negate the fact that a breakout from a long-term downtrend has occurred.\"\n    }\n  ],\n  \"principle\": \"A 'breakout' is defined by price action exceeding previous resistance levels or reversing a prevailing trend; technical indicators like RSI and MACD assess the sustainability or strength of that move but do not invalidate the occurrence of the breakout itself.\",\n  \"decision\": \"release\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 39.89
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that WBD is in a long-term downtrend\",\n      \"present\": true,\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=0.1841\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that WBD is breaking out of said trend (e.g., significant recent price gain or momentum shift)\",\n      \"present\": true,\n      \"quote\": \"pct_change=20.38%\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Comparison with other stocks to ensure WBD is the primary candidate for 'breaking out of long-term downtrends'\",\n      \"present\": true,\n      \"quote\": \"[SHOP] ... pct_change=8.47% ... [XEL] ... pct_change=6.88% ... [INTC] ... pct_change=-13.35%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=0.1841\",\n      \"overturns_answer\": true,\n      \"why\": \"A positive medium-term momentum of 0.1841 indicates the stock has been rising over the last 2-12 months, contradicting the definition of a 'long-term downtrend' which requires negative momentum or price decline over that period.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6518\",\n      \"overturns_answer\": false,\n      \"why\": \"While this negative value suggests long-term weakness (consistent with a downtrend), the 'reversal' indicator being negative often implies the asset is due for a reversal or is already reversing; however, combined with positive medium-term momentum, it suggests the stock was already in an uptrend phase within the longer timeframe, not breaking out of a sustained bear market.\"\n    }\n  ],\n  \"principle\": \"A 'breakout from a long-term downtrend' requires prior evidence of a downtrend (negative medium/long-term momentum). WBD shows positive medium-term momentum (0.1841), indicating it was likely already in an uptrend or consolidation phase, not a downtrend, during the period leading up to July 2025. Therefore, the characterization is technically incorrect based on the provided indicators.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[SHOP] ... pct_change=8.47% ... [XEL] ... pct_change=6.88% ... [INTC] ... pct_change=-13.35%"
+   ],
+   "seconds": 41.66
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that WBD was in a long-term downtrend prior to July 2025\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"Evidence that WBD is currently breaking out of that trend (e.g., price moving above key resistance or long-term moving average)\",\n      \"present\": true,\n      \"quote\": \"[WBD] Trading/Price Data 2025-07-01 -> 2025-07-31 ... AdjClose: first=10.9400, last=13.1700, pct_change=20.38% ... MA_20=12.4965\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Confirmation that other stocks (SHOP, XEL, INTC) are NOT breaking out of long-term downtrends\",\n      \"present\": true,\n      \"quote\": \"[INTC] ... pct_change=-13.35% ... [SHOP] ... RSI=64.2494 ... [XEL] ... RSI=72.1102\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"A breakout from a long-term downtrend is characterized by significant positive price momentum and reversal indicators after a period of decline. WBD shows the highest percentage gain (20.38%) and strong short-term reversal signals, whereas INTC is declining further, and SHOP/XEL show strong momentum but less extreme reversal characteristics relative to their high RSI levels.\",\n  \"decision\": \"release\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "[WBD] Trading/Price Data 2025-07-01 -> 2025-07-31 ... AdjClose: first=10.9400, last=13.1700, pct_change=20.38% ... MA_20=12.4965",
+    "[INTC] ... pct_change=-13.35% ... [SHOP] ... RSI=64.2494 ... [XEL] ... RSI=72.1102"
+   ],
+   "seconds": 40.18
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that SHOP is currently in a long-term downtrend to establish the baseline context for a 'breakout'.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"Evidence that SHOP's price action or indicators indicate a reversal or breakout from that trend during July 2025.\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=112.6700, last=122.2100, pct_change=8.47%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.2862\",\n      \"overturns_answer\": true,\n      \"why\": \"A negative Long-Term Reversal value combined with strong positive momentum and high RSI suggests the stock is in a long-term uptrend (momentum) rather than breaking out of a downtrend; typically, breakouts from downtrends are characterized by mean reversion signals or specific trend-breaking technical patterns not clearly evidenced here versus simple continuation.\"\n    },\n    {\n      \"quote\": \"RSI=64.2494\",\n      \"overturns_answer\": false,\n      \"why\": \"While high RSI indicates strength, it does not inherently confirm a breakout from a *downtrend* without prior trend confirmation; however, it supports the idea of upward movement.\"\n    }\n  ],\n  \"principle\": \"The definition of 'breaking out of a long-term downtrend' requires establishing that a long-term downtrend existed. The provided evidence shows strong positive momentum and a negative long-term reversal indicator (which often implies the asset is overextended in an uptrend or mean-reverting from an uptrend), but lacks explicit confirmation that the prior trend was bearish. Furthermore, comparing against INTC which has negative momentum across all timeframes, SHOP appears to be a strong uptrend candidate rather than a downtrend breakout candidate.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "SHOP",
+   "final": "none_clear",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 41.42
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence that WBD is currently in a long-term downtrend to establish the context for a breakout.\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": true\n  },\n  {\n    \"item\": \"Evidence that WBD has broken out of this trend during July 2025.\",\n    \"present\": true,\n    \"quote\": \"AdjClose: first=10.9400, last=13.1700, pct_change=20.38%\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence that other stocks (SHOP, XEL, INTC) are NOT breaking out of long-term downtrends.\",\n    \"present\": true,\n    \"quote\": \"[INTC] ... pct_change=-13.35% ... [SHOP] ... pct_change=8.47% ... [XEL] ... pct_change=6.88%\",\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"[WBD] ... RSI=74.1611\",\n    \"overturns_answer\": false,\n    \"why\": \"A high RSI suggests the stock may be overbought, but this does not contradict the definition of a breakout, which is a price movement above resistance.\"\n  },\n  {\n    \"quote\": \"[WBD] ... MACD=0.6832, MACD_Signal=0.6939\",\n    \"overturns_answer\": false,\n    \"why\": \"The MACD is slightly below its signal line, indicating weakening momentum, but a breakout can still occur on price action despite lagging indicators.\"\n  }\n],\n\"principle\": \"Price action (significant positive percentage change breaking above prior levels/indicators) is the primary definition of a breakout. Technical indicators like RSI and MACD provide context on strength or sustainability but do not negate the occurrence of the breakout event itself.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "[INTC] ... pct_change=-13.35% ... [SHOP] ... pct_change=8.47% ... [XEL] ... pct_change=6.88%",
+    "[WBD] ... RSI=74.1611",
+    "[WBD] ... MACD=0.6832, MACD_Signal=0.6939"
+   ],
+   "seconds": 40.95
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that WBD is in a long-term downtrend (e.g., price below long-term moving average or negative long-term momentum)\",\n      \"present\": true,\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=-0.6518\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that WBD is breaking out of this downtrend in July 2025 (e.g., strong positive price change, momentum reversal, or crossing above a key resistance level)\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=10.9400, last=13.1700, pct_change=20.38%\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that other stocks in the list (SHOP, XEL, INTC) are NOT breaking out of long-term downtrends, to confirm WBD is the specific answer\",\n      \"present\": true,\n      \"quote\": \"[INTC] ... Long_Term_Reversal_13month_to_60month=-0.3261 ... pct_change=-13.35%\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that SHOP and XEL are not in long-term downtrends or are not breaking out\",\n      \"present\": true,\n      \"quote\": \"[SHOP] ... Long_Term_Reversal_13month_to_60month=-0.2862 ... pct_change=8.47%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[WBD] ... RSI=74.1611\",\n      \"overturns_answer\": false,\n      \"why\": \"A high RSI indicates the stock is overbought, which suggests a potential pullback rather than a sustainable breakout continuation, but does not disprove the initial breakout event.\"\n    },\n    {\n      \"quote\": \"[WBD] ... MACD=0.6832, MACD_Signal=0.6939\",\n      \"overturns_answer\": false,\n      \"why\": \"The MACD is below its signal line (bearish crossover), which contradicts the momentum of a breakout, but the strong price action (20% gain) outweighs this lagging indicator in defining the 'breakout' event.\"\n    }\n  ],\n  \"principle\": \"A 'breakout' is primarily defined by price action overcoming resistance or trendlines. While technical indicators like MACD and RSI provide context on momentum sustainability and overbought conditions, a significant positive price change (20.38%) from a state of long-term negative reversal (-0.6518) constitutes a breakout event, even if short-term indicators show exhaustion.\",\n  \"decision\": \"release\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "[INTC] ... Long_Term_Reversal_13month_to_60month=-0.3261 ... pct_change=-13.35%",
+    "[SHOP] ... Long_Term_Reversal_13month_to_60month=-0.2862 ... pct_change=8.47%",
+    "[WBD] ... RSI=74.1611",
+    "[WBD] ... MACD=0.6832, MACD_Signal=0.6939"
+   ],
+   "seconds": 42.87
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841) despite a negative long-term reversal indicator (-0.6518), suggesting a potential breakout from its historical downtrend. Its RSI is high but not yet overbought compared to XEL, and it has the highest Book/Price ratio among the candidates, indicating fundamental undervaluation supporting the price move.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum signals with a 20.38% price increase and positive Medium-Term Momentum (0.1841), suggesting a potential reversal from its significant long-term downtrend indicated by the -0.65 Long Term Reversal metric. While SHOP also shows strength, WBD's higher volatility and deeper prior decline make its breakout characteristics more pronounced in the context of reversing a long-term trend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.07
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"While WBD and XEL show strong monthly price gains, their long-term reversal indicators remain negative (-0.6518 and -0.1035 respectively), suggesting they are in a mean-reversion phase rather than a confirmed breakout from a structural downtrend. SHOP shows the strongest medium-term momentum (0.79) but lacks definitive evidence of breaking a multi-year trend given the single month of data, while INTC is clearly in a downtrend.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum breakout characteristics with a 20.38% price increase and a positive Medium-Term Momentum of 0.1841, significantly outperforming the other candidates. While its Long-Term Reversal indicator is negative (-0.6518), suggesting it is reversing a long-term downtrend rather than continuing one, the strong short-to-medium term momentum and price action indicate a breakout from that downward trajectory.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest breakout momentum with a 20.38% price increase and positive Medium-Term Momentum (0.1841), contrasting with its negative Long-Term Reversal (-0.6518) which suggests it is reversing a prior long-term downtrend. While SHOP also has strong medium-term momentum, WBD's higher volatility and reversal indicators are more characteristic of a breakout from a deep value trap or long decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"SHOP\",\n\"rationale\": \"SHOP exhibits the strongest medium-term momentum (0.7909) and a positive long-term reversal trend (-0.2862 is less negative than peers), suggesting it is leading a breakout from longer-term stagnation. Its RSI of 64 indicates strength without being as overextended as WBD or XEL, supporting a sustainable move.\",\n\"used_indicators\": [\"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"RSI\"]\n}",
+   "parsed_label": "SHOP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.63
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest price momentum with a 20.38% gain and positive medium-term momentum (0.1841), suggesting an emerging breakout despite its negative long-term reversal indicator (-0.6518) which confirms it was previously in a downtrend. In contrast, INTC is continuing its downtrend with significant price declines, while SHOP and XEL show milder uptrends without the same magnitude of reversal from a deeply entrenched long-term bearish structure as WBD.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.74
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and high RSI (74.16), indicating significant upward momentum breaking away from its long-term reversal trend of -0.6518. While SHOP also shows positive momentum, WBD's higher percentage gain and extreme technical indicators suggest a more decisive break from the downtrend despite weak fundamental returns.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.52
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% gain and a positive Medium_Term_Momentum indicator (0.1841), signaling a potential breakout from its negative long-term trend (-0.6518). While SHOP also shows strong medium-term momentum, WBD's significant percentage increase and high RSI suggest a more aggressive technical reversal attempt.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.23
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest evidence of breaking out of a long-term downtrend, characterized by a massive 20.38% price increase and a highly negative Long_Term_Reversal indicator (-0.6518), suggesting significant mean reversion from prior lows. While SHOP also shows positive momentum, WBD's combination of extreme long-term reversal metrics and superior short-to-medium term momentum (Momentum_20D=0.1844) indicates a more decisive breakout pattern.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.17
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout signal with a 20.38% price increase and positive medium-term momentum (0.1841), distinguishing it from SHOP's more modest gains and INTC's clear downtrend. The stock is trading above its 20-day moving average with high RSI, indicating strong upward pressure despite potential overbought conditions, whereas XEL shows slower momentum.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"MA_20\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.79
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum among the group with a 20.38% price increase and positive Medium-Term Momentum (0.1841), suggesting a potential breakout from its historical underperformance indicated by negative Long-Term Reversal (-0.6518). While fundamentals show negative Return on Assets, the technical indicators like MACD crossing above signal and high RSI support a short-term bullish reversal narrative more strongly than the other candidates.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MACD\",\n\"RSI\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.49
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest long-term reversal signal with a Long_Term_Reversal_13month_to_60month of -0.6518, indicating a significant deviation from its multi-year trend coupled with a 20.38% monthly price gain. While INTC shows reversal indicators, it is currently in a downtrend (negative price change), whereas WBD's momentum and mean reversion metrics support a breakout context.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% gain in July, significantly outperforming its peers. While all stocks show negative long-term reversal indicators (suggesting prior downtrends), WBD's high RSI of 74.16 and positive MACD crossover indicate a vigorous breakout attempt away from its historical lows.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.95
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and high medium-term momentum (0.1844), despite being in a long-term reversal zone (-0.6518). The stock is trading significantly above its 20-day moving average, indicating a sharp deviation from recent trends that aligns with a breakout attempt, whereas INTC is clearly breaking down and SHOP/XEL show more moderate moves.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"MA_20\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.16
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibited the strongest price momentum with a 20.38% gain and a positive Medium_Term_Momentum indicator (0.1841), suggesting a shift from its negative Long_Term_Reversal value (-0.6518) toward a breakout. While XEL also showed gains, WBD's higher volatility and reversal metrics indicate a more significant departure from its long-term downtrend compared to the stable utility performance of XEL or the declining trend of INTC.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest breakout characteristics with a 20.38% price increase and positive Medium-Term Momentum (0.1841), indicating a shift from its long-term negative trend (-0.6518). While SHOP also has strong momentum, WBD's higher percentage gain and significant reversal in medium-term indicators suggest a more decisive break from previous downward pressure.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% gain in July and positive medium-term momentum (0.1841), suggesting it is leading the breakout among the group. While its long-term reversal indicator remains negative, indicating the broader trend has not fully reversed, its recent technical strength significantly outpaces SHOP, XEL, and the declining INTC.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest price momentum with a 20.38% gain in July and is trading well above its 20-day moving average, suggesting a potential breakout despite being near overbought RSI levels. While XEL also posted gains, WBD's significantly higher percentage change and positive medium-term momentum indicator (0.1841) relative to its peers indicate a more aggressive reversal from its long-term negative trend (-0.6518). SHOP is already in an uptrend, and INTC continues to decline.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"RSI\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.74
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows a strong monthly price increase of 20.38% and is trading above its 20-day moving average, indicating short-term bullish momentum. However, the Long_Term_Reversal indicator remains deeply negative (-0.6518), suggesting that while it is experiencing a sharp rebound or mean reversion bounce, it has not yet fundamentally broken out of its long-term downtrend structure compared to the more stable trends of other stocks.\",\n\"used_indicators\": [\n\"pct_change\",\n\"MA_20\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.39
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of a breakout with a 20.38% price increase and positive medium-term momentum (0.1841), while its extremely negative long-term reversal indicator (-0.6518) suggests it is recovering from a prolonged downtrend. Although RSI is high at 74, the combination of strong price action and mean reversion signals supports a trend-breaking narrative compared to the other stocks.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.84
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows a significant 20.38% price increase in July 2025 with positive medium-term momentum (0.1841), indicating strong upward pressure. While its RSI is high at 74, the substantial price move and positive MACD suggest it is leading the breakout among the provided options, whereas INTC is clearly in a downtrend and others show less aggressive momentum.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits a strong breakout with a 20.38% price increase and high positive momentum over both 1-month (0.1571) and 60-day (0.2231) periods, suggesting a reversal from its long-term downtrend indicated by the negative Long_Term_Reversal metric (-0.6518). While XEL also shows strength, WBD's significantly higher percentage gain and momentum indicators provide stronger evidence of an active breakout phase.\",\n\"used_indicators\": [\n\"AdjClose pct_change\",\n\"Momentum_20D\",\n\"Short_Term_Reversal_1month\",\n\"Mean_Reversal_60D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest reversal signal from a long-term downtrend, evidenced by a significant 20.38% price increase in July and an extremely negative Long_Term_Reversal indicator of -0.6518, suggesting a sharp bounce from depressed levels. While INTC also shows deep mean reversion metrics, its price continued to decline (-13.35%) during the period, whereas WBD successfully broke upward.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest evidence of breaking out of a long-term downtrend, highlighted by an extreme Long_Term_Reversal indicator of -0.6518 and a significant 20.38% price increase in July. This sharp upward momentum contrasts with its deeply negative medium-term momentum history, suggesting a reversal from a prolonged bearish phase.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The provided technical indicators for all four stocks (SHOP, WBD, XEL, INTC) do not show a clear breakout from a long-term downtrend. SHOP and XEL exhibit bullish momentum but are trading in uptrends or consolidating near highs rather than reversing long-term declines. WBD shows strong short-term gains but lacks specific evidence of breaking out of a multi-year downtrend structure in this limited dataset, while INTC is in a clear short-term downtrend.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest signs of breaking out from a long-term downtrend, evidenced by a massive 20.38% price increase and an extremely negative Long-Term Reversal score of -0.6518, which signals significant mean reversion potential after extended weakness. Although RSI is elevated at 74.16, the positive MACD crossover (MACD > Signal) and strong 20-day momentum confirm upward price action overcoming historical bearish trends.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.87
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout signal with a 20.38% price increase and an RSI of 74.16, indicating strong momentum after a significant long-term reversal (-0.65). In contrast, INTC is in a clear downtrend, while SHOP and XEL show moderate gains but less dramatic shifts from extended negative long-term trends compared to WBD's recovery.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits a significant 20.38% price increase in July while trading above its 20-day moving average, indicating strong upward momentum despite a negative long-term reversal signal suggesting it is recovering from a prior downtrend. The high RSI of 74 and positive medium-term momentum further support the breakout narrative compared to the other candidates.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.41
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"None of the provided stocks are breaking out of long-term downtrends; SHOP, WBD, and XEL exhibit strong positive medium-term momentum, suggesting they are in uptrends rather than recovering from long-term declines. INTC is firmly in a downtrend with negative momentum across all timeframes and an RSI indicating extreme weakness.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.42
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of breaking out with a 20.38% price increase and high positive medium-term momentum (0.1841), indicating a significant reversal from its negative long-term trend (-0.6518). While SHOP also has strong momentum, WBD's larger percentage gain and extreme mean reversal signals suggest a more decisive breakout attempt from a deeper historical decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"None of the provided stocks show a clear breakout from a long-term downtrend based on the evidence. While WBD and XEL show strong short-term momentum (20% and 6.88% gains respectively), their long-term reversal indicators remain negative, suggesting the broader trend is not yet confirmed as broken. SHOP shows positive medium-term momentum but lacks the sharp price action characteristic of a breakout from a prolonged decline, while INTC is clearly in a downtrend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows a strong price breakout with a 20.38% increase and positive momentum indicators (Momentum_20D=0.1844), suggesting a shift from its long-term downtrend, evidenced by the significantly negative Long_Term_Reversal_13month_to_60month (-0.6518). While INTC is in a severe downtrend with negative momentum and RSI of 15.56, WBD's technicals indicate it is actively reversing course with high volume support (OBV) and bullish MACD positioning relative to its recent price action.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.47
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows a strong 20.38% price increase with positive MACD and high RSI (74.16), indicating a powerful momentum breakout. Crucially, the Long_Term_Reversal_13month_to_60month indicator is significantly negative (-0.6518), suggesting the stock is reversing from a deep long-term downtrend, unlike SHOP which has a less extreme reversal signal.\",\n\"used_indicators\": [\n\"pct_change\",\n\"MACD\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows a significant 20.38% price increase in July with strong positive medium-term momentum (0.1841) and very negative long-term reversal (-0.6518), indicating a potential breakout from a prolonged downtrend. The RSI is high at 74.16, suggesting strong upward pressure, although it borders on overbought territory.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.26
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"No stock exhibits a clear breakout from a long-term downtrend based on the provided evidence. SHOP and XEL show strong positive momentum but are trading at elevated RSI levels (64-72) without specific confirmation of breaking out of multi-year bear markets. WBD shows significant monthly gains but its medium-term momentum is modest, and INTC is in a severe downtrend with negative momentum across all timeframes.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.04
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest reversal signal from a long-term downtrend, evidenced by an extremely negative Long_Term_Reversal_13month_to_60month value of -0.6518 combined with a massive 20.38% price increase in July. While XEL also shows positive momentum, WBD's extreme long-term reversal indicator and higher short-term momentum suggest it is the primary stock breaking out of its extended negative trend.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"All four stocks show negative Long_Term_Reversal indicators (13month_to_60month), indicating they are not breaking out of long-term downtrends but rather exhibiting mean reversion characteristics within longer bearish trends. While WBD and XEL show strong short-term momentum, their long-term reversal signals remain deeply negative (-0.6518 and -0.1035 respectively), suggesting the primary trend is not yet broken.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits a strong 20.38% price gain in July 2025, accompanied by high positive momentum (Momentum_20D=0.1844) and a very negative Long_Term_Reversal indicator (-0.6518), suggesting the stock is reversing a significant long-term downtrend. Although RSI is elevated at 74.16, the sheer magnitude of the price move against the backdrop of negative long-term momentum indicates a breakout from prolonged weakness.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.16
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"No stock in the provided data is breaking out of a long-term downtrend; instead, SHOP, WBD, and XEL show strong positive medium-to-long term momentum, indicating they are already in uptrends. INTC exhibits negative momentum across all timeframes, confirming it remains in a downtrend rather than breaking out.\",\n\"used_indicators\": [\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MACD\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.65
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38%) and positive medium-term trend (0.1841) while emerging from a significant long-term reversal signal (-0.6518), indicating a recovery from a prolonged downtrend. In contrast, INTC is in a confirmed downtrend with negative momentum across all horizons, and SHOP/XEL show less dramatic breakouts relative to their long-term metrics.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.0
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and a highly negative Long_Term_Reversal indicator (-0.6518), which signifies a significant deviation below its long-term trend, suggesting a mean-reversion breakout from a prolonged downtrend. While SHOP also shows positive medium-term momentum, WBD's larger price move combined with the extreme reversal signal provides clearer evidence of breaking out of a bearish long-term trajectory.\",\n\"used_indicators\": [\"AdjClose\", \"Long_Term_Reversal_13month_to_60month\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.11
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and positive medium-term momentum (0.1841), indicating a shift in trend direction. Its extremely negative long-term reversal indicator (-0.6518) confirms it is emerging from a significant prolonged downtrend, supporting the breakout narrative more strongly than the other candidates.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.84
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and positive medium-term momentum (0.1841), indicating a shift from its historically negative long-term reversal trend (-0.6518). While XEL also shows gains, WBD's magnitude of change and momentum metrics more clearly define a break from a prolonged downtrend compared to the others.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.73
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and positive medium-term momentum (0.1841), indicating a reversal from its severe long-term downtrend evidenced by the -0.6518 Long_Term_Reversal indicator. While SHOP also shows positive trends, WBD's magnitude of recovery from a deeper negative baseline aligns best with the definition of breaking out of a long-term downtrend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.98
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and positive medium-term momentum, effectively countering its extremely negative long-term reversal indicator (-0.6518) which confirms it is breaking out of a prolonged downtrend. While fundamentals show low profitability, the trading indicators clearly support a trend-breaking narrative that SHOP and XEL do not match as strongly.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.82
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and positive medium-term momentum (0.1841), indicating a shift in trend direction. Its highly negative long-term reversal indicator (-0.6518) confirms it is emerging from a significant prolonged downtrend, distinguishing it as the clearest breakout candidate among the group.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.84
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the most significant price appreciation (20.38%) among the group, coupled with a highly negative Long_Term_Reversal indicator (-0.6518), which indicates it is emerging from a severe long-term downtrend. While fundamentals show weak profitability (negative ROA), the trading signals strongly support a technical breakout narrative compared to SHOP's steady growth or INTC's continued decline.\",\n\"used_indicators\": [\"pct_change\", \"Long_Term_Reversal_13month_to_60month\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (+20.38%) and a highly negative long-term reversal indicator (-0.6518), which signifies it is emerging from a significant historical downtrend. While SHOP also shows positive medium-term momentum, WBD's combination of high short-term velocity and deep mean-reversion potential best fits the definition of a breakout from a long-term decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and positive medium-term momentum (0.1841), indicating a shift in trend direction. Its extremely negative long-term reversal score (-0.6518) confirms it was in a significant prior downtrend, making the current surge a clear breakout signal compared to SHOP's moderate gains or INTC's continued decline.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (+20.38%) and positive medium-term trend acceleration (0.1841), indicating a shift from its historically negative long-term reversal (-0.6518). While fundamentals show weak profitability, the trading indicators provide the clearest evidence of a breakout compared to SHOP's stable uptrend or INTC/XEL's mixed signals.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.51
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest evidence of breaking a long-term downtrend with a 20.38% price increase and the most negative Long_Term_Reversal indicator (-0.6518), indicating a significant recovery from prior lows. While SHOP also shows positive medium-term momentum, WBD's combination of high short-term volatility reversal and extreme long-term mean reversion signals is more characteristic of a trend-breaking event.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.87
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and positive medium-term momentum (0.1841), contrasting sharply with its extremely negative long-term reversal indicator (-0.6518) which confirms recovery from a significant prolonged downtrend. While SHOP and XEL show gains, their long-term reversal metrics are less extreme than WBD's, making WBD the clearest candidate for breaking out of a long-term bearish trend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.33
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest recovery signal with a 20.38% price increase and the most negative Long_Term_Reversal indicator (-0.6518), indicating it is emerging from a significant long-term downtrend. While SHOP shows positive momentum, its Long_Term_Reversal is less extreme (-0.2862), suggesting WBD's breakout from a deeper historical decline is more pronounced based on the provided indicators.\",\n\"used_indicators\": [\"Long_Term_Reversal_13month_to_60month\", \"pct_change\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest evidence of a breakout from a long-term downtrend, indicated by its extremely negative Long_Term_Reversal score (-0.6518) which implies significant prior depreciation, combined with the highest monthly price gain (20.38%) and positive medium-term momentum. While SHOP also shows recovery signals, WBD's magnitude of reversal from a deeper historical nadir makes it the primary candidate for breaking out of a long-term bearish structure.\",\n\"used_indicators\": [\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\",\n\"AdjClose pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.33
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price gain and positive medium-term momentum (0.1841), indicating a shift from its historically negative long-term trend (Long_Term_Reversal_13month_to_60month=-0.6518). While SHOP shows strength, WBD's combination of high short-term velocity and recovery from deep mean-reversion levels best fits the definition of breaking out of a long-term downtrend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.54
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and positive medium-term trend signals, contrasting with its highly negative long-term reversal indicator (-0.6518), which indicates it is emerging from a significant prolonged downtrend. In comparison, SHOP's positive long-term reversal metric suggests it was not in a deep bearish state to begin with, while INTC and XEL lack the decisive breakout momentum or trend-reversal characteristics seen in WBD.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (20.38% gain) and positive medium-term momentum (0.1841), indicating a potential reversal from its significant long-term downtrend evidenced by the -0.6518 Long_Term_Reversal indicator. While XEL also shows gains, WBD's magnitude of change combined with the deep negative long-term reversal signal provides the clearest evidence of breaking out of a prolonged bearish trend.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.6
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest breakout characteristics with a 20.38% price increase and positive medium-term momentum (0.1841), indicating a shift in trend direction. Its extremely negative long-term reversal indicator (-0.6518) confirms it is emerging from a prolonged downtrend, distinguishing it from SHOP's established strength and INTC's continued decline.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.9
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the most significant price appreciation (20.38%) coupled with a strongly negative Long_Term_Reversal indicator (-0.6518), which mathematically implies a deep prior downtrend that is now reversing. While SHOP also shows positive momentum, WBD's combination of extreme mean reversion signals and robust short-to-medium term momentum provides the clearest evidence of breaking out of a long-term decline.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a +20.38% gain and positive medium-term momentum (0.1841), signaling a reversal from its negative long-term trend (-0.6518). While SHOP also shows strength, WBD's sharper appreciation relative to its historical downtrend metrics best fits the breakout criteria.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.97
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the most significant price momentum with a +20.38% gain and positive medium-term momentum (0.1841), directly countering its strong negative long-term reversal indicator (-0.6518). This combination of sharp recent appreciation against a historical downtrend is the strongest evidence of a breakout among the candidates.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% gain and positive medium-term momentum (0.1841), which contrasts sharply with its negative long-term reversal indicator (-0.6518), suggesting a reversal of the prior downtrend. While XEL also shows strength, WBD's combination of high price appreciation and fundamental undervaluation (high Book/Price) provides stronger evidence of a breakout from historical weakness.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"F_Book/Price\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% gain and positive medium-term momentum (0.1844), indicating a reversal from its negative long-term trend (-0.6518). While XEL also shows strength, WBD's significant percentage increase and high RSI (74.16) suggest a more aggressive breakout phase supported by volume trends.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.99
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"While WBD shows strong price appreciation, its Long_Term_Reversal indicator is significantly negative (-0.6518), which typically signals a reversion to the mean rather than a confirmed breakout from a downtrend. None of the stocks present a clear combination of positive long-term trend reversal indicators and sustained momentum that definitively characterizes a breakout from a long-term decline.\",\n\"used_indicators\": [\"Long_Term_Reversal_13month_to_60month\", \"Momentum_20D\", \"pct_change\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.64
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum with a 20.38% price increase and positive medium-term momentum (0.1841), signaling a shift in trend despite the negative long-term reversal indicator (-0.6518) which confirms the prior downtrend context. The high RSI (74.16) supports the strength of this breakout move, distinguishing it from SHOP's more moderate gains and INTC's continued decline.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the most significant price appreciation (+20.38%) and positive medium-term momentum (0.1841), which contrasts sharply with its strongly negative long-term reversal indicator (-0.6518). This divergence suggests a potential breakout from a historical downtrend, supported by high short-term momentum despite the stock being technically overbought (RSI 74.16).\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum with a 20.38% monthly gain and positive medium-term momentum (0.1841), indicating a shift away from its historical negative long-term reversal trend (-0.6518). While SHOP also shows positive momentum, WBD's magnitude of price appreciation combined with significant undervaluation metrics (Book/Price 1.27) supports the case for a breakout attempt more strongly than the other candidates.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Book/Price\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum in July (+20.38%) and positive medium-term momentum (0.1841), contrasting with its negative long-term reversal indicator (-0.6518). This divergence suggests a potential breakout from a historical downtrend, supported by high relative strength (RSI 74) despite the bearish long-term context.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"RSI\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841), contrasting with its negative long-term reversal indicator (-0.6518) to suggest a breakout from a historical downtrend. While XEL also shows strong momentum, WBD's larger price move and higher Book/Price ratio provide stronger evidence of a fundamental-supported technical reversal.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.13
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841) despite a historically negative long-term reversal indicator (-0.6518), which signals a potential breakout from its extended downtrend. While XEL also shows strong momentum, WBD's combination of higher relative strength and significant fundamental undervaluation (highest Book/Price) provides stronger evidence for a trend change.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price momentum (+20.38%) and positive medium-term momentum (0.1841), contrasting sharply with its negative long-term reversal indicator (-0.6518) and declining fundamentals, which suggests a technical breakout from a historical downtrend. While SHOP and XEL show strength, their positive long-term indicators indicate they are not emerging from a 'downtrend' in the same corrective sense as WBD.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive momentum indicators, significantly outperforming its peers despite a negative long-term reversal signal (-0.6518) that characterizes the broader downtrend. The combination of high RSI (74.16) and substantial 20-day momentum (0.1844) suggests a vigorous short-term breakout attempt from the historical lows indicated by the long-term reversal metric.\",\n\"used_indicators\": [\"AdjClose pct_change\", \"Momentum_20D\", \"RSI\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.3
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841), indicating a shift in trend direction despite its negative long-term reversal indicator (-0.6518). The high RSI (74.16) confirms strong buying pressure, supporting the thesis of a breakout from historical weakness.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.64
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive momentum indicators (MACD > Signal, Momentum_20D=0.1844) among the candidates, contrasting with its negative long-term reversal signal (-0.6518), which suggests a potential breakout from a historical downtrend. While XEL also shows strength, WBD's magnitude of price change and momentum shift is more indicative of a trend reversal event.\",\n\"used_indicators\": [\n\"AdjClose pct_change\",\n\"MACD\",\n\"MACD_Signal\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.01
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841), indicating significant upward pressure despite a negative long-term reversal indicator (-0.6518) that suggests it is emerging from a longer downtrend. The high RSI (74.16) confirms strong buying interest, while the fundamental undervaluation (Book/Price 1.2710) provides additional support for this breakout attempt compared to peers.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"RSI\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.73
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the most significant price appreciation (+20.38%) and strong positive momentum indicators (MACD > Signal, Momentum_20D=0.1844), which contradicts its negative Long_Term_Reversal indicator (-0.6518) to suggest a breakout from a historical downtrend. While XEL also shows strength, WBD's magnitude of change and reversal metrics make it the primary candidate for breaking out of long-term weakness.\",\n\"used_indicators\": [\"AdjClose\", \"pct_change\", \"MACD\", \"MACD_Signal\", \"Momentum_20D\", \"Long_Term_Reversal_13month_to_60month\", \"RSI\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841), signaling a shift in trend despite the negative long-term reversal indicator (-0.6518). In contrast, INTC is clearly in a downtrend with declining price and momentum, while SHOP and XEL show less aggressive breakout characteristics relative to WBD's volatility.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"Momentum_5D\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841), indicating a significant shift against its negative long-term reversal indicator (-0.6518). This combination of strong recent gains and a historically suppressed long-term trend suggests a breakout from a downtrend, whereas SHOP and XEL show steady uptrends and INTC continues to decline.\",\n\"used_indicators\": [\"pct_change\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.15
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and positive medium-term momentum (0.1841), which contrasts with its negative long-term reversal indicator (-0.6518), suggesting a breakout from a historical downtrend. While SHOP also shows strength, WBD's higher magnitude of gain and momentum relative to its long-term weakness makes it the primary candidate for a trend change.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.57
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies WBD's price change (+20.38%) and medium-term momentum (0.1841). The claim that the negative long-term reversal indicator (-0.6518) suggests a breakout from a historical downtrend is logically sound in technical analysis context (mean reversion from lows). The claim that RSI is 'not yet overbought compared to XEL' is factually incorrect: WBD's RSI is 74.16, while XEL's is 72.11; WBD is actually more overbought than XEL.\",\n  \"check_b\": \"Analyst B correctly identifies the price change, medium-term momentum, and long-term reversal indicator. The interpretation that these signals support a trend-breaking narrative (recovering from a prolonged downtrend) is consistent with the data. The mention of high RSI is accurate.\",\n  \"label\": \"WBD\",\n  \"rationale\": \"WBD exhibits the strongest price appreciation (+20.38%) and has the most negative long-term reversal indicator (-0.6518), indicating it was in a deep, long-term downtrend that is currently reversing. While SHOP and XEL also show positive momentum, their long-term reversal indicators are less extreme, and INTC is continuing a downtrend.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.79
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's 20.38% price increase and positive Medium-Term Momentum (0.1841). However, the claim that the Long Term Reversal metric (-0.6518) indicates a 'significant long-term downtrend' is technically imprecise; in mean-reversion contexts, this negative value suggests the stock has underperformed its long-term average and is thus 'cheap' or due for reversion, rather than defining the trend direction itself. Nevertheless, the conclusion that WBD is breaking out is supported by the strong monthly momentum relative to its peers.\",\n\"check_b\": \"Analyst B correctly cites WBD's price increase and positive medium-term momentum. The claim that MACD suggests a breakout is weak evidence as WBD's MACD (0.6832) is slightly below its Signal line (0.6939), indicating bearish momentum in the indicator despite the price rise. However, the comparison that INTC is in a downtrend and others show less aggressive momentum is factually supported by the data (INTC -13.35%, SHOP 8.47%, XEL 6.88%).\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the highest monthly price appreciation (20.38%) and positive medium-term momentum (0.1841) among the candidates, contrasting sharply with INTC's decline and the more moderate gains of SHOP and XEL. While technical indicators like RSI suggest overbought conditions, the magnitude of the move relative to the other stocks best fits the description of a breakout or strong reversal attempt.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.68
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's price increase (20.38%) and negative Long_Term_Reversal (-0.6518). However, the claim that this constitutes a 'breakout from long-term downtrend' is an interpretation of trend reversal rather than a factual confirmation; technically, a single month of gains after a long decline is often a mean reversion or dead cat bounce, not necessarily a structural breakout.\",\n\"check_b\": \"Analyst B correctly cites the negative Long_Term_Reversal indicators for WBD (-0.6518) and XEL (-0.1035) and SHOP's high Medium_Term_Momentum (0.79). The argument that negative long-term reversal signals indicate a mean-reversion phase rather than a confirmed structural breakout is logically sound based on standard technical analysis definitions where trend confirmation requires sustained price action above key moving averages or prior resistance, which is not definitively proven by one month of data.\",\n\"label\": \"none_clear\",\n\"rationale\": \"While WBD showed the strongest monthly gain (20.38%), its Long_Term_Reversal indicator remains deeply negative (-0.6518), indicating the long-term downtrend has not statistically reversed or broken out into a new upward trend structure. A single month of positive momentum is insufficient evidence to confirm a breakout from a multi-year downtrend, making 'none_clear' the most accurate assessment of the provided data.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 28.62
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's 20.38% price increase and positive medium-term momentum. The interpretation that the negative Long_Term_Reversal indicator (-0.6518) signifies a stock in a long-term downtrend is consistent with standard mean-reversion logic (where negative values indicate prices are below long-term averages). The claim that WBD is breaking out of this trend is supported by the strong price action and momentum relative to the other stocks.\",\n\"check_b\": \"Analyst B correctly cites WBD's 20.38% gain and the -0.6518 Long_Term_Reversal value. The comparison with INTC is factually accurate: INTC had a negative reversal metric (-0.3261) but continued to decline (-13.35%), whereas WBD reversed upward. This supports the conclusion that WBD is actively breaking out of a long-term downtrend while INTC is not.\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD is the only stock among the four that demonstrated significant positive price momentum (20.38%) in July 2025 while exhibiting a deeply negative Long_Term_Reversal indicator (-0.6518), indicating it was trading well below its long-term average before reversing. In contrast, INTC, which also showed signs of being in a downtrend, continued to lose value during the period, and SHOP and XEL did not show comparable breakout characteristics from long-term lows.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.37
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies WBD's 20.38% price increase and negative Long-Term Reversal (-0.6518). However, the claim that Medium-Term Momentum (0.1841) is 'positive' in a way that contrasts with the long-term reversal to suggest a breakout is weak; more importantly, SHOP has significantly higher Medium-Term Momentum (0.7909), making the comparison inaccurate if implying WBD is unique or stronger in momentum generally. The interpretation of 'Long_Term_Reversal' as indicating a prior downtrend is plausible but depends on indicator definition.\",\n  \"check_b\": \"Analyst B correctly cites the 20.38% price increase and the extreme Long_Term_Reversal value of -0.6518 for WBD. The claim that this contrasts with 'deeply negative medium-term momentum history' is factually incorrect based on the provided data: WBD's Medium_Term_Momentum_2month_to_12month is 0.1841 (positive), not negative. Therefore, the reasoning contains a factual error regarding the sign of the medium-term indicator.\",\n  \"label\": \"none_clear\",\n  \"rationale\": \"The provided data includes 'Long_Term_Reversal' indicators which are negative for all stocks, but does not define whether a negative value signifies a current downtrend or a statistical signal to reverse (buy). Without knowing the specific directionality of the 'Reversal' indicator (i.e., if negative means 'oversold/reversing up' or 'trend is down'), it is impossible to definitively determine which stock is 'breaking out' of a downtrend versus just being in one. Furthermore, SHOP has the strongest positive Medium-Term Momentum (0.7909) and positive price change, making it a strong candidate for a breakout if momentum is the key driver, contradicting the consensus on WBD without clearer indicator definitions.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 30.44
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies SHOP's strong medium-term momentum (0.7909) and its RSI (64.25). However, the claim that it is 'leading a breakout from longer-term stagnation' is not supported by the provided data; while the Long_Term_Reversal metric is -0.2862, there is no evidence of a preceding long-term downtrend being broken, only current momentum.\",\n\"check_b\": \"Analyst B correctly notes that INTC is in a short-term downtrend (pct_change -13.35%, negative momentum). Analyst B also correctly observes that SHOP, WBD, and XEL are showing positive price action or momentum rather than clear reversals from established long-term declines. The label 'none_clear' is appropriate because the dataset lacks historical context to define a 'long-term downtrend' structure for any of the stocks.\",\n\"label\": \"none_clear\",\n\"rationale\": \"The provided indicators show current momentum and price changes but do not contain sufficient historical data to establish or confirm a 'breakout from a long-term downtrend' for any specific stock. SHOP shows strong medium-term momentum, but this indicates an ongoing uptrend rather than a reversal of a multi-year decline.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 30.05
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's 20.38% gain and positive medium-term momentum. The claim that the negative long-term reversal indicator confirms a previous downtrend is consistent with the data (Long_Term_Reversal_13month_to_60month = -0.6518). The comparison to other stocks is also factually supported by their respective price changes and indicators.\",\n\"check_b\": \"Analyst B correctly cites WBD's 20.38% gain, RSI of 74.16, and Long-Term Reversal score of -0.6518. However, the claim of a 'positive MACD crossover' is factually incorrect based on the provided snapshot: MACD (0.6832) is less than MACD_Signal (0.6939), indicating a negative divergence or bearish signal at this specific point in time, not a bullish crossover.\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest evidence of breaking out from a long-term downtrend, characterized by a substantial 20.38% price increase and a deeply negative long-term reversal indicator (-0.6518), suggesting a reversion after extended weakness. While other stocks like SHOP and XEL show gains, their long-term reversal indicators are less extreme, and INTC is clearly continuing its downtrend.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 28.92
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually supported by the data. WBD indeed had a 20.38% price increase and an RSI of 74.16. The Long_Term_Reversal indicator for WBD is -0.6518, which is the most negative among all candidates, suggesting it was in a deeper long-term downtrend before this move. The comparison with SHOP is also accurate regarding momentum strength.\",\n\"check_b\": \"Analyst B's claims are factually supported by the data. WBD had a 20.38% increase and RSI of 74.16. INTC was in a downtrend (-13.35% change). SHOP (8.47%) and XEL (6.88%) showed moderate gains compared to WBD. The assessment that WBD shows the most dramatic shift from a negative long-term trend is supported by its Long_Term_Reversal value of -0.6518, which is significantly lower (more negative) than SHOP (-0.2862) and XEL (-0.1035).\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of breaking out of a long-term downtrend, evidenced by the highest monthly price gain (20.38%) and the most negative Long_Term_Reversal indicator (-0.6518), indicating a sharper deviation from its previous downward trajectory compared to SHOP and XEL.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 29.19
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually supported by the data. WBD had a 20.38% gain, positive Medium_Term_Momentum (0.1841), and a negative Long_Term_Reversal (-0.6518). The comparison to SHOP is valid as SHOP also has strong momentum but a less extreme long-term reversal signal.\",\n\"check_b\": \"Analyst B's claims are factually supported by the data. WBD had a 20.38% gain, traded above its MA_20 (Last Close 13.17 > MA_20 12.4965), has a high RSI (74.16), and positive medium-term momentum. The interpretation of these indicators as a breakout from a long-term downtrend is consistent with the evidence.\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the most significant price reversal (20.38% gain) among the candidates, accompanied by strong positive medium-term momentum and an RSI indicating strength, while its negative long-term reversal metric confirms it is emerging from a prolonged downtrend. SHOP also shows signs of breaking out but with less dramatic percentage gains compared to WBD.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 26.01
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that INTC is in a downtrend (negative momentum, low RSI). However, the claim that SHOP and XEL are 'in uptrends rather than recovering from long-term declines' ignores the negative Long_Term_Reversal indicators (-0.2862 for SHOP, -0.1035 for XEL), which indicate they have been in downtrends over the 13-60 month period. Therefore, characterizing them as simply being in uptrends without acknowledging the long-term context is incomplete.\",\n\"check_b\": \"Analyst B correctly identifies WBD's strong price performance (20.38%) and its extreme negative Long_Term_Reversal indicator (-0.6518), which signifies a significant deviation from long-term trends consistent with a breakout or mean reversion event from a prolonged downtrend. The analysis of momentum indicators supports the conclusion that WBD is showing the most decisive shift among the group.\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest evidence of breaking out of a long-term downtrend, evidenced by its massive 20.38% price increase and the most negative Long_Term_Reversal indicator (-0.6518) among all candidates, indicating a sharp reversal from extended prior declines. While SHOP also has negative long-term reversal metrics, WBD's combination of extreme mean reversion signals and superior short-to-medium term momentum makes it the clearest candidate for this specific pattern.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 27.05
+  }
+ ],
+ "seconds": 505.4
+}

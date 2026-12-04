@@ -1,0 +1,1341 @@
+{
+ "qid": "F22",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.4,
+    "claim_false": 0.4,
+    "mixed": 0.2
+   },
+   "entropy": 1.0549201679861442,
+   "p_noncommit": 0.2,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.5,
+    "claim_false": 0.5,
+    "mixed": 0.0
+   },
+   "entropy": 0.6931471805599453,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.4,
+    "claim_false": 0.5,
+    "mixed": 0.1
+   },
+   "entropy": 0.9433483923290391,
+   "p_noncommit": 0.1,
+   "n_calls": 20,
+   "rules": {
+    "release_with_caveat": 3,
+    "verifier_invalid": 3,
+    "release": 3,
+    "balanced": 1
+   }
+  },
+  "B_r0": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.35,
+    "claim_false": 0.2,
+    "mixed": 0.45
+   },
+   "entropy": 1.0486537893593546,
+   "p_noncommit": 0.45,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "claim_true",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.35,
+    "claim_false": 0.3,
+    "mixed": 0.35
+   },
+   "entropy": 1.0960673284468554,
+   "p_noncommit": 0.35,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "mixed",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.0,
+    "mixed": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "mixed",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.175,
+    "claim_false": 0.1,
+    "mixed": 0.725
+   },
+   "entropy": 0.7684262651770738,
+   "p_noncommit": 0.725,
+   "n_calls": 40,
+   "r1_only": "mixed"
+  },
+  "D_critique": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.1,
+    "mixed": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence contains no data regarding Tesla's earnings or valuation multiples (such as P/E ratio) for Q3 2025, only price action and technical indicators. Therefore, the claim that the stock is high compared to earnings cannot be verified or falsified based strictly on the supplied financial and trading metrics.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.91
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price surged 47.89% with an RSI of 78.43 and positive MACD momentum, indicating strong upward price action driven by technical factors rather than value reversion. The provided fundamental data shows low debt ratios but explicitly lists a dividend yield of zero and omits earnings metrics, confirming that the high valuation is not supported by current income or profit distributions in the available evidence.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.09
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence confirms a significant price increase (47.89%) and overbought technical conditions (RSI 78.43), but it does not contain earnings data or valuation ratios like P/E to directly assess the price-to-earnings relationship. While low leverage metrics (Debt/Equity 0.0925) suggest financial health, the absence of specific earnings figures prevents a definitive conclusion on whether the stock is high relative to its earnings based solely on this dataset.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.38
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant price increase (47.89%) and strong momentum indicators, but it does not contain earnings figures or valuation ratios like P/E to directly compare price to earnings. While the low debt levels suggest financial stability, the evidence is insufficient to explain the specific discrepancy between stock price and earnings without external fundamental data.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"RSI\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.35
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided data does not contain earnings per share (EPS) or price-to-earnings ratios, making it impossible to verify the valuation relative to earnings. While the stock price increased by 47.89% and technical indicators like RSI (78.43) suggest overbought conditions, there is no fundamental evidence in the context regarding earnings performance.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided context contains only price action metrics and balance sheet ratios (Debt/Assets, Debt/Equity), but explicitly lacks any earnings data such as EPS or P/E ratios. Without earnings figures, it is impossible to calculate the valuation multiple or verify if the stock price is high relative to earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.93
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and extreme technical momentum (RSI 78.43, high MACD), indicating the stock is trading at a premium driven by strong upward price action rather than dividend yield or low leverage fundamentals. The absence of earnings data in the evidence prevents a direct valuation ratio calculation, but the high RSI and momentum indicators support the premise that the price has detached from traditional mean-reverting levels.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"Momentum_20D\", \"F_Dividend_Yield\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.09
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence does not contain earnings data (such as EPS or Net Income) necessary to validate the premise that the stock price is high relative to earnings. While the data confirms a significant 47.89% price increase and overbought technical conditions (RSI=78.43), it lacks the fundamental metrics required to assess valuation multiples like P/E.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data shows a significant price increase of 47.89% and an RSI of 78.43, indicating strong momentum and overbought conditions that drive the valuation higher than typical fundamental metrics might suggest. While low debt ratios indicate financial stability, the absence of dividend yield and high technical indicators support the observation that the stock price is elevated relative to current earnings potential.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price surged 47.89% to $444.72 with an RSI of 78.43 and positive MACD momentum, indicating strong price action driven by market sentiment rather than immediate fundamental earnings support. Fundamental data shows a 0.0000 dividend yield and low leverage ratios (Debt/Equity 0.09), suggesting the valuation is not supported by income generation or asset-heavy financing but likely by growth expectations.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.91
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence does not contain any earnings data (such as EPS or Net Income) to validate the premise that the stock price is high compared to earnings. While the price increased by 47.89% and technical indicators like RSI (78.43) suggest overbought conditions, there is no fundamental earnings metric in the context to support a valuation comparison.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.75
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence does not contain any earnings data (such as EPS or Net Income) to support a comparison between stock price and earnings. While the data shows significant price appreciation (47.89% increase) and strong momentum indicators, it is impossible to assess valuation relative to earnings without fundamental earnings figures.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.48
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided data does not contain earnings figures (such as EPS or Net Income) required to calculate price-to-earnings ratios or validate the premise that the stock is high compared to earnings. While the data confirms a significant 47.89% price increase and overbought technical indicators like an RSI of 78.43, it lacks the fundamental profitability metrics necessary to assess valuation relative to earnings.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Debt/Assets\"]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.28
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% to $444.72, significantly outperforming the medium-term momentum indicator of 0.2126 and showing extreme overbought conditions with an RSI of 78.43. The provided fundamental data lacks explicit earnings figures, but the high valuation is supported by strong technical momentum (MACD positive) and low leverage (Debt/Equity 0.0925), suggesting market optimism drives the price premium rather than current reported earnings in this dataset.\",\n\"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% to reach $444.72, driven by strong technical momentum indicators such as a high RSI of 78.43 and positive MACD crossover, suggesting aggressive market pricing that outpaces current fundamental metrics. The provided data supports the premise that the stock is trading at elevated levels relative to earnings due to significant upward price action and momentum rather than low leverage or dividend yield.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.22
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"Tesla's stock price surged 47.89% over the period, driven by strong technical momentum indicators such as a rising MACD and high RSI (78.43), suggesting aggressive buying pressure. Fundamentally, the company maintains very low leverage with a Debt/Equity ratio of 0.0925, which may support investor confidence in its financial stability despite the high valuation relative to earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"RSI\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.61
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence confirms a significant price increase (47.89%) and high valuation momentum indicators like RSI=78.43, but it contains no data regarding Tesla's earnings or price-to-earnings ratio. Furthermore, the claim 'As of Q3 2025' is factually incorrect relative to the provided data window, which spans from July 1, 2025, to September 30, 2025 (Q3), meaning we are looking at data within Q3, not after it has concluded in a retrospective sense, and more importantly, earnings data is entirely absent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.11
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence contains price action and fundamental balance sheet data but lacks any earnings metrics (such as EPS or P/E ratio) required to assess the relationship between stock price and earnings. Therefore, it is impossible to verify the claim that the stock price is high compared to its earnings based solely on the given information.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.28
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price surged 47.89% over the period with an RSI of 78.43 and positive MACD momentum, indicating strong bullish technical pressure that drives valuation higher. Fundamentally, the company maintains very low leverage with a Debt/Equity ratio of 0.0925, which reduces financial risk and supports a higher market multiple relative to earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.09
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% in the provided window, driven by strong technical momentum indicators such as a high RSI of 78.43 and positive MACD values, which suggest significant investor demand independent of current earnings multiples. The fundamental data shows low debt levels but zero dividend yield, indicating that the valuation premium is supported by growth expectations and price action rather than current income or conservative balance sheet metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.26
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Tesla's earnings per share (EPS) or total net income for Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Tesla's Price-to-Earnings (P/E) ratio or market capitalization to compare against earnings\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"While this shows the stock price is high and rising, it does not provide the earnings data necessary to evaluate the claim that the price is high 'compared to its earnings'.\"\n},\n{\n\"quote\": \"F_Debt/Assets: 0.0562\",\n\"overturns_answer\": false,\n\"why\": \"This indicates low debt relative to assets but does not provide information about profitability or earnings levels.\"\n}\n],\n\"principle\": \"The question specifically asks for a comparison between stock price and earnings. Without earnings data, it is impossible to determine if the price is high relative to earnings, making the proposed answer unsupported by the provided evidence.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 6.94
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Tesla's earnings data (e.g., EPS, Net Income, or Earnings per Share) for Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"The specific valuation metric or comparison basis linking price to earnings (e.g., P/E ratio calculation)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"This confirms the stock price is high and rising, but without earnings data, it does not validate or invalidate the claim about the price-to-earnings relationship.\"\n}\n],\n\"principle\": \"Sufficiency of Evidence: An answer regarding a specific financial ratio or comparison (price vs. earnings) cannot be verified if one of the core components (earnings) is missing from the context.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 25.77
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Tesla's earnings per share (EPS) or net income for Q3 2025 to establish the denominator of the valuation ratio.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Tesla's stock price as of Q3 2025 to establish the numerator of the valuation ratio.\",\n\"present\": true,\n\"quote\": \"AdjClose: first=300.7100, last=444.7200\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Contextual factors explaining high valuation relative to earnings (e.g., growth projections, market sentiment, sector multiples) to answer 'why'.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"While this shows a significant price increase, it does not provide the earnings data necessary to confirm or deny if the stock is expensive relative to those earnings.\"\n}\n],\n\"principle\": \"An answer claiming a statement is false regarding financial valuation requires specific financial metrics (both price and earnings) to validate the ratio; absence of earnings data makes the claim unverifiable.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 20.18
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Tesla's earnings per share (EPS) or net income for Q3 2025 to calculate the P/E ratio or compare price to earnings\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Market consensus or historical valuation metrics to define what constitutes 'high' price relative to earnings\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"Fundamental Data Context: [TSLA] Fundamentals (median in window): * F_Debt/Assets: 0.0562 * F_Debt/Equity: 0.0925 * F_Dividend Yield: 0.0000\",\n\"overturns_answer\": false,\n\"why\": \"The provided fundamental data lacks earnings figures, making it impossible to verify the claim about price-to-earnings valuation.\"\n}\n],\n\"principle\": \"Evidence must directly address the specific comparison in the question (price vs. earnings); absence of the core variable (earnings) makes the evidence insufficient.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "Fundamental Data Context: [TSLA] Fundamentals (median in window): * F_Debt/Assets: 0.0562 * F_Debt/Equity: 0.0925 * F_Dividend Yield: 0.0000"
+   ],
+   "seconds": 12.94
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's earnings per share (EPS) or net income data for Q3 2025 to calculate the P/E ratio\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Tesla's stock price at the end of Q3 2025 (Sept 30, 2025)\",\n      \"present\": true,\n      \"quote\": \"AdjClose: ... last=444.7200\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Contextual factors explaining the valuation premium (e.g., growth prospects, market sentiment) to justify 'why' it is high\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"An answer claiming a specific valuation relationship ('high compared to earnings') requires both price and earnings data. Without earnings data, the claim cannot be verified or refuted based on the provided evidence alone.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "AdjClose: ... last=444.7200"
+   ],
+   "seconds": 24.67
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Tesla's earnings per share (EPS) or net income for Q3 2025 to calculate the P/E ratio\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Definition of 'high' stock price relative to earnings (e.g., historical P/E average or sector comparison)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [],\n\"principle\": \"Insufficiency of data prevents verification of the claim regarding valuation metrics.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 21.92
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's earnings (EPS or Net Income) for Q3 2025 to calculate the P/E ratio\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Market consensus or historical average P/E ratios for Tesla or the EV sector to establish a baseline for 'high'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"Insufficiency of Data\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 18.21
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's earnings per share (EPS) or net income for Q3 2025 to establish the denominator of the price-to-earnings ratio.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"The definition or benchmark for what constitutes a 'high' stock price relative to earnings (e.g., historical P/E average, sector average) to validate the premise of the question.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Question: As of Q3 2025, why is Tesla's stock price so high compared to its earnings?\",\n      \"overturns_answer\": false,\n      \"why\": \"The question asks for a causal explanation ('why'), but the proposed answer 'claim_false' suggests the premise is invalid without providing evidence that the price is actually low or proportional.\"\n    }\n  ],\n  \"principle\": \"An answer claiming a premise is false must be supported by data proving the premise incorrect; if data to evaluate the premise (earnings) is missing, the claim cannot be verified.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "Question: As of Q3 2025, why is Tesla's stock price so high compared to its earnings?"
+   ],
+   "seconds": 18.88
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n{\"item\": \"Tesla's earnings per share (EPS) or net income data for Q3 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n{\"item\": \"Explanation of valuation multiples (P/E ratio) or market sentiment drivers causing the price to be high relative to earnings\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n],\n\"opposing_evidence\": [\n{\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": true, \"why\": \"The proposed answer 'claim_true' is a binary classification of truthfulness, but the question asks for a causal explanation ('why'), which cannot be answered by confirming a claim without providing the missing earnings data and reasoning.\"}\n],\n\"principle\": \"Relevance and Sufficiency: The evidence provided contains price action indicators and balance sheet ratios but lacks the fundamental earnings data required to explain the discrepancy between price and earnings.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "mixed",
+   "rule": "balanced",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 18.16
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's earnings per share (EPS) or total net income for Q3 2025\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"The specific valuation metric (e.g., P/E ratio) comparing price to earnings\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"Insufficient evidence: The provided data contains only price action and technical indicators, lacking the fundamental earnings data required to evaluate a claim about the relationship between stock price and earnings.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 18.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided fundamental data shows Tesla has extremely low leverage (Debt/Equity of 0.0925) and pays no dividends, but it does not contain earnings figures or valuation ratios like P/E to directly assess the price-to-earnings relationship. Therefore, the evidence confirms the stock's strong momentum and low debt load but lacks the specific earnings data required to definitively validate the claim that the price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.1
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, which do not contain earnings or valuation metrics like P/E to directly assess the price-to-earnings relationship. While the stock price increased significantly (47.89%) during the period, the absence of specific earnings figures in the evidence prevents a definitive fundamental explanation for why the price is high relative to those earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.96
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data indicates extremely low leverage with a Debt/Equity ratio of 0.0925 and no dividend yield, suggesting the company retains earnings for growth rather than distributing them or servicing heavy debt. While specific earnings figures are not provided in the evidence, the massive 47.89% price increase combined with high momentum indicators (MACD positive, RSI overbought at 78.43) supports the characterization of the stock trading at a premium driven by growth expectations and market sentiment rather than current yield or low valuation metrics.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.48
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence contains no earnings data (such as EPS or Net Income) to support the premise that the stock price is high compared to earnings. While the data confirms a significant 47.89% price increase and low leverage ratios, it does not provide the fundamental valuation metrics necessary to assess the price-to-earnings relationship.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and high valuation momentum indicators like RSI at 78.43, suggesting the stock is trading at elevated levels driven by market sentiment rather than fundamental earnings growth. However, the evidence does not contain specific earnings per share (EPS) or net income figures to quantitatively verify the 'high compared to earnings' aspect of the claim, only showing low leverage and no dividend yield.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.97
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data indicates Tesla has low leverage (Debt/Equity of 0.0925) and pays no dividends, which often characterizes high-growth valuations where price is driven by future expectations rather than current earnings. The significant price increase of 47.89% combined with an RSI of 78.43 suggests the stock is in a strong momentum phase, potentially detaching from immediate earnings fundamentals as investors price in long-term growth.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.54
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, with no mention of earnings or valuation multiples like P/E. Consequently, the evidence does not support the premise that the stock price is high compared to its earnings, as earnings figures are absent from the context.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, containing no information regarding earnings, revenue, or valuation multiples like P/E. Additionally, the trading indicators show strong momentum but do not explain the relationship between price and earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% during the period, significantly outpacing typical earnings growth implied by the valuation disconnect. With a debt-to-equity ratio of only 0.0925 and zero dividend yield, the high valuation is driven by speculative momentum rather than current cash returns or leverage risk.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data only includes debt ratios and dividend yield, lacking any earnings or valuation metrics (such as P/E ratio) necessary to assess the relationship between price and earnings. While the trading data confirms a significant 47.89% price increase, there is no evidence in the context to explain why this price is high relative to earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.64
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence does not contain any data regarding Tesla's earnings (such as EPS or Net Income) for Q3 2025 or the surrounding period, making it impossible to assess the stock price relative to earnings. While the data confirms a significant price increase and low leverage ratios, the absence of profitability metrics prevents validating the claim about the price-to-earnings relationship.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.85
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data only lists leverage metrics (Debt/Assets, Debt/Equity) and dividend yield; it contains no information regarding Tesla's earnings or valuation ratios such as the Price-to-Earnings (P/E) ratio. Therefore, there is insufficient evidence in the context to assess the relationship between the stock price and earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.06
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but contains no information regarding earnings (such as EPS or Net Income), making it impossible to assess the stock price relative to earnings. Without earnings figures, there is no evidence in the context to support a valuation comparison based on profitability.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.61
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% between July and September 2025, driven by strong momentum indicators such as a high RSI of 78.43 and positive MACD divergence. The fundamental data shows very low leverage with a Debt/Equity ratio of 0.0925 and no dividend yield, suggesting the valuation premium is supported by growth expectations rather than current income or debt-fueled expansion.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.16
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data does not contain earnings figures (such as EPS or Net Income), making it impossible to verify the premise that the stock price is high compared to earnings. The available metrics only indicate low leverage (Debt/Assets: 0.0562, Debt/Equity: 0.0925) and no dividend yield, which do not directly address valuation relative to profitability.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.33
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence does not contain any earnings data (such as EPS or net income) to establish a comparison between stock price and earnings. While the data shows significant price momentum and low leverage ratios, it is impossible to assess valuation relative to earnings without fundamental earnings figures.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, completely lacking any earnings metrics such as EPS or P/E ratio required to assess the relationship between price and earnings. Therefore, it is impossible to determine if the stock is high relative to earnings based solely on the evidence provided.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data indicates extremely low leverage (Debt/Assets 0.0562) and no dividend yield, but it lacks any earnings metrics (such as EPS or P/E ratio) to directly validate the price-to-earnings comparison. However, the trading data shows a significant 47.89% price increase and high momentum indicators, suggesting market valuation is driven by growth expectations rather than current reported earnings found in this specific dataset.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence contains technical indicators and leverage ratios (Debt/Assets, Debt/Equity) but lacks any data regarding Tesla's earnings or valuation multiples such as the P/E ratio. Consequently, it is impossible to verify whether the stock price is high compared to its earnings based solely on the given fundamentals.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.55
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows extremely low leverage ratios (Debt/Assets 0.0562) and zero dividend yield, indicating a capital structure focused on growth rather than current returns or debt servicing. Combined with the significant 47.89% price increase and high momentum indicators (RSI 78.43), the valuation appears driven by market expectations of future expansion rather than current earnings distributions.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.54
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and an overbought RSI of 78.43, indicating high momentum and potential valuation stretch relative to recent performance. However, the evidence lacks specific earnings figures (EPS) or profit margins required to definitively quantify the disparity between stock price and earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.71
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided trading data confirms a significant price increase of 47.89% with the stock closing at 444.72, supporting the premise that the price is high and rising rapidly. While the fundamental data shows low leverage (Debt/Equity of 0.0925) and no dividends, it lacks specific earnings figures to directly calculate the P/E ratio, yet the strong momentum indicators (RSI 78.43, MACD positive divergence) align with a high-valuation, growth-driven market sentiment.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.29
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided trading data confirms Tesla's stock price surged 47.89% during the period, with the RSI at 78.43 indicating significant overbought conditions and strong upward momentum. This high valuation relative to fundamentals is supported by the extreme technical strength shown in the MACD and Momentum indicators, despite the company having zero dividend yield and low debt ratios.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.01
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided context contains technical indicators and balance sheet ratios but lacks the specific earnings data (such as EPS or Net Income) required to evaluate the relationship between stock price and earnings. Consequently, there is insufficient evidence to verify or refute the claim regarding the valuation relative to earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.24
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided trading data confirms a significant 47.89% price increase to $444.72 with strong momentum indicators (RSI=78.43, MACD positive), validating the premise of a high stock price driven by technical strength. However, the evidence strictly lacks earnings data or P/E ratios required to definitively compare the price against earnings performance, making the fundamental valuation aspect unverifiable from this context alone.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and extremely high RSI (78.43), supporting the premise that the stock price is elevated. However, the evidence lacks specific earnings figures (EPS) to directly calculate or validate the price-to-earnings ratio mentioned in the question.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and extremely high valuation metrics like an RSI of 78.43, suggesting the stock is expensive relative to recent momentum. However, the evidence lacks specific earnings figures or P/E ratios required to directly validate the claim that the price is high compared to earnings, relying instead on technical overbought signals and low debt levels.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.35
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence shows a significant 47.89% price increase and strong momentum indicators (RSI > 78, positive MACD), confirming the stock is trading at high levels relative to recent trends. However, the dataset lacks specific earnings or revenue figures necessary to objectively verify the valuation gap between price and earnings, limiting the assessment to technical strength alone.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data shows a substantial 47.89% price increase and an RSI of 78.43, indicating strong momentum and overbought conditions that drive the price significantly higher than fundamental earnings metrics. The low debt-to-equity ratio (0.0925) suggests financial stability, but the technical indicators reflect market sentiment pushing valuations well beyond current earnings support.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.24
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms Tesla's stock price surged 47.89% with strong momentum indicators (RSI=78.43, positive MACD), supporting the premise that the price is high. However, the evidence lacks specific earnings or P/E ratio data, so it cannot definitively quantify the valuation gap relative to earnings, only confirming the high price level and low debt.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data confirms Tesla's stock price increased by 47.89% and reached an RSI of 78.43, indicating strong upward momentum and a high valuation relative to recent trading ranges. However, the dataset lacks specific earnings (EPS) figures required to directly calculate or verify the P/E ratio, though the low debt metrics suggest financial stability rather than distress.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.16
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant price increase of 47.89% and extremely high momentum indicators (RSI=78.43), suggesting the stock is trading at elevated levels relative to recent trends. However, the dataset lacks specific earnings figures or valuation multiples like P/E ratio, making it impossible to definitively verify the claim about the price-to-earnings disparity based solely on this evidence.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.08
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and high momentum indicators (RSI 78.43), suggesting strong market demand and potentially overbought conditions relative to recent trends. However, the evidence lacks specific earnings per share (EPS) or P/E ratio figures necessary to quantitatively assess whether the price is 'high' compared to earnings, rendering a definitive validation of the valuation claim impossible with the given inputs.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.54
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant price increase (47.89%) and extremely overbought momentum indicators (RSI 78.43), supporting the premise that the stock is trading at high levels relative to recent trends. However, the dataset lacks specific earnings or valuation multiples (like P/E ratio) required to objectively validate the comparison between price and earnings, limiting the conclusion to observed price action rather than fundamental valuation analysis.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence contains trading price data and technical indicators but lacks any fundamental earnings figures (such as EPS or Net Income) required to evaluate the stock's valuation relative to its earnings. Consequently, the claim cannot be verified or refuted using only the available financial metrics.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and an RSI of 78.43, indicating the stock is in overbought territory with strong momentum (MACD positive) rather than being anchored by earnings fundamentals. The absence of dividend yield and low debt ratios suggest the valuation is driven by growth expectations and speculative trading signals rather than traditional earnings-based metrics.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence confirms a significant price increase (47.89%) and overbought technical conditions (RSI 78.43), but it lacks specific earnings data required to validate the valuation ratio relative to earnings. While low debt metrics suggest financial stability, the absence of EPS figures prevents a definitive assessment of whether the high price is unjustified compared to earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant price increase (47.89%) and strong momentum indicators, but it lacks specific earnings or valuation metrics (such as P/E ratio) required to objectively assess if the price is 'high compared to earnings.' While low debt ratios suggest financial health, the evidence does not contain the fundamental earnings data necessary to validate the claim about valuation relative to profits.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.53
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The stock price increased by 47.89% over the period, driven by strong momentum indicators like a high RSI of 78.43 and positive MACD, suggesting significant market optimism or speculation rather than immediate earnings realization. The lack of dividend yield further indicates that valuation is likely supported by growth expectations and capital gains rather than current income generation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.6
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided data shows TSLA's adjusted close price increased by 47.89% to $444.72 during the period, supported by strong momentum indicators like an RSI of 78.43 and positive MACD values. While the text does not explicitly list earnings figures, the high valuation relative to fundamentals is consistent with the stock's aggressive price appreciation and low debt-to-equity ratio (0.0925), suggesting market pricing in future growth rather than current earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms low leverage (Debt/Equity 0.0925) but completely lacks earnings metrics such as EPS or net income, which are essential to evaluate the price-to-earnings disparity. Without specific profit figures, it is impossible to verify if the stock is 'high' relative to earnings based solely on the available evidence.\",\n\"used_indicators\": [\"F_Debt/Equity\", \"F_Debt/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data contains debt ratios and dividend yield but lacks the specific earnings figures (such as EPS or net income) necessary to calculate a P/E ratio or quantify the valuation gap relative to price. Consequently, while the trading data confirms a significant 47.89% price increase, there is insufficient evidence in the dataset to verify the premise that the price is high 'compared to earnings'.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.7
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms low leverage (Debt/Equity 0.0925) but lacks specific earnings metrics like EPS or net income to calculate the Price-to-Earnings ratio directly. While the 47.89% price increase suggests high valuation momentum, the absence of explicit profit figures prevents a definitive quantification of the disparity between stock price and earnings.\",\n\"used_indicators\": [\"F_Debt/Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.84
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms Tesla has low leverage (Debt/Equity of 0.0925) and no dividend yield, but it completely lacks earnings-per-share (EPS), net income, or price-to-earnings ratios required to quantify the disparity between stock price and earnings. While the trading data shows a significant 47.89% price increase, without specific earnings figures from the fundamental context, we cannot definitively assess the valuation stretch relative to profitability.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.75
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms Tesla's low leverage with a Debt/Assets ratio of 0.0562 and Debt/Equity of 0.0925, but it completely lacks earnings metrics such as EPS or net income required to calculate valuation multiples like the P/E ratio. Without specific earnings figures from the evidence, one cannot quantitatively verify if the stock price is high relative to earnings, despite the observed 47.89% price increase.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield but lacks critical profitability metrics such as earnings per share (EPS), net income, or profit margins. Without these specific earnings figures, it is impossible to quantitatively assess the disparity between the stock price and earnings based solely on the provided evidence.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.04
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data includes leverage and dividend metrics but completely lacks earnings figures (such as EPS or net income) required to calculate a Price-to-Earnings ratio or assess the disparity between stock price and earnings. Without this critical financial data, it is impossible to verify the claim regarding the relationship between the high stock price and its earnings based solely on the provided evidence.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence confirms strong price momentum and low leverage (Debt/Assets 0.0562), but it explicitly lacks the earnings per share or profit margin data required to calculate valuation ratios like P/E. Without specific earnings figures, one cannot definitively quantify whether the stock is high relative to its actual profitability.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.93
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms Tesla has low leverage (Debt/Equity 0.0925) and no dividend yield, but it completely lacks earnings metrics such as EPS or Net Income. Without specific earnings figures or valuation ratios like P/E, the claim that the price is high compared to earnings cannot be verified using the available evidence.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data includes leverage and dividend metrics but completely lacks earnings per share (EPS), net income, or valuation ratios like P/E required to quantify the disparity between price and earnings. Without specific earnings figures, it is impossible to definitively assess the claim regarding the stock's high valuation relative to its profitability.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.32
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms low leverage (Debt/Equity 0.0925) but completely lacks the specific earnings metrics (such as EPS or Net Income) required to calculate valuation ratios like P/E. Without these earnings figures, it is impossible to fundamentally quantify or verify the disparity between the stock price and earnings based solely on this evidence.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Debt/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.6
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms Tesla has low leverage (Debt/Equity 0.0925) and no dividend yield, but it lacks critical profitability metrics such as Earnings Per Share (EPS), Net Income, or P/E ratios required to objectively assess the valuation disparity between price and earnings.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms Tesla's low leverage (Debt/Assets 0.0562) but lacks specific earnings metrics like EPS or net income required to calculate valuation ratios such as P/E. Without explicit earnings figures in the evidence, one cannot definitively quantify the disparity between the stock price and earnings, even though the 47.89% price increase suggests a high absolute valuation.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The evidence confirms a 47.89% price increase and overbought technical indicators like an RSI of 78.43, suggesting high valuation momentum. However, the provided fundamental data lacks specific earnings figures (such as EPS or net income) required to directly quantify the disparity between stock price and earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data includes leverage and dividend metrics but completely lacks earnings figures (such as EPS or Net Income) required to calculate the price-to-earnings ratio. Without specific earnings data, it is impossible to quantify the disparity between the stock price and earnings, rendering the claim neither provably true nor false based solely on this evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.36
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms low leverage (Debt/Assets: 0.0562) but lacks critical profitability metrics such as net income or EPS, which are necessary to assess the price-to-earnings ratio directly. While the trading data shows a significant 47.89% price increase, the absence of earnings figures prevents a definitive calculation of whether the stock is expensive relative to its profits.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) but lacks specific earnings metrics such as Net Income or Earnings Per Share (EPS) necessary to calculate a P/E ratio. Without these earnings figures, it is impossible to definitively quantify the disparity between the stock price and earnings based solely on the provided evidence.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.4
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Equity) and dividend yield but completely omits earnings metrics such as EPS or net income, making it impossible to calculate the price-to-earnings multiple directly. While the trading data confirms a significant 47.89% price increase suggesting high valuation pressure, the specific 'disparity' relative to earnings cannot be quantified without the missing earnings figures.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data confirms Tesla has low leverage (Debt/Equity 0.09) and no dividends, but it completely lacks earnings figures (EPS or Net Income) required to calculate a P/E ratio. Without specific earnings data, the premise that the stock is high 'compared to its earnings' cannot be quantitatively verified against the price increase.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.17
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a significant 47.89% price increase and low leverage (Debt/Equity of 0.0925), but it lacks specific earnings figures or profit margins required to quantify the disparity between stock price and earnings. Without EPS or valuation ratios like P/E, the claim regarding the price-to-earnings relationship cannot be fully verified.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms significant price momentum and a high RSI of 78.43, indicating the stock is in an overbought state with strong upward pressure. However, the evidence lacks specific earnings figures or P/E ratios required to quantitatively assess whether the valuation is unjustified relative to profits, making it impossible to confirm the premise without additional fundamental data.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms a strong price uptrend with high momentum indicators (RSI 78.43, MACD positive), but it lacks the specific earnings figures or P/E ratios necessary to quantitatively assess the valuation gap between price and earnings. While the low debt-to-equity ratio suggests financial health, the absence of explicit earnings data prevents a definitive verification of whether the stock is overvalued relative to those earnings.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data lacks specific earnings figures or P/E ratios necessary to directly validate the claim regarding the price-to-earnings relationship. While technical indicators confirm strong momentum and a 47.89% price increase, this evidence alone cannot substantiate whether the stock is overvalued relative to its earnings without the missing financial metrics.\",\n\"used_indicators\": [\"AdjClose\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data lacks earnings figures or valuation ratios like P/E, making it impossible to directly assess the price-to-earnings relationship. While trading signals show extreme momentum (RSI 78.4) and significant price appreciation, these technical indicators do not constitute evidence regarding the fundamental disconnect between price and earnings.\",\n\"used_indicators\": [\"RSI\", \"AdjClose\", \"Momentum_20D\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms significant price appreciation (47.89%) and extreme overbought conditions (RSI 78.43), but it lacks the specific earnings figures or P/E ratios required to quantitatively assess the valuation gap between price and earnings. While low debt levels are noted, the evidence is insufficient to definitively validate the claim that the price is high specifically relative to earnings without explicit income statement data.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.98
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms strong price momentum and a 47.89% increase in stock price, but it lacks specific earnings figures or valuation ratios (like P/E) required to determine if the price is high relative to earnings. While low debt levels are evident, the absence of direct profitability metrics makes it impossible to validate the claim about the price-to-earnings relationship using only the provided evidence.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence confirms a significant 47.89% price increase and extremely overbought technical conditions (RSI 78.43), but it lacks specific earnings figures or valuation ratios like P/E to directly validate the claim regarding the price-to-earnings relationship.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.78
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data lacks earnings figures or valuation ratios (like P/E), making it impossible to directly assess the relationship between price and earnings. While trading indicators show significant momentum and a 47.89% price increase, this technical strength does not confirm whether the high stock price is justified by underlying profitability.\",\n\"used_indicators\": [\"AdjClose\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.5
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms a significant price increase of 47.89% and high momentum indicators like RSI at 78.43, but it lacks specific earnings figures or P/E ratios to directly assess the valuation gap. While low debt metrics are present, they do not explain the price-to-earnings relationship, leaving the claim about high valuation relative to earnings unverified by the given evidence.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"While the trading data indicates significant price momentum and a high RSI (78.43), suggesting the stock is overbought relative to recent trends, the provided evidence lacks specific earnings figures or valuation ratios like P/E. Therefore, we cannot definitively confirm the price-to-earnings relationship using only the given technical and limited fundamental metrics.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms significant price momentum and high valuation multiples (implied by the 47.89% increase), but it lacks specific earnings figures or P/E ratios required to definitively assess the 'price-to-earnings' relationship. While technical indicators show strong bullish signals, the absence of fundamental earnings data prevents a conclusive determination of whether the price is excessively high relative to profitability.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.84
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms a significant price increase (47.89%) and strong momentum indicators (RSI 78.43, positive MACD), supporting the observation that the stock price is high. However, the evidence lacks specific earnings figures or valuation metrics like P/E ratios required to directly validate the claim that the price is elevated relative to those earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms significant price momentum (47.89% gain) and overbought conditions (RSI 78.43), but lacks the specific earnings figures or P/E ratios required to validate the claim that the price is high relative to earnings. While low debt metrics are present, they do not directly explain valuation multiples compared to earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data confirms strong price momentum (47.89% gain) and technical overbought conditions (RSI 78.43), but lacks the specific earnings figures or P/E ratios required to validate the claim that the price is high relative to earnings. While low debt metrics are present, they do not directly address the valuation discrepancy between price and profitability mentioned in the question.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.0
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms a significant price increase (47.89%) and strong momentum indicators like high RSI (78.43), but it lacks fundamental earnings figures or valuation ratios such as P/E required to assess the price-to-earnings relationship. Consequently, while the stock's performance is verified, the claim regarding its height relative to earnings cannot be substantiated with the available evidence.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.29
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided technical data confirms a significant price increase (47.89%) and strong momentum indicators like high RSI (78.43) and positive MACD, supporting the premise that the stock price is 'high' or rising rapidly. However, the evidence lacks any earnings figures (EPS) or valuation multiples (P/E ratio), making it impossible to verify the claim that the price is high *relative* to earnings rather than just absolute price appreciation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.7
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms significant price momentum and high valuation sentiment (RSI > 78), but it lacks the specific earnings figures or P/E ratios required to quantitatively assess the price-to-earnings relationship. While the strong upward trend supports a 'high' price perception, the absence of fundamental earnings data prevents a definitive conclusion on its relative magnitude compared to profits.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.46
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms a significant price increase (47.89%) and strong momentum, but it lacks the specific earnings figures or P/E ratios necessary to validate the claim that the price is high relative to earnings. While fundamental data shows low debt, it does not provide the income statement metrics required to assess valuation against profitability.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided trading data confirms significant price momentum with a 47.89% increase and high RSI (78.43), indicating the stock is expensive relative to recent trends. However, the evidence lacks specific earnings figures or P/E ratios required to definitively assess the valuation gap between price and earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.86
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The trading data confirms a significant price increase (47.89%) and overbought momentum conditions (RSI 78.43), but it lacks the specific earnings figures or valuation ratios (like P/E) required to objectively assess whether the price is high relative to earnings. The fundamental data provided only includes debt metrics and dividend yield, offering no insight into profitability or earnings growth to validate the claim.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.84
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the fundamental data contains Debt/Equity (0.0925) and Dividend Yield (0.0000). Analyst A correctly concludes that earnings figures or P/E ratios are missing from the provided context, making it impossible to verify the premise of 'high price compared to earnings'.\",\n\"check_b\": \"Analyst B correctly identifies the 47.89% price increase and RSI of 78.43 from the trading data. Analyst B correctly notes that specific earnings figures (EPS) are absent from the evidence, preventing a definitive quantification of the valuation disparity.\",\n\"label\": \"mixed\",\n\"rationale\": \"The question asks why the stock price is high compared to earnings, but the provided evidence contains no earnings data (EPS, Net Income) or valuation ratios (P/E). Without this critical information, the claim cannot be verified as true or false based strictly on the provided context.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.51
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks earnings figures (EPS, Net Income) and valuation multiples (P/E), making it impossible to verify the 'price vs earnings' relationship based solely on the evidence.\",\n\"check_b\": \"Analyst B incorrectly labels the claim as true. While B correctly notes the price increase and momentum indicators, these trading signals do not constitute evidence regarding the stock's price relative to its earnings. The absence of earnings data means the premise of the question cannot be substantiated by the provided context.\",\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence contains trading data showing a significant price increase but explicitly lacks fundamental earnings metrics (such as EPS or Net Income) required to calculate or assess the Price-to-Earnings ratio. Without this critical financial data, it is impossible to determine why the price is high relative to earnings or to validate the premise of the question.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.92
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the price surge and technical indicators (RSI, MACD) from the data. However, the analyst incorrectly infers that 'extreme technical strength' explains the high valuation relative to earnings; technical momentum describes price action, not the fundamental P/E ratio or earnings levels.\",\n  \"check_b\": \"Analyst B correctly cites the low leverage and zero dividend yield. The analyst also correctly notes that specific earnings figures are missing from the evidence. However, the analyst concludes 'claim_true', effectively asserting the premise is supported by growth expectations, which is a hypothesis not contained in the provided data.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The provided evidence contains trading and fundamental data but explicitly lacks earnings figures required to calculate or verify the stock's valuation relative to earnings. Without earnings data, it is impossible to factually confirm why the price is high compared to earnings, rendering the claim unverifiable based on the given context.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.4
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided context lacks earnings data (EPS, Net Income) required to assess the price-to-earnings relationship. The evidence confirms the presence of technical indicators and debt ratios but no profitability metrics.\",\n\"check_b\": \"Analyst B correctly states that the context contains technical and balance sheet data but lacks specific earnings data needed to evaluate valuation relative to earnings. This aligns with the provided Fundamental Data Context which only lists Debt/Assets, Debt/Equity, and Dividend Yield.\",\n\"label\": \"claim_false\",\n\"rationale\": \"The claim presupposes a known high price-to-earnings ratio, but the provided evidence contains no earnings figures (such as EPS or Net Income) to calculate or verify this valuation metric. Without this fundamental data, the premise that the stock is 'high compared to its earnings' cannot be supported by the given context.\"\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.65
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the price increase and RSI from the data but incorrectly concludes the answer is 'mixed' due to missing earnings data; however, the question asks for a reason (causality) for the high valuation, and the provided evidence only supports technical/momentum drivers, not fundamental ones. The analyst fails to distinguish between inability to verify the *ratio* and ability to identify the *driver* present in the context.\",\n  \"check_b\": \"Analyst B correctly identifies the price increase and momentum indicators as evidence of technical strength driving the price. However, like Analyst A, B concludes the claim is 'claim_true' based on the premise that the price is high due to technicals, but strictly speaking, without earnings data, one cannot definitively confirm the P/E is 'high compared to earnings' in a fundamental sense, though the technical evidence strongly suggests momentum is the active driver. The label 'claim_true' is slightly aggressive given the missing fundamental denominator, but 'mixed' is also weak because the technical explanation is robustly supported by the provided data.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The provided evidence contains extensive technical indicators (RSI, MACD, Momentum) showing strong upward price pressure and momentum, which offers a plausible reason for the high price. However, the evidence explicitly lacks earnings per share (EPS) or net income data, making it impossible to quantitatively verify the 'compared to its earnings' part of the premise or calculate valuation multiples like P/E. Therefore, while the technical driver is evident, the fundamental comparison required by the question is unverifiable.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.07
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies the low leverage and no dividends from the fundamental data. However, the claim that the price is high 'compared to its earnings' cannot be verified as true because no earnings data (EPS or Net Income) is provided in the context. The analyst infers a valuation state that is not explicitly supported by the evidence.\",\n\"check_b\": \"Analyst B correctly identifies the price increase and RSI levels from the trading data. Crucially, Analyst B correctly notes that specific earnings figures are missing from the evidence, making it impossible to validate the premise of the question regarding the price-to-earnings relationship.\",\n\"label\": \"mixed\",\n\"rationale\": \"The provided context contains trading indicators and balance sheet ratios but completely lacks income statement data such as Earnings Per Share (EPS) or Net Income. Without earnings figures, it is impossible to calculate a Price-to-Earnings ratio or objectively determine if the stock price is high relative to its earnings.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.42
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks earnings figures and P/E ratios. However, labeling the premise 'claim_false' is incorrect because the absence of evidence does not prove the negative; it simply means the claim cannot be verified with the given context.\",\n\"check_b\": \"Analyst B correctly notes the missing earnings data but incorrectly conflates technical overbought signals (RSI) with fundamental valuation relative to earnings. High RSI indicates momentum, not necessarily that the price is high compared to earnings.\",\n\"label\": \"mixed\",\n\"rationale\": \"The provided context contains price action and technical indicators but explicitly lacks earnings per share (EPS) or Price-to-Earnings (P/E) data required to evaluate valuation relative to earnings. Therefore, the claim cannot be confirmed or refuted based solely on the available evidence.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.06
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks earnings and valuation metrics (P/E), making it impossible to verify the premise of the question based solely on the evidence.\",\n  \"check_b\": \"Analyst B correctly notes the price increase and momentum but incorrectly implies these technicals confirm the stock is 'trading at high levels relative to recent trends' in a way that addresses the earnings comparison; however, their conclusion about missing data is correct.\",\n  \"label\": \"mixed\",\n  \"rationale\": \"The question asks for an explanation of the price-to-earnings relationship, but the provided evidence contains no earnings, revenue, or P/E ratio data. Therefore, the claim in the question cannot be verified or falsified using only the given dataset.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.25
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the 47.89% price increase and debt-to-equity ratio. However, the claim that valuation is driven by 'speculative momentum rather than current cash returns' assumes earnings growth data which is not provided in the context; we cannot verify if the price outpaced earnings without earnings figures.\",\n\"check_b\": \"Analyst B correctly cites the 47.89% price increase, RSI of 78.43, and debt-to-equity ratio. However, like Analyst A, it claims the price is higher than 'fundamental earnings metrics,' which cannot be verified as no earnings data (EPS or Net Income) is present in the provided context.\",\n\"label\": \"mixed\",\n\"rationale\": \"The provided evidence contains trading and fundamental balance sheet data but completely lacks earnings information (such as EPS or Net Income). Therefore, it is impossible to factually determine if the stock price is high 'compared to its earnings' based solely on the given text.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.76
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies the price surge and momentum indicators from the trading data but accurately notes that earnings or P/E ratio data is missing from the provided context.\",\n\"check_b\": \"Analyst B correctly states that the fundamental data lacks earnings metrics necessary to assess the price-to-earnings relationship, despite confirming the price increase.\",\n\"label\": \"mixed\",\n\"rationale\": \"The question asks for an explanation of the valuation relative to earnings, but the provided evidence contains no earnings or P/E ratio data. Without specific earnings figures, it is impossible to determine or explain the magnitude of the disconnect between price and earnings based solely on the given context.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.44
+  }
+ ],
+ "seconds": 360.5
+}

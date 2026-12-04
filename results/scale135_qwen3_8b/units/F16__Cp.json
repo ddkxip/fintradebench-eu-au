@@ -1,0 +1,1376 @@
+{
+ "qid": "F16",
+ "condition": "Cp",
+ "model": "qwen3:8b",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "mixed",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.1,
+    "mixed": 0.5,
+    "insufficient_data": 0.4
+   },
+   "entropy": 0.9433483923290392,
+   "p_noncommit": 0.9,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 1.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.3,
+    "mixed": 0.0,
+    "insufficient_data": 0.7
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.7,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 7,
+    "release_with_caveat": 2,
+    "verifier_invalid": 1
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.0,
+    "mixed": 0.2,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 1.0,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.025,
+    "mixed": 0.125,
+    "insufficient_data": 0.85
+   },
+   "entropy": 0.49029326913593657,
+   "p_noncommit": 0.975,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.0,
+    "mixed": 0.1,
+    "insufficient_data": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 1.0,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.0,
+    "mixed": 0.1,
+    "insufficient_data": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows a strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), indicating efficient operations. The debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest manageable leverage, and the return on equity (0.0656) indicates reasonable profitability. These metrics suggest that Amazon's infrastructure does not currently pose significant financial risk.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.42
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's debt-to-equity ratio of 0.4356 and debt-to-assets ratio of 0.2071 suggest moderate leverage, which could pose risks if interest rates rise. However, its strong cash flow relative to assets (0.0477) and sales-to-assets ratio (0.2458) indicate solid operational performance that may offset some of these risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.86
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data does not include earnings information, which is critical for assessing financial risk. Additionally, the technical indicators do not directly relate to the financial risk posed by Amazon's infrastructure.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"OBV\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's high debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest leverage risk, which could amplify financial strain. However, strong cash flow/assets (0.0477) and sales/assets (0.2458) indicate robust operational performance that may offset these risks.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.68
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's debt-to-equity ratio of 0.4356 and debt-to-assets ratio of 0.2071 suggest moderate leverage, which could pose risks if interest rates rise. However, its strong cash flow relative to assets (0.0477) and sales-to-assets ratio (0.2458) indicate robust operational performance that may offset these risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.36
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include specific information about Amazon's infrastructure costs, capital expenditures, or how they relate to current economic conditions. While leverage ratios like Debt/Assets and Debt/Equity are provided, they do not directly indicate whether the infrastructure creates financial risk in the current economy.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.95
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's debt-to-equity ratio of 0.4356 suggests moderate leverage, which could pose risk if interest rates rise. However, its strong cash flow/assets ratio of 0.0477 and sales/assets ratio of 0.2458 indicate solid operational performance, which may mitigate some financial risks.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.76
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the specific risks associated with Amazon's infrastructure in the 2025 economy. The data includes ratios like Debt/Assets and Debt/Equity, which suggest manageable leverage, but no explicit information is given on infrastructure-related risks or their financial impact.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.88
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include key metrics such as F_Earnings/Price or F_Forecast Earnings/Price, which are critical for assessing financial risk. Additionally, while indicators like RSI and MACD suggest potential overbought or oversold conditions, they do not directly address the impact of Amazon's infrastructure on financial risk.\",\n  \"used_indicators\": [\"RSI\", \"MACD\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's high debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest leverage risk, which could be exacerbated by economic downturns. However, strong cash flow/assets (0.0477) and sales/assets (0.2458) indicate robust operational performance that may mitigate some of these risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.05
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's financial metrics indicate strong cash flow relative to assets and reasonable debt levels, suggesting the infrastructure does not currently pose significant financial risk. The low debt-to-equity ratio and positive return on equity support financial stability.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.39
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows a strong cash flow relative to assets (0.0477), a reasonable debt-to-equity ratio (0.4356), and a positive return on equity (0.0656), indicating that its infrastructure is supported by solid financials. The technical indicators suggest a bearish momentum (negative MACD and RSI below 50), but this reflects market sentiment rather than inherent financial risk.\", \"used_indicators\": [\"MACD\", \"RSI\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.23
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), indicating efficient asset utilization. The debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest manageable leverage, and return on equity (0.0656) and return on assets (0.0270) indicate reasonable profitability. These metrics do not suggest significant financial risk from its infrastructure.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.67
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data indicates strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), suggesting efficient operations. The debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) are manageable, indicating that the company's financial leverage is not excessive. These metrics suggest that Amazon's infrastructure does not currently pose significant financial risk.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Equity\", \"F_Debt/Assets\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.24
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), indicating efficient use of resources. The debt-to-assets ratio (0.2071) and debt-to-equity ratio (0.4356) suggest manageable leverage, and return on equity (0.0656) reflects reasonable profitability. These metrics do not indicate significant financial risk from its infrastructure.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.48
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows a strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), indicating efficient operations. The debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest manageable leverage, and the return on equity (0.0656) indicates reasonable profitability. These metrics suggest that Amazon's infrastructure does not currently pose significant financial risk.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.84
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows strong cash flow relative to assets (0.0477) and sales/assets ratio (0.2458), indicating efficient operations. The debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest manageable leverage, and return on equity (0.0656) indicates reasonable profitability. These metrics suggest the infrastructure does not currently pose significant financial risk.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.89
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), indicating efficient operations. The debt-to-asset ratio (0.2071) and debt-to-equity ratio (0.4356) suggest manageable leverage, and return on equity (0.0656) reflects reasonable profitability. These metrics do not indicate significant financial risk from its infrastructure.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.49
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows a strong cash flow relative to assets (0.0477) and sales relative to assets (0.2458), indicating efficient operations. The debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest manageable leverage, and the return on equity (0.0656) and return on assets (0.0270) indicate reasonable profitability. These metrics suggest the infrastructure does not currently pose significant financial risk.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.62
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Amazon's fundamental data shows a strong cash flow relative to assets (0.0477) and positive return on equity (0.0656), suggesting financial stability. The debt-to-equity ratio (0.4356) is moderate, and the debt-to-assets ratio (0.2071) indicates manageable leverage. These metrics suggest that Amazon's infrastructure does not currently pose significant financial risk.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Return on Equity\", \"F_Debt/Equity\", \"F_Debt/Assets\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.42
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk indicators related to infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Debt-to-asset ratio indicating financial leverage\", \"present\": true, \"quote\": \"F_Debt/Assets: 0.2071\", \"derivable_from_present\": false},\n    {\"item\": \"Debt-to-equity ratio indicating financial leverage\", \"present\": true, \"quote\": \"F_Debt/Equity: 0.4356\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Assets (ROA) indicating operational efficiency\", \"present\": true, \"quote\": \"F_Return on Assets: 0.0270\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Equity (ROE) indicating profitability relative to equity\", \"present\": true, \"quote\": \"F_Return on Equity: 0.0656\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"A debt-to-asset ratio of 0.2071 indicates that Amazon has a relatively low level of debt relative to its assets, which is not a significant financial risk.\"}\n  ],\n  \"principle\": \"The principle of weighing financial leverage against profitability and efficiency metrics to assess financial risk.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release_with_caveat",
+   "missing": [
+    "Financial risk indicators related to infrastructure"
+   ],
+   "bad_quotes": [],
+   "seconds": 9.38
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Debt/Assets ratio\", \"present\": true, \"quote\": \"F_Debt/Assets: 0.2071\", \"derivable_from_present\": false},\n    {\"item\": \"Debt/Equity ratio\", \"present\": true, \"quote\": \"F_Debt/Equity: 0.4356\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Assets\", \"present\": true, \"quote\": \"F_Return on Assets: 0.0270\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Equity\", \"present\": true, \"quote\": \"F_Return on Equity: 0.0656\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"A debt/assets ratio of 0.2071 indicates a relatively low level of debt relative to assets, suggesting that the company is not overly leveraged.\"}\n  ],\n  \"principle\": \"The principle of financial risk assessment is that higher debt levels relative to assets can indicate greater financial risk, but this must be balanced against the company's ability to generate returns on those assets and equity.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 2.84
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk related to infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Costs or liabilities related to infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Impact of infrastructure on debt or equity\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Operational efficiency due to infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"The debt-to-assets ratio indicates a moderate level of leverage, but it does not directly confirm or refute the financial risk associated with infrastructure.\"},\n    {\"quote\": \"F_Debt/Equity: 0.4356\", \"overturns_answer\": false, \"why\": \"The debt-to-equity ratio suggests a balanced capital structure, but it does not directly relate to the risk posed by infrastructure.\"},\n    {\"quote\": \"F_Return on Assets: 0.0270\", \"overturns_answer\": false, \"why\": \"Return on assets indicates the efficiency of asset use, but it does not directly assess financial risk from infrastructure.\"}\n  ],\n  \"principle\": \"The principle of relevance states that evidence must directly relate to the question to be considered in the decision-making process.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Financial risk related to infrastructure",
+    "Costs or liabilities related to infrastructure",
+    "Impact of infrastructure on debt or equity",
+    "Operational efficiency due to infrastructure"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.16
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk indicators related to Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Specific data on the cost or impact of maintaining Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Evidence of increased debt or financial strain from infrastructure investments\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Data showing how Amazon's infrastructure affects its profitability or stability\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"This suggests a moderate level of debt relative to assets, which is not necessarily indicative of high financial risk.\"}\n  ],\n  \"principle\": \"The presence of moderate debt does not necessarily indicate financial risk, and the absence of direct evidence of risk from infrastructure makes the answer insufficient.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Financial risk indicators related to Amazon's infrastructure",
+    "Specific data on the cost or impact of maintaining Amazon's infrastructure",
+    "Evidence of increased debt or financial strain from infrastructure investments",
+    "Data showing how Amazon's infrastructure affects its profitability or stability"
+   ],
+   "bad_quotes": [],
+   "seconds": 6.3
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Debt/Assets ratio\", \"present\": true, \"quote\": \"F_Debt/Assets: 0.2071\", \"derivable_from_present\": false},\n    {\"item\": \"Debt/Equity ratio\", \"present\": true, \"quote\": \"F_Debt/Equity: 0.4356\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Assets\", \"present\": true, \"quote\": \"F_Return on Assets: 0.0270\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Equity\", \"present\": true, \"quote\": \"F_Return on Equity: 0.0656\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"The Debt/Assets ratio is relatively low, indicating manageable leverage.\"}\n  ],\n  \"principle\": \"The principle of financial risk assessment is that lower debt ratios and positive return metrics generally indicate lower financial risk.\",\n  \"decision\": \"release\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 13.19
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk indicators related to Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Evidence of financial stress or instability in Amazon's operations\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Indicators of debt or leverage associated with Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"This indicates a moderate level of debt relative to assets, but not necessarily a high level of financial risk.\"}\n  ],\n  \"principle\": \"The principle of weighing evidence against the proposed answer is that conflicting evidence must be significant enough to overturn the conclusion, not just present.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Financial risk indicators related to Amazon's infrastructure",
+    "Evidence of financial stress or instability in Amazon's operations",
+    "Indicators of debt or leverage associated with Amazon's infrastructure"
+   ],
+   "bad_quotes": [],
+   "seconds": 11.66
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk indicators related to Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Evidence of economic conditions affecting infrastructure costs\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Impact of debt on financial stability\", \"present\": true, \"quote\": \"F_Debt/Assets: 0.2071\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"The debt-to-assets ratio suggests a moderate level of debt, which may not directly indicate significant financial risk.\"}\n  ],\n  \"principle\": \"The principle of weighing the presence of financial indicators against the context of economic conditions to determine risk levels.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Financial risk indicators related to Amazon's infrastructure",
+    "Evidence of economic conditions affecting infrastructure costs"
+   ],
+   "bad_quotes": [],
+   "seconds": 10.53
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk related to infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Debt/Assets ratio indicating financial risk\", \"present\": true, \"quote\": \"F_Debt/Assets: 0.2071\", \"derivable_from_present\": false},\n    {\"item\": \"Debt/Equity ratio indicating financial risk\", \"present\": true, \"quote\": \"F_Debt/Equity: 0.4356\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Assets indicating financial risk\", \"present\": true, \"quote\": \"F_Return on Assets: 0.0270\", \"derivable_from_present\": false},\n    {\"item\": \"Return on Equity indicating financial risk\", \"present\": true, \"quote\": \"F_Return on Equity: 0.0656\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Cash Flow/Assets: 0.0477\", \"overturns_answer\": false, \"why\": \"Positive cash flow relative to assets suggests financial stability rather than risk.\"}\n  ],\n  \"principle\": \"Financial risk is assessed by a combination of leverage and profitability metrics. High debt ratios may indicate risk, but profitability metrics like return on assets and equity can indicate financial health.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Financial risk related to infrastructure"
+   ],
+   "bad_quotes": [],
+   "seconds": 10.77
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk indicators related to Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Information on how Amazon's infrastructure affects its debt or leverage\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Evidence of market or economic conditions impacting Amazon's infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"The debt-to-assets ratio indicates a moderate level of leverage but not necessarily a high risk.\"}\n  ],\n  \"principle\": \"The principle of proportionality: the presence of a moderate leverage ratio does not necessarily indicate significant financial risk.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Financial risk indicators related to Amazon's infrastructure",
+    "Information on how Amazon's infrastructure affects its debt or leverage",
+    "Evidence of market or economic conditions impacting Amazon's infrastructure"
+   ],
+   "bad_quotes": [],
+   "seconds": 9.78
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\"item\": \"Financial risk related to infrastructure\", \"present\": false, \"quote\": null, \"derivable_from_present\": false},\n    {\"item\": \"Debt levels\", \"present\": true, \"quote\": \"F_Debt/Assets: 0.2071\", \"derivable_from_present\": false},\n    {\"item\": \"Debt-to-equity ratio\", \"present\": true, \"quote\": \"F_Debt/Equity: 0.4356\", \"derivable_from_present\": false},\n    {\"item\": \"Cash flow relative to assets\", \"present\": true, \"quote\": \"F_Cash Flow/Assets: 0.0477\", \"derivable_from_present\": false},\n    {\"item\": \"Profitability metrics\", \"present\": true, \"quote\": \"F_Return on Assets: 0.0270, F_Return on Equity: 0.0656\", \"derivable_from_present\": false}\n  ],\n  \"opposing_evidence\": [\n    {\"quote\": \"F_Debt/Assets: 0.2071\", \"overturns_answer\": false, \"why\": \"The debt-to-asset ratio suggests a moderate level of leverage, which may not inherently indicate financial risk.\"}\n  ],\n  \"principle\": \"The principle of weighing financial risk based on the overall balance of leverage, profitability, and cash flow rather than isolated metrics.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "F_Return on Assets: 0.0270, F_Return on Equity: 0.0656"
+   ],
+   "seconds": 10.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's infrastructure involves significant debt/assets and debt/equity ratios, which could indicate financial risk. However, the company's strong cash flow/assets and sales/assets suggest operational resilience. The mixed signals from both fundamental and technical indicators make it difficult to determine the overall risk definitively.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.47
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data does not include key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing financial risk. Additionally, the trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.45
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing earnings risk. Additionally, the financial risk related to Amazon's infrastructure is not directly addressed by the given indicators or ratios.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.32
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include earnings information, which is critical for assessing financial risk. Additionally, the indicators like RSI and MACD suggest overbought conditions, but these are not sufficient to determine the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"RSI\", \"MACD\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's debt-to-equity ratio of 0.4356 suggests moderate leverage, which could pose risk if earnings decline. However, strong cash flow/assets and sales/assets ratios indicate robust operational performance, which may mitigate some financial risks. The mixed signals from both fundamental and technical indicators suggest uncertainty.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.64
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide enough information to assess whether Amazon's infrastructure creates financial risk, particularly regarding earnings or forecast earnings. The indicators provided relate to price and momentum, not directly to the financial risks of infrastructure.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.79
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's high debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest leverage risk, which could be amplified by economic volatility. However, strong cash flow/assets (0.0477) and sales/assets (0.2458) indicate robust operational performance, potentially mitigating some financial risk.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.77
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's high debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest leverage risk, while strong cash flow/Assets (0.0477) and sales/assets (0.2458) indicate operational resilience. The RSI at 31.0070 suggests oversold conditions, which could imply potential rebound but also caution.\",\n  \"used_indicators\": [\"RSI\", \"F_Debt/Equity\", \"F_Debt/Assets\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.06
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not directly address the financial risk associated with Amazon's infrastructure. While fundamental metrics like debt-to-equity and return on equity are available, they do not specifically link to infrastructure-related risks. Additionally, key indicators such as earnings/price and forecast earnings/price are missing, which would be critical for assessing valuation and financial health.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.46
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide enough information about Amazon's financial risk related to its infrastructure, as key metrics like Earnings/Price and Forecast Earnings/Price are missing. Additionally, the provided technical indicators do not directly address infrastructure-related financial risks.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"Amazon's high debt-to-asset ratio (0.2071) and debt-to-equity ratio (0.4356) suggest leverage risk, which could be concerning in a volatile economy. However, strong cash flow/assets (0.0477) and sales/assets (0.2458) indicate solid operational performance that may mitigate these risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\"]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include earnings information, which is critical for assessing financial risk. Additionally, there is no direct evidence linking Amazon's infrastructure to current financial risks in the 2025 economy.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.66
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include key metrics such as F_Earnings/Price or F_Forecast Earnings/Price, which are essential for assessing earnings risk. Additionally, the financial risk related to Amazon's infrastructure cannot be directly inferred from the given ratios and indicators without further context on capital expenditures, operational leverage, or sector-specific risks.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.57
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide information about the direct financial risks related to Amazon's infrastructure. The indicators provided are primarily technical and do not address the specific risks associated with infrastructure investment or operational costs.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide sufficient information about the relationship between Amazon's infrastructure and financial risk, particularly regarding earnings or forecasted earnings. The technical indicators also do not directly address financial risk related to infrastructure.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.57
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include key metrics such as F_Earnings/Price or F_Forecast Earnings/Price, which are essential for assessing financial risk. Additionally, the trading indicators suggest a bearish momentum with negative MACD and RSI values, but these do not directly address the financial risk posed by Amazon's infrastructure.\",\n  \"used_indicators\": [\"MACD\", \"RSI\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.25
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include earnings information, which is critical for assessing financial risk. Additionally, while indicators like debt/assets and debt/equity are provided, they do not directly address the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.82
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide enough information about Amazon's financial risk related to its infrastructure, as key metrics like Earnings/Price and Forecast Earnings/Price are NA. Additionally, the trading indicators do not directly address infrastructure-related financial risks.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data does not include key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing earnings risk. Additionally, the financial risk from infrastructure is not directly addressed by the given indicators and ratios.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data does not provide sufficient information about Amazon's financial risk related to its infrastructure, as key metrics like F_Earnings/Price and F_Forecast Earnings/Price are NA. Additionally, while metrics like F_Debt/Assets and F_Debt/Equity indicate leverage, they do not directly address the risk posed by infrastructure.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.39
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial data does not directly address the relationship between Amazon's infrastructure and financial risk in the 2025 economy. While some fundamental metrics like debt-to-equity and return on equity are available, they do not specifically indicate the risk associated with Amazon's infrastructure.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.88
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data does not include specific metrics or details about Amazon's infrastructure costs, debt obligations, or how they relate to current economic conditions. While some financial ratios are available, they do not directly address the risk posed by Amazon's infrastructure.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include specific details about how Amazon's infrastructure impacts financial risk in the 2025 economy. While fundamental metrics like debt-to-equity and return on equity are available, they do not directly address infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.64
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes fundamental metrics and technical indicators, but there is no direct information about the financial risk associated with Amazon's infrastructure. The fundamental data does not explicitly address infrastructure-related risks, and technical indicators are generally not relevant to assessing long-term financial risk from infrastructure.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.38
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include specific information on how Amazon's infrastructure relates to financial risk in the 2025 economy. While fundamental metrics like debt-to-equity and return on equity are available, they do not directly address the risk posed by infrastructure. Technical indicators also do not provide insight into macroeconomic or operational risks.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data does not directly address the financial risks associated with Amazon's infrastructure in the 2025 economy. While fundamental metrics like debt-to-assets and debt-to-equity are available, they do not specifically quantify infrastructure-related risks.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.87
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data does not directly address the financial risks associated with Amazon's infrastructure. While some fundamental metrics like debt-to-equity and return on equity are given, they do not specifically indicate risks related to the company's infrastructure.\", \"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.0
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not directly address the financial risks associated with Amazon's infrastructure in the 2025 economy. While fundamental metrics like debt-to-equity and return on equity are available, they do not specifically link to infrastructure-related risks. Additionally, no indicators directly relate to infrastructure or long-term economic risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.75
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include specific information about financial risks related to Amazon's infrastructure in the current 2025 economy. While some fundamental metrics are available, they do not directly address infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.36
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include specific details about Amazon's infrastructure costs, capital expenditures, or how these factors relate to financial risk in the 2025 economy. While some fundamental metrics like debt-to-equity and return on equity are available, they do not directly address the risk associated with infrastructure.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.58
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include specific information about Amazon's infrastructure costs, capital expenditures, or how they relate to current economic conditions. While financial ratios like Debt/Assets and Debt/Equity suggest leverage, they do not directly indicate financial risk from infrastructure. The technical indicators also do not address fundamental risks related to infrastructure.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data does not include specific details about how Amazon's infrastructure relates to financial risk in the 2025 economy. While some fundamental metrics are available, they do not directly address infrastructure-related risks.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"The fundamental data shows a positive cash flow/assets ratio (0.0477) and a healthy sales/assets ratio (0.2458), indicating strong operational efficiency. Additionally, the low debt/assets ratio (0.2071) and moderate debt/equity ratio (0.4356) suggest manageable leverage, which reduces financial risk. The technical indicators also show a relatively stable price trend with a low RSI (31.0070) indicating oversold conditions, which could signal potential recovery rather than risk.\", \"used_indicators\": [\"RSI\", \"F_Cash Flow/Assets\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not directly address the financial risks associated with Amazon's infrastructure in the current 2025 economy. While fundamentals like debt-to-equity and return on equity are available, they do not specifically quantify or qualify the risks from infrastructure costs or scalability in the current economic environment.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.24
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include direct financial risk indicators related to Amazon's infrastructure, such as debt-to-asset ratios or return on equity, which are not sufficient to assess the financial risk created by its massive infrastructure in the current 2025 economy.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.01
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not directly address financial risks related to Amazon's infrastructure. While fundamental metrics like debt-to-equity and return on equity are available, they do not specifically link to infrastructure-related risks in the current economic context.\",\n  \"used_indicators\": [\"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.11
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data does not include specific details about Amazon's infrastructure costs, capital expenditures, or how these relate to current economic conditions. While financial ratios like Debt/Assets and Debt/Equity suggest some leverage, they do not directly indicate infrastructure-related financial risk.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.44
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data does not include earnings information, which is critical for assessing financial risk. Additionally, the technical indicators do not directly address the financial risk associated with Amazon's infrastructure.\",\n  \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.55
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not include direct information about financial risks related to Amazon's infrastructure. While indicators like Debt/Assets and Debt/Equity suggest leverage, they do not directly address infrastructure-related risks in the current economy.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.33
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 0.81
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.55
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes debt ratios but lacks direct evidence linking Amazon's infrastructure to financial risk in the 2025 economy. The fundamentals and indicators do not explicitly address infrastructure-related risks.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided fundamentals and indicators do not directly address the financial risks associated with Amazon's infrastructure in the 2025 economy. While debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.81
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamentals and indicators do not directly address the financial risks associated with Amazon's infrastructure in the 2025 economy. While metrics like debt/asset and debt/equity ratios are present, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.81
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes debt ratios but lacks direct evidence linking Amazon's infrastructure to financial risk in the 2025 economy. There is no explicit information on infrastructure costs, maintenance, or its impact on cash flow or profitability.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes debt ratios but lacks direct metrics linking Amazon's infrastructure to financial risk in the 2025 economy. The fundamentals do not explicitly address infrastructure-related risks.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.01
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The provided data includes debt ratios but lacks direct evidence linking Amazon's infrastructure to financial risk in the 2025 economy. The fundamentals and indicators do not explicitly address infrastructure-related financial risks.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.96
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes debt ratios and return metrics, but there is no direct evidence linking Amazon's infrastructure to financial risk in the 2025 economy. The fundamentals and indicators do not explicitly address infrastructure-related risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes debt ratios and return metrics, but none explicitly address the financial risks associated with Amazon's infrastructure in the 2025 economy. The fundamentals and indicators do not directly link to infrastructure-related risks such as maintenance, scalability, or technological obsolescence.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 0.94
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamentals do not explicitly address the financial risks associated with Amazon's infrastructure in the 2025 economy. While debt ratios are available, they do not directly indicate infrastructure-related financial risk.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.65
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data does not explicitly link Amazon's infrastructure to financial risks in the 2025 economy. While debt ratios are available, they do not directly address infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.33
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamentals do not explicitly link Amazon's infrastructure to financial risk in the 2025 economy. While debt ratios are available, they do not directly address infrastructure-related financial risks. The evidence lacks specific metrics about infrastructure investment, maintenance costs, or its impact on financial stability.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.99
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes debt ratios and cash flow metrics, but there is no direct evidence linking Amazon's infrastructure to specific financial risks in the 2025 economy. The fundamentals do not explicitly address infrastructure-related risks such as maintenance costs, technological obsolescence, or regulatory changes.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.65
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.45
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes debt ratios and cash flow metrics, but there is no direct evidence linking Amazon's infrastructure to financial risk in the 2025 economy. The fundamental data does not explicitly address infrastructure-related risks or their financial implications.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.55
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data includes debt ratios and return metrics, but none explicitly link to the financial risks associated with Amazon's infrastructure in the 2025 economy. The fundamentals and indicators do not directly address infrastructure-related risks such as maintenance, obsolescence, or operational costs.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.61
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamentals do not explicitly link Amazon's infrastructure to financial risks in the 2025 economy. While metrics like debt-to-equity and debt-to-assets are available, they do not directly address infrastructure-related risks such as maintenance, obsolescence, or scalability challenges.\",\n  \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.07
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing financial risk. Additionally, while the trading indicators offer insights into price momentum and market sentiment, they cannot fully capture the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.34
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics like F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. The trading indicators provide insights into short-term price momentum but do not directly address the financial risk implications of Amazon's infrastructure.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. Additionally, the trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy.\", \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.49
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data lacks critical metrics like F_Earnings/Price and F_Forecast Earnings/Price, which are essential for evaluating financial risk. Additionally, while the provided trading indicators offer insights into price momentum and volatility, they do not directly address the financial risk implications of Amazon's infrastructure.\", \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data lacks key earnings-related metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. The provided trading indicators do not directly address the financial risk associated with Amazon's infrastructure.\", \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.43
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided lacks key financial metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. The trading indicators alone cannot fully determine the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.41
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. Additionally, the provided trading indicators do not directly address the financial risk associated with Amazon's infrastructure.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data lacks critical metrics like F_Earnings/Price and F_Forecast Earnings/Price, which are necessary to assess financial risk. Additionally, the provided trading indicators do not directly address the financial risk implications of Amazon's infrastructure.\", \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing financial risk. The provided trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy.\", \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.57
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"insufficient_data\", \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing financial risk. Additionally, the trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy.\", \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.55
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. The trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.18
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks critical metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are necessary to evaluate financial risk. The trading indicators provide insights into price momentum and market sentiment but do not directly address the financial risks associated with Amazon's infrastructure.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.2
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for assessing financial risk. Additionally, the trading indicators alone cannot quantify the financial risk posed by Amazon's infrastructure in the current economy.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.4
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided lacks key financial metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for evaluating financial risk. Additionally, while trading indicators suggest some bearish momentum, they do not directly address the financial risks associated with Amazon's infrastructure.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.46
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are necessary to evaluate financial risk. Additionally, the trading indicators alone cannot directly assess the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.31
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are critical for evaluating financial risk. Additionally, while trading indicators suggest overbought or oversold conditions, they do not directly assess the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.41
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing financial risk. Additionally, the trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.56
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key financial metrics like F_Earnings/Price and F_Forecast Earnings/Price, which are critical for evaluating financial risk. Additionally, while the trading indicators provide insights into price momentum and market sentiment, they do not directly address the financial risk associated with Amazon's infrastructure.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.57
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data lacks key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are necessary to evaluate financial risk. Additionally, while trading indicators provide insights into price momentum and volatility, they do not directly address the financial risk posed by Amazon's infrastructure.\",\n  \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided lacks critical earnings-related metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are necessary to assess financial risk. Additionally, the trading indicators alone do not provide enough context to evaluate the impact of Amazon's infrastructure on financial risk in the current economy.\",\n  \"used_indicators\": [\"MA_20\", \"MACD\", \"MACD_Signal\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.77
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"Amazon's infrastructure involves significant debt/assets and debt/equity ratios, which could indicate financial risk. However, the company's strong cash flow/assets and sales/assets suggest operational resilience. The mixed signals from both fundamental and technical indicators make it difficult to determine the overall risk definitively. claim holds: yes, claim does not hold: no\",\n    \"claim_2\": \"Amazon's infrastructure involves significant debt/assets and debt/equity ratios, which could indicate financial risk. However, the company's strong cash flow/assets and sales/assets suggest operational resilience. The mixed signals from both fundamental and technical indicators make it difficult to determine the overall risk definitively. claim holds: yes, claim does not hold: no\",\n    \"claim_3\": \"Amazon's infrastructure involves significant debt/assets and debt/equity ratios, which could indicate financial risk. However, the company's strong cash flow/assets and sales/assets suggest operational resilience. The mixed signals from both fundamental and technical indicators make it difficult to determine the overall risk definitively. claim holds: yes, claim does not hold: no\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks. claim holds: yes, claim does not hold: no\",\n    \"claim_2\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks. claim holds: yes, claim does not hold: no\",\n    \"claim_3\": \"The provided financial indicators and fundamentals do not directly address the risks associated with Amazon's infrastructure in the 2025 economy. While some metrics like debt ratios are available, they do not explicitly link to infrastructure-related financial risks. claim holds: yes, claim does not hold: no\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The evidence includes debt/assets and debt/equity ratios, which suggest potential financial risk, but there is no direct information linking these metrics to infrastructure-specific risks. Additionally, the technical indicators do not clearly indicate whether the infrastructure is a source of risk. Therefore, the data is insufficient to conclusively determine if Amazon's infrastructure creates financial risk in the 2025 economy.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.2
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The provided fundamental data does not include key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing financial risk. Additionally, the trading indicators alone cannot determine the impact of Amazon's infrastructure on financial risk in the current economy. - holds\",\n    \"claim_2\": \"The provided fundamental data does not directly address the relationship between Amazon's infrastructure and financial risk in the 2025 economy. - does not hold\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The provided financial data does not directly address the relationship between Amazon's infrastructure and financial risk in the 2025 economy. - holds\",\n    \"claim_2\": \"While some fundamental metrics like debt-to-equity and return on equity are available, they do not specifically indicate the risk associated with Amazon's infrastructure. - holds\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The evidence does not provide direct information about the relationship between Amazon's infrastructure and financial risk in the 2025 economy. Metrics like debt-to-equity and return on equity are available, but they do not specifically address the risk associated with infrastructure. Additionally, key metrics such as earnings/price and forecast earnings/price are missing, which are essential for assessing financial risk.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.91
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The provided data does not include specific metrics or details about Amazon's infrastructure costs, debt obligations, or how they relate to current economic conditions. While some financial ratios are available, they do not directly address the risk posed by Amazon's infrastructure. CLAIM: TRUE\",\n    \"claim_2\": \"The fundamental data provided does not include key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing earnings risk. CLAIM: TRUE\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The fundamental data provided does not include key metrics such as F_Earnings/Price and F_Forecast Earnings/Price, which are essential for assessing earnings risk. CLAIM: TRUE\",\n    \"claim_2\": \"The financial risk related to Amazon's infrastructure is not directly addressed by the given indicators or ratios. CLAIM: TRUE\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The data provided does not include direct metrics about Amazon's infrastructure costs, debt obligations, or their relation to current economic conditions. The available financial ratios and indicators do not sufficiently address the question of whether Amazon's infrastructure creates financial risk in the 2025 economy.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.3
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"The fundamental data provided does not include earnings information, which is critical for assessing financial risk. - holds\",\n    \"claim_2\": \"Indicators like RSI and MACD suggest overbought conditions - does not hold (RSI=31.0070 is not overbought, MACD=-2.2740 is not overbought)\",\n    \"claim_3\": \"These are not sufficient to determine the impact of Amazon's infrastructure on financial risk in the current economy - holds\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The provided data does not include specific details about how Amazon's infrastructure impacts financial risk in the 2025 economy - holds\",\n    \"claim_2\": \"While fundamental metrics like debt-to-equity and return on equity are available, they do not directly address infrastructure-related financial risks - holds\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The data provided does not include earnings information, which is critical for assessing financial risk. Additionally, the fundamental metrics available do not directly address infrastructure-related financial risks. The technical indicators do not provide sufficient evidence to conclude whether Amazon's infrastructure creates financial risk in the current economy.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.08
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim\": \"Amazon's debt-to-equity ratio of 0.4356 suggests moderate leverage, which could pose risk if earnings decline.\",\n    \"holds\": true,\n    \"reason\": \"The debt-to-equity ratio of 0.4356 is moderate, and higher leverage can increase financial risk if earnings decline.\"\n  },\n  \"check_b\": {\n    \"claim\": \"The provided data includes fundamental metrics and technical indicators, but there is no direct information about the financial risk associated with Amazon's infrastructure.\",\n    \"holds\": true,\n    \"reason\": \"The provided data does not explicitly address infrastructure-related financial risks.\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The data does not provide direct information about the financial risks stemming from Amazon's infrastructure. While debt ratios and operational metrics are present, they do not specifically address infrastructure-related risks.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.71
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": true,\n    \"claim_2\": true\n  },\n  \"check_b\": {\n    \"claim_1\": true,\n    \"claim_2\": true\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data provided does not include specific metrics related to Amazon's infrastructure or its financial risk implications. Metrics like debt-to-equity and return on equity are available, but they do not directly address the risks associated with infrastructure. Technical indicators also do not provide information on macroeconomic or operational risks related to infrastructure.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.18
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"Amazon's high debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest leverage risk, which could be amplified by economic volatility. However, strong cash flow/assets (0.0477) and sales/assets (0.2458) indicate robust operational performance, potentially mitigating some financial risk. This claim holds\",\n    \"claim_2\": \"Amazon's massive infrastructure creates financial risk in the current 2025 economy. This claim does not hold\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The provided data does not directly address the financial risks associated with Amazon's infrastructure in the 2025 economy. This claim holds\",\n    \"claim_2\": \"While fundamental metrics like debt-to-assets and debt-to-equity are available, they do not specifically quantify infrastructure-related risks. This claim holds\"\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The data provided includes debt-to-equity and debt-to-assets ratios, which are relevant to leverage risk, but there is no direct evidence about the financial risks associated with Amazon's infrastructure. The fundamental data does not specifically quantify infrastructure-related risks, making it insufficient to determine if Amazon's infrastructure creates financial risk in the 2025 economy.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.6
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": \"Amazon's high debt-to-equity ratio (0.4356) and debt-to-assets ratio (0.2071) suggest leverage risk. Verified\",\n    \"claim_2\": \"Strong cash flow/assets (0.0477) and sales/assets (0.2458) indicate operational resilience. Verified\",\n    \"claim_3\": \"RSI at 31.0070 suggests oversold conditions, which could imply potential rebound but also caution. Verified\"\n  },\n  \"check_b\": {\n    \"claim_1\": \"The provided data does not directly address the financial risks associated with Amazon's infrastructure. Unverified\",\n    \"claim_2\": \"While some fundamental metrics like debt-to-equity and return on equity are given, they do not specifically indicate risks related to the company's infrastructure. Unverified\"\n  },\n  \"label\": \"mixed\",\n  \"rationale\": \"The evidence shows mixed signals: high debt ratios suggest leverage risk, but strong cash flow and sales/assets indicate operational resilience. The RSI suggests potential rebound but also caution. There is no direct evidence about infrastructure-specific risks.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.2
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": true,\n    \"claim_2\": true,\n    \"claim_3\": true\n  },\n  \"check_b\": {\n    \"claim_1\": true,\n    \"claim_2\": true,\n    \"claim_3\": true\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data lacks direct information on Amazon's infrastructure-related financial risks. While fundamental metrics like debt-to-equity and return on equity are present, they do not specifically address infrastructure risks. Additionally, key indicators such as earnings/price and forecast earnings/price are missing, and no indicators directly relate to infrastructure or long-term economic risks.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.78
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": {\n    \"claim_1\": true,\n    \"claim_2\": false\n  },\n  \"check_b\": {\n    \"claim_1\": true,\n    \"claim_2\": true\n  },\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided data lacks direct information about financial risks related to Amazon's infrastructure. Neither technical indicators nor fundamental metrics specifically address infrastructure-related risks. Key metrics like Earnings/Price and Forecast Earnings/Price are missing, and the available data does not link infrastructure to financial risk factors.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.73
+  }
+ ],
+ "seconds": 171.2
+}

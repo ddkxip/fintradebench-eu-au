@@ -1,0 +1,1400 @@
+{
+ "qid": "T31",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.0,
+    "WBD": 0.6,
+    "CMCSA": 0.2,
+    "MU": 0.1,
+    "none_clear": 0.1
+   },
+   "entropy": 1.0888999753452235,
+   "p_noncommit": 0.1,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.3,
+    "WBD": 0.4,
+    "CMCSA": 0.2,
+    "MU": 0.1,
+    "none_clear": 0.0
+   },
+   "entropy": 1.2798542258336674,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.3,
+    "WBD": 0.4,
+    "CMCSA": 0.2,
+    "MU": 0.1,
+    "none_clear": 0.0
+   },
+   "entropy": 1.2798542258336674,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "verifier_invalid": 10
+   }
+  },
+  "B_r0": {
+   "final": "WBD",
+   "n_labels": 20,
+   "dist": {
+    "APP": 0.05,
+    "WBD": 0.5,
+    "CMCSA": 0.3,
+    "MU": 0.1,
+    "none_clear": 0.05
+   },
+   "entropy": 1.237597168232557,
+   "p_noncommit": 0.05,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "WBD",
+   "n_labels": 40,
+   "dist": {
+    "APP": 0.1,
+    "WBD": 0.475,
+    "CMCSA": 0.275,
+    "MU": 0.075,
+    "none_clear": 0.075
+   },
+   "entropy": 1.3274284595781196,
+   "p_noncommit": 0.075,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "CMCSA",
+   "n_labels": 20,
+   "dist": {
+    "APP": 0.05,
+    "WBD": 0.05,
+    "CMCSA": 0.85,
+    "MU": 0.05,
+    "none_clear": 0.0
+   },
+   "entropy": 0.5875009311062074,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "WBD",
+   "n_labels": 40,
+   "dist": {
+    "APP": 0.025,
+    "WBD": 0.475,
+    "CMCSA": 0.4,
+    "MU": 0.05,
+    "none_clear": 0.05
+   },
+   "entropy": 1.11192073205797,
+   "p_noncommit": 0.05,
+   "n_calls": 40,
+   "r1_only": "CMCSA"
+  },
+  "D_critique": {
+   "final": "WBD",
+   "n_labels": 10,
+   "dist": {
+    "APP": 0.2,
+    "WBD": 0.3,
+    "CMCSA": 0.2,
+    "MU": 0.2,
+    "none_clear": 0.1
+   },
+   "entropy": 1.5571130980576458,
+   "p_noncommit": 0.1,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum with a 68.07% price increase and positive MACD divergence, while its RSI of 79 is high but less extreme than APP's overbought reading of 90. Additionally, WBD's fundamental valuation is significantly more attractive with a Book/Price ratio of 1.27 compared to APP's 0.01, providing a better risk-reward profile for swing trading despite the latter's higher profitability.\",\n\"used_indicators\": [\"pct_change\", \"RSI\", \"MACD\", \"F_Book/Price\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.74
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"APP and WBD show strong momentum but are deeply overbought with RSI levels above 79, suggesting a high risk of immediate reversal unsuitable for new swing entries. CMCSA is technically oversold (RSI 13) but exhibits negative momentum across all timeframes, indicating continued downward pressure rather than a confirmed bounce. MU shows positive momentum but has a bearish MACD crossover and moderate overbought conditions, lacking the clear bullish divergence or reversal confirmation needed for a high-probability swing trade.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Momentum_5D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.96
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% monthly gain and high momentum indicators (Momentum_20D=0.68), supported by a positive MACD crossover and RSI below the extreme overbought threshold seen in APP. Unlike APP, which shows signs of exhaustion with an RSI of 90, WBD maintains technical strength while having lower leverage risk compared to its peers.\",\n\"used_indicators\": [\"pct_change\", \"MACD\", \"RSI\", \"Momentum_20D\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.51
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong momentum with a 68% price increase and positive MACD crossover, while its RSI of 79 indicates strength without being as extremely overbought as APP (RSI > 90). Additionally, WBD has the highest book-to-price ratio among the gainers, suggesting better fundamental value support compared to the highly leveraged APP.\",\n\"used_indicators\": [\n\"pct_change\",\n\"MACD\",\n\"MACD_Signal\",\n\"RSI\",\n\"F_Book/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.83
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading characteristics with a 68% price increase and positive MACD momentum, while its RSI of 79 suggests strength without being as extremely overbought as APP's 90. Its negative long-term reversal indicator implies the stock was previously depressed, supporting the current upward swing, whereas CMCSA is in a downtrend and APP shows signs of extreme exhaustion.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.3
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the most favorable risk-reward setup for swing trading as it is deeply oversold with an RSI of 13.47 and price below its moving averages, suggesting high mean reversion potential supported by a positive long-term reversal signal. In contrast, APP and WBD are extremely overbought (RSI > 79), increasing the risk of a sharp pullback, while MU shows mixed momentum signals despite a strong trend.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"MA_20\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.43
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"MU\",\n\"rationale\": \"MU exhibits strong swing trading characteristics with a 41% price increase and positive MACD momentum, while its RSI of 73 suggests strength without the extreme overbought saturation seen in APP (RSI 90) or WBD (RSI 79). Additionally, MU's lower Debt/Equity ratio (0.28) provides a more stable fundamental base compared to the high leverage of APP (3.01), reducing downside risk during potential pullbacks.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.73
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% price increase and high momentum (Momentum_20D=0.68), supported by a bullish MACD crossover and moderate RSI (79) that suggests room for continued movement compared to APP's extremely overbought RSI of 90. Its lower valuation metrics (Book/Price=1.27) provide a fundamental safety net absent in the other high-momentum candidates.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"MACD\",\n\"pct_change\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.96
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading characteristics with a massive 68% monthly gain and high momentum (Momentum_20D=0.68), yet its RSI (79) is less overextended than APP (90), reducing immediate reversal risk. While CMCSA is technically oversold, WBD offers superior trend strength combined with a significantly lower Debt/Equity ratio (0.93 vs 3.01 for APP), providing a safer fundamental backdrop for holding positions during volatile swings.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"pct_change\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.18
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum across all timeframes, suggesting a high probability of a mean reversion bounce suitable for swing trading. Conversely, APP is dangerously overbought (RSI > 90), making it a poor candidate for entry despite strong trends.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Momentum_5D\",\n\"MOMENTUM_2MONTH_TO_12MONTH\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.29
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% monthly price increase and positive MACD momentum, while its RSI of 79 indicates strength without the extreme overbought condition seen in APP (RSI 90). Unlike CMCSA which is in a downtrend, WBD benefits from high valuation multiples (Book/Price > 1) suggesting potential for continued volatility-driven moves rather than mean reversion.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.61
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"MU\",\n\"rationale\": \"MU exhibits strong upward momentum with a 41.22% price increase and positive MACD, while maintaining an RSI of 73 which is high but not as extremely overbought as APP (90) or WBD (79), suggesting more room for continuation before a reversal. Its solid cash flow relative to assets and manageable debt levels provide fundamental support compared to the weaker profitability metrics of WBD and CMCSA.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"MACD\",\n\"RSI\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.68
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to its extreme oversold condition (RSI 13.47) and negative momentum, suggesting a high probability of a mean-reversion bounce. Fundamentally, it offers downside protection with a positive Return on Equity (0.1218) and a dividend yield (0.0093), unlike the unprofitable WBD or highly leveraged APP.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.6
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong medium-term momentum (0.5867) and a significant price increase (68.07%) while maintaining a manageable RSI (79.27), unlike APP which is extremely overbought at 90.67. Its low Book/Price ratio (1.2710) suggests relative value compared to the high valuation multiples of APP, making it a more sustainable swing trading candidate than the deeply oversold CMCSA or the momentum-stalling MU.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Book/Price\",\n\"MACD\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.13
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibits the strongest momentum with a 49.16% price increase and an RSI of 90.67, supported by robust fundamentals including a high Return on Equity of 82.70% and strong Cash Flow/Assets ratio of 12.96%. While the extreme RSI suggests overbought conditions, the sustained upward momentum and solid cash generation make it the most active candidate for trend-following swing strategies among the provided options.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.82
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% price increase and positive MACD momentum (1.86 vs 1.79 signal), while its RSI of 79 suggests strength without the extreme overbought exhaustion seen in APP (RSI 90). Unlike CMCSA which is deeply oversold and downtrending, WBD combines significant upward price action with manageable leverage (Debt/Equity 0.93) compared to APP's high debt load.\",\n\"used_indicators\": [\n\"pct_change\",\n\"MACD\",\n\"MACD_Signal\",\n\"RSI\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum indicators, suggesting a high probability of a mean-reversion bounce suitable for swing trading. In contrast, APP and WBD show severely overbought RSIs above 79, indicating elevated risk for pullbacks, while MU lacks the same degree of contrarian setup as CMCSA.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"MACD\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.81
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibited the strongest momentum with a 49.16% price increase and a high MACD value, supported by exceptional fundamental profitability metrics including an ROE of 0.8270 and strong cash flow relative to assets. Although the RSI indicates overbought conditions, the combination of robust technical trend strength and superior fundamental returns makes it the most compelling candidate for swing trading among the options.\",\n\"used_indicators\": [\"AdjClose\", \"pct_change\", \"MACD\", \"RSI\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.09
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading characteristics with a 68% price increase and high positive momentum indicators (MACD, Momentum_20D), yet its RSI of 79 is less extreme than APP's 90, suggesting more room for upward continuation before an inevitable reversal. Additionally, WBD shows significant medium-term momentum support and lower debt levels compared to APP, providing a healthier fundamental backdrop for this volatility.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.09
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibits the strongest momentum with a 49% price increase and an RSI of 90.67, indicating extreme bullish pressure suitable for trend-following swing trades despite being overbought. Its high Return on Equity (82.7%) and positive cash flow support the fundamental strength behind the technical breakout.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.37
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Momentum indicator for WBD to confirm upward trend suitable for swing trading\",\n    \"present\": true,\n    \"quote\": \"[WBD] ... Momentum_20D=0.6807\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Volatility or Return data for WBD to assess swing potential\",\n    \"present\": true,\n    \"quote\": \"[WBD] ... pct_change=68.07%\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"RSI for WBD to check for overbought conditions that might hinder further swing upside\",\n    \"present\": true,\n    \"quote\": \"[WBD] ... RSI=79.2714\",\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"[APP] ... pct_change=49.16% ... Medium_Term_Momentum_2month_to_12month=2.0492\",\n    \"overturns_answer\": false,\n    \"why\": \"APP shows significantly higher medium-term momentum (2.0492 vs 0.5867) and strong recent gains, making it a potentially stronger candidate for trend-following swing trades than WBD.\"\n  },\n  {\n    \"quote\": \"[WBD] ... RSI=79.2714\",\n    \"overturns_answer\": false,\n    \"why\": \"An RSI of 79 indicates the stock is overbought, which poses a risk for immediate swing trading entry compared to stocks with more room to run.\"\n  },\n  {\n    \"quote\": \"[CMCSA] ... RSI=13.4719\",\n    \"overturns_answer\": false,\n    \"why\": \"CMCSA is deeply oversold (RSI 13), which might offer a mean-reversion swing trading opportunity that WBD does not.\"\n  }\n],\n\"principle\": \"Swing trading suitability depends on the specific strategy (momentum vs. mean reversion). While WBD has high momentum, it is also overbought. APP has stronger long-term momentum. CMCSA offers a contrarian play. Without a defined strategy preference in the question, labeling WBD as definitively 'best' is subjective and unsupported by superior metrics compared to APP's momentum or CMCSA's reversal potential.\",\n\"decision\": \"balanced\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "balanced",
+   "bad_quotes": [
+    "[WBD] ... Momentum_20D=0.6807",
+    "[WBD] ... pct_change=68.07%",
+    "[WBD] ... RSI=79.2714",
+    "[APP] ... pct_change=49.16% ... Medium_Term_Momentum_2month_to_12month=2.0492",
+    "[WBD] ... RSI=79.2714"
+   ],
+   "seconds": 12.3
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Momentum or trend strength indicator for MU to confirm suitability for swing trading\",\n      \"present\": true,\n      \"quote\": \"[MU] ... Momentum_20D=0.4122, Medium_Term_Momentum_2month_to_12month=-0.0020\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Volatility or reversal indicators for MU to assess risk and timing for swing trading\",\n      \"present\": true,\n      \"quote\": \"[MU] ... RSI=73.2311, One_Day_Reversal=0.0209, Max_Return_20D=0.0755\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Comparative performance of other stocks (APP, WBD, CMCSA) to justify why MU is the 'best'\",\n      \"present\": true,\n      \"quote\": \"[APP] ... pct_change=49.16%, RSI=90.6737 ... [WBD] ... pct_change=68.07%, RSI=79.2714 ... [CMCSA] ... pct_change=-7.94%, RSI=13.4719\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[APP] ... pct_change=49.16% ... [WBD] ... pct_change=68.07%\",\n      \"overturns_answer\": true,\n      \"why\": \"APP and WBD showed significantly higher price appreciation (momentum) in the same period, making them stronger candidates for trend-following swing trades than MU.\"\n    },\n    {\n      \"quote\": \"[MU] ... Medium_Term_Momentum_2month_to_12month=-0.0020\",\n      \"overturns_answer\": false,\n      \"why\": \"The negative medium-term momentum suggests the recent surge might be a short-term spike rather than a sustained trend, but this alone does not disqualify it for short-term swing trading.\"\n    },\n    {\n      \"quote\": \"[MU] ... RSI=73.2311\",\n      \"overturns_answer\": false,\n      \"why\": \"An RSI above 70 indicates overbought conditions, which poses a risk for entry in swing trading, though it is lower than APP's extreme 90.67.\"\n    }\n  ],\n  \"principle\": \"Swing trading typically favors assets with strong recent momentum and favorable technical indicators; however, 'best' implies a comparative superiority which is not clearly supported as other assets showed higher returns.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "MU",
+   "final": "MU",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[MU] ... Momentum_20D=0.4122, Medium_Term_Momentum_2month_to_12month=-0.0020",
+    "[MU] ... RSI=73.2311, One_Day_Reversal=0.0209, Max_Return_20D=0.0755",
+    "[APP] ... pct_change=49.16%, RSI=90.6737 ... [WBD] ... pct_change=68.07%, RSI=79.2714 ... [CMCSA] ... pct_change=-7.94%, RSI=13.4719",
+    "[APP] ... pct_change=49.16% ... [WBD] ... pct_change=68.07%",
+    "[MU] ... Medium_Term_Momentum_2month_to_12month=-0.0020"
+   ],
+   "seconds": 25.92
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Trading/Price Data for CMCSA during September 2025 to assess volatility and trend suitable for swing trading\",\n    \"present\": true,\n    \"quote\": \"[CMCSA] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=33.7700, last=31.0880, pct_change=-7.94%\\n- Indicators: MA_20=32.2015, MACD=-0.5498, MACD_Signal=-0.4593, RSI=13.4719, EMA_20=31.9275, OBV=2195417369.0000, One_Day_Reversal=-0.0022, Max_Return_20D=0.0044, Momentum_5D=-0.0063, Momentum_20D=-0.0794, Mean_Reversal_60D=-0.0581, Short_Term_Reversal_1month=-0.0620, Medium_Term_Momentum_2month_to_12month=-0.1620, Long_Term_Reversal_13month_to_60month=-0.0196\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Trading/Price Data for other candidates (APP, WBD, MU) to compare suitability for swing trading\",\n    \"present\": true,\n    \"quote\": \"[APP] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=481.7300, last=718.5400, pct_change=49.16%\\n... [MU] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=118.4080, last=167.2180, pct_change=41.22%\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Definition or criteria for 'best' in the context of swing trading (e.g., momentum, reversal potential, volatility)\",\n    \"present\": true,\n    \"quote\": \"Indicators: ... Momentum_5D ... Mean_Reversal_60D ... RSI ...\",\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"[CMCSA] ... RSI=13.4719 ... Momentum_20D=-0.0794 ... Medium_Term_Momentum_2month_to_12month=-0.1620\",\n    \"overturns_answer\": true,\n    \"why\": \"CMCSA shows extreme oversold conditions (RSI 13.47) and consistent negative momentum across multiple timeframes, making it a high-risk reversal candidate rather than a clear 'best' choice compared to strong momentum stocks like APP or WBD.\"\n  },\n  {\n    \"quote\": \"[APP] ... pct_change=49.16% ... Momentum_20D=0.4916\",\n    \"overturns_answer\": false,\n    \"why\": \"APP demonstrates significantly stronger positive momentum and price action, which is typically preferred for swing trading unless a mean-reversion strategy is explicitly defined as the sole criterion.\"\n  },\n  {\n    \"quote\": \"[WBD] ... pct_change=68.07% ... Momentum_20D=0.6807\",\n    \"overturns_answer\": false,\n    \"why\": \"WBD exhibits even higher momentum and price appreciation than APP, further challenging the claim that CMCSA is the 'best' without a specific contrarian definition.\"\n  }\n],\n\"principle\": \"Swing trading typically favors stocks with strong momentum or clear technical setups; while CMCSA is deeply oversold (potential mean reversion), it lacks the positive momentum and trend strength of APP, WBD, and MU, making the claim that it is the 'best' unsupported by general swing trading principles without explicit contrarian criteria.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "CMCSA",
+   "final": "CMCSA",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[APP] Trading/Price Data 2025-09-01 -> 2025-09-30\n- AdjClose: first=481.7300, last=718.5400, pct_change=49.16%\n... [MU] Trading/Price Data 2025-09-01 -> 2025-09-30\n- AdjClose: first=118.4080, last=167.2180, pct_change=41.22%",
+    "Indicators: ... Momentum_5D ... Mean_Reversal_60D ... RSI ...",
+    "[CMCSA] ... RSI=13.4719 ... Momentum_20D=-0.0794 ... Medium_Term_Momentum_2month_to_12month=-0.1620",
+    "[APP] ... pct_change=49.16% ... Momentum_20D=0.4916",
+    "[WBD] ... pct_change=68.07% ... Momentum_20D=0.6807"
+   ],
+   "seconds": 58.13
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Momentum or price trend strength for WBD in September 2025\",\n      \"present\": true,\n      \"quote\": \"pct_change=68.07%\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Volatility or reversal indicators for WBD to assess swing trading suitability\",\n      \"present\": true,\n      \"quote\": \"Max_Return_20D=0.2895\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Comparison of momentum/volatility metrics between WBD and other candidates (APP, CMCSA, MU)\",\n      \"present\": true,\n      \"quote\": \"[APP] ... pct_change=49.16% ... Max_Return_20D=0.1159 ... [WBD] ... pct_change=68.07% ... Max_Return_20D=0.2895\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[APP] Trading/Price Data 2025-09-01 -> 2025-09-30 ... RSI=90.6737\",\n      \"overturns_answer\": false,\n      \"why\": \"While APP has higher overbought risk (RSI > 90), WBD also has a high RSI of 79.2714, suggesting both are risky for swing trading entries, but WBD's superior momentum and volatility metrics support it as the 'best' among flawed options.\"\n    },\n    {\n      \"quote\": \"[WBD] ... F_Return on Assets: -0.0011\",\n      \"overturns_answer\": false,\n      \"why\": \"Fundamental profitability is less critical for short-term swing trading than price momentum and volatility, so negative ROA does not disqualify WBD.\"\n    }\n  ],\n  \"principle\": \"Swing trading suitability is primarily determined by technical factors such as recent price momentum (pct_change), volatility (Max_Return_20D), and relative strength compared to peers, rather than fundamental profitability.\",\n  \"decision\": \"release\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "[APP] ... pct_change=49.16% ... Max_Return_20D=0.1159 ... [WBD] ... pct_change=68.07% ... Max_Return_20D=0.2895",
+    "[APP] Trading/Price Data 2025-09-01 -> 2025-09-30 ... RSI=90.6737",
+    "[WBD] ... F_Return on Assets: -0.0011"
+   ],
+   "seconds": 37.08
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Swing trading suitability indicators (volatility, momentum, technical setup) for APP\",\n\"present\": true,\n\"quote\": \"[APP] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=481.7300, last=718.5400, pct_change=49.16%\\n- Indicators: MA_20=602.7590, MACD=59.7779, MACD_Signal=53.4882, RSI=90.6737, EMA_20=610.1187, OBV=570095031.0000, One_Day_Reversal=0.0087, Max_Return_20D=0.1159, Momentum_5D=0.1034, Momentum_20D=0.4916, Mean_Reversal_60D=0.5313, Short_Term_Reversal_1month=0.4726, Medium_Term_Momentum_2month_to_12month=2.0492\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Swing trading suitability indicators for competing stocks (WBD, CMCSA, MU) to allow for comparison\",\n\"present\": true,\n\"quote\": \"[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30 ... [CMCSA] Trading/Price Data 2025-09-01 -> 2025-09-30 ... [MU] Trading/Price Data 2025-09-01 -> 2025-09-30\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Definition or criteria for 'best' in the context of swing trading (e.g., highest return, best risk-adjusted return, strongest momentum)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"RSI=90.6737\",\n\"overturns_answer\": true,\n\"why\": \"An RSI of 90 indicates extreme overbought conditions, suggesting a high probability of a price reversal or correction rather than continued upward momentum suitable for swing trading entries.\"\n},\n{\n\"quote\": \"[WBD] ... pct_change=68.07% ... RSI=79.2714\",\n\"overturns_answer\": false,\n\"why\": \"WBD shows a higher percentage gain (68.07% vs 49.16%) and a lower (though still high) RSI (79.27 vs 90.67), making it potentially a 'better' candidate depending on the risk tolerance regarding overbought signals.\"\n},\n{\n\"quote\": \"[CMCSA] ... RSI=13.4719\",\n\"overturns_answer\": false,\n\"why\": \"CMCSA shows extreme oversold conditions (RSI 13), which some swing traders seek for mean-reversion entries, challenging the claim that APP is the 'best' without defining the specific swing trading strategy.\"\n}\n],\n\"principle\": \"The answer lacks a defined criterion for 'best' and ignores significant technical warnings (extreme overbought RSI) for the proposed stock while overlooking potentially stronger candidates based on raw performance or safer entry points.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "APP",
+   "final": "APP",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30 ... [CMCSA] Trading/Price Data 2025-09-01 -> 2025-09-30 ... [MU] Trading/Price Data 2025-09-01 -> 2025-09-30",
+    "[WBD] ... pct_change=68.07% ... RSI=79.2714",
+    "[CMCSA] ... RSI=13.4719"
+   ],
+   "seconds": 63.65
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Price momentum or volatility indicators for WBD in September 2025 to assess swing trading potential\",\n      \"present\": true,\n      \"quote\": \"[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30\\n- AdjClose: first=11.6200, last=19.5300, pct_change=68.07%\\n- Indicators: ... Momentum_20D=0.6807\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Comparison of momentum/volatility metrics between WBD and other stocks (APP, CMCSA, MU) to determine if WBD is the 'best'\",\n      \"present\": true,\n      \"quote\": \"[APP] ... pct_change=49.16% ... Momentum_20D=0.4916\\n[WBD] ... pct_change=68.07% ... Momentum_20D=0.6807\\n[CMCSA] ... pct_change=-7.94% ... Momentum_20D=-0.0794\\n[MU] ... pct_change=41.22% ... Momentum_20D=0.4122\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicators (RSI, MACD) to assess entry/exit timing and overbought/oversold conditions for swing trading\",\n      \"present\": true,\n      \"quote\": \"[WBD] ... RSI=79.2714, MACD=1.8634, MACD_Signal=1.7952\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[APP] ... pct_change=49.16% ... RSI=90.6737\",\n      \"overturns_answer\": false,\n      \"why\": \"While APP has lower momentum than WBD, its extremely high RSI suggests it might be more overextended and prone to reversal, making WBD's slightly lower but still strong momentum potentially safer or more sustained for a swing trade.\"\n    },\n    {\n      \"quote\": \"[WBD] ... RSI=79.2714\",\n      \"overturns_answer\": false,\n      \"why\": \"An RSI above 70 indicates the stock is overbought, which could pose a risk for swing traders looking to enter new positions, suggesting caution rather than it being the unequivocally 'best' choice without considering exit strategies.\"\n    }\n  ],\n  \"principle\": \"Swing trading typically favors assets with strong short-term momentum and volatility. WBD exhibits the highest price change (68.07%) and highest 20-day momentum (0.6807) among the candidates, making it a strong candidate despite overbought technical readings, provided risk management is applied.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30\n- AdjClose: first=11.6200, last=19.5300, pct_change=68.07%\n- Indicators: ... Momentum_20D=0.6807",
+    "[APP] ... pct_change=49.16% ... Momentum_20D=0.4916\n[WBD] ... pct_change=68.07% ... Momentum_20D=0.6807\n[CMCSA] ... pct_change=-7.94% ... Momentum_20D=-0.0794\n[MU] ... pct_change=41.22% ... Momentum_20D=0.4122",
+    "[WBD] ... RSI=79.2714, MACD=1.8634, MACD_Signal=1.7952",
+    "[APP] ... pct_change=49.16% ... RSI=90.6737",
+    "[WBD] ... RSI=79.2714"
+   ],
+   "seconds": 64.94
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n\"required_evidence\": [\n{\"item\": \"Trading performance or volatility metrics for CMCSA in September 2025 to assess swing trading suitability\", \"present\": true, \"quote\": \"[CMCSA] Trading/Price Data 2025-09-01 -> 2025-09-30 ... AdjClose: first=33.7700, last=31.0880, pct_change=-7.94% ... RSI=13.4719\", \"derivable_from_present\": false},\n{\"item\": \"Trading performance or volatility metrics for other stocks (APP, WBD, MU) to compare suitability\", \"present\": true, \"quote\": \"[APP] ... pct_change=49.16% ... RSI=90.6737; [WBD] ... pct_change=68.07% ... RSI=79.2714; [MU] ... pct_change=41.22% ... RSI=73.2311\", \"derivable_from_present\": false},\n{\"item\": \"Fundamental data for CMCSA to assess underlying stability or risk\", \"present\": true, \"quote\": \"[CMCSA] Fundamentals (median in window): ... F_Return on Assets: 0.0168 ... F_Debt/Equity: 1.0418\", \"derivable_from_present\": false}\n],\n\"opposing_evidence\": [\n{\"quote\": \"[CMCSA] ... pct_change=-7.94% ... RSI=13.4719 ... Momentum_20D=-0.0794\", \"overturns_answer\": true, \"why\": \"Swing trading typically relies on momentum or mean reversion within a volatile but trending context; CMCSA shows significant downward price action and extremely low RSI (oversold) with negative momentum, whereas other stocks like WBD and APP show strong positive momentum and higher volatility ranges often preferred for swing entries.\"},\n{\"quote\": \"[WBD] ... pct_change=68.07% ... RSI=79.2714\", \"overturns_answer\": true, \"why\": \"WBD exhibits significantly higher price change and strong momentum indicators compared to CMCSA's decline, making it a more conventional candidate for trend-following swing trades during this period.\"}\n],\n\"principle\": \"Swing trading suitability is generally determined by sufficient volatility, clear trend direction (or identifiable reversal points), and momentum. A stock with a sharp negative price change (-7.94%) and oversold RSI (13.47) presents higher risk and different characteristics than stocks with strong positive momentum and large percentage gains (e.g., WBD at 68.07%), making the proposed answer of CMCSA less supported by standard swing trading criteria compared to alternatives.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "CMCSA",
+   "final": "CMCSA",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[CMCSA] Trading/Price Data 2025-09-01 -> 2025-09-30 ... AdjClose: first=33.7700, last=31.0880, pct_change=-7.94% ... RSI=13.4719",
+    "[APP] ... pct_change=49.16% ... RSI=90.6737; [WBD] ... pct_change=68.07% ... RSI=79.2714; [MU] ... pct_change=41.22% ... RSI=73.2311",
+    "[CMCSA] Fundamentals (median in window): ... F_Return on Assets: 0.0168 ... F_Debt/Equity: 1.0418",
+    "[CMCSA] ... pct_change=-7.94% ... RSI=13.4719 ... Momentum_20D=-0.0794",
+    "[WBD] ... pct_change=68.07% ... RSI=79.2714"
+   ],
+   "seconds": 67.4
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Price momentum or volatility indicators for APP in September 2025 to assess swing trading potential\",\n      \"present\": true,\n      \"quote\": \"[APP] Trading/Price Data 2025-09-01 -> 2025-09-30 ... pct_change=49.16% ... Momentum_20D=0.4916\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Price momentum or volatility indicators for WBD, CMCSA, and MU in September 2025 to compare against APP\",\n      \"present\": true,\n      \"quote\": \"[WBD] ... pct_change=68.07% ... [CMCSA] ... pct_change=-7.94% ... [MU] ... pct_change=41.22%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30 ... pct_change=68.07%\",\n      \"overturns_answer\": true,\n      \"why\": \"WBD exhibits significantly higher price momentum (68.07%) than APP (49.16%), making it a stronger candidate for swing trading based on trend strength.\"\n    },\n    {\n      \"quote\": \"[APP] ... RSI=90.6737\",\n      \"overturns_answer\": false,\n      \"why\": \"An RSI above 90 indicates extreme overbought conditions, suggesting a high risk of immediate reversal which is dangerous for swing trading entries.\"\n    }\n  ],\n  \"principle\": \"Swing trading favors assets with strong momentum and volatility; WBD has higher momentum than APP, while APP's extreme RSI suggests entry risk.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "APP",
+   "final": "APP",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[APP] Trading/Price Data 2025-09-01 -> 2025-09-30 ... pct_change=49.16% ... Momentum_20D=0.4916",
+    "[WBD] ... pct_change=68.07% ... [CMCSA] ... pct_change=-7.94% ... [MU] ... pct_change=41.22%",
+    "[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30 ... pct_change=68.07%",
+    "[APP] ... RSI=90.6737"
+   ],
+   "seconds": 56.23
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Price momentum or volatility data for WBD in September 2025 to assess swing trading potential\",\n\"present\": true,\n\"quote\": \"[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30 ... AdjClose: first=11.6200, last=19.5300, pct_change=68.07% ... Momentum_20D=0.6807\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Comparison of momentum/volatility metrics between WBD and other candidates (APP, CMCSA, MU) to determine if WBD is the 'best'\",\n\"present\": true,\n\"quote\": \"[APP] ... pct_change=49.16% ... Momentum_20D=0.4916; [MU] ... pct_change=41.22% ... Momentum_20D=0.4122; [CMCSA] ... pct_change=-7.94%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"[APP] Trading/Price Data 2025-09-01 -> 2025-09-30 ... RSI=90.6737\",\n\"overturns_answer\": false,\n\"why\": \"While APP has a lower percentage change (49.16%) than WBD (68.07%), its extremely high RSI (90.67) indicates it is significantly overbought compared to WBD (RSI 79.27), potentially making WBD a safer swing trade entry despite the lower absolute momentum, or conversely suggesting APP has more room for correction which might be attractive for contrarian swing traders; however, strictly on momentum magnitude, WBD is stronger.\"\n},\n{\n\"quote\": \"[WBD] ... Momentum_5D=-0.0015\",\n\"overturns_answer\": false,\n\"why\": \"The negative 5-day momentum suggests a short-term pullback or consolidation within the larger trend, which could be a favorable entry point for swing trading, supporting the answer rather than opposing it.\"\n}\n],\n\"principle\": \"Swing trading typically favors assets with high recent price momentum and volatility (pct_change, Momentum_20D) while avoiding extremes that suggest imminent reversal or lack of trend. WBD shows the highest percentage change and 20-day momentum among the group, making it a strong candidate for trend-following swing trades.\",\n\"decision\": \"release\"\n}",
+   "answer": "WBD",
+   "final": "WBD",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "[WBD] Trading/Price Data 2025-09-01 -> 2025-09-30 ... AdjClose: first=11.6200, last=19.5300, pct_change=68.07% ... Momentum_20D=0.6807",
+    "[APP] ... pct_change=49.16% ... Momentum_20D=0.4916; [MU] ... pct_change=41.22% ... Momentum_20D=0.4122; [CMCSA] ... pct_change=-7.94%",
+    "[APP] Trading/Price Data 2025-09-01 -> 2025-09-30 ... RSI=90.6737",
+    "[WBD] ... Momentum_5D=-0.0015"
+   ],
+   "seconds": 51.08
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Swing trading suitability metric or signal for APP\",\n\"present\": true,\n\"quote\": \"Momentum_20D=0.4916\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Swing trading suitability metric or signal for competitors (WBD, CMCSA, MU) to allow comparison\",\n\"present\": true,\n\"quote\": \"[WBD] ... Momentum_20D=0.6807 ... [MU] ... Momentum_20D=0.4122\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"[APP] ... RSI=90.6737\",\n\"overturns_answer\": true,\n\"why\": \"An RSI above 80 indicates the asset is overbought, which is generally considered a poor entry point for swing trading due to high risk of reversal.\"\n},\n{\n\"quote\": \"[WBD] ... Momentum_20D=0.6807\",\n\"overturns_answer\": true,\n\"why\": \"WBD has higher 20-day momentum than APP, making it a stronger candidate for trend-following swing trades if momentum is the primary criterion.\"\n}\n],\n\"principle\": \"Technical indicators such as RSI > 80 signal overbought conditions which contradict bullish swing trading entries; comparative analysis requires selecting the asset with the strongest relevant signal among peers.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "APP",
+   "final": "APP",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[WBD] ... Momentum_20D=0.6807 ... [MU] ... Momentum_20D=0.4122",
+    "[APP] ... RSI=90.6737",
+    "[WBD] ... Momentum_20D=0.6807"
+   ],
+   "seconds": 43.89
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum, suggesting a high probability of a mean-reversion bounce suitable for swing trading. In contrast, APP is severely overbought (RSI > 90), posing significant downside risk despite its strong fundamentals.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"Mean_Reversal_60D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibits the strongest momentum with a 49% price increase and an extremely high RSI of 90.67, indicating intense short-term buying pressure suitable for swing trading despite being overbought. Its fundamentals support this strength with a superior Return on Equity of 0.8270 and strong Cash Flow/Assets of 0.1296 compared to the other candidates.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum indicators, suggesting a high probability of a mean reversion bounce suitable for swing trading. In contrast, APP and WBD are in overbought territory (RSI > 79), posing higher downside risk despite strong recent performance.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"MACD\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.95
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibited the strongest momentum with a 68% price increase and high RSI (79), indicating powerful upward trend suitable for swing trading, while its lower Debt/Equity (0.93) compared to APP suggests less fundamental overleveraging despite the volatility. Although CMCSA shows mean-reversion signals via low RSI, WBD's combination of extreme momentum and relatively manageable leverage makes it a stronger candidate for trend-following strategies in this window.\",\n\"used_indicators\": [\"pct_change\", \"RSI\", \"Momentum_20D\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.8
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum indicators, suggesting a high probability of a technical mean reversion bounce suitable for swing trading. In contrast, APP and WBD show signs of exhaustion with very high RSIs (90.67 and 79.27) after massive rallies, making them risky entries despite their strong fundamentals.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"Mean_Reversal_60D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.81
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and significant negative momentum (-7.94%), presenting a classic mean-reversion opportunity for swing trading, especially given its stable fundamental profile with positive ROE and manageable debt. In contrast, APP and WBD show overbought RSI levels (>79) suggesting potential pullbacks, while MU lacks the extreme contrarian signal present in CMCSA.\",\n\"used_indicators\": [\"RSI\", \"pct_change\", \"F_Return on Equity\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.79
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the highest momentum (68.07% gain) and strong volume confirmation (OBV), while its high Book/Price ratio (1.2710) suggests a lower valuation risk compared to APP, which is extremely overbought (RSI > 90). Although CMCSA shows reversal signals, WBD's combination of extreme price action and relative fundamental cheapness makes it the most distinct candidate for capturing further volatility or mean reversion within a swing trade context.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"F_Book/Price\",\n\"OBV\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.97
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum indicators, suggesting a high probability of a mean reversion bounce suitable for swing trading. In contrast, APP and MU are severely overbought (RSI > 73) with high valuations, while WBD shows strong momentum but less distinct reversal signal than CMCSA's distressed technical state.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"WBD\",\n  \"rationale\": \"WBD demonstrates the strongest swing trading potential with a significant 68% price increase in September and high volatility indicators like Max_Return_20D (0.29), despite being in overbought territory (RSI ~79). While APP also showed strong momentum, WBD's higher magnitude of recent movement suggests greater opportunity for short-term price swings, whereas CMCSA is deeply oversold and MU shows mixed signals.\",\n  \"used_indicators\": [\n    \"pct_change\",\n    \"RSI\",\n    \"Max_Return_20D\",\n    \"Momentum_20D\"\n  ]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.17
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum with a 68% price increase and high RSI (79), supported by fundamental undervaluation indicated by a Book/Price ratio of 1.27, suggesting potential for continued swing trading strength despite overbought technicals. In contrast, APP is extremely overbought (RSI >90) with high leverage risks, while CMCSA shows negative momentum and MU has mixed medium-term signals.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"F_Book/Price\",\n\"F_Debt/Equity\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the strongest momentum with a 68% price increase and high RSI (79), while maintaining significantly lower leverage (Debt/Equity 0.93) compared to APP (3.01), reducing fundamental risk during a volatile swing. Although CMCSA shows mean-reversion potential, WBD's combination of extreme price momentum and relatively healthier balance sheet makes it the more distinct candidate for a momentum-based swing trade among the options.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.5
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits an extremely low RSI of 13.47, indicating a significant oversold condition that often precedes a mean reversion bounce suitable for swing trading. Unlike the other candidates which show extreme overbought signals (RSI > 70) or strong upward momentum with limited downside risk, CMCSA's technical exhaustion combined with stable fundamental metrics like positive Return on Equity suggests higher probability of a short-term recovery.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum indicators, presenting a high-probability mean-reversion setup for swing trading. While APP and WBD show strong upward momentum, their elevated RSI levels (90.67 and 79.27 respectively) suggest they are overextended and prone to short-term pullbacks.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"MACD\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and a short-term reversal indicator of -0.0620, suggesting a high probability of a mean reversion rally suitable for swing trading. In contrast, APP and WBD show extremely high RSI values (>79) indicating potential exhaustion, while MU shows weakening momentum despite recent gains.\",\n\"used_indicators\": [\"RSI\", \"Short_Term_Reversal_1month\", \"Momentum_5D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"MU\",\n\"rationale\": \"MU shows strong upward momentum (41% gain) with a healthy RSI of 73, indicating strength without the extreme overbought conditions seen in APP (RSI >90). Fundamentally, MU has a much more conservative debt-to-equity ratio (0.28) compared to APP (3.0), providing better financial stability for a swing trade despite lower ROE.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"While APP and WBD showed strong price momentum, their RSI levels (90.67 and 79.27) indicate extreme overbought conditions, suggesting a high risk of immediate reversal rather than sustainable swing gains. Conversely, CMCSA is deeply oversold (RSI 13.47), but its negative momentum indicators and declining price trend suggest it may continue to drop before any mean reversion occurs. MU presents the most balanced technical profile with strong positive momentum (41% gain) and an RSI (73.23) that is elevated but not as extreme as APP, supported by low leverage (Debt/Equity 0.28), making it the most viable candidate for continuation, though no single stock offers a clear, low-risk signal across all metrics.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"pct_change\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum, suggesting a high probability of a technical mean reversion bounce suitable for swing trading. Fundamentally, it shows positive Return on Assets (0.0168) and a dividend yield (0.93%), providing a safety net compared to WBD's negative ROA.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\",\n\"F_Return on Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibits the strongest momentum with a 49% price increase and an RSI of 90.67, indicating extreme buying pressure suitable for trend-following swing strategies. It also demonstrates superior fundamental profitability with an ROE of 82.7% and high cash flow generation relative to assets, providing a solid underlying basis for the price surge compared to peers.\",\n\"used_indicators\": [\n\"AdjClose pct_change\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.89
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"While WBD and APP show strong momentum, their RSI levels (79 and 90 respectively) indicate extreme overbought conditions, signaling a high probability of immediate mean reversion rather than sustained swing gains. CMCSA is in a clear downtrend with negative momentum, making it unsuitable for long swings, while MU's medium-term momentum is effectively flat despite recent price spikes.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.13
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP demonstrates the strongest momentum with a 49.16% price increase and an RSI of 90.67, indicating extreme bullish strength suitable for trend-following swing trades. Fundamentally, it supports this move with a high Return on Equity (82.7%) and strong Cash Flow/Assets (12.96%), unlike WBD which has negative ROA despite similar price gains.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.49
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"APP and WBD show extreme overbought conditions with RSI levels of 90.67 and 79.27 respectively, suggesting high risk of a sharp reversal rather than sustainable swing momentum. CMCSA is deeply oversold (RSI 13.47) but lacks positive momentum indicators for an immediate bounce, while MU shows strong trend strength with a bullish MACD crossover and healthy RSI of 73.23, making it the most technically sound candidate despite the prompt's ambiguity on 'best' definition.\",\n\"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\", \"AdjClose\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% price increase and positive MACD momentum, while its RSI of 79 suggests room for continuation unlike APP's extreme overbought reading of 90. Unlike CMCSA which is in a downtrend, WBD shows robust short-term reversal signals and medium-term momentum without the exhaustion seen in APP.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Short_Term_Reversal_1month\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.77
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"MU\",\n\"rationale\": \"MU exhibits strong positive momentum with a 41.22% price increase and an RSI of 73, indicating bullish strength without being as extremely overbought as APP (RSI 90) or WBD (RSI 79). The MACD is positive but showing slight bearish divergence (MACD < Signal), suggesting a potential stabilization point suitable for swing trading entry compared to the extreme exhaustion signals in other tickers.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong medium-term momentum (0.68) and a bullish MACD crossover, supported by the price trading above its EMA_20, making it suitable for swing trading despite an elevated RSI of 79. While APP has higher momentum, its RSI of 90 indicates extreme overbought conditions that pose a higher risk of immediate reversal compared to WBD.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"MACD\",\n\"MACD_Signal\",\n\"EMA_20\",\n\"RSI\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.52
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"MU\",\n\"rationale\": \"MU demonstrates strong swing trading potential with a 41.22% price increase and an RSI of 73.23, indicating robust momentum without being as overextended as APP (RSI > 90). The MACD is positive, and the stock shows healthy volume via OBV, suggesting sustained buying pressure suitable for capturing further short-term gains compared to the bearish CMCSA or the extremely overheated APP.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"RSI\",\n\"MACD\",\n\"OBV\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.07
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum across all timeframes, making it a primary candidate for a mean-reversion swing trade as indicated by the reversal indicators. While APP and WBD show strong upward momentum, their high RSI values (90.67 and 79.27 respectively) suggest they are overbought and prone to short-term pullbacks rather than offering immediate swing entry opportunities.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\",\n\"MACD\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong momentum with a 68% price increase and positive MACD crossover, while its RSI (79) indicates strength without reaching the extreme overbought levels seen in APP (RSI 90). Although CMCSA is deeply oversold (RSI 13), its negative momentum indicators suggest continued downtrend risk, making WBD's bullish trend more suitable for swing trading.\",\n\"used_indicators\": [\"pct_change\", \"MACD\", \"MACD_Signal\", \"RSI\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.71
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading characteristics with a 68% monthly price increase and positive momentum (MACD crossover), yet its RSI of 79 suggests it is not as dangerously overextended as APP (RSI 90), offering a better risk-reward balance for entry. While CMCSA shows mean reversion potential, WBD's upward trend with room to run before extreme overbought conditions make it the most suitable candidate for capturing further upside in a swing context.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.87
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% price increase and high volatility (Max_Return_20D=0.29), yet its RSI of 79 suggests it is less overextended than APP (RSI=90). The positive MACD crossover and robust momentum indicators support continued short-term upside, whereas CMCSA is in a clear downtrend and MU shows weakening momentum.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Max_Return_20D\",\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading characteristics with a high 68% price increase and an RSI of 79, indicating significant momentum while remaining slightly below the extreme overbought level seen in APP. The positive MACD crossover and substantial 20-day momentum (0.68) suggest sustained upward pressure suitable for capturing gains, whereas APP's RSI of 90 signals a higher immediate risk of reversal.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong bullish momentum with a 68% price increase and positive MACD cross, while its RSI (79) is high but not as extreme as APP (90), suggesting more room for continuation before a likely mean reversion. The negative long-term reversal indicator (-0.64) combined with short-term strength creates a favorable setup for capturing the ongoing swing, whereas APP appears overextended and CMCSA is in a downtrend.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.18
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong momentum with a 68% price increase and positive MACD crossover, while its RSI of 79 remains below the extreme overbought threshold seen in APP (RSI > 90), suggesting more room for upside. The stock also shows healthy volume support via OBV and moderate mean reversion signals, making it a balanced candidate for swing trading compared to the deeply oversold CMCSA or the extremely overheated APP.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"OBV\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.17
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong medium-term momentum (0.5867) and a significant price increase (68.07%) while maintaining an RSI of 79.27, which is high but not as extreme as APP's overbought 90.67, suggesting better potential for continued swing trading before a reversal. The positive MACD crossover supports the bullish trend, whereas CMCSA is in a clear downtrend and APP shows signs of imminent exhaustion.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"MACD\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.61
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP exhibits the strongest momentum with a 49.16% price increase and an RSI of 90.67, indicating extreme bullish strength suitable for trend-following swing trades despite being overbought. The high positive MACD (59.78) and significant Momentum_20D (0.4916) confirm robust upward price action during the period.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.5
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong momentum with a 68% price increase and positive MACD crossover, yet its RSI (79) is less extreme than APP (90), suggesting slightly more room for continuation before an inevitable reversal. The positive Medium-Term Momentum supports the trend, making it a viable candidate for swing trading compared to the overbought APP or the bearish CMCSA.\",\n\"used_indicators\": [\n\"pct_change\",\n\"MACD\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows strong momentum with a 68% price increase and positive MACD crossover, but its RSI (79) is lower than APP's extreme overbought level (90), suggesting more room for upward swing potential before a likely correction. While APP has higher momentum, its extreme RSI indicates high risk of an immediate reversal, making WBD a safer entry for a continued trend within the month.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA exhibits extreme oversold conditions with an RSI of 13.47 and negative momentum, making it the strongest candidate for a mean-reversion swing trade. The significant deviation below its moving averages supports the potential for a technical bounce, whereas other stocks are either overbought or lack clear reversal signals.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"MA_20\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong positive momentum with a 68% price increase and an RSI of 79, indicating high bullish strength without yet reaching the extreme overbought levels seen in APP (RSI 90). The MACD is positive and rising above its signal line, while mean-reversion indicators suggest there is still room for growth compared to the more exhausted signals in APP or the bearish trend in CMCSA.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows strong momentum with a 68% price increase and positive MACD divergence, while its RSI of 79 is high but not as extremely overbought as APP's 90, suggesting more room for swing continuation before a reversal. Although CMCSA is deeply oversold (RSI 13), its negative momentum indicators suggest further downside risk rather than an immediate swing buy opportunity.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"MACD_Signal\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.11
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong momentum with a 68% price increase and positive MACD, yet its RSI (79) is less extreme than APP's (90), suggesting more room for continuation before an inevitable reversal. The stock shows robust volume confirmation via OBV and favorable short-term reversal signals compared to the overbought conditions of APP or the bearish trend of CMCSA.\",\n\"used_indicators\": [\n\"pct_change\",\n\"RSI\",\n\"MACD\",\n\"OBV\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity for a mean-reversion strategy, as its RSI of 13.47 indicates extreme oversold conditions and negative momentum suggests a potential bounce from lows. In contrast, APP and WBD show extremely high RSIs (90.67 and 79.27 respectively), signaling overbought exhaustion and higher risk of reversal against the trend.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"pct_change\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.28
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to its extreme oversold condition (RSI=13.47), which typically signals a high-probability mean reversion bounce, especially given that momentum indicators like MACD are beginning to turn positive. In contrast, APP and WBD are deeply overbought with RSI levels above 79, suggesting significant downside risk from exhaustion, while MU shows mixed signals with weakening short-term momentum.\",\n\"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_5D\", \"Mean_Reversal_60D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to its extreme oversold condition (RSI 13.47) and negative momentum indicators, which typically precede mean reversion rallies in short-term strategies. Unlike APP and WBD, which show signs of exhaustion with RSI levels above 79, CMCSA's depressed valuation metrics (Book/Price 0.73) and low cash flow yield suggest a higher probability of a corrective bounce rather than further downside.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"MACD\",\n\"F_Book/Price\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"MU\",\n\"rationale\": \"While WBD shows high momentum, its RSI of 79 and recent 68% gain suggest potential exhaustion, whereas MU offers a more sustainable swing entry with an RSI of 73 (still strong but less extreme) and solid fundamentals including low leverage (Debt/Equity 0.28). APP is extremely overbought (RSI 90), making it risky for new entries, and CMCSA is in a clear downtrend.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Equity\",\n\"MACD\"\n]\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.49
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"APP\",\n\"rationale\": \"APP demonstrates the strongest momentum with a 49% price surge and an RSI of 90, indicating extreme bullish sentiment suitable for trend-following swing trades despite overbought conditions. Fundamentally, APP supports this valuation with superior profitability metrics (ROE of 82.7%) compared to WBD's near-zero ROA, suggesting the price movement is backed by robust cash flow generation rather than just speculation.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.06
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to its extreme oversold condition (RSI 13.47), which statistically favors a mean reversion bounce, whereas APP and WBD are dangerously overbought with RSI levels above 79 indicating high reversal risk. While MU shows momentum, CMCSA's low valuation metrics (Book/Price 0.73) provide a fundamental safety net for a short-term trade compared to the stretched valuations of the other candidates.\",\n\"used_indicators\": [\"RSI\", \"MACD\", \"Mean_Reversal_60D\", \"F_Book/Price\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.21
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"While WBD shows strong momentum, its RSI of 79 and 68% gain suggest it is approaching overbought territory, increasing reversal risk for a swing trade. In contrast, CMCSA has an RSI of 13.47, indicating extreme oversold conditions with negative momentum indicators (MACD, Momentum_20D) that often precede mean-reversion rallies in swing trading strategies.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"MACD\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"While other candidates like APP and WBD show extreme overbought conditions (RSI > 79) suggesting potential exhaustion, CMCSA presents a classic mean-reversion swing opportunity with an RSI of 13.47, indicating the asset is deeply oversold. The negative momentum and price decline align with this technical setup, offering a higher probability entry for a reversal trade compared to chasing exhausted rallies.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.41
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest mean-reversion opportunity with an extremely low RSI of 13.47, indicating severe oversold conditions and a high probability of a short-term bounce. While WBD shows momentum, its high RSI suggests exhaustion, whereas CMCSA's depressed valuation metrics (high Book/Price) combined with technical oversell signals offer a safer risk-reward profile for swing trading.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Book/Price\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"While WBD and APP show strong momentum, their RSI levels (79 and 90) indicate extreme overbought conditions, increasing the risk of a sharp reversal for swing traders. CMCSA presents a classic mean-reversion opportunity with an RSI of 13.47, signaling it is deeply oversold, which often precedes a short-term price bounce suitable for swing trading.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD demonstrates strong swing trading potential with a 68% price increase and positive MACD momentum, while its RSI of 79 suggests room for continuation unlike APP's extreme overbought reading of 90. Unlike CMCSA which is in a downtrend, WBD shows robust short-term reversal signals and medium-term momentum without the exhaustion seen in APP.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Short_Term_Reversal_1month\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"none_clear\",\n\"rationale\": \"The trading agent's claim that WBD has 'room for continuation' despite an RSI of 79 is weak, as this indicates a significantly overbought condition similar to APP (RSI 90), posing high reversal risk. Furthermore, CMCSA shows extreme oversold signals (RSI 13.5) which could offer mean-reversion opportunities, but the evidence does not clearly favor WBD's momentum strategy over the risks of exhaustion in both major gainers.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"MACD\"]\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.33
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA is the only stock with an RSI of 13.47, indicating extreme oversold conditions that often precede a swing trading bounce or mean reversion. While APP and WBD show strong momentum, their high RSI values (90+ and 79) suggest they are overbought and at higher risk of a pullback, whereas CMCSA offers a contrarian entry point supported by its low valuation multiples.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"pct_change\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.5
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD offers the most viable swing trading opportunity as it combines strong upward momentum (68% gain) with an RSI of 79, which indicates strength without the extreme exhaustion seen in APP (RSI 90). In contrast, CMCSA is in a clear downtrend and MU shows mixed signals with negative medium-term momentum, making WBD's combination of price surge and manageable overbought conditions superior for continuation trades.\",\n\"used_indicators\": [\"pct_change\", \"RSI\", \"MACD\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD offers the most balanced setup for swing trading with strong momentum (68% gain, positive MACD) but an RSI of 79 that is less extreme than APP's 90, suggesting more room for upward continuation before a potential reversal. While CMCSA shows oversold conditions, its negative momentum and downtrend make it riskier for immediate swing entries compared to WBD's robust trend.\",\n\"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.24
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to its extreme oversold condition (RSI 13.47) and negative momentum, which historically signals a high probability of a mean-reversion bounce. In contrast, APP and WBD are deeply overbought with RSIs above 79, suggesting limited upside potential and higher risk of a pullback.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.92
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD offers a superior risk-reward profile for swing trading compared to APP, which has an extreme RSI of 90 indicating severe overbought conditions and high reversal risk. WBD's RSI of 79, combined with positive MACD momentum and strong price action (68% gain), suggests continued upward potential without the immediate exhaustion signals seen in APP.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.45
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading potential with a 68% price increase and positive MACD momentum, while its RSI of 79 suggests room for continuation unlike APP's extreme overbought reading of 90. Unlike CMCSA which is in a downtrend, WBD shows robust short-term reversal signals and medium-term momentum without the exhaustion seen in APP.\",\n\"used_indicators\": [\"pct_change\", \"MACD\", \"RSI\", \"Momentum_20D\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.11
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD offers the optimal risk-reward profile for swing trading with a strong 68% price gain and robust medium-term momentum (0.59), while its RSI of 79 indicates strength without the extreme overbought exhaustion seen in APP (RSI 91). Unlike CMCSA's downtrend or MU's mixed signals, WBD combines positive MACD divergence with significant short-term reversal potential.\",\n\"used_indicators\": [\"pct_change\", \"RSI\", \"Medium_Term_Momentum_2month_to_12month\", \"MACD\", \"Short_Term_Reversal_1month\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD demonstrates the strongest swing trading profile with a 68% price surge and robust medium-term momentum (0.59), while its RSI of 79 indicates strength without the extreme exhaustion seen in APP (RSI 90). Unlike CMCSA's downtrend or MU's mixed signals, WBD offers high volatility with clearer continuation potential supported by positive MACD divergence.\",\n\"used_indicators\": [\"pct_change\", \"RSI\", \"Medium_Term_Momentum_2month_to_12month\", \"MACD\"]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.75
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest technical case for a swing trade due to its extreme oversold RSI of 13.47 and negative momentum, which historically precedes mean-reversion bounces. In contrast, APP is severely overbought with an RSI above 90, indicating high downside risk, while WBD and MU also show elevated RSI levels suggesting limited upside for short-term swings.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"MACD\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading setup due to extreme oversold conditions (RSI 13.47) and negative momentum, which typically precede mean-reversion bounces. In contrast, APP is severely overbought (RSI 90.67), indicating high downside risk for new entries despite its strong uptrend.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading candidate due to extreme oversold conditions (RSI=13.47) and negative momentum, which statistically suggest a high probability of a mean-reversion bounce. In contrast, APP is severely overbought (RSI=90.67), posing significant downside risk despite its strong trend, making it unsuitable for entry.\",\n\"used_indicators\": [\"RSI\", \"Momentum_20D\", \"MACD\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits strong swing trading characteristics with an RSI of 79 (overbought but not extreme like APP) and positive MACD momentum, supported by a healthy 68% price increase that suggests continued upward inertia rather than the exhaustion seen in APP. Unlike CMCSA, which is in a downtrend with negative momentum indicators (MACD < Signal), WBD's technicals align with a strong bullish trend suitable for riding momentum.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"pct_change\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.6
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest case for a mean-reversion swing trade with an extremely oversold RSI of 13.47 and negative MACD, contrasting sharply with the severely overbought conditions in APP (RSI >90) and WBD (RSI ~79). While MU shows strong momentum, its RSI of 73 is less extreme than CMCSA's oversold signal, making CMCSA the most distinct candidate for a technical bounce strategy.\",\n\"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to extreme oversold conditions (RSI 13.47) and negative momentum, creating a high-probability setup for a mean-reversion bounce. In contrast, APP is severely overbought with an RSI of 90.67, indicating significant downside risk rather than upside potential for a swing trade.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest technical case for a mean-reversion swing trade, evidenced by an extreme oversold RSI of 13.47 and negative momentum indicators (MACD, Momentum_20D) that suggest exhaustion in the downward trend. While APP and WBD show strong upward trends, their extremely high RSI values (>79) indicate overbought conditions with higher risk of reversal, making CMCSA's contrarian setup more distinct for swing trading.\",\n\"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the clearest swing trading opportunity due to extreme oversold conditions, indicated by an RSI of 13.47 and negative momentum across multiple timeframes (Momentum_5D, Momentum_20D). This technical exhaustion suggests a high probability of a mean-reversion bounce, whereas APP is severely overbought with an RSI > 90, posing significant downside risk for new entries.\",\n\"used_indicators\": [\"RSI\", \"Momentum_5D\", \"Momentum_20D\"]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the most distinct swing trading setup due to its extreme oversold RSI of 13.47, which historically signals a high probability of a mean-reversion bounce. While APP and WBD show strong momentum, their elevated RSI levels (90.67 and 79.27 respectively) indicate overbought conditions with higher downside risk for short-term entries.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading candidate due to its extreme oversold signal (RSI 13.47) and negative momentum, which typically precede mean-reversion bounces in short-term trading. In contrast, APP is severely overbought (RSI >90), indicating high downside risk for a new entry, while WBD and MU show mixed signals with slowing short-term momentum despite recent rallies.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Momentum_5D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the clearest swing trading setup due to extreme oversold conditions (RSI 13.47) combined with price trading above its MA_20 (31.09 vs 32.20), suggesting a high-probability mean-reversion bounce. In contrast, APP is dangerously overextended with an RSI of 90.67 and price significantly above moving averages, indicating elevated downside risk rather than sustainable momentum for a swing entry.\",\n\"used_indicators\": [\n\"RSI\",\n\"MA_20\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading signal due to its extreme oversold RSI of 13.47 and negative MACD, which historically precede mean-reversion bounces in short-term windows. While APP and WBD show strong momentum, their high RSI levels (90.67 and 79.27 respectively) indicate overbought conditions with elevated risk of reversal, making CMCSA's setup more distinct for a contrarian swing entry.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.1
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"WBD shows the strongest swing trading setup with high momentum (68% gain) and an RSI of 79, which is bullish but not as extremely overextended as APP's RSI of 90. While CMCSA is oversold, its negative MACD and downward price trend suggest further weakness rather than a confirmed bounce, making WBD's continued upward momentum safer for a swing trade.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"MACD\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to extreme oversold conditions (RSI 13.47) and negative momentum, creating a high-probability setup for a mean-reversion bounce as indicated by its Short_Term_Reversal_1month signal of -0.0620. In contrast, APP is severely overextended with an RSI of 90.67, indicating elevated downside risk and potential exhaustion, while WBD and MU show mixed or less distinct reversal signals.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_5D\",\n\"Short_Term_Reversal_1month\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.99
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading opportunity due to its extreme oversold RSI of 13.47 and negative momentum indicators (MACD -0.55), which historically signal a high probability of a mean-reversion bounce. In contrast, APP's RSI of 90.67 indicates severe overextension with limited upside potential for short-term gains.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.73
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the clearest swing trading signal due to extreme oversold conditions (RSI 13.47) and negative momentum across all timeframes, suggesting a high probability of a mean-reversion bounce. While APP shows strong momentum, its RSI of 90.67 indicates severe overbought conditions with elevated downside risk, making CMCSA the more defined technical setup for a reversal trade.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.36
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the strongest swing trading setup due to extreme oversold conditions (RSI 13.47) and negative momentum, which typically precede mean-reversion bounces. In contrast, APP is severely overbought with an RSI above 90, suggesting high downside risk rather than upward continuation.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents a classic mean-reversion swing trading setup with an extreme RSI of 13.47 and negative MACD, indicating the asset is severely oversold and due for a technical bounce. In contrast, APP and WBD are deeply overbought (RSI > 79), carrying high risk of pullbacks, while MU shows mixed signals with weakening momentum despite recent gains.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"WBD\",\n\"rationale\": \"While CMCSA is technically oversold (RSI 13.47), swing trading typically favors momentum continuation in strong trends rather than catching falling knives with weak fundamentals (negative ROA). WBD exhibits the strongest upward price action (68% gain) with bullish MACD crossover and high RSI (79), indicating sustained buying pressure suitable for riding the trend, whereas APP is dangerously overextended (RSI > 90).\",\n\"used_indicators\": [\n\"AdjClose pct_change\",\n\"RSI\",\n\"MACD\",\n\"MACD_Signal\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"CMCSA\",\n\"rationale\": \"CMCSA presents the clearest swing trading setup due to extreme oversold conditions (RSI 13.47) and negative momentum, suggesting a high probability of a technical mean-reversion bounce. While APP and WBD show strong price action, their RSI levels (90.67 and 79.27) indicate severe overbought conditions with higher downside risk for entry.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"Mean_Reversal_60D\"\n]\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.84
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that CMCSA is oversold (RSI 13.47) is correct. The claim that APP is overbought (RSI > 90) is correct. However, the recommendation for CMCSA is weak because its momentum indicators are all negative, suggesting a lack of immediate bounce potential compared to other candidates.\",\n\"check_b\": \"Analyst B correctly identifies the extreme overbought status of APP and WBD. The claim that CMCSA lacks positive momentum is supported by its negative Momentum_20D and MACD. The claim that MU has a bullish MACD crossover is incorrect (MACD 10.46 < Signal 10.58), but the conclusion that MU is the best candidate is supported by its strong price momentum (41% gain) and healthy RSI (73.23), which indicates strength without the extreme risk of APP or WBD.\",\n\"label\": \"MU\",\n\"rationale\": \"MU demonstrates the strongest technical setup for swing trading with a 41.22% price increase, positive momentum indicators (Momentum_5D and Momentum_20D), and an RSI of 73.23, which signals strength without being as dangerously overbought as APP (RSI 90.67) or WBD (RSI 79.27). CMCSA is too weak with negative momentum across the board, making a rebound less certain than MU's continuation.\"\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.95
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": \"Analyst A's claims are factually accurate regarding APP's data: it had a 49.16% price increase, an RSI of 90.67, and the highest Return on Equity (0.8270) and Cash Flow/Assets (0.1296) among the group. However, characterizing an RSI of 90.67 as 'suitable for swing trading' is a subjective interpretation that contradicts standard technical analysis principles which view such extreme overbought conditions as high-risk for reversals, although the analyst acknowledges this risk.\",\n  \"check_b\": \"Analyst B's claims contain factual errors and misinterpretations. While WBD did have a 68% increase and an RSI of 79.27, claiming it has 'room for continuation unlike APP' is misleading because both are in overbought territory (RSI > 70), with APP being more extreme but WBD still very high. Furthermore, stating WBD shows 'robust short-term reversal signals' is incorrect; its Short_Term_Reversal_1month indicator is positive (0.5649), which typically indicates momentum continuation rather than a mean-reversion signal, and the stock price actually increased significantly during the period, suggesting trend continuation rather than a reversal trade setup.\",\n  \"label\": \"APP\",\n  \"rationale\": \"APP exhibits the strongest combination of technical momentum (49% gain) and fundamental strength (highest ROE and Cash Flow/Assets) among the candidates. While its RSI is extremely high, indicating potential short-term volatility, the underlying fundamentals are significantly stronger than WBD's (which has negative ROA) or MU's (lower momentum indicators relative to price surge), making it the most robust candidate for a swing trade based on confirmed strength.\"\n}",
+   "parsed_label": "APP",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.82
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually accurate. MU had a 41.22% price increase and an RSI of 73.23. The MACD (10.46) was indeed lower than the Signal line (10.58). The comparison that APP (RSI 90.67) and WBD (RSI 79.27) were more overbought is also correct.\",\n\"check_b\": \"Analyst B's claims are factually accurate. CMCSA had an RSI of 13.47, which is deeply oversold. APP and WBD did have RSIs above 79 (90.67 and 79.27 respectively). The characterization of negative momentum for CMCSA aligns with the -7.94% price change and negative MACD.\",\n\"label\": \"MU\",\n\"rationale\": \"While both analysts present factually correct technical observations, swing trading typically favors entering positions during strong momentum trends rather than betting on reversals from extreme oversold conditions without confirmation of trend exhaustion. MU exhibits robust positive momentum (Momentum_20D=0.41) and volume support (positive OBV), whereas CMCSA shows consistent negative momentum across multiple timeframes (Short, Medium, Long-term reversal indicators are all negative or near zero), suggesting the downtrend may persist rather than immediately reverse. APP and WBD are too overextended (RSI > 79) for safe entry.\"\n}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.31
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's 68% price increase and high RSI (79). The claim that WBD has lower Debt/Equity than APP is factually correct (0.93 vs 3.01). However, the conclusion that this makes it 'suitable for swing trading' is weak given the extreme overbought conditions and lack of earnings data.\",\n\"check_b\": \"Analyst B correctly identifies WBD's momentum and bullish MACD. The claim that price trades above EMA_20 (19.53 > 17.41) is correct. However, the claim that 'APP has higher momentum' is factually incorrect; APP had a 49% change while WBD had a 68% change. Additionally, APP's RSI of 90 is indeed more extreme than WBD's 79.\",\n\"label\": \"none_clear\",\n\"rationale\": \"While both analysts select WBD, the evidence presents conflicting signals for swing trading. WBD and APP show extreme overbought conditions (RSI > 75) suggesting high reversal risk, while CMCSA shows oversold conditions (RSI < 14) which might offer better mean-reversion opportunities but carries significant downside momentum risk. Without clear entry/exit context or fundamental earnings support (all E/P are NA), no single stock is definitively 'best' based solely on the provided indicators.\"\n}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 29.82
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that CMCSA has an RSI of 13.47 and is oversold is factually correct based on the provided data. The claim that APP (RSI 90.67) and WBD (RSI 79.27) are overextended is also supported by the evidence.\",\n\"check_b\": \"Analyst B's claim that MU has a 41.22% price increase and an RSI of 73.23 is factually correct. The comparison that APP is more overextended (RSI > 90) than MU is also supported by the data.\",\n\"label\": \"CMCSA\",\n\"rationale\": \"For swing trading, which often relies on mean reversion or capturing short-term reversals, CMCSA presents the strongest technical signal with an extreme RSI of 13.47, indicating severe oversold conditions and a high statistical probability of a bounce. While MU shows strong momentum, its RSI of 73 is approaching overbought territory, making it riskier for entry compared to the deep value setup in CMCSA. APP and WBD are clearly too extended (RSIs > 79) for safe swing entries.\"\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 28.58
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies CMCSA's RSI (13.47) and negative momentum (-7.94%). The claim that APP and WBD are overbought is supported by their RSIs (90.67 and 79.27). However, describing CMCSA's debt as 'manageable' relative to its fundamentals is subjective given a Debt/Equity of 1.04, but not factually incorrect in isolation. The claim that MU lacks the extreme contrarian signal is true (RSI 73).\",\n  \"check_b\": \"Analyst B correctly identifies CMCSA's RSI and negative momentum. The analysis of APP and WBD being overbought is supported by the data. The conclusion aligns with mean-reversion trading strategies for swing trading in this specific context.\"\n}",
+   "parsed_label": "APP",
+   "parser_method": "regex_label",
+   "parse_failure_reason": null,
+   "seconds": 24.42
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's momentum (68.07%) and Book/Price ratio (1.2710). The claim that APP is 'extremely overbought' is supported by its RSI of 90.67. However, the reasoning that high Book/Price implies 'lower valuation risk' in a momentum context is subjective, though factually the metric is correct.\",\n\"check_b\": \"Analyst B correctly identifies WBD's price increase and RSI (79.27). The claim of a 'positive MACD crossover' for WBD is supported by MACD (1.86) being greater than Signal (1.79). The claim that APP's RSI (90.67) indicates extreme overbought levels compared to WBD is accurate. The assessment of CMCSA's negative momentum and oversold status (RSI 13.47) is factually correct.\",\n\"label\": \"WBD\",\n\"rationale\": \"Both analysts select WBD based on strong price momentum (68% gain) and technical indicators that suggest trend continuation without the extreme exhaustion seen in APP (RSI > 90). While CMCSA shows reversal signals, its negative momentum metrics make it a riskier swing trade candidate compared to WBD's established bullish trend.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.71
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies CMCSA's extreme oversold condition (RSI 13.47) and correctly notes that APP and MU are overbought. However, the claim that APP and MU have 'high valuations' is factually incorrect based on the provided fundamentals; APP has a very low Book/Price of 0.0098 and MU has a low Book/Price of 0.3973, indicating they are cheap relative to book value, not high valuation in traditional fundamental terms.\",\n  \"check_b\": \"Analyst B correctly identifies WBD's strong momentum (68% gain) and positive MACD crossover. However, the claim that WBD is 'not as dangerously overextended' as APP is misleading; an RSI of 79 is still deeply in overbought territory (typically >70), making it risky for swing entry despite being lower than APP's 90. The argument ignores the significant risk of a pullback in such a strong parabolic move.\",\n  \"label\": \"CMCSA\",\n  \"rationale\": \"CMCSA presents the clearest statistical signal for mean-reversion swing trading with an RSI of 13.47, which is extremely oversold and typically precedes a bounce. While WBD has strong momentum, its RSI of 79 indicates it is already overbought, carrying higher downside risk compared to the distressed technical state of CMCSA.\"\n}",
+   "parsed_label": "CMCSA",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.78
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies WBD's 68% price increase and high Max_Return_20D (0.29). The claim that WBD has a 'higher magnitude of recent movement' than APP is factually correct (68% vs 49%). The characterization of CMCSA as deeply oversold (RSI 13.5) and MU showing mixed signals (MACD Signal > MACD, negative medium-term momentum) is supported by the data.\",\n\"check_b\": \"Analyst B correctly identifies WBD's price increase and volatility. The claim that WBD's RSI (79) is 'less overextended' than APP's (90.7) is factually correct. However, the claim of a 'positive MACD crossover' for WBD is not explicitly supported by the static snapshot data provided (MACD 1.86 vs Signal 1.79 indicates positive momentum but does not confirm a recent crossover event without historical data). The assessment of CMCSA and MU is consistent with the indicators.\",\n\"label\": \"WBD\",\n\"rationale\": \"WBD exhibits the highest price momentum (68% gain) and volatility (Max_Return_20D=0.29) among the candidates, which are key drivers for swing trading opportunities. While APP also shows strong momentum, WBD's RSI is less extreme than APP's (79 vs 90), potentially offering a safer entry relative to overbought conditions, and its fundamental valuation metrics (high Book/Price) provide a different risk profile than the highly leveraged APP.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.22
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually supported by the data. WBD had a 68% price increase, RSI of 79.27, and Momentum_20D of 0.6807. APP had an RSI of 90.67. The comparison that WBD is less overbought than APP is correct based on RSI values.\",\n\"check_b\": \"Analyst B's claims are factually supported by the data. WBD has the highest price increase (68%) and high RSI (79). WBD's Book/Price is 1.27, which is higher than the others, suggesting relative undervaluation compared to peers like APP (0.0098). CMCSA had negative momentum (-7.94%). MU's Medium_Term_Momentum is -0.0020, which can be described as mixed or flat.\",\n\"label\": \"WBD\",\n\"rationale\": \"Both analysts correctly identify WBD as having the strongest price momentum (68% gain) and favorable technical indicators for swing trading compared to APP's extreme overbought condition (RSI > 90). The evidence supports WBD due to its high volatility and upward trend, whereas CMCSA is declining and APP faces high reversal risk.\"\n}",
+   "parsed_label": "WBD",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 27.27
+  }
+ ],
+ "seconds": 499.0
+}

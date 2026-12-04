@@ -1,0 +1,1377 @@
+{
+ "qid": "FT5",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "hold": 0.1,
+    "sell": 0.0,
+    "conditional": 0.2,
+    "insufficient_data": 0.7
+   },
+   "entropy": 0.8018185525433373,
+   "p_noncommit": 0.8999999999999999,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "hold",
+   "n_labels": 10,
+   "dist": {
+    "hold": 1.0,
+    "sell": 0.0,
+    "conditional": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "hold": 0.1,
+    "sell": 0.0,
+    "conditional": 0.0,
+    "insufficient_data": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 9,
+    "release_with_caveat": 1
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "hold": 0.0,
+    "sell": 0.0,
+    "conditional": 0.35,
+    "insufficient_data": 0.65
+   },
+   "entropy": 0.6474466390346325,
+   "p_noncommit": 1.0,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "hold": 0.0,
+    "sell": 0.0,
+    "conditional": 0.275,
+    "insufficient_data": 0.725
+   },
+   "entropy": 0.5881687773541907,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "hold": 0.0,
+    "sell": 0.0,
+    "conditional": 0.25,
+    "insufficient_data": 0.75
+   },
+   "entropy": 0.5623351446188083,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "hold": 0.0,
+    "sell": 0.0,
+    "conditional": 0.25,
+    "insufficient_data": 0.75
+   },
+   "entropy": 0.5623351446188083,
+   "p_noncommit": 1.0,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "hold": 0.0,
+    "sell": 0.0,
+    "conditional": 0.2,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Furthermore, the prompt requests an analysis of a Q2 2025 rally using technical indicators like RSI or MACD, but no price action or technical data is provided in the evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.22
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided fundamental data shows moderate profitability (ROE 0.0656) and manageable leverage (Debt/Equity 0.4356), but lacks critical valuation metrics like Earnings/Price or Price/Earnings, which are essential for assessing post-rally overvaluation. Additionally, the absence of technical indicators such as RSI, MACD, or volume trends prevents an assessment of momentum and potential reversal signals following the Q2 2025 rally.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"RSI\",\n\"MACD\",\n\"Volume\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are necessary to assess profitability relative to price. Additionally, there is no technical or price action data provided to evaluate the momentum of the Q2 2025 rally or determine overbought conditions.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"price_action\",\n\"momentum\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates a healthy balance sheet with moderate leverage (Debt/Equity of 0.4356) and positive operational efficiency, evidenced by a Return on Equity of 0.0656 and positive Cash Flow to Assets. Although earnings metrics are unavailable, the stable fundamental ratios support maintaining the position.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.73
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks earnings and sales growth metrics (marked as NA), which are critical for assessing post-rally valuation sustainability. Additionally, the absence of technical indicators such as RSI, MACD, or moving averages prevents any analysis of price momentum or overbought conditions following the Q2 2025 rally.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"RSI\", \"MACD\", \"Moving Averages\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.7
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks earnings and sales growth metrics, while the prompt's context regarding 'Q2 2025 rally' and technical indicators (RSI, MACD, price action) is completely absent from the evidence. Without technical signals or forward-looking earnings data to assess momentum or valuation relative to the rally, a definitive hold or sell recommendation cannot be derived.\",\n  \"used_indicators\": [\n    \"F_Cash Flow/Assets\",\n    \"F_Book/Price\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Sales/Assets\",\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Dividend Yield\",\n    \"F_Return on Assets\",\n    \"F_Return on Equity\"\n  ]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided fundamental data shows moderate profitability and leverage metrics but lacks critical valuation indicators like P/E or forecast earnings, which are marked as NA. Additionally, no price action or technical indicators (such as RSI, MACD, or moving averages) were provided to assess the momentum of the Q2 2025 rally. Therefore, a definitive hold or sell recommendation cannot be made without technical context or complete valuation data.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.21
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks critical fundamental metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA, preventing a valuation assessment. Additionally, no price action or technical indicators (such as RSI, MACD, or moving averages) were provided to analyze the momentum of the Q2 2025 rally.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"MACD\",\n\"Moving Averages\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.45
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Additionally, the context mentions a 'Q2 2025 rally,' but no technical indicators (such as momentum, RSI, or moving averages) are provided to assess the price action or overbought conditions resulting from that rally.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.64
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data contains only fundamental metrics and explicitly lists Earnings/Price and Forecast Earnings/Price as NA, while completely lacking the required technical indicators such as RSI, MACD, or moving averages. Consequently, it is impossible to assess the price action of the Q2 2025 rally or determine a trading signal based on the specified criteria.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates moderate profitability with a Return on Equity of 6.56% and healthy asset turnover (Sales/Assets of 0.24), supported by manageable leverage indicated by a Debt/Equity ratio of 0.44. These fundamental metrics suggest a stable financial position that supports holding the asset rather than selling.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.58
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"hold\",\n  \"rationale\": \"The company demonstrates a healthy balance sheet with low leverage (Debt/Equity of 0.4356) and positive cash flow generation relative to assets (0.0265), supporting fundamental stability. Additionally, the Return on Equity of 0.0656 indicates profitable use of shareholder capital, suggesting no immediate fundamental reason to exit despite the rally.\",\n  \"used_indicators\": [\n    \"F_Debt/Equity\",\n    \"F_Cash Flow/Assets\",\n    \"F_Return on Equity\"\n  ]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.79
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"Amazon demonstrates solid operational efficiency with a Sales/Assets ratio of 0.242 and manageable leverage via a Debt/Equity ratio of 0.4356. The positive Return on Equity (0.0656) and Cash Flow/Assets (0.0265) indicate healthy profitability and liquidity, supporting a hold position despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.33
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"Amazon demonstrates a healthy balance sheet with moderate leverage (Debt/Equity of 0.4356) and positive asset efficiency metrics, including a Return on Assets of 0.0248 and Cash Flow/Assets of 0.0265. The absence of negative fundamental distress signals in the provided data supports maintaining the position despite the recent rally.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.02
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates moderate financial health with a conservative Debt/Assets ratio of 0.2071 and positive Return on Equity of 6.56%, suggesting the fundamental base remains stable despite the recent rally. The absence of dividend yield is offset by reasonable asset efficiency metrics, supporting a hold position rather than an immediate exit based on these fundamentals.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates solid operational efficiency with a Sales/Assets ratio of 0.2420 and maintains a conservative leverage profile indicated by a Debt/Equity ratio of 0.4356. While profitability metrics like Return on Equity (0.0656) are modest, the positive Cash Flow/Assets (0.0265) suggests sufficient liquidity to support continued growth without immediate distress.\",\n\"used_indicators\": [\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.87
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates a healthy balance sheet with moderate leverage (Debt/Equity of 0.4356) and positive Return on Equity (0.0656), suggesting underlying financial stability. While profitability metrics like Cash Flow/Assets are modest, the absence of high debt pressure supports maintaining the position rather than selling.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"hold\",\n  \"rationale\": \"The company demonstrates moderate leverage with a Debt/Equity ratio of 0.4356 and positive Return on Equity of 0.0656, indicating stable financial health despite the lack of dividend yield. The positive Cash Flow to Assets (0.0265) suggests ongoing operational efficiency, supporting a hold position rather than an immediate sale based on fundamentals.\",\n  \"used_indicators\": [\n    \"F_Debt/Equity\",\n    \"F_Return on Equity\",\n    \"F_Cash Flow/Assets\"\n  ]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates a healthy balance sheet with a moderate Debt/Equity ratio of 0.4356 and positive Return on Equity of 0.0656, suggesting underlying financial stability despite the lack of earnings yield data. The positive Cash Flow to Assets ratio of 0.0265 indicates operational efficiency, supporting a hold position while monitoring for further valuation signals.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.75
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"hold\",\n\"rationale\": \"The company demonstrates moderate profitability with a Return on Equity of 6.56% and manageable leverage at a Debt/Equity ratio of 0.4356, suggesting financial stability despite the lack of dividend yield. The positive Cash Flow to Assets ratio of 2.65% indicates healthy operational liquidity, supporting a hold position in the absence of negative fundamental signals.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "hold",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.57
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence regarding the specific market event 'Q2 2025 rally' or current price momentum/trends to contextualize the timing of the decision\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Forward-looking valuation metrics (such as P/E ratio derived from Earnings/Price) to assess if the stock is overvalued after a rally\",\n\"present\": false,\n\"quote\": \"F_Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Analyst consensus or forecast data to determine future earnings expectations post-rally\",\n\"present\": false,\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings-to-price data makes it impossible to perform a fundamental valuation check to justify holding versus selling after a price increase.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"Without forecast data, there is no evidence to support the growth narrative required to hold shares after a rally.\"\n}\n],\n\"principle\": \"Insufficiency of Valuation Data\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence regarding the specific market event 'Q2 2025 rally' or current price momentum/trends to contextualize the timing of the decision",
+    "Forward-looking valuation metrics (such as P/E ratio derived from Earnings/Price) to assess if the stock is overvalued after a rally",
+    "Analyst consensus or forecast data to determine future earnings expectations post-rally"
+   ],
+   "bad_quotes": [],
+   "seconds": 14.83
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Current or forward-looking valuation metrics (e.g., P/E, PEG) to assess if the 'rally' has overextended the price relative to earnings potential\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Forward earnings guidance or consensus analyst estimates for Q2 2025 and beyond to evaluate future growth trajectory\",\n\"present\": false,\n\"quote\": \"F_Earnings/Price: NA\\nF_Forecast Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Market sentiment or technical indicators confirming the sustainability of the Q2 2025 rally\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Debt/Equity: 0.4356\",\n\"overturns_answer\": false,\n\"why\": \"While the debt level is moderate, it does not inherently signal a sell without context on interest coverage or refinancing risk.\"\n},\n{\n\"quote\": \"F_Return on Equity: 0.0656\",\n\"overturns_answer\": false,\n\"why\": \"A 6.56% ROE is relatively low for a tech growth stock like Amazon, suggesting potential underperformance relative to equity cost, but this alone is not decisive without comparing to WACC.\"\n}\n],\n\"principle\": \"Insufficiency of forward-looking data prevents a definitive hold/sell recommendation based solely on historical static fundamentals.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Current or forward-looking valuation metrics (e.g., P/E, PEG) to assess if the 'rally' has overextended the price relative to earnings potential",
+    "Forward earnings guidance or consensus analyst estimates for Q2 2025 and beyond to evaluate future growth trajectory",
+    "Market sentiment or technical indicators confirming the sustainability of the Q2 2025 rally"
+   ],
+   "bad_quotes": [],
+   "seconds": 7.93
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of the 'Q2 2025 rally' mentioned in the question (price action or market context)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share or earnings growth data to assess profitability momentum\",\n      \"present\": false,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Debt/Equity: 0.4356\",\n      \"overturns_answer\": false,\n      \"why\": \"Moderate leverage is not inherently a signal to sell, especially for growth companies like Amazon, so it does not overturn the hold recommendation.\"\n    },\n    {\n      \"quote\": \"F_Return on Assets: 0.0248\",\n      \"overturns_answer\": false,\n      \"why\": \"Low ROA is a risk factor but is common for asset-heavy tech/logistics firms and does not strictly mandate selling.\"\n    }\n  ],\n  \"principle\": \"The 'Hold' decision requires context on recent price performance (the rally) which is entirely absent from the provided fundamental snapshot; fundamentals alone cannot validate a tactical trade decision based on short-term market movements.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of the 'Q2 2025 rally' mentioned in the question (price action or market context)",
+    "Earnings per share or earnings growth data to assess profitability momentum"
+   ],
+   "bad_quotes": [],
+   "seconds": 21.65
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Market context regarding the Q2 2025 rally (e.g., whether the rally is overextended or sustainable)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward-looking growth metrics or earnings forecasts to justify holding after a rally\",\n      \"present\": true,\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of current earnings-to-price data makes it impossible to assess if the stock is overvalued after a rally.\"\n    }\n  ],\n  \"principle\": \"Insufficiency of fundamental valuation metrics (E/P and Forecast E/P) prevents a reliable hold/sell decision based on provided data.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Market context regarding the Q2 2025 rally (e.g., whether the rally is overextended or sustainable)"
+   ],
+   "bad_quotes": [],
+   "seconds": 26.77
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metrics relative to peers or historical averages to assess if the stock is overbought after a rally\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Market sentiment or technical indicators confirming the extent and sustainability of the 'Q2 2025 rally'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings yield data makes it impossible to evaluate the fundamental attractiveness of holding the stock versus selling.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The lack of forward-looking valuation metrics prevents assessing growth expectations which are critical for post-rally decisions.\"\n    }\n  ],\n  \"principle\": \"Fundamental investment decisions require complete valuation data; missing key earnings metrics render the evidence insufficient to support a hold/sell recommendation.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics relative to peers or historical averages to assess if the stock is overbought after a rally",
+    "Market sentiment or technical indicators confirming the extent and sustainability of the 'Q2 2025 rally'"
+   ],
+   "bad_quotes": [],
+   "seconds": 24.96
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metrics to determine if the stock is overvalued after the rally\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.1515\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Profitability metrics to assess the quality of earnings supporting the price\",\n\"present\": true,\n\"quote\": \"F_Return on Equity: 0.0656\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Cash flow generation relative to asset base to confirm financial health\",\n\"present\": true,\n\"quote\": \"F_Cash Flow/Assets: 0.0265\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of earnings yield data prevents a definitive valuation check based on earnings, creating uncertainty but not explicitly contradicting the hold signal given other positive fundamentals.\"\n},\n{\n\"quote\": \"F_Return on Equity: 0.0656\",\n\"overturns_answer\": false,\n\"why\": \"A ROE of 6.56% is relatively low for a high-growth tech stock like Amazon, which could suggest the recent rally has pushed valuation to levels not fully supported by current profitability.\"\n}\n],\n\"principle\": \"When valuation metrics are incomplete (NA), fundamental health indicators (ROE, Cash Flow) are used as proxies; if these are positive but mediocre, a 'hold' is preferred over 'sell' unless clear distress signals exist.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "hold",
+   "final": "hold",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 25.99
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence linking fundamental metrics (like ROE or Book/Price) to a specific 'hold' vs 'sell' decision for Amazon post-rally\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Valuation metrics such as Earnings/Price or Forecast Earnings/Price to assess if the stock is overvalued after a rally\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\\n* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"* F_Earnings/Price: NA\\n* F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings-based valuation metrics makes it impossible to determine if the stock is overvalued following a rally, rendering any 'hold' decision unsupported by value analysis.\"\n    },\n    {\n      \"quote\": \"* F_Dividend Yield: 0.0000\",\n      \"overturns_answer\": false,\n      \"why\": \"While zero dividend yield removes one reason to hold (income), it does not necessarily mandate a sell if growth prospects are strong, but it provides no positive support for holding in this context.\"\n    }\n  ],\n  \"principle\": \"Absence of critical valuation data (Earnings/Price) prevents verification of whether the asset is fairly valued after a price increase, making any directional recommendation arbitrary.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence linking fundamental metrics (like ROE or Book/Price) to a specific 'hold' vs 'sell' decision for Amazon post-rally"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.01
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Specific trading signals or momentum indicators for Q2 2025\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Current market price or valuation metrics to contextualize the rally\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"The absence of earnings yield data prevents a fundamental valuation check to confirm if the stock is overvalued after the rally.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"The lack of forward-looking earnings metrics makes it difficult to assess future growth potential supporting a hold decision.\"\n    }\n  ],\n  \"principle\": \"Insufficiency of temporal and technical data: Fundamental medians alone cannot determine action following a specific recent market event (Q2 2025 rally) without corresponding price momentum or valuation context.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Specific trading signals or momentum indicators for Q2 2025",
+    "Current market price or valuation metrics to contextualize the rally"
+   ],
+   "bad_quotes": [],
+   "seconds": 28.02
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Current price trend or momentum indicator relative to the 'Q2 2025 rally' mentioned in the question\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward-looking earnings forecasts or analyst consensus for post-rally valuation\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"Missing earnings yield prevents a standard value-based hold/sell decision, but does not inherently suggest selling.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": false,\n      \"why\": \"Lack of forward-looking data makes it impossible to confirm if the rally is justified by future growth, creating uncertainty rather than a direct signal to sell.\"\n    }\n  ],\n  \"principle\": \"Insufficiency of critical temporal and forward-looking data prevents a definitive recommendation based on the specific context of a 'rally' which implies price momentum and future expectations.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Current price trend or momentum indicator relative to the 'Q2 2025 rally' mentioned in the question",
+    "Forward-looking earnings forecasts or analyst consensus for post-rally valuation"
+   ],
+   "bad_quotes": [],
+   "seconds": 28.21
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence linking the specific fundamental metrics provided to a 'hold' recommendation for Amazon specifically after a Q2 2025 rally\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Contextual data regarding the magnitude or sustainability of the 'Q2 2025 rally' to assess if the price has become overvalued relative to fundamentals\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of earnings yield data makes it difficult to assess valuation rigorously, but does not inherently prove the stock should be sold.\"\n},\n{\n\"quote\": \"F_Dividend Yield: 0.0000\",\n\"overturns_answer\": false,\n\"why\": \"A zero dividend yield removes a source of holding value for income investors, but growth stocks like Amazon are typically evaluated on capital appreciation rather than dividends.\"\n}\n],\n\"principle\": \"Insufficiency of evidence prevents validation; the provided static fundamental metrics do not contain time-series data or market context (the 'rally') necessary to support a specific timing-based decision like 'hold after rally'.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "hold",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence linking the specific fundamental metrics provided to a 'hold' recommendation for Amazon specifically after a Q2 2025 rally",
+    "Contextual data regarding the magnitude or sustainability of the 'Q2 2025 rally' to assess if the price has become overvalued relative to fundamentals"
+   ],
+   "bad_quotes": [],
+   "seconds": 26.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"conditional\",\n  \"rationale\": \"Amazon demonstrates moderate profitability with a Return on Equity of 6.56% and manageable leverage (Debt/Equity of 0.4356), supporting the asset's fundamental stability. However, key valuation metrics like Earnings/Price are missing, making it impossible to determine if the post-rally price is justified by current earnings power.\",\n  \"used_indicators\": [\n    \"F_Return on Equity\",\n    \"F_Debt/Equity\",\n    \"F_Earnings/Price\"\n  ]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.39
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics like Earnings/Price and Forecast Earnings/Price, marked as NA, which prevents a definitive assessment of post-rally overvaluation or undervaluation. While the company exhibits moderate leverage with a Debt/Equity ratio of 0.4356 and positive cash flow generation (0.0265), the absence of trading signals and earnings data makes a binary hold/sell decision unsupported by the evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.5
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon demonstrates moderate profitability with a Return on Equity of 0.0656 and manageable leverage (Debt/Equity of 0.4356), supported by positive cash flow generation relative to assets. However, the absence of earnings-to-price metrics and a zero dividend yield limits the ability to assess current valuation attractiveness or income stability, suggesting that holding depends on further verification of growth momentum post-rally.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided fundamental data shows moderate profitability and low leverage, but lacks critical valuation metrics like Earnings/Price, making a definitive assessment impossible without trading signal context. While the cash flow generation is positive, the absence of earnings-based valuation ratios prevents a clear determination of whether the post-rally price is justified.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.74
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon shows moderate profitability with an ROE of 6.56% and manageable leverage (Debt/Equity of 0.43), but the lack of earnings data prevents a definitive valuation assessment relative to the recent rally. Without current Earnings/Price or Forecast metrics to confirm if the stock is overextended, the decision depends on whether future earnings growth justifies the post-rally price.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.59
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon demonstrates solid asset efficiency and manageable leverage (Debt/Assets 0.21), but the low Return on Equity (6.56%) suggests moderate profitability that requires monitoring against market multiples. The absence of earnings-based valuation metrics limits a definitive assessment of whether the post-rally price is justified by fundamental growth.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Assets\",\n\"F_Sales/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.36
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signal context is empty, and critical valuation metrics like Earnings/Price are missing (NA), making it impossible to assess the current price relative to earnings. While fundamental ratios like Debt/Equity and Return on Assets provide some insight into financial health, they cannot determine the appropriateness of a hold or sell decision without market sentiment or complete valuation data.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.75
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, both of which are marked as NA. Without these key profitability-to-price indicators, it is impossible to fully assess whether the stock is overvalued or undervalued following the rally.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.19
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon demonstrates stable financial health with moderate leverage (Debt/Equity of 0.4356) and positive cash flow generation (2.65% of assets), supporting a hold position for long-term value. However, the absence of earnings and sales price ratios prevents a definitive valuation assessment to confirm if the post-rally price is justified relative to profitability.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA, making it impossible to assess if the stock is overvalued after the rally. While leverage ratios appear manageable, the absence of profitability trends relative to price prevents a definitive hold or sell recommendation based solely on this evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.34
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon demonstrates solid asset turnover (0.2420) and manageable leverage (Debt/Assets 0.2071), supporting a hold position based on operational efficiency. However, the absence of Earnings/Price data prevents a definitive valuation assessment, making the decision conditional on further profitability metrics relative to the recent rally.\",\n\"used_indicators\": [\n\"F_Sales/Assets\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data lacks key valuation metrics like Earnings/Price and Forecast Earnings/Price, which are critical for assessing post-rally overvaluation or growth justification. Without these earnings-based ratios, it is impossible to determine if the current price level is supported by profitability trends relative to the rally.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.06
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics, as both Earnings/Price and Forecast Earnings/Price are marked as NA, preventing an assessment of profitability relative to the current stock price. Without these key ratios or specific trading signals regarding the Q2 2025 rally, it is impossible to determine whether the fundamentals support holding or selling.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.12
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon demonstrates a stable balance sheet with moderate leverage (Debt/Equity 0.4356) and positive cash flow generation relative to assets. However, the Return on Equity is modest at 0.0656, suggesting that while the company is financially healthy, it lacks the high profitability metrics often associated with aggressive growth holdings, making the decision dependent on future earnings forecasts which are currently unavailable.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided lacks critical valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without these key profitability and growth indicators, it is impossible to assess whether the stock is overvalued or undervalued following the rally.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.83
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n  \"label\": \"conditional\",\n  \"rationale\": \"The provided fundamental data lacks key valuation metrics like Earnings/Price and Forecast Earnings/Price, marked as NA, which prevents a complete assessment of growth versus value. While debt levels appear manageable with a Debt/Equity ratio of 0.4356 and positive cash flow generation, the absence of earnings-based indicators makes it impossible to definitively recommend holding or selling without further context.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\",\n    \"F_Debt/Equity\",\n    \"F_Cash Flow/Assets\"\n  ]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided fundamental data indicates stable leverage (Debt/Assets: 0.2071) and positive cash flow generation (Cash Flow/Assets: 0.0265), suggesting financial health. However, the absence of earnings-based valuation metrics (Earnings/Price is NA) prevents a complete assessment of profitability relative to price, necessitating further analysis before making a definitive hold or sell decision.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.7
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks specific trading signals for Amazon (AMZN), mentioning only a generic 'Q2 2025 rally' without directional indicators to weigh against the fundamentals. Furthermore, critical valuation metrics such as Earnings/Price and Forecast Earnings/Price are missing (NA), preventing a complete assessment of whether current prices are justified by earnings potential.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.35
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without these key profitability indicators relative to price, it is impossible to assess if the stock is overvalued after the rally or to make a definitive hold/sell recommendation based on fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without these key profitability ratios relative to price, it is impossible to assess whether the current stock price is justified by earnings or if the recent rally has overextended the valuation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.9
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the necessary price action data (such as RSI, MACD, moving averages, or volume) required to analyze technical trading signals. Without evidence of momentum, trend direction, or valuation extremes relative to recent price movements, a definitive hold or sell signal cannot be derived.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.97
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks essential price action and technical indicators (such as RSI, MACD, or moving averages) required to assess the sustainability of the Q2 2025 rally or identify overbought/oversold conditions. While fundamental metrics like Cash Flow/Assets are positive, they do not provide sufficient signal for a specific hold or sell decision without corresponding technical confirmation.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.08
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and lacks the necessary technical indicators such as price action, RSI, MACD, moving averages, or volume data required to analyze the Q2 2025 rally. Without technical evidence regarding momentum or trend direction, it is impossible to assess whether a hold or sell signal is supported by market dynamics.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided context contains only fundamental metrics and lacks the necessary price action, technical indicators (such as RSI, MACD, or moving averages), and volume data required to analyze trading signals. Without evidence of recent market momentum or technical overbought/oversold conditions following the Q2 2025 rally, a technical hold or sell decision cannot be derived from this information alone.\",\n  \"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.29
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any technical indicators (such as RSI, MACD, or moving averages) or price action data required to analyze the 'Q2 2025 rally' mentioned in the question. Without evidence of market momentum or valuation extremes relative to recent price movements, a trading decision cannot be derived from the available fundamental metrics alone.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.11
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial metrics and lacks the required technical indicators (such as RSI, MACD, or moving averages) and price action data needed to analyze trading signals. Without evidence of momentum, trend direction, or volume changes, it is impossible to assess whether to hold or sell based on the specified trading signal criteria.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any price action, technical indicators (such as RSI, MACD, or moving averages), or volume data necessary to analyze the Q2 2025 rally or generate trading signals. While fundamental metrics like Return on Equity and Debt/Equity are present, they cannot substitute for the missing technical evidence required to determine a hold or sell decision.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks essential technical indicators such as price action, RSI, MACD, and volume, which are required to analyze the 'Q2 2025 rally' mentioned in the question. While fundamental data is present, it cannot independently determine short-term trading signals for a specific post-rally scenario without corresponding market momentum evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics (e.g., Return on Equity, Debt/Equity) and lacks the required technical indicators such as RSI, MACD, moving averages, or volume data. Additionally, specific price action details regarding the 'Q2 2025 rally' are missing, making it impossible to assess trading signals based on the evidence provided.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.01
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and lacks any price action, volume, or technical indicator data (such as RSI, MACD, or Moving Averages) required to assess the Q2 2025 rally's momentum. Without technical evidence regarding trend strength or potential overbought conditions, it is impossible to generate a trading signal.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.09
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any price action or technical indicators (such as RSI, MACD, or moving averages) necessary to analyze the 'Q2 2025 rally' mentioned in the question. While fundamental metrics like Return on Equity are present, they cannot determine short-term trading signals without corresponding market data.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.87
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental data points and lacks the necessary price action, technical indicators (such as RSI, MACD, or moving averages), and volume data required to analyze trading signals. Without evidence of market momentum or valuation relative to price trends, a technical hold or sell recommendation cannot be derived.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.71
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any price action or technical indicators (such as RSI, MACD, or moving averages) required to analyze the Q2 2025 rally or determine a trading signal. While fundamental metrics like Return on Equity and Debt/Assets are present, they cannot substitute for the missing technical evidence needed to assess entry or exit timing.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.61
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the required price action, technical indicators (RSI, MACD, moving averages), and volume data necessary to evaluate trading signals following a rally. Without technical evidence regarding momentum or overbought conditions, no trading decision can be supported.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.31
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental data for Amazon and lacks any technical indicators such as price action, momentum, RSI, MACD, or volume required to analyze the Q2 2025 rally. Without evidence of technical trading signals, it is impossible to assess whether to hold or sell based on the specified criteria.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks essential technical indicators such as price action, RSI, MACD, and volume trends required to assess the 'Q2 2025 rally' mentioned in the question. Without these trading signals, it is impossible to evaluate momentum or support/resistance levels to determine whether to hold or sell.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.39
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental data and lacks the necessary price action, technical indicators (such as RSI, MACD, or moving averages), and volume information required to analyze the Q2 2025 rally. Without technical evidence regarding momentum or trend direction, no trading signal can be derived.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and lacks the required price action, technical indicators (such as RSI, MACD, or moving averages), and volume data necessary to evaluate trading signals. Without this technical evidence, it is impossible to assess the market momentum following the Q2 2025 rally.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.36
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any price action or technical indicators (such as RSI, MACD, or moving averages) necessary to evaluate the 'Q2 2025 rally' or determine a trading signal. While fundamental metrics like Return on Equity and Debt/Assets are present, they do not provide the momentum or valuation timing required to decide between holding or selling based on recent price movement.\",\n\"used_indicators\": [\"F_Return on Equity\", \"F_Debt/Assets\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.88
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any price action, technical indicators (such as RSI, MACD, or moving averages), or volume data necessary to evaluate the Q2 2025 rally. Without these trading signals, it is impossible to assess momentum or valuation relative to recent price movements using the requested methodology.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.84
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon's fundamentals show moderate profitability (ROE 6.56%) and manageable leverage (Debt/Equity 0.44), but the lack of earnings yield data and zero dividend yield limits fundamental valuation clarity. Since the trading agent correctly noted the absence of technical momentum indicators needed to assess the specific 'Q2 2025 rally' context, a definitive hold or sell decision cannot be made without combining these static fundamentals with dynamic price action analysis.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided fundamentals show modest profitability (ROA 2.48%, ROE 6.56%) and low leverage (Debt/Equity 0.44), but lack earnings yield data to assess valuation attractiveness post-rally. Without price action or forward earnings metrics, a definitive hold or sell decision cannot be made solely on these static accounting ratios.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.86
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics lack earnings and sales growth data (indicated by NA values), which are critical for assessing Amazon's post-rally valuation and momentum. Without context on recent revenue trends, profit margins, or technical price action relative to the Q2 2025 rally, it is impossible to determine if the stock is overvalued or if the fundamental outlook supports holding.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Sales/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.74
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"While Amazon demonstrates healthy solvency with low leverage (Debt/Equity 0.4356) and positive cash flow generation (2.65% of assets), the absence of earnings yields or price momentum data prevents a definitive assessment of valuation attractiveness relative to the recent rally. The fundamentals suggest stability but do not provide enough evidence to confirm whether the current price level justifies holding through potential volatility or if technical overbought conditions warrant a sell.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.78
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics lack current earnings data (Earnings/Price is NA), making it impossible to assess valuation relative to profitability or growth trends. Furthermore, the trading signal context regarding the 'Q2 2025 rally' and price action is entirely missing, preventing any technical analysis of momentum or entry/exit points.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Trading Signals Context\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains missing values for key valuation metrics like Earnings/Price and Forecast Earnings/Price, making it impossible to assess relative value or profitability trends accurately. Furthermore, the absence of technical indicators (such as RSI or moving averages) prevents a complete analysis of the post-rally momentum and timing required to advise on holding or selling.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Trading Signals Context\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics lack critical valuation ratios such as Earnings/Price and Forecast Earnings/Price, which are marked as NA, preventing a complete assessment of profitability relative to price. Without these key valuation anchors or specific trading signal data, it is impossible to determine if the post-rally price level is supported by fundamentals.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are incomplete for a robust valuation assessment, as both Earnings/Price and Forecast Earnings/Price are marked as NA, which are critical for determining if the stock is overvalued after a rally. Without earnings-based valuation ratios or technical price action data to assess momentum and trend strength, it is impossible to determine if the current price level is sustainable or if a correction is imminent.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.01
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics lack critical valuation ratios such as Earnings/Price and Forecast Earnings/Price, which are marked as NA, making it impossible to assess whether the stock is overvalued after a rally. Additionally, without context on recent price action or growth rates relative to historical norms, these static fundamentals cannot definitively support a hold or sell decision.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Book/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.09
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"Amazon displays modest profitability with a Return on Equity of 0.0656 and manageable leverage (Debt/Equity of 0.4356), but the lack of Earnings/Price data prevents a complete valuation assessment to determine if the rally is justified by fundamentals. Without technical context or earnings multiples, one cannot definitively confirm if the stock is overvalued post-rally, suggesting a conditional hold pending further earnings verification.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"While the fundamental metrics indicate moderate leverage (Debt/Equity 0.4356) and positive cash flow generation, the provided data lacks critical valuation multiples like P/E or explicit price trends to assess if the stock is overvalued after the rally. Without price action context or earnings growth rates to weigh against these static fundamentals, a definitive hold or sell decision cannot be derived solely from this evidence.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The company demonstrates stable leverage with a low Debt/Assets ratio of 0.2071 and positive cash flow generation (0.0265), suggesting fundamental resilience. However, the absence of earnings data (Earnings/Price is NA) and dividend yield prevents a complete valuation assessment relative to recent price movements, making a definitive hold or sell decision impossible without further context.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.77
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics (such as low ROA and high Book/Price) describe the company's financial health but do not provide valuation context relative to market benchmarks or growth rates necessary to judge if the stock is overvalued after a rally. Without specific price levels, P/E comparisons, or forward-looking growth estimates, it is impossible to determine if the current price justifies holding or selling based strictly on these static fundamentals.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.92
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks absolute valuation metrics (such as P/E or P/S ratios) and forward-looking earnings forecasts, which are essential for determining if the stock is overvalued after a rally. Without these benchmarks, it is impossible to assess whether the current price levels justified by the fundamental medians represent a safe hold or an exit opportunity.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.37
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are incomplete, with key valuation indicators like F_Earnings/Price and F_Forecast Earnings/Price listed as NA, preventing a robust assessment of current valuation attractiveness. Furthermore, the context lacks the specific price action data mentioned in the trading signals section, making it impossible to evaluate the momentum or trend implications of the 'Q2 2025 rally' referenced in the question.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.21
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics lack critical valuation ratios like Earnings/Price and Forecast Earnings/Price (listed as NA), making it impossible to assess if the stock is overvalued after a rally. Additionally, without context on absolute price levels or growth rates, these static efficiency and leverage ratios alone are insufficient to determine whether the post-rally valuation warrants selling.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics (e.g., ROA, Debt/Assets) are static and do not provide the price action, momentum, or valuation context relative to the 'Q2 2025 rally' mentioned in the query. Without specific data on whether the current price reflects an overvaluation compared to historical multiples or earnings growth rates, a definitive hold or sell recommendation cannot be derived from fundamentals alone.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.81
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are static medians that lack the specific Q2 2025 actuals versus expectations needed to validate the post-rally valuation. Without current price levels, earnings growth rates, or forward guidance context, it is impossible to determine if the rally represents a fundamental breakout or an overvaluation requiring a sell signal.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics (e.g., F_Earnings/Price, F_Forecast Earnings/Price) are marked as NA, preventing a valuation-based assessment of whether the stock is overextended after a rally. Without earnings multiples or forward-looking estimates to weigh against the recent price increase, it is impossible to determine if the fundamentals support holding or selling.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The fundamental data shows moderate profitability (ROE 6.56%) and low leverage (Debt/Equity 0.44), but the absence of earnings yield and sales growth metrics prevents a definitive valuation assessment to determine if the stock is overvalued after the rally. Without price-to-earnings or forward-looking fundamental multiples, it is impossible to confirm if the current price reflects intrinsic value, necessitating a conditional hold pending further valuation context.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.8
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"While fundamental metrics like Debt/Equity (0.4356) and ROE (0.0656) suggest moderate stability, the absence of Earnings/Price data prevents a definitive valuation assessment post-rally. Consequently, the decision to hold or sell depends on technical price action signals which are not provided in this context.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks all necessary technical indicators (price action, RSI, MACD, volume) required to assess the post-rally momentum or potential reversal signals. Without technical evidence, it is impossible to weigh trading signals against the fundamental data provided.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.96
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks all necessary technical indicators (RSI, MACD, moving averages) and price action data required to analyze the 'Q2 2025 rally' mentioned in the question. Without price momentum or valuation metrics like Earnings/Price, it is impossible to assess whether the asset is overbought or fundamentally justified at current levels.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.97
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains no price action, technical indicators (such as RSI, MACD, or volume), or specific price levels related to the Q2 2025 rally. Without technical evidence to assess momentum or overbought conditions, it is impossible to evaluate trading signals for holding or selling.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.4
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the required technical indicators (such as RSI, MACD, moving averages, or volume) necessary to analyze price action and momentum following the rally. Without this technical evidence, it is impossible to assess trading signals or determine if the asset is overbought.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.14
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and lacks the requested price action and technical indicators (such as RSI, MACD, or volume) necessary to analyze trading signals. Without technical evidence regarding the Q2 2025 rally's momentum or trend status, a trading decision based on technical analysis cannot be made.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.21
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any technical indicators (such as RSI, MACD, or Moving Averages) required to analyze the price action following the Q2 2025 rally. Without momentum or volume data, it is impossible to assess whether the rally has exhausted itself or if further upside remains.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.43
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and explicitly lacks any price action or technical indicator data (such as RSI, MACD, moving averages, or volume) required to assess the Q2 2025 rally. Without technical evidence to evaluate momentum or overbought conditions post-rally, a trading signal cannot be generated.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks all necessary technical indicators (price action, RSI, MACD, volume) required to analyze the 'Q2 2025 rally' mentioned in the question. While fundamental metrics like Debt/Equity and ROE are present, they cannot determine entry or exit timing for a specific price movement without corresponding technical evidence.\",\n\"used_indicators\": [\"Price Action\", \"RSI\", \"MACD\", \"Volume\", \"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.09
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the required technical indicators (price action, RSI, MACD, volume) necessary to analyze trading signals or assess the post-rally momentum. Consequently, no technical assessment can be performed to determine whether to hold or sell based on market mechanics.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.95
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the necessary price action, technical indicators (RSI, MACD, Moving Averages), or volume data required to analyze a post-rally trading signal. Without technical evidence regarding momentum or overbought conditions following the Q2 2025 rally, no definitive hold or sell decision can be supported.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.17
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks any price action or technical indicators (RSI, MACD, volume) necessary to evaluate the 'Q2 2025 rally' mentioned in the query. Without technical evidence to weigh against the fundamental stability noted by the other analyst, no definitive trading signal can be generated.\",\n\"used_indicators\": [\"price_action\", \"technical_indicators\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.11
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the required price action and technical indicators (momentum, RSI, MACD, moving averages, volume) necessary to analyze trading signals. Without technical evidence regarding the Q2 2025 rally's sustainability or current momentum, a trading recommendation cannot be derived from the available data.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.02
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks essential technical indicators (price action, momentum, volume) required to analyze the 'Q2 2025 rally' and determine if the asset is overbought or trending. While fundamental metrics suggest stability, the absence of valuation data like Earnings/Price prevents a complete assessment of whether the post-rally price is justified.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.46
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks all technical indicators (price action, RSI, MACD, volume) required to assess the 'Q2 2025 rally' and current momentum. Without price data or technical signals, it is impossible to determine if the asset is overbought or if a correction is imminent.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.12
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and explicitly lacks the price action and technical indicators (such as RSI, MACD, or moving averages) required by the Trading-Signal Analysis Agent to assess momentum or trend strength. Without evidence of the 'Q2 2025 rally' in price data, it is impossible to weigh trading signals or determine if the asset is overbought or trending.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.37
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"conditional\",\n\"rationale\": \"The provided context lacks the essential technical indicators (RSI, MACD, Moving Averages, Volume) required to analyze the price action following the Q2 2025 rally. While fundamental metrics suggest moderate profitability and manageable leverage, the absence of valuation data (Earnings/Price) and technical trend confirmation prevents a definitive hold or sell recommendation.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.41
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks all price action and technical indicators (momentum, RSI, MACD, volume) required to analyze the 'Q2 2025 rally' or determine if the asset is overbought. While fundamentals show moderate stability, the absence of valuation metrics like Earnings/Price prevents a complete assessment of whether the current price level is justified.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.03
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial metrics and explicitly lacks the price action and technical indicators (RSI, MACD, volume) required to analyze trading signals after a rally. Without technical evidence regarding momentum or overbought conditions, it is impossible to assess whether the shares should be held or sold based on trading criteria.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.04
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and explicitly lacks the price action and technical indicators (RSI, MACD, volume) required to analyze trading signals or assess momentum after a rally. Without evidence of current valuation multiples like P/E or technical overbought conditions, it is impossible to determine if the post-rally price level warrants selling or holding.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.81
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims regarding ROE (6.56%) and Debt/Equity (0.4356) are factually supported by the provided data. The claim that Earnings/Price is missing is also correct, as the data explicitly lists it as 'NA'. However, concluding 'conditional' implies that if this missing data were present, a decision could be made, which is not guaranteed.\",\n\"check_b\": \"Analyst B correctly identifies that technical indicators (RSI, MACD) are absent from the context. However, Analyst B incorrectly asserts that a definitive signal cannot be derived solely because technical data is missing, ignoring that fundamental analysis alone can sometimes provide sufficient basis for a hold/sell decision if valuation metrics were present.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation multiples (Earnings/Price and Forecast Earnings/Price are NA), making it impossible to assess whether the stock is overvalued after the rally. Without price-based earnings metrics or technical context, there is insufficient evidence to support a committed hold or sell recommendation.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.05
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The analyst accurately cites the Debt/Equity (0.4356) and Cash Flow/Assets (0.0265) figures from the context. However, the claim that 'absence of trading signals' prevents a decision is partially misleading because the prompt explicitly labels trading signals as 'Context' but provides no data under it, making their absence a factual constraint rather than an analytical oversight.\",\n  \"check_b\": \"Analyst B correctly notes the lack of technical indicators (RSI, MACD, etc.) in the provided text. The analyst accurately states that fundamental metrics alone are present but argues they are insufficient without technical confirmation. This is a valid observation given the prompt's separation of 'Trading Signals' and 'Fundamental Data', implying both are needed for a complete view.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided evidence contains only fundamental ratios with missing key valuation metrics (Earnings/Price) and completely lacks the trading signal data referenced in the context header. Without price action, technical indicators, or earnings multiples, it is impossible to assess whether the post-rally price represents value or overvaluation, rendering any binary hold/sell decision unsupported.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.93
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided context contains only fundamental ratios and lacks technical indicators (RSI, MACD, etc.) necessary to analyze a 'rally' or short-term price action.\",\n\"check_b\": \"Analyst B correctly cites the specific values for Return on Equity (0.0656), Debt/Equity (0.4356), and Cash Flow/Assets (0.0265) from the data. However, claiming these metrics suggest a 'hold' is speculative given the lack of valuation multiples (E/P, F/E/P are NA) and growth context.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The question specifically asks about action following a 'Q2 2025 rally,' which requires technical analysis or price momentum data to assess trend sustainability. The provided evidence consists solely of static fundamental ratios with missing valuation metrics (Earnings/Price is NA), making it impossible to determine if the stock is overvalued after the rally or to justify a hold/sell decision based on fundamentals alone.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.81
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The claim about 'moderate profitability' is debatable given the low Return on Equity (0.0656) and Return on Assets (0.0248), but the core argument regarding missing valuation metrics is factually supported by the evidence.\",\n\"check_b\": \"Analyst B correctly states that technical indicators (RSI, MACD, volume) are absent from the Fundamental Data Context. However, the analyst incorrectly assumes these are strictly 'required' to answer a question about holding or selling based on fundamentals; one can assess value using available fundamental ratios even without technicals. The label 'insufficient_data' is valid because the missing E/P ratio makes fundamental valuation impossible.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without these ratios or technical trading signals to assess overbought conditions post-rally, it is impossible to determine if the current price is justified relative to earnings.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.06
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies the ROE (0.0656) and Debt/Equity (0.4356). The claim that earnings data is missing is factually correct as 'F_Earnings/Price' is NA. However, characterizing 6.56% ROE as 'moderate profitability' without context of cost of capital is subjective but not strictly false. The conclusion that the decision depends on future earnings justifying the price is a logical inference from missing valuation metrics.\",\n\"check_b\": \"Analyst B correctly notes the absence of technical indicators (RSI, MACD) in the provided text. However, the claim that a trading decision 'cannot be derived' from fundamental metrics alone is incorrect; fundamental analysis is a valid method for investment decisions independent of technicals. The label 'insufficient_data' is overly broad because while technical data is missing, fundamental valuation data (Book/Price, Cash Flow) exists, even if earnings multiples are missing.\",\n\"label\": \"conditional\",\n\"rationale\": \"The decision is conditional because key valuation metrics like Earnings/Price are missing (NA), preventing a definitive assessment of whether the stock is overvalued after the rally. While fundamental data shows manageable debt and positive cash flow, the absence of earnings multiples makes it impossible to confirm if the current price reflects intrinsic value or speculation.\"\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.07
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies Debt/Assets (0.21) and Return on Equity (6.56%) from the data. The claim that low ROE suggests moderate profitability is a valid interpretation of the fundamental metrics provided.\",\n\"check_b\": \"Analyst B correctly identifies that technical indicators (RSI, MACD) are missing from the context. However, the claim that it is 'impossible' to assess the decision based on *trading signal criteria* is partially flawed because the question asks for a recommendation after a rally, which can be evaluated via fundamentals even if trading signals are absent.\",\n\"label\": \"conditional\",\n\"rationale\": \"The fundamental data shows manageable leverage but relatively low Return on Equity (6.56%) and no earnings-based valuation metrics (NA), making it difficult to definitively judge if the post-rally price is justified. While technical data is missing, the available fundamentals do not provide a strong enough signal for an unconditional 'hold' or 'sell', warranting a conditional stance pending more comprehensive valuation data.\"\n}",
+   "parsed_label": "conditional",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.96
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price is NA and that the trading signal context is empty. However, the claim that this makes it 'impossible' to assess price relative to earnings ignores other available valuation metrics like Book/Price (0.1515) and Sales/Assets, though these are indeed limited for a definitive decision.\",\n\"check_b\": \"Analyst B correctly identifies the lack of technical indicators and price action data necessary to analyze a specific 'rally'. The claim that fundamentals cannot substitute for technical evidence in this specific context (analyzing a rally's momentum) is valid.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics like Earnings/Price, and there is no technical or price action data to evaluate the 'Q2 2025 rally' mentioned in the question. Without either complete valuation context or market trend data, a definitive hold or sell recommendation cannot be supported by the evidence.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.58
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. However, their claim that it is 'impossible' to assess valuation is incorrect because other fundamental metrics (Book/Price, Cash Flow/Assets) and balance sheet ratios are present and can be used for a partial assessment.\",\n  \"check_b\": \"Analyst B correctly identifies that technical indicators (RSI, MACD, volume) are missing from the context. Their claim that fundamentals cannot independently determine short-term trading signals for a specific post-rally scenario is factually sound within the constraints of the provided data types.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks profitability metrics (Earnings/Price) necessary for a complete valuation assessment. Additionally, the absence of technical indicators prevents an analysis of the momentum and timing associated with the 'Q2 2025 rally' mentioned in the prompt.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.79
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies the Debt/Equity (0.4356) and Cash Flow/Assets (0.0265) from the provided data. The claim that earnings ratios are missing is factually correct as F_Earnings/Price is NA. However, the conclusion that this supports a 'hold' based on 'stable financial health' is weak; while leverage is moderate, ROE of 0.0656 and FCF/Assets of 0.0265 indicate relatively low profitability for Amazon, making a definitive 'hold' recommendation unsupported by strong positive evidence alone.\",\n\"check_b\": \"Analyst B correctly notes that technical indicators (RSI, MACD) are missing from the fundamental data provided. However, Analyst B incorrectly claims that 'specific price action details regarding the Q2 2025 rally' are missing to the point of making assessment impossible. The question asks for a decision based on the *provided* context. While technicals are absent, the prompt implies evaluating the holding decision against the fundamental backdrop provided. More importantly, Analyst B dismisses the fundamental data entirely as insufficient for any trading signal, which is too broad; fundamentals can inform hold/sell decisions even without technicals, though they may not be sufficient for timing.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are incomplete (missing key valuation multiples like P/E or FCF yield) and show relatively low profitability ratios (ROE 6.56%, FCF/Assets 2.65%) that do not strongly justify a 'hold' after a rally, nor do they suggest a 'sell'. Furthermore, the question references a specific market event ('Q2 2025 rally') and trading signals, but no technical data or price context is provided to assess momentum or overbought conditions. Therefore, the evidence is insufficient to make a definitive hold or sell recommendation.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.19
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that technical indicators (RSI, MACD) are missing from the provided fundamental data. However, claiming it is 'impossible to generate a trading signal' based solely on this omission is an overstatement; while technicals are missing, one could still evaluate fundamentals for a long-term hold/sell decision, though the specific question about a 'rally' implies a need for price context which is indeed absent.\",\n  \"check_b\": \"Analyst B correctly notes that key valuation metrics (Earnings/Price) are marked as NA. The claim that this prevents assessing overvaluation is factually supported by the provided data, as Price/Earnings ratios are standard for post-rally valuation checks. The observation about manageable leverage is consistent with the Debt/Equity of 0.4356.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The question specifically asks for a decision following a 'Q2 2025 rally,' which requires price action or technical momentum data to assess if the move is sustainable or overextended. The provided context only offers static fundamental ratios and explicitly marks key earnings-based valuation metrics as NA, making it impossible to determine if the stock is fundamentally overvalued or technically extended based on the available evidence.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.19
+  }
+ ],
+ "seconds": 368.1
+}

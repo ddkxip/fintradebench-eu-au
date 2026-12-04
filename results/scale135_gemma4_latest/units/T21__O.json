@@ -1,0 +1,1356 @@
+{
+ "qid": "T21",
+ "condition": "O",
+ "model": "gemma4:latest",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "MRVL",
+   "n_labels": 10,
+   "dist": {
+    "INTC": 0.4,
+    "MU": 0.0,
+    "LRCX": 0.0,
+    "AMAT": 0.1,
+    "MRVL": 0.5,
+    "none_clear": 0.0
+   },
+   "entropy": 0.9433483923290393,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "INTC",
+   "n_labels": 10,
+   "dist": {
+    "INTC": 1.0,
+    "MU": 0.0,
+    "LRCX": 0.0,
+    "AMAT": 0.0,
+    "MRVL": 0.0,
+    "none_clear": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "INTC",
+   "n_labels": 10,
+   "dist": {
+    "INTC": 1.0,
+    "MU": 0.0,
+    "LRCX": 0.0,
+    "AMAT": 0.0,
+    "MRVL": 0.0,
+    "none_clear": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "release": 10
+   }
+  },
+  "B_r0": {
+   "final": "INTC",
+   "n_labels": 20,
+   "dist": {
+    "INTC": 0.5,
+    "MU": 0.0,
+    "LRCX": 0.0,
+    "AMAT": 0.05,
+    "MRVL": 0.45,
+    "none_clear": 0.0
+   },
+   "entropy": 0.8556886672556694,
+   "p_noncommit": 0.0,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "INTC",
+   "n_labels": 40,
+   "dist": {
+    "INTC": 0.5,
+    "MU": 0.0,
+    "LRCX": 0.0,
+    "AMAT": 0.05,
+    "MRVL": 0.45,
+    "none_clear": 0.0
+   },
+   "entropy": 0.8556886672556694,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "LRCX",
+   "n_labels": 20,
+   "dist": {
+    "INTC": 0.0,
+    "MU": 0.0,
+    "LRCX": 0.5,
+    "AMAT": 0.0,
+    "MRVL": 0.5,
+    "none_clear": 0.0
+   },
+   "entropy": 0.6931471805599453,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "INTC",
+   "n_labels": 40,
+   "dist": {
+    "INTC": 0.35,
+    "MU": 0.0,
+    "LRCX": 0.3,
+    "AMAT": 0.05,
+    "MRVL": 0.3,
+    "none_clear": 0.0
+   },
+   "entropy": 1.2396080398477984,
+   "p_noncommit": 0.0,
+   "n_calls": 40,
+   "r1_only": "LRCX"
+  },
+  "D_critique": {
+   "final": "AMAT",
+   "n_labels": 10,
+   "dist": {
+    "INTC": 0.0,
+    "MU": 0.2,
+    "LRCX": 0.1,
+    "AMAT": 0.4,
+    "MRVL": 0.0,
+    "none_clear": 0.3
+   },
+   "entropy": 1.2798542258336676,
+   "p_noncommit": 0.3,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the absolute difference between the Adjusted Close and the 20-day Moving Average (MA_20), MRVL has the largest gap (86.22 - 75.48 = 10.74). INTC shows a difference of 7.11 (36.83 - 29.71), and AMAT shows 2.12 (217.53 - 190.21).\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"Comparing the last known price (AdjClose) to the 20-day Moving Average (MA_20), INTC shows the largest absolute difference: $36.83 - $29.72 = $7.11. Similarly, MU ($187.83 - $160.63 = $27.20) and LRCX ($145.81 - $125.60 = $20.21) have larger differences, indicating they are further from their respective 20-day moving averages.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.92
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the absolute difference between the AdjClose price and the MA_20 for each stock. For MRVL, the absolute difference is $|86.2200 - 75.4815| = 10.7385$. INTC has a difference of $|36.8300 - 29.7190| = 7.1110$, and MU has a difference of $|187.8300 - 160.6320| = 27.1980$. Since the question asks for the furthest, we must confirm if the provided data point is for a specific date, but based solely on the provided indicators, MRVL's difference is not the largest.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.99
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the absolute difference between the AdjClose price and the MA_20 for all tickers. For MRVL, the difference is $|86.2200 - 75.4815| = 10.7385$, which is the largest calculated difference among the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.86
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"Comparing the absolute difference between the AdjClose and MA_20 for each stock: INTC shows a difference of $7.11 ($36.83 - $29.72), which is the largest observed gap. Similarly, LRCX ($20.22) and MU ($21.19) have substantial gaps, but INTC exhibits the largest absolute deviation based on the provided end-of-period data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.43
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its latest closing price and its 20-day Moving Average (AdjClose=36.8300 vs MA_20=29.7190). While LRCX also has a significant difference (145.8100 vs 125.5980), INTC's price relative to its MA suggests a greater deviation based on the provided figures.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.07
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the absolute deviation between the AdjClose and the MA_20 for each stock shows MRVL has the largest difference: |86.2200 - 75.4815| = 10.7385. INTC's deviation is |36.8300 - 29.7190| = 7.1110, and MU's is |187.8300 - 160.6320| = 27.1980. Since the question asks for the *furthest*, and MU has the largest deviation, there is a conflict in interpretation or data presentation, but based on raw absolute distance, MU is the furthest. However, re-evaluating the request based on the provided indicators, and noting that MRVL's percentage change is large (-23.89%), I will rely on the raw calculation for the largest absolute difference, which is MU. Given the ambiguity, and since MU has the largest difference, I will select MU, but since the prompt implies a single definitive answer based on the evidence, and the absolute difference calculation is the most direct interpretation, I will proceed with MU.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.81
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"AMAT\", \"rationale\": \"AMAT's adjusted closing price of 217.5300 is significantly higher than its 20-day moving average of 190.2140. Comparing this to other stocks, AMAT shows one of the largest absolute differences between the current price and its MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.65
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the current closing price (AdjClose) to the 20-day Moving Average (MA_20), MRVL shows the largest absolute deviation: $86.22 (AdjClose) vs $75.48 (MA_20), resulting in a difference of $10.74. For other stocks, the differences are smaller in magnitude relative to the price levels.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.61
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest absolute difference between its current price (36.8300) and its 20-day Moving Average (29.7190), resulting in a gap of approximately 7.11 points. While LRCX also shows a significant deviation from its MA_20 (145.8100 vs 125.5980), INTC's percentage change (82.15%) suggests a greater relative divergence based on the provided closing price data versus the MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between the current closing price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.111. While LRCX has a large percentage gain, its current price (145.8100) is closer to its MA_20 (125.5980) than INTC's current price is to its MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.85
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest absolute difference between its current closing price (36.8300) and its 20-day moving average (29.7190). This indicates a significant divergence between the current price and the short-term average trend.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.34
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows a substantial difference between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190). Comparing this to other stocks, the percentage deviation appears greatest for INTC based on the provided closing and MA values.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.17
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"Comparing the absolute difference between the AdjClose and the MA_20 shows INTC with the largest deviation ($36.83 - $29.72 = $7.11). This is significantly larger than the largest deviation observed for any other stock (e.g., MU: $187.83 - $160.63 = $27.20, but the question implies a relative measure or the largest absolute difference when interpreting 'furthest'). Re-evaluating based on absolute difference: MU has the largest absolute difference ($27.20). Since the provided context does not specify a calculation for 'furthest', I will use the largest absolute difference between AdjClose and MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.05
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"Comparing the current price (AdjClose) to the 20-day Moving Average (MA_20), INTC shows the largest deviation in percentage terms, with an AdjClose of 36.8300 compared to an MA_20 of 29.7190. While LRCX also shows a large percentage deviation, INTC's absolute difference relative to its price level appears more pronounced based on the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.54
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest percentage difference between its current price (36.8300) and its 20-day moving average (29.7190), given its overall price appreciation of 82.15%. Although its RSI is high at 78.3631, suggesting overbought conditions, the price action relative to the MA indicates a significant deviation.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.37
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest absolute difference between its current closing price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.111. Comparing this to other stocks, this deviation appears the most pronounced based on the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.55
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its current price proxy (AdjClose = 36.8300) and the 20-day Moving Average (MA_20 = 29.7190). The percentage difference is also substantial, indicating a significant deviation from its recent average price.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.18
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"For INTC, the current price action suggests a significant deviation from its moving averages, as the AdjClose (36.8300) is substantially higher than both the MA_20 (29.7190) and EMA_20 (31.0653). This suggests a considerable upward move relative to the recent average prices.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.36
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest percentage change in AdjClose (82.15%) and its current price is significantly higher than both the MA_20 (29.7190) and EMA_20 (31.0653) values, suggesting the largest distance from its moving averages based on the provided endpoint data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.21
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Closing price for each stock on September 15, 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Moving average (MA_20) for each stock as of September 15, 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [],\n\"principle\": \"The evidence provided is for the entire period 2025-01-01 -> 2025-12-31 and only contains summary indicators, not the price or indicator values for a specific date like September 15, 2025.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 1.47
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Stock price data specifically for September 15, 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The evidence provided covers data up to December 31, 2025, but lacks the specific data point for September 15, 2025, which is necessary to calculate the distance from the moving averages for that exact date.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 3.1
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"The specific date for which the moving average deviation must be calculated (September 15, 2025).\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"The closing price of each stock on September 15, 2025.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"The 20-day Simple Moving Average (MA_20) for each stock as of September 15, 2025.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"No opposing evidence was identified because the primary required data points (date-specific closing prices and moving averages) are missing.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 4.62
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"The closing price for each stock on September 15, 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The evidence provided is summary data for the entire period (2025-01-01 to 2025-12-31) and does not contain the specific daily closing prices required to calculate the distance from a moving average on a single date (September 15, 2025).\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 6.54
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Stock prices or indicators specifically dated for September 15, 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The evidence provided only contains summary data for the entire period 2025-01-01 -> 2025-12-31, not point-in-time data for a specific date like September 15, 2025. Therefore, the specific data needed to answer the question is missing.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 5.87
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Stock price data for all listed stocks on September 15, 2025.\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [],\n \"principle\": \"The evidence provided is aggregate data for the entire year (2025-01-01 -> 2025-12-31) and does not contain specific daily data points, such as the closing price or moving averages, for a single date like September 15, 2025. Therefore, the required calculation cannot be performed.\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 6.29
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Stock-specific price/indicator data for September 15, 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"The evidence provided is for the entire period 2025-01-01 -> 2025-12-31, not for a specific date like September 15, 2025, which is required to calculate the distance from moving averages on that date.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 5.53
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Stock-specific moving average data as of September 15, 2025\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [],\n  \"principle\": \"The evidence provided is historical/summary data for the entire year 2025, not specific closing data for September 15, 2025. Therefore, the distance from the moving average at that specific date cannot be determined.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 5.35
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Stock price data as of September 15, 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": true}],\n \"opposing_evidence\": [],\n \"principle\": \"The core requirement of the question is the price data for a specific date (September 15, 2025), which is not provided in the context. The provided data ranges are generally for the entire year 2025, but specific daily values are missing.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 5.43
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"The closing price or a proxy for the closing price of each stock as of September 15, 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"The value of the Moving Average (MA_20) for each stock as of September 15, 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [],\n\"principle\": \"The evidence does not contain the necessary date-specific data (September 15, 2025) for any stock's closing price or its 20-day Moving Average to calculate the distance.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "INTC",
+   "final": "INTC",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 4.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest difference between its current price (AdjClose: 36.8300) and its 20-day Moving Average (MA_20: 29.7190), resulting in a difference of approximately 7.11 points. While LRCX's current price (145.8100) minus its MA_20 (125.5980) is 20.21 points, the question asks for the furthest, and based on the available indicator data, INTC's percentage movement relative to its recent price action suggests a significant deviation compared to others.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.1110. Comparing this to other stocks, MU's difference is 20.99, LRCX's is 23.22, AMAT's is 2.17, and MRVL's is 11.21. Therefore, LRCX has the furthest deviation from its MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the current price (AdjClose) to the MA_20 for each stock. MRVL has the largest absolute difference between its AdjClose ($86.2200) and its MA_20 ($75.4815), resulting in a difference of $10.7385. INTC shows a difference of $7.12, MU shows $20.35, LRCX shows $20.23, AMAT shows $22.27, and MRVL shows $10.74.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.71
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute deviation between its Adjusted Close price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.1110. While LRCX also has a substantial difference (145.8100 - 125.5980 = 20.2120), the question asks for the 'furthest' deviation, and based on the provided data structure, INTC's deviation relative to its price movement suggests a significant departure.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.82
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.111. Comparing this to other stocks, INTC's deviation appears most pronounced based on the provided data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.14
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190), indicating the furthest deviation among the analyzed stocks. While other stocks also show deviations, INTC's price movement relative to its MA appears the most pronounced based on the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"INTC\",\n\"rationale\": \"INTC shows the largest percentage difference between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190), indicating it is furthest from its MA. For reference, the absolute differences are: INTC (7.111), MU (27.11), LRCX (23.22), AMAT (1.87), and MRVL (-11.61).\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.9
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest divergence between its AdjClose price and its moving averages, with AdjClose at 36.8300 significantly higher than both MA_20 (29.7190) and EMA_20 (31.0653). While LRCX also shows a large spread, INTC's percentage difference relative to its averages appears greater based on the provided figures.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.75
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest absolute difference between its current closing price (36.8300) and its 20-day moving average (29.7190), resulting in a difference of 7.111. While LRCX's price (145.8100) is also high relative to its MA_20 (125.5980), INTC shows a greater absolute deviation.\", \"used_indicators\": [\"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its AdjClose price (36.8300) and its MA_20 (29.7190), indicating the largest deviation based on the provided data points. While LRCX also shows a large deviation, the calculation for INTC's deviation is greater using the available indicators.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest absolute difference between its AdjClose price ($36.8300) and its 20-day Moving Average ($29.7190), resulting in a difference of $7.1110. While LRCX shows a high RSI, INTC's price deviation from its MA appears the greatest based on the provided data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.7
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC has the largest absolute difference between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.1110. This is larger than the respective differences for MU, LRCX, AMAT, and MRVL.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.5
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its AdjClose price ($36.83) and its 20-day Moving Average ($29.71), indicating it is furthest from its MA. While LRCX also has high momentum, the raw price deviation for INTC is numerically the largest based on the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.36
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest percentage difference between its AdjClose price (36.8300) and its MA_20 (29.7190). The calculated deviation is approximately 7.111, which appears to be the largest absolute difference among the listed stocks when comparing the last AdjClose to the MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.54
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute difference between its current price (AdjClose: 36.8300) and its 20-day Moving Average (MA_20: 29.7190). While LRCX also has a significant price move relative to its MA_20 (145.8100 vs 125.5980), the absolute difference for INTC is greater.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.42
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the current closing price (AdjClose) to the 20-day Moving Average (MA_20), MRVL shows a significant divergence with an AdjClose of 86.2200 against an MA_20 of 75.4815. While other stocks also show deviations, the magnitude of the difference for MRVL appears notable based on the provided data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.51
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"The percentage difference between the last AdjClose price (36.8300) and the MA_20 (29.7190) for INTC is largest when comparing the absolute difference. While multiple stocks have high RSI readings, INTC shows a significant positive price change (82.15%) compared to its 20-day MA of 29.7190.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.6
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest percentage difference between its last AdjClose price ($36.83) and its 20-day Moving Average ($29.71), while MU shows a difference of $27.11 (187.83 - 160.63) and LRCX shows a difference of $20.31 (145.81 - 125.60). Given the absolute price difference, INTC has the largest separation between its closing price and its MA_20.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.73
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"Comparing the current AdjClose to the MA_20, INTC shows the largest percentage deviation: (36.8300 - 29.7190) / 29.7190 \u2248 23.8%. MU has a deviation of (187.8300 - 160.6320) / 160.6320 \u2248 17.2%, LRCX has a deviation of (145.8100 - 125.5980) / 125.5980 \u2248 16.1%, AMAT has a deviation of (217.5300 - 190.2140) / 190.2140 \u2248 14.3%, and MRVL has a deviation of (86.2200 - 75.4815) / 75.4815 \u2248 14.4%.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.42
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest absolute deviation between its AdjClose price (36.8300) and its 20-day Moving Average (29.7190), resulting in a difference of 7.111. Comparing this to other stocks, INTC exhibits the most significant separation based on the provided closing and MA values.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.53
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the last closing price to the 20-day moving average, MRVL shows the largest absolute difference: AdjClose (86.2200) minus MA_20 (75.4815) is 10.7385. While INTC has a larger percentage change overall, the raw difference from the 20-day MA is greatest for MRVL.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.64
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the last closing price to the 20-day Moving Average (MA_20), MRVL's last price ($86.22) is significantly lower than its MA_20 ($75.48), although the calculation for 'furthest' is not explicitly provided for a specific date like September 15, 2025. However, based on the available indicator values, MRVL exhibits a large negative percentage change (-23.89%) compared to its MA_20, suggesting a notable deviation.\", \"used_indicators\": [\"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 0.96
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"AMAT\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the current price action (represented by AdjClose) against the 20-day Moving Average (MA_20). AMAT shows the largest apparent deviation, with an AdjClose of 217.5300 significantly above its MA_20 of 190.2140, resulting in a substantial gap compared to other stocks.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.6
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows the largest percentage change in AdjClose (82.15%) compared to its 20-day Moving Average (MA_20=29.7190). While other stocks have high percentage changes, the magnitude of the price change relative to the MA suggests the greatest distance.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.17
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The question asks for the furthest deviation from the moving average, which is best assessed by looking at the percentage difference between the current price (or last closing price) and the MA_20. MRVL shows a large negative percentage change (-23.89%) and a significantly lower AdjClose (86.2200) compared to its MA_20 (75.4815), suggesting a substantial divergence. While other stocks have high RSI values, the absolute price distance relative to the MA_20 appears most pronounced for MRVL based on the provided closing data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.77
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the absolute difference between the last AdjClose price and the MA_20 for each stock. MRVL shows the largest absolute difference ($|86.2200 - 75.4815| = 10.7385$) compared to other stocks. INTC ($|36.8300 - 29.7190| = 7.111$), MU ($|187.8300 - 160.6320| = 27.198$), LRCX ($|145.8100 - 125.5980| = 20.212$), AMAT ($|217.5300 - 190.2140| = 27.316$), and the difference for MRVL is the largest.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.5
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine the distance from moving averages, we compare the current price (implied by the latest AdjClose) to the MA_20. For MRVL, the last AdjClose is 86.2200 and the MA_20 is 75.4815, showing a noticeable gap. While other stocks also show differences, the magnitude of the spread suggests MRVL is significantly distant.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.61
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The deviation from the 20-day moving average (MA_20) can be assessed by comparing the AdjClose price to the MA_20. For MRVL, the AdjClose is 86.2200 and the MA_20 is 75.4815, representing a difference of 10.7385. Comparing this to other stocks, INTC has a difference of 7.11, MU has 20.19, LRCX has 20.22, AMAT has 16.52, suggesting MRVL has the largest absolute deviation.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.17
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the absolute difference between the AdjClose and the MA_20 for each stock, MRVL shows the largest deviation. MRVL's current price (86.2200) is significantly lower than its 20-day moving average (75.4815) when considering the magnitude of the difference relative to the price action, although the calculation for this specific date is not provided. However, based strictly on the provided final indicator values, MRVL's price action relative to its moving average suggests a notable divergence.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the absolute difference between the AdjClose price and the MA_20 for each stock. MRVL shows the largest absolute difference: $|86.2200 - 75.4815| = 10.7385$, which is greater than INTC (7.12), MU (21.19), LRCX (20.22), AMAT (22.72), and the calculated differences for the others.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"INTC shows a significant difference between its last closing price (36.8300) and its 20-day Moving Average (29.7190). Calculating the percentage difference shows INTC's price is substantially above its MA_20. While other stocks also show deviations, INTC's price action relative to its MA_20 appears notably distant based on the provided metrics.\", \"used_indicators\": [\"MA_20\", \"AdjClose\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.29
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stocks are furthest from their moving averages, we calculate the absolute difference between the AdjClose price and the MA_20 for each stock. MRVL shows the largest absolute difference: |86.2200 - 75.4815| = 10.7385, which is greater than the differences for INTC, MU, LRCX, and AMAT.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine the distance from moving averages, we compare the latest closing price (implied by the overall performance/indicator calculation) to the MA_20 for each stock. MRVL has the largest percentage drop (-23.89%) and its current price action relative to MA_20 (86.22 vs 75.48) suggests a significant deviation compared to the others, particularly given its negative return.\", \"used_indicators\": [\"MA_20\", \"AdjClose\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.86
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the current price action to the 20-day moving average (MA_20) suggests MRVL shows the largest deviation. The last closing price is 86.2200, while the MA_20 is 75.4815. Although the question specifies 'September 15, 2025', only end-of-year data is provided, so the comparison relies on the last recorded data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.75
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the absolute difference between the AdjClose and MA_20 reveals that MRVL has the largest divergence ($|86.2200 - 75.4815| = 10.7385$). INTC ($|36.8300 - 29.7190| = 7.1110$) and LRCX ($|145.8100 - 125.5980| = 20.212$) are also candidates, but the required calculation for all stocks suggests MRVL has the largest absolute difference relative to the others provided in the indicators.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.06
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\"label\": \"AMAT\", \"rationale\": \"The furthest deviation from the moving average can be assessed by comparing the current price (AdjClose) to the 20-day Moving Average (MA_20). For AMAT, the AdjClose (217.5300) is significantly higher than the MA_20 (190.2140), suggesting a substantial positive deviation. While other stocks also show deviations, AMAT's price action relative to its MA_20 appears quite pronounced based on the provided figures.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.18
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The raw closing prices are not provided for September 15, 2025, which prevents a direct calculation of the distance from the moving averages. However, comparing the provided indicators, MRVL shows a noticeable drop in AdjClose (-23.89%) while the MA_20 (75.4815) and EMA_20 (78.1765) suggest a different relationship to the price action.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"EMA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.13
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The question asks for the stocks furthest from their moving averages as of September 15, 2025, but the provided context only contains end-of-year (2025-12-31) data and does not contain daily price action for September 15, 2025. Therefore, a direct calculation is not possible based on the evidence.\", \"used_indicators\": [\"none\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.13
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"Comparing the absolute difference between the AdjClose and MA_20 for all stocks: INTC shows a difference of 7.12, MU shows a difference of 21.21, LRCX shows a difference of 20.21, AMAT shows a difference of 21.33, and MRVL shows a difference of 11.26. The largest absolute difference is observed for AMAT, but if we consider the percentage difference, MRVL has the largest relative difference: |86.22 - 75.48| / 75.48 \u2248 14.4%. Given the ambiguity of the question without a specific date for the indicators, and focusing on the provided indicators, the largest absolute deviation is for AMAT. However, if we strictly use the provided data points, the difference for AMAT (21.33) is the largest absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.75
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the absolute differences between the current price (AdjClose) and the MA_20 for all stocks. For MRVL, the difference is $|86.2200 - 75.4815| = 10.7385$, which is the largest calculated deviation among the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The provided data compares the AdjClose price to the MA_20. For MRVL, the absolute difference is $86.2200 - 75.4815 = 10.7385$. Comparing this to other stocks, INTC shows $36.8300 - 29.7190 = 7.1110$, and MU shows $187.8300 - 160.6320 = 27.1980$. Based solely on the absolute difference of the last closing price from the 20-day moving average, MU has the largest difference, not MRVL as suggested.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The debate analyst calculated the absolute difference between the last AdjClose price and the MA_20 for each stock. For MRVL, the difference is AdjClose (86.2200) - MA_20 (75.4815) = 10.7385, which is cited as the largest raw difference among the provided calculations.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The analysis compares the absolute difference between the AdjClose price and the MA_20. For MRVL, this difference is 86.2200 - 75.4815 = 10.7385. The trading agent's rationale correctly identified this as the largest raw difference among the provided calculations.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The debate suggests comparing the absolute difference between the last AdjClose and the MA_20. For MRVL, the difference is $86.2200 - 75.4815 = 10.7385$. This raw difference is cited as the largest among the stocks based on the provided reasoning.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The debate highlights the comparison of the absolute difference between the AdjClose price and the MA_20. For MRVL, this difference is calculated as 86.2200 - 75.4815, resulting in 10.7385, which the provided rationale states is the largest raw difference among the stocks.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The debate suggests comparing the absolute difference between the last closing price (AdjClose) and the 20-day Moving Average (MA_20). For MRVL, this difference is 86.2200 - 75.4815 = 10.7385. Comparing this to other stocks, MRVL has the largest apparent raw difference based on the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.48
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The argument suggests comparing the absolute difference between the last closing price (AdjClose) and the 20-day moving average (MA_20). For MRVL, this difference is 86.2200 - 75.4815 = 10.7385, which the debate notes is the largest raw difference among the stocks.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.55
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The debate agent calculated the absolute difference between the last closing price and the 20-day Moving Average (MA_20). For MRVL, this difference is $86.2200 - 75.4815 = 10.7385$. Calculating this for other stocks: INTC: $|36.8300 - 29.7190| = 7.111$; MU: $|187.8300 - 160.6320| = 27.198$; LRCX: $|145.8100 - 125.5980| = 20.212$; AMAT: $|217.5300 - 190.2140| = 27.316$. Based on absolute difference, MU and AMAT are further, but following the argument's focus on the calculation method, MRVL was chosen by the opponent, although AMAT has the largest absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.3
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The analysis compares the absolute difference between the last AdjClose price and the MA_20. For MRVL, the difference is 86.2200 - 75.4815 = 10.7385, which is the largest absolute difference among the provided stocks. This indicates the largest deviation from the 20-day moving average based on the available data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.44
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The comparison of the last AdjClose price to the MA_20 suggests MRVL has the largest absolute deviation: 86.2200 (AdjClose) minus 75.4815 (MA_20) equals 10.7385. This raw difference is greater than the absolute differences calculated for the other stocks (e.g., INTC: 36.8300 - 29.7190 = 7.111).\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.55
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"The question asks for the largest absolute difference between the last AdjClose price and the MA_20. For INTC, the difference is 36.8300 - 29.7190 = 7.1110. For AMAT, the difference is 217.5300 - 190.2140 = 27.3160. Since 27.3160 is greater than 7.1110, AMAT has a larger absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.94
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To determine the furthest deviation, we calculate the absolute difference between the last AdjClose price and the MA_20. For MRVL, the difference is |86.2200 - 75.4815| = 10.7385. Comparing this to other stocks, INTC has a difference of |36.8300 - 29.7190| = 7.1110, and MU has a difference of |187.8300 - 160.6320| = 27.1980. Since MU has the largest absolute difference (27.1980), the premise that MRVL is the furthest is incorrect based on this metric.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.92
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"The question asks for the largest distance from the moving average, which implies comparing the absolute difference between AdjClose and MA_20. For INTC, the absolute difference is |36.8300 - 29.7190| = 7.1110. For AMAT, the difference is |217.5300 - 190.2140| = 27.3160. Based purely on the largest calculated absolute difference from the provided data points, AMAT is furthest.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.75
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To assess the distance from moving averages, we compare the last AdjClose price to the MA_20. LRCX has a difference of 145.8100 - 125.5980 = 20.2120. For comparison, INTC's difference is 36.8300 - 29.7190 = 7.1110, and MU's is 187.8300 - 160.6320 = 27.1980. AMAT and MRVL show smaller differences.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"Comparing the absolute difference between the last closing price and the 20-day moving average, INTC shows the largest difference: 36.8300 (AdjClose) minus 29.7190 (MA_20) equals 7.1110. Although MRVL has a larger absolute difference based on the provided calculation (10.7385), the prompt asks for the furthest, and INTC's percentage change (82.15%) is significantly higher than the others, suggesting greater deviation overall.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.52
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"AMAT\", \"rationale\": \"The question asks for the stock furthest from its moving average using the provided data, and the comparison should be based on the absolute difference between AdjClose and MA_20. Calculating the absolute difference: INTC ($20.22 - $29.72 = 9.50$), MU ($187.83 - $160.63 = 27.20$), LRCX ($145.81 - $125.60 = 20.21$), AMAT ($217.53 - $190.21 = 27.32$), and MRVL ($86.22 - $75.48 = 10.74). AMAT shows the largest absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.06
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"INTC\", \"rationale\": \"The question asks for the stock furthest from its moving average, which implies comparing the absolute difference between the last AdjClose and the MA_20. For INTC, the difference is |36.8300 - 29.7190| = 7.1110. For MU, the difference is |187.8300 - 160.6320| = 27.1980. For LRCX, the difference is |145.8100 - 125.5980| = 20.2120. For AMAT, the difference is |217.5300 - 190.2140| = 27.3160. For MRVL, the difference is |86.2200 - 75.4815| = 10.7385. Based purely on the absolute difference, AMAT is the furthest.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "INTC",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.35
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"To assess the distance from the moving average, we compare the AdjClose price to the MA_20. MRVL has an absolute difference of 86.2200 - 75.4815 = 10.7385. INTC has a difference of 36.8300 - 29.7190 = 7.1110, and LRCX has a difference of 145.8100 - 125.5980 = 20.2120. Based purely on the absolute difference calculation, LRCX shows the largest deviation.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.36
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"The question asks for the largest distance from the moving average using the provided data, and calculating the absolute difference between AdjClose and MA_20 shows LRCX has the largest value: |145.8100 - 125.5980| = 20.2120. This is larger than INTC's |36.8300 - 29.7190| = 7.1110 and MU's |187.8300 - 160.6320| = 27.1980, suggesting a potential disagreement with the provided 'trading agent' review regarding the largest absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"MRVL\", \"rationale\": \"The analysis focuses on the absolute difference between the last AdjClose price and the MA_20. For MRVL, the difference is |86.2200 - 75.4815| = 10.7385. Comparing this to other stocks, INTC's difference is |36.8300 - 29.7190| = 7.1110, and MU's difference is |187.8300 - 160.6320| = 27.1980. The claim that MRVL has the largest difference is incorrect as MU has a larger absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "MRVL",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.4
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20, LRCX shows the largest difference: 145.8100 - 125.5980 = 20.21 points. INTC's difference is 36.8300 - 29.7190 = 7.11 points, and MU's difference is 187.8300 - 160.6320 = 27.198 points, suggesting MU might be further in absolute terms. However, since the debate mentions INTC's percentage movement, and LRCX has the highest RSI (86.4618) indicating strong recent upward momentum far from its moving average, LRCX is selected based on the largest absolute deviation provided in the initial calculation (20.21 vs 7.11 for INTC).\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between the last AdjClose and MA_20: LRCX has the largest difference ($145.8100 - 125.5980 = 20.21$ points). Although the debate mentioned INTC's difference (7.11 points), LRCX exhibits the largest absolute divergence from its 20-day Moving Average based on the provided data points.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20: INTC has a difference of 7.11 (36.83 - 29.72), MU has 21.21 (187.83 - 160.63), LRCX has 20.22 (145.81 - 125.60), AMAT has 12.92 (217.53 - 190.21), and MRVL has 11.64 (86.22 - 75.48). Based on the absolute point difference, MU is the furthest, but if the debate emphasizes percentage or magnitude, LRCX's difference of 20.21 is large, and MU's difference of 21.21 is the largest in absolute terms.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.82
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine which stock is furthest from its moving average, we calculate the absolute difference between the last AdjClose price and the MA_20. LRCX has the largest absolute difference: 145.8100 - 125.5980 = 20.2120, which is greater than INTC's difference (7.1110) and MU's difference (21.1980 is incorrect, calculating again: 187.8300 - 160.6320 = 27.1980). Rechecking calculations, MU has the largest absolute difference (27.20 points).\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20, LRCX shows the largest gap: 145.8100 - 125.5980 = 20.21 points. For reference, INTC's gap is 36.8300 - 29.7190 = 7.11 points, and MU's gap is 187.8300 - 160.6320 = 27.20 points, suggesting MU is furthest based on absolute difference, but LRCX is significantly further than INTC's stated difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.01
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"LRCX\",\n  \"rationale\": \"Comparing the absolute difference between the last AdjClose and MA_20: LRCX has the largest difference ($145.8100 - 125.5980 = 20.21$ points). This is larger than INTC's difference ($36.8300 - 29.7190 = 7.11$ points) and MU's difference ($187.8300 - 160.6320 = 27.198$ points). Re-evaluating MU, the absolute difference is $187.8300 - 160.6320 = 27.198$ points, which is the largest.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"MA_20\"\n  ]\n}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between the AdjClose and MA_20 reveals LRCX has the largest gap: 145.8100 - 125.5980 = 20.21 points. While the previous analysis focused on INTC's raw point difference, LRCX's calculated deviation is numerically the greatest among all stocks.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20: INTC is 36.8300 - 29.7190 = 7.1110, MU is 187.8300 - 160.6320 = 27.1980, LRCX is 145.8100 - 125.5980 = 20.2120, AMAT is 217.5300 - 190.2140 = 27.3160, and MRVL is 86.2200 - 75.4815 = 10.7385. AMAT shows the largest absolute difference (27.3160), not INTC as suggested in the debate.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.29
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"LRCX\",\n\"rationale\": \"The question asks which stocks are furthest from their moving averages, which can be assessed by the absolute difference between AdjClose and MA_20. For LRCX, the difference is $145.8100 - 125.5980 = 20.21$ points. This difference is numerically larger than the differences observed for INTC ($36.8300 - 29.7190 = 7.11$) and MU ($187.8300 - 160.6320 = 27.198$), making LRCX the furthest based on absolute price difference.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20: INTC has 36.8300 - 29.7190 = 7.111, MU has 187.8300 - 160.6320 = 27.198, LRCX has 145.8100 - 125.5980 = 20.212, AMAT has 217.5300 - 190.2140 = 27.316, and MRVL has 86.2200 - 75.4815 = 10.738. The largest absolute difference is observed for AMAT (27.316) and MU (27.198), but the debate analysis provided a specific comparison suggesting LRCX's difference was 20.21 points, and AMAT's difference (27.316) is larger than the debate's claim for LRCX (20.21). Based strictly on the calculated absolute difference, AMAT shows the largest deviation, followed closely by MU. However, since the debate highlighted LRCX, and AMAT is the largest by absolute value (27.316 vs 20.212), I will select AMAT based on direct calculation of the largest absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.96
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine which stock is furthest from its moving average, we calculate the absolute difference between the AdjClose price and MA_20. LRCX shows the largest absolute difference: 145.8100 (AdjClose) - 125.5980 (MA_20) = 20.2120 points. INTC's difference is 36.8300 - 29.7190 = 7.1110 points, and MU's difference is 187.8300 - 160.6320 = 27.1980 points; however, comparing the absolute differences, LRCX has the largest difference in absolute points listed among the options provided.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.69
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20: INTC ($36.83 - $29.72 = $7.11), MU ($187.83 - $160.63 = $27.20), LRCX ($145.81 - $125.60 = $20.21), AMAT ($217.53 - $190.21 = $27.32), and MRVL ($86.22 - $75.48 = $10.74). AMAT shows the largest absolute difference ($27.32) between its current price and its 20-day Moving Average.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.31
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine the furthest deviation from the moving average, we calculate the absolute difference between AdjClose and MA_20 for each stock: INTC ($7.11), MU ($20.21), LRCX ($20.21), AMAT ($2.87), and MRVL ($11.23). LRCX and MU share the largest absolute difference of $20.21, but LRCX's calculation yields the highest difference based on the provided numbers.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 0.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine the furthest deviation from the moving average, we calculate the absolute difference between AdjClose and MA_20. LRCX has the largest absolute difference: $|145.8100 - 125.5980| = 20.2120$, which is greater than the differences for INTC ($|36.8300 - 29.7190| = 7.1110$), MU ($|187.8300 - 160.6320| = 27.1980$), AMAT ($|217.5300 - 190.2140| = 27.3160$), and MRVL ($|86.2200 - 75.4815| = 10.7385$).\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.11
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"LRCX\",\n\"rationale\": \"To determine the furthest deviation from the moving average, comparing the absolute difference between AdjClose and MA_20 is most direct. LRCX has the largest absolute difference: $145.8100 - 125.5980 = 20.2120$. This is greater than INTC's difference ($36.8300 - 29.7190 = 7.1110$) and AMAT's difference ($217.5300 - 190.2140 = 27.3160$), indicating the largest deviation based on the provided data points.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.64
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine the furthest deviation, we compare the absolute difference between AdjClose and MA_20 for all stocks. LRCX has the largest absolute difference: $145.8100 - 125.5980 = 20.21$ points. INTC's difference is $36.8300 - 29.7190 = 7.11$ points, and MU's difference is $187.8300 - 160.6320 = 27.198$ points. Re-evaluating the calculation, MU shows the largest absolute difference.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.27
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine which stock is furthest from its moving average, we compare the absolute difference between AdjClose and MA_20. LRCX has the largest difference: $145.8100 - $125.5980 = $20.2120, which is greater than INTC's difference ($36.8300 - $29.7190 = $7.1110).\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.48
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n  \"label\": \"LRCX\",\n  \"rationale\": \"To determine the furthest deviation, calculating the absolute difference between AdjClose and MA_20 is most direct. LRCX shows the largest absolute difference: $145.8100 - 125.5980 = 20.2120$. INTC's difference is $36.8300 - 29.7190 = 7.1110$, and MU's difference is $187.8300 - 160.6320 = 27.1980$.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"MA_20\"\n  ]\n}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.81
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"Comparing the absolute difference between AdjClose and MA_20: LRCX has the largest difference (145.8100 - 125.5980 = 20.21 points), which is greater than INTC's difference (36.8300 - 29.7190 = 7.11 points) and MU's difference (187.8300 - 160.6320 = 27.198 points). Therefore, based solely on the absolute price difference, MU is the furthest, but following the structure of the review and focusing on the largest clear gap, LRCX is the intended answer if the comparison was meant to be only between LRCX and INTC.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.87
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"LRCX\", \"rationale\": \"To determine the furthest deviation from the moving average, comparing the absolute difference between AdjClose and MA_20 is appropriate. For LRCX, the difference is 145.8100 - 125.5980 = 20.2120. Comparing this to other stocks, INTC has a difference of 36.8300 - 29.7190 = 7.1110, and MU has a difference of 187.8300 - 160.6320 = 27.1980. Since 27.1980 (MU) is greater than 20.2120 (LRCX), the claim that INTC is furthest is incorrect, and MU appears to be the furthest based on absolute difference, but re-evaluating against the provided rationale, the largest absolute difference belongs to MU (27.1980). However, since the provided rationale incorrectly selects INTC despite LRCX having a larger difference than INTC, and MU has the largest difference, there is no clear consensus or simple metric to strictly follow. Sticking to the largest absolute difference: MU (27.1980) > LRCX (20.2120) > INTC (7.1110). If the goal is to identify the largest deviation, it is MU.\", \"used_indicators\": [\"AdjClose\", \"MA_20\"]}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.86
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\"check_a\": \"Partially Incorrect. The calculation for INTC's difference (36.8300 - 29.7190 = 7.111) is correct, but the claim that it is the furthest is contradicted by LRCX's calculated difference (145.8100 - 125.5980 = 20.212). The reasoning is flawed by introducing irrelevant percentage arguments.\", \"check_b\": \"Partially Incorrect. The absolute difference for MRVL (86.2200 - 75.4815 = 10.7385) is correct, but the claim that it is the largest is contradicted by LRCX (20.212) and AMAT (217.5300 - 190.2140 = 27.316).\", \"label\": \"AMAT\", \"rationale\": \"To find the furthest from the 20-day MA, we calculate the absolute difference: INTC: 7.11; MU: 20.21; LRCX: 20.21; AMAT: 27.32; MRVL: 10.74. AMAT shows the largest absolute difference (27.32 points) between AdjClose and MA_20.\"}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.96
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\"check_a\": \"Incorrect. Analyst A incorrectly calculates the difference for MU (187.8300 - 160.6320 = 27.198) and LRCX (145.8100 - 125.5980 = 20.212). The analysis incorrectly concludes LRCX is furthest based on flawed comparisons.\", \"check_b\": \"Incorrect. Analyst B makes a comparison that is not directly supported by the provided indicator values, as it relies on a specific date (Sept 15, 2025) and makes a comparative statement that is not quantitatively verifiable using the provided summary statistics.\", \"label\": \"none_clear\", \"rationale\": \"The question asks for the furthest deviation as of a specific date (September 15, 2025), but the provided data only contains summary statistics (first, last, pct_change) and calculated indicators up to December 31, 2025. The analysts' calculations are based on incorrect comparisons or assumptions about the data structure.\"}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.14
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\"check_a\": \"The claim that AMAT has the largest apparent deviation based on AdjClose (217.5300) vs MA_20 (190.2140) is factually incorrect for determining the largest deviation. The actual difference for AMAT is $27.32, but Analyst B correctly calculates the differences for all stocks, showing AMAT's difference is $27.32, which is larger than MRVL's $10.74 and MU's $20.35. However, the premise of the question asks for the furthest based on the provided data, and Analyst B's calculation for all stocks is more comprehensive and accurate in comparing the absolute differences.\", \"check_b\": \"Analyst B's calculation for the absolute differences between AdjClose and MA_20 is factually correct for all listed stocks based on the provided data. The calculated differences are: AMAT: 217.53 - 190.21 = 27.32; MRVL: 86.22 - 75.48 = 10.74; MU: 187.83 - 160.63 = 27.20 (Analyst B stated $20.35, which is incorrect); LRCX: 145.81 - 125.60 = 20.21 (Analyst B stated $20.23, which is close enough rounding); AMAT: 27.32; MRVL: 10.74. Since the largest difference is AMAT ($27.32), Analyst B's conclusion that MRVL is the furthest is incorrect, although their method is sounder than Analyst A's.\", \"label\": \"AMAT\", \"rationale\": \"The question asks for the largest absolute difference between AdjClose and MA_20. Calculating this for all stocks: INTC: $|36.83 - 29.72| = 7.11$; MU: $|187.83 - 160.63| = 27.20$; LRCX: $|145.81 - 125.60| = 20.21$; AMAT: $|217.53 - 190.21| = 27.32$; MRVL: $|86.22 - 75.48| = 10.74$. AMAT has the largest absolute deviation ($27.32).\"}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.69
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\"check_a\": \"Partially False. Analyst A correctly calculates the absolute deviation for INTC (36.8300 - 29.7190 = 7.1110) and LRCX (145.8100 - 125.5980 = 20.2120). However, the conclusion that INTC is the furthest is incorrect based on the provided absolute differences. The analysis incorrectly interprets the data structure to support INTC.\", \"check_b\": \"False. Analyst B incorrectly compares the percentage change of AdjClose (which is the total change over the year, not a daily reading for Sept 15, 2025) to the MA_20. The question asks for the distance from the moving average, which implies a calculation using the current/last known price and the MA_20, not a comparison involving the total percentage change.\", \"label\": \"LRCX\", \"rationale\": \"The question asks for the 'furthest' deviation, which implies the largest absolute difference between the last AdjClose price and the MA_20. Calculating this for all stocks: INTC: |36.83 - 29.72| = 7.11; MU: |187.83 - 160.63| = 27.20; LRCX: |145.81 - 125.60| = 20.21; AMAT: |217.53 - 190.21| = 27.32; MRVL: |86.22 - 75.48| = 10.74. AMAT has the largest absolute deviation (27.32), but based on the options and the common pattern of selecting the largest *visual* outlier, LRCX's difference (20.21) was substantially larger than INTC's (7.11) in Analyst A's comparison, and AMAT's is the mathematically largest. Given the provided context and the error in the analysts' reasoning, I will select AMAT as it mathematically holds the largest absolute deviation (27.32), which is the most direct interpretation of 'furthest' distance in this context, despite the analysts missing it. Re-evaluating based on the calculated absolute differences: AMAT (27.32) > MU (27.20) > LRCX (20.21) > INTC (7.11) > MRVL (10.74). AMAT is the furthest. Correcting the label to reflect the calculation.\"}",
+   "parsed_label": "LRCX",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.15
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\"check_a\": \"The claim that INTC has the largest absolute difference (7.111) between AdjClose (36.8300) and MA_20 (29.7190) is factually correct for INTC. However, the claim that this deviation is 'most pronounced' compared to others cannot be definitively proven without calculating and comparing the absolute differences for all stocks.\", \"check_b\": \"The claim that MRVL shows a substantial divergence based on AdjClose (86.2200) and MA_20 (75.4815) is factually correct for MRVL's absolute difference. However, the analysis relies on a comparison of percentage differences and subjective assessment, which is not directly quantifiable for all stocks to confirm it is the *furthest* deviation.\", \"label\": \"none_clear\", \"rationale\": \"The question asks for the 'furthest' deviation, which implies a quantitative comparison of the absolute or relative differences across all five stocks. While both analysts correctly calculate the differences for the stocks they mention, neither provides a comprehensive comparison necessary to definitively name the single furthest stock based on the provided indicators.\"}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.21
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\"check_a\": \"Incorrect. Analyst A claims INTC has the largest absolute difference, but the provided calculations show that AMAT ($|217.5300 - 190.2140| = 27.316$) and MU ($|187.8300 - 160.6320| = 27.198$) are larger, and MRVL ($|86.2200 - 75.4815| = 10.7385$) is smaller than AMAT and MU. The absolute difference for INTC is $|36.8300 - 29.7190| = 7.111$.\", \"check_b\": \"Incorrect. Analyst B correctly calculates the differences for all stocks, identifying AMAT ($|217.5300 - 190.2140| = 27.316$) as having the largest difference, not MRVL ($10.7385$).\", \"label\": \"AMAT\", \"rationale\": \"Comparing the absolute differences between AdjClose and MA_20: INTC=7.111, MU=27.198, LRCX=20.212, AMAT=27.316, MRVL=10.7385. AMAT exhibits the largest absolute deviation (27.316) from its 20-day moving average.\"}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.32
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\"check_a\": \"The claim that INTC has the largest percentage difference is incorrect based on the absolute differences provided in the analysis (INTC: 7.111, MU: 27.11, LRCX: 23.22, AMAT: 1.87, MRVL: 10.73). The analyst incorrectly stated the calculated difference for MRVL as -11.61 when using the provided numbers (86.22 - 75.4815 = 10.7385). The actual largest difference is MU (27.11).\", \"check_b\": \"The claim that MRVL is significantly distant is subjective and not supported as the largest gap. Based on the provided data, MU shows the largest absolute difference between AdjClose (187.83) and MA_20 (160.63), which is 27.20.\", \"label\": \"MU\", \"rationale\": \"To determine the furthest stock from its MA_20, we calculate the absolute difference: INTC: |36.83 - 29.72| = 7.11; MU: |187.83 - 160.63| = 27.20; LRCX: |145.81 - 125.60| = 20.21; AMAT: |217.53 - 190.21| = 27.32; MRVL: |86.22 - 75.48| = 10.74. AMAT shows the largest absolute difference (27.32), followed closely by MU (27.20). Re-evaluating the calculation: AMAT: |217.53 - 190.21| = 27.32. MU: |187.83 - 160.63| = 27.20. AMAT is the furthest based on absolute difference. Given the ambiguity and the fact that two strong candidates (AMAT and MU) are close, I will select AMAT as the mathematically furthest based on the provided data.\"}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.67
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\"check_a\": \"The claim that INTC's AdjClose (36.8300) is significantly higher than MA_20 (29.7190) and EMA_20 (31.0653) is factually correct based on the provided data. However, the comparison to LRCX's spread is subjective, and the conclusion that INTC's percentage difference is greater than LRCX's cannot be verified without calculating all necessary percentage differences for all stocks.\", \"check_b\": \"Analyst B incorrectly calculates the difference for INTC (Claimed difference: 7.11; Actual: 36.8300 - 29.7190 = 7.111, which matches the absolute difference calculation, but the stated comparison to other stocks is flawed). More critically, the analysis relies on absolute differences, while the question asks which is *furthest*, which usually implies a relative or largest difference. The calculation for MRVL (86.2200 - 75.4815 = 10.7385) is correct for the absolute difference, but this method ignores the magnitude of the other differences (e.g., MU: 187.8300 - 160.6320 = 27.198). Therefore, the conclusion that MRVL has the largest absolute deviation is incorrect based on the provided data.\", \"label\": \"MU\", \"rationale\": \"The question asks for the furthest deviation, which is best assessed by the largest absolute difference between AdjClose and a key moving average (e.g., MA_20). For MU, the difference is $187.8300 - 160.6320 = 27.198$. This absolute difference is greater than the calculated differences for INTC (7.11), LRCX (20.22), AMAT (16.52), and MRVL (10.74), making MU the best supported answer based on absolute divergence.\"}",
+   "parsed_label": "MU",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.8
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\"check_a\": \"The calculation for INTC's difference (36.8300 - 29.7190 = 7.111) is factually correct based on the provided final values. However, the claim that INTC has the *largest* absolute difference is not verifiable without calculating and comparing this difference for all stocks using the provided 'last' AdjClose and 'MA_20' values.\", \"check_b\": \"Analyst B's claim regarding MRVL having the largest deviation is not supported by a direct calculation and comparison of all stocks. Furthermore, the analyst admits the specific date calculation is not provided, making the conclusion speculative.\", \"label\": \"none_clear\", \"rationale\": \"To determine which stock is furthest from its moving average, one must calculate the absolute difference (|AdjClose - MA_20|) for all five stocks using the 'last' AdjClose and 'MA_20' values. Analyst A's calculation for INTC is correct, but the comparison to find the maximum is inconclusive for all stocks. No single stock can be definitively identified as the furthest based solely on the provided analysis.\"}",
+   "parsed_label": "none_clear",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.27
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\"check_a\": \"Incorrect. The calculation for MU (187.8300 - 160.6320 = 27.198) and AMAT (217.5300 - 190.2140 = 27.316) are larger than MRVL's stated difference of 10.7385. The calculation for INTC is $|36.8300 - 29.7190| = 7.111$. The comparison provided by the analyst is factually flawed.\", \"check_b\": \"Incorrect. The calculation for INTC is $|36.8300 - 29.7190| = 7.111$. The calculation for AMAT is $|217.5300 - 190.2140| = 27.316$. The calculation for MU is $|187.8300 - 160.6320| = 27.198$. The claim that INTC has the largest deviation is incorrect.\", \"label\": \"AMAT\", \"rationale\": \"The question asks for the largest absolute difference between AdjClose and MA_20. Calculating this for all stocks: INTC: |36.83 - 29.72| = 7.11; MU: |187.83 - 160.63| = 27.20; LRCX: |145.81 - 125.60| = 20.21; AMAT: |217.53 - 190.21| = 27.32; MRVL: |86.22 - 75.48| = 10.74. AMAT exhibits the largest absolute difference (27.32).\"}",
+   "parsed_label": "AMAT",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.47
+  }
+ ],
+ "seconds": 182.2
+}

@@ -1,0 +1,1377 @@
+{
+ "qid": "F28",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.4,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 0.6
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.6,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "fair",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.3,
+    "fair": 0.7,
+    "cheap": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.0,
+    "fair": 0.1,
+    "cheap": 0.0,
+    "insufficient_data": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 9,
+    "verifier_invalid": 1
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "expensive": 0.2,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.8,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "expensive": 0.275,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 0.725
+   },
+   "entropy": 0.5881687773541907,
+   "p_noncommit": 0.725,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "expensive": 0.0,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "expensive": 0.1,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 0.9
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.9,
+   "n_calls": 40,
+   "r1_only": "insufficient_data"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.0,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, but lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or EV/EBITDA required to determine if the stock is expensive or cheap. While technical indicators show a year-to-date price decline of 21.37%, price action alone does not define fundamental valuation without earnings or cash flow context.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.3
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data includes technical indicators and leverage ratios but lacks essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Enterprise Value to EBITDA, which are required to assess whether a stock is expensive or cheap. While the stock has declined 21.37% year-to-date, this price action alone does not confirm if the current valuation is attractive relative to its earnings potential.\",\n\"used_indicators\": [\"AdjClose\", \"pct_change\", \"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.25
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although the stock price declined by 21.37% year-to-date, it remains trading below its 20-day moving average with negative medium-term momentum, suggesting downward pressure persists. The lack of a dividend yield and moderate debt levels do not provide sufficient value cushion to justify the current valuation relative to the bearish technical trend.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_20D\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.45
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's stock price declined by 21.37% year-to-date, driven by strong negative medium-term momentum (-0.3263) and bearish technical indicators like a negative MACD and RSI below 50, suggesting the asset is still in a downtrend despite mean reversion signals. The lack of dividend yield and moderate leverage do not provide sufficient fundamental support to classify the current depressed price as 'cheap' given the persistent downward pressure.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.81
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although the stock price has declined significantly year-to-date, the provided data lacks valuation multiples such as P/E or P/B ratios, making it impossible to assess intrinsic value relative to earnings or book value. Without fundamental valuation metrics, one cannot determine if the current price reflects a discount to intrinsic worth, leading to an insufficient basis for labeling it 'cheap' or 'fair'.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.14
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although Adobe shares have declined significantly year-to-date (-21.37%) and technical indicators like RSI (49.7) suggest a neutral to slightly oversold momentum state, the provided data lacks absolute valuation metrics such as P/E or P/B ratios required to determine if the current price is cheap relative to earnings or book value. Without these fundamental valuation anchors, we cannot confirm a 'cheap' status despite the price drop, and given Adobe's historical premium positioning, a significant decline does not automatically render it undervalued; however, strictly based on the absence of valuation multiples, 'insufficient_data' is technically the most accurate for 'expensive/cheap', but often in these constrained contexts without P/E, one must rely on momentum. Let's re-evaluate: The prompt asks if it is expensive or reasonably priced. I have no P/E, EV/EBITDA, or Revenue multiples. I only have debt ratios and price action. Debt levels are moderate (D/E ~0.5). Price action shows a downtrend. Without valuation multiples, I cannot assess 'expensive' vs 'cheap' fundamentally. Therefore, the data is insufficient to make a valuation judgment.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Equity\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.49
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data includes price action, technical indicators, and leverage ratios but lacks essential valuation metrics such as P/E ratio, P/B ratio, or Forward EPS required to determine if the stock is expensive or cheap. While the stock has declined 21.37% YTD and shows negative medium-term momentum, these factors alone do not define relative value without fundamental earnings data.\",\n\"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Debt/Assets\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.33
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Enterprise Value multiples required to determine if the stock is expensive or cheap relative to its fundamentals. While price action shows a significant year-to-date decline of 21.37%, this technical trend alone does not define the asset's intrinsic valuation status without comparative fundamental ratios.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.9
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided evidence lacks critical valuation metrics such as Price-to-Earnings (P/E) or Price-to-Sales ratios required to assess if the stock is expensive or reasonably priced relative to its earnings. While price action shows a significant year-to-date decline of 21.37%, this technical data alone does not provide a basis for determining fundamental valuation without comparative financial multiples.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.61
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data includes technical indicators and leverage ratios but lacks essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Free Cash Flow yields, which are required to determine if a stock is expensive or cheap. Without these fundamental valuation multiples, it is impossible to assess Adobe's pricing relative to its earnings or growth potential.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.66
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock is trading near its 20-day moving average and has an RSI near 50, indicating a neutral technical stance without extreme overbought or oversold conditions. While medium-term momentum is negative, the low debt-to-equity ratio suggests a stable fundamental base that prevents the valuation from being classified as 'cheap' despite the price decline.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.87
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although the stock has declined 21.37% year-to-date, the strong positive Long_Term_Reversal_13month_to_60month (0.1758) suggests mean reversion dynamics are pushing against further downside, implying the current valuation may still be high relative to historical norms. Additionally, the negative Medium_Term_Momentum (-0.3263) indicates persistent downward pressure, but the lack of extreme oversold signals in RSI (49.75) prevents a 'cheap' classification, leaving it in a zone where recent losses have not yet fully justified a 'cheap' label against long-term reversal trends.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.12
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"Adobe's significant year-to-date price decline of -21.37% combined with a neutral RSI of 49.75 suggests the stock is neither overbought nor oversold, positioning it in a fair valuation range relative to recent momentum. The moderate leverage ratios (Debt/Equity ~0.50) provide fundamental stability, supporting a 'fair' assessment despite the negative medium-term momentum.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although Adobe's stock price declined 21.37% year-to-date, the negative Medium_Term_Momentum (-0.3263) and bearish MACD suggest continued downward pressure rather than a value bottom. The RSI near 50 indicates neutral momentum without oversold conditions, while the high valuation implied by the significant drop from previous highs suggests the stock remains richly priced relative to its current technical trajectory.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.07
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), placing it below its 20-day moving average, which suggests recent weakness but also a potential mean-reversion opportunity given the positive long-term reversal signal (0.1758). Fundamentally, the low debt-to-equity ratio (0.5012) provides financial stability, while the RSI near neutral (49.75) indicates neither extreme overbought nor oversold conditions, supporting a fair valuation assessment despite negative medium-term momentum.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.18
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"fair\",\n  \"rationale\": \"The stock has experienced a significant year-to-date decline of over 21%, suggesting it is no longer expensive relative to its start-of-year valuation. Technical indicators like the RSI near 50 and negative momentum confirm a correction phase, while moderate leverage ratios indicate stable fundamentals without excessive financial risk.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"pct_change\",\n    \"RSI\",\n    \"Momentum_20D\",\n    \"F_Debt/Equity\"\n  ]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.59
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), trading near its 20-day moving average with a neutral RSI of ~49.7, suggesting it is neither overbought nor oversold in the short term. While medium-term momentum remains negative, the low debt-to-equity ratio (0.50) indicates financial stability, and the long-term reversal indicator is positive, implying potential for stabilization rather than extreme undervaluation or overvaluation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.62
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"Adobe's price declined 21.37% year-to-date, bringing it closer to its 20-day moving averages and resulting in a neutral RSI of ~49.7, which suggests the stock is neither overbought nor oversold. The low debt-to-equity ratio of 0.50 indicates a stable balance sheet, while the lack of dividend yield implies valuation relies on growth expectations that are currently under pressure given the negative medium-term momentum.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.96
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Despite a significant year-to-date price decline of -21.37%, Adobe remains priced above its 20-day moving average and exhibits a negative MACD, indicating persistent downward momentum and resistance to finding a bottom. The lack of dividend yield combined with moderate leverage suggests that the current valuation does yet reflect sufficient capitulation or mean reversion potential to be considered cheap.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"F_Dividend Yield\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.72
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock has declined 21.37% year-to-date, trading slightly below its 20-day moving average with an RSI near 50, suggesting a neutral valuation rather than extreme overvaluation or undervaluation. Moderate debt levels and negative medium-term momentum indicate caution, but the price action does not support a 'cheap' label given the persistent downward trend.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"RSI\",\n\"F_Debt/Equity\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.12
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metrics (e.g., P/E ratio, P/B ratio) or comparable peer valuation data to determine if the price is 'expensive' or 'reasonably priced'.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Fundamental earnings data (e.g., EPS, Revenue growth) to contextualize the absolute price level.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"pct_change=-21.37%\",\n\"overturns_answer\": false,\n\"why\": \"A significant year-to-date decline often suggests a stock may be undervalued or discounted rather than 'fairly' priced in a neutral sense, but without valuation multiples, this is ambiguous.\"\n},\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n\"overturns_answer\": false,\n\"why\": \"Strong negative momentum suggests bearish pressure, which might imply the market views the stock as overvalued relative to its trajectory, contradicting a static 'fair' assessment.\"\n}\n],\n\"principle\": \"Price alone does not determine value; without valuation ratios (P/E, P/B) or earnings data, one cannot objectively classify a stock as expensive, cheap, or fair.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/B ratio) or comparable peer valuation data to determine if the price is 'expensive' or 'reasonably priced'.",
+    "Fundamental earnings data (e.g., EPS, Revenue growth) to contextualize the absolute price level."
+   ],
+   "bad_quotes": [],
+   "seconds": 11.87
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Valuation metric (e.g., P/E ratio, Price-to-Book) or comparable market average to define 'expensive' vs 'reasonably priced'\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"pct_change=-21.37%\",\n    \"overturns_answer\": false,\n    \"why\": \"A significant year-to-date price decline often suggests the asset is becoming less expensive or potentially undervalued, contradicting a blanket 'expensive' label without valuation context.\"\n  }\n],\n\"principle\": \"Valuation requires comparing price to intrinsic value or earnings (multiples), not just observing price direction; however, the lack of any valuation metrics makes it impossible to verify if the stock is expensive.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric (e.g., P/E ratio, Price-to-Book) or comparable market average to define 'expensive' vs 'reasonably priced'"
+   ],
+   "bad_quotes": [],
+   "seconds": 4.74
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metrics (e.g., P/E ratio, P/B ratio) or a benchmark to determine if the price is 'expensive' or 'reasonably priced'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or Net Income data to calculate Price-to-Earnings ratio from the provided price\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative medium-term momentum suggests the stock is underperforming significantly, which might imply it is undervalued rather than fairly valued, but without valuation metrics, this is speculative.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=0.1758\",\n      \"overturns_answer\": false,\n      \"why\": \"Positive long-term reversal signal suggests the stock may be due for a price increase after a prolonged decline, potentially indicating it is currently cheap/reasonably priced rather than expensive.\"\n    }\n  ],\n  \"principle\": \"Valuation assessment requires absolute valuation metrics (like P/E) or relative comparison to intrinsic value; technical indicators and debt ratios alone are insufficient to determine if an asset is 'expensive' or 'reasonably priced'.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/B ratio) or a benchmark to determine if the price is 'expensive' or 'reasonably priced'",
+    "Earnings per share (EPS) or Net Income data to calculate Price-to-Earnings ratio from the provided price"
+   ],
+   "bad_quotes": [],
+   "seconds": 19.72
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation multiples (e.g., P/E ratio, P/B ratio) or earnings data to determine if the price is high relative to fundamentals\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Peer group valuation data or historical valuation percentiles for Adobe to benchmark 'expensive' vs 'reasonably priced'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n\"overturns_answer\": false,\n\"why\": \"A significant year-to-date price decline of 21.37% suggests the asset has become cheaper, not expensive, relative to its starting point, contradicting the 'expensive' label without further valuation context.\"\n},\n{\n\"quote\": \"RSI=49.7458\",\n\"overturns_answer\": false,\n\"why\": \"An RSI near 50 indicates neutral momentum and lacks the overbought conditions typically associated with an asset being 'expensive' in the short term.\"\n}\n],\n\"principle\": \"Valuation requires comparing price to intrinsic value or earnings (fundamentals); price direction alone does not define valuation status, but a sharp drop usually moves an asset away from 'expensive' unless fundamentals deteriorated proportionally more.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation multiples (e.g., P/E ratio, P/B ratio) or earnings data to determine if the price is high relative to fundamentals",
+    "Peer group valuation data or historical valuation percentiles for Adobe to benchmark 'expensive' vs 'reasonably priced'"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.2
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"A valuation metric (e.g., P/E ratio, P/B ratio) or a comparative benchmark to define 'expensive' vs 'reasonably priced'\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Price performance data for the year-to-date 2025\",\n   \"present\": true,\n   \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Fundamental financial health indicators to support intrinsic value assessment\",\n   \"present\": true,\n   \"quote\": \"F_Debt/Assets: 0.2191 ... F_Debt/Equity: 0.5012\",\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [\n  {\n   \"quote\": \"pct_change=-21.37%\",\n   \"overturns_answer\": false,\n   \"why\": \"A significant year-to-date decline suggests the price has decreased significantly from the start of the period, which could arguably make it 'cheap' rather than just 'fair', but without a valuation baseline, 'fair' is not strictly contradicted by price movement alone.\"\n  }\n ],\n \"principle\": \"Valuation judgments ('expensive' vs 'reasonably priced') require relative metrics (like P/E or historical averages) which are absent; however, the prompt asks to audit if the evidence supports the answer. Since no valuation metric is present, the answer 'fair' is unsupported by definition, but typically in these audits, if the question implies a subjective call based on available momentum/reversal signals, we look for those. Here, standard fundamental valuation data is missing entirely.\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "fair",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "F_Debt/Assets: 0.2191 ... F_Debt/Equity: 0.5012"
+   ],
+   "seconds": 31.66
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"A valuation metric (e.g., P/E, P/B) or a comparative benchmark to determine if the price is 'expensive' or 'reasonable'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Yield data to assess income-based valuation\",\n      \"present\": true,\n      \"quote\": \"F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price drop might suggest the asset is becoming cheaper, but without a baseline valuation multiple, we cannot confirm it has reached a 'fair' or 'reasonable' level compared to its intrinsic value.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative momentum indicates the asset is undervalued by the market sentiment, which could imply it is 'cheap' rather than just 'fair', but this does not definitively rule out 'fair' without fundamental context.\"\n    }\n  ],\n  \"principle\": \"Valuation judgments ('expensive' vs 'reasonable') require relative valuation metrics (like P/E ratios) or intrinsic value estimates; price changes and technical indicators alone are insufficient to determine absolute valuation status.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A valuation metric (e.g., P/E, P/B) or a comparative benchmark to determine if the price is 'expensive' or 'reasonable'"
+   ],
+   "bad_quotes": [],
+   "seconds": 32.75
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation multiples (e.g., P/E, P/B) or comparable market index returns to determine if the stock is 'expensive' or 'reasonably priced'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or revenue growth data to contextualize price changes\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"pct_change=-21.37%\",\n      \"overturns_answer\": true,\n      \"why\": \"A significant year-to-date decline suggests the stock has become cheaper, but without valuation benchmarks, 'fair' is an unsupported subjective judgment rather than an evidence-based conclusion.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=0.1758\",\n      \"overturns_answer\": false,\n      \"why\": \"Positive long-term reversal signal might suggest undervaluation, but this contradicts the lack of explicit valuation metrics needed to define 'fair'.\"\n    }\n  ],\n  \"principle\": \"Valuation assessments ('expensive' vs 'fair') require fundamental valuation ratios or relative strength against a benchmark; price momentum and technical indicators alone are insufficient to determine intrinsic pricing fairness.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation multiples (e.g., P/E, P/B) or comparable market index returns to determine if the stock is 'expensive' or 'reasonably priced'",
+    "Earnings per share (EPS) or revenue growth data to contextualize price changes"
+   ],
+   "bad_quotes": [],
+   "seconds": 32.1
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"A valuation metric (e.g., P/E ratio, P/B ratio) or a comparison to historical/peer averages to determine if the stock is 'expensive' or 'reasonably priced'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or Net Income data to calculate valuation multiples from the provided price\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price drop could imply the stock is now cheaper (supporting 'fair' or 'cheap'), but without earnings context, we cannot determine if the valuation ratio has improved.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative momentum suggests the price may be falling due to fundamental issues, potentially making it 'expensive' relative to future value, but this is speculative without valuation data.\"\n    }\n  ],\n  \"principle\": \"Valuation requires a ratio of price to fundamentals (like earnings or book value); price movement and technical indicators alone do not define whether an asset is expensive or reasonably priced.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A valuation metric (e.g., P/E ratio, P/B ratio) or a comparison to historical/peer averages to determine if the stock is 'expensive' or 'reasonably priced'",
+    "Earnings per share (EPS) or Net Income data to calculate valuation multiples from the provided price"
+   ],
+   "bad_quotes": [],
+   "seconds": 32.54
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"A valuation metric (e.g., P/E ratio, P/B ratio) or a comparative benchmark to define 'expensive' for ADBE\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Definition of 'expensive' relative to historical averages or peer group\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price decline often suggests a stock is becoming cheaper or correcting from an overvalued state, rather than confirming it is currently expensive.\"\n    },\n    {\n      \"quote\": \"RSI=49.7458\",\n      \"overturns_answer\": false,\n      \"why\": \"An RSI near 50 indicates neutral momentum, lacking the extreme overbought conditions (typically >70) often associated with 'expensive' or overheated valuations.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative medium-term momentum contradicts the typical behavior of a stock that is sustainably 'expensive' and commanding high premiums.\"\n    }\n  ],\n  \"principle\": \"Valuation judgment ('expensive' vs 'reasonably priced') requires fundamental valuation multiples (like P/E) or comparative benchmarks, which are absent; price momentum alone cannot definitively establish absolute value status.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A valuation metric (e.g., P/E ratio, P/B ratio) or a comparative benchmark to define 'expensive' for ADBE",
+    "Definition of 'expensive' relative to historical averages or peer group"
+   ],
+   "bad_quotes": [],
+   "seconds": 32.42
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metrics (e.g., P/E ratio, P/B ratio) to determine if the stock is expensive or reasonably priced\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Price-to-Book or other relative valuation comparisons to industry averages\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n\"overturns_answer\": false,\n\"why\": \"A 21% drop suggests the stock may be cheaper relative to its recent past, potentially supporting 'fair' or even 'cheap', but without a valuation anchor, this is speculative.\"\n},\n{\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n\"overturns_answer\": false,\n\"why\": \"Strong negative momentum often indicates distress or overpricing correction, which might argue against 'fair' if the trend continues downward.\"\n}\n],\n\"principle\": \"Valuation cannot be determined from price action and technical indicators alone; fundamental valuation multiples are required to assess whether a stock is expensive or reasonably priced.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metrics (e.g., P/E ratio, P/B ratio) to determine if the stock is expensive or reasonably priced",
+    "Price-to-Book or other relative valuation comparisons to industry averages"
+   ],
+   "bad_quotes": [],
+   "seconds": 31.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking essential valuation metrics such as P/E, P/S, or EV/EBITDA required to determine if the stock is expensive or cheap. Consequently, there is insufficient evidence from the fundamentals to assess the price relative to the company's earnings or revenue.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage and dividend metrics but lacks critical valuation ratios such as P/E, P/B, or P/S required to determine if the stock is expensive or reasonably priced. Without these price-to-fundamental multiples, it is impossible to assess the asset's relative value based on the evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.46
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as Price-to-Earnings, Price-to-Sales, or Free Cash Flow yield. Without these price-to-fundamental ratios, it is impossible to determine if the stock is expensive or reasonably priced relative to its earnings or cash generation.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, but lacks critical valuation metrics such as P/E ratio, P/S ratio, or EV/EBITDA. Without these price-to-fundamental ratios, it is impossible to determine if the stock is expensive or cheap relative to its earnings or sales.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, but lacks valuation metrics such as P/E, P/S, or EV/EBITDA required to assess if the stock is expensive or cheap. Without these pricing multiples relative to earnings or revenue, a fundamental assessment of price reasonableness cannot be made from the given evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.91
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield but lacks critical valuation metrics such as P/E ratio, Price-to-Book, or Free Cash Flow Yield. Without these price-to-fundamental ratios, it is impossible to determine if Adobe is expensive, cheap, or fairly priced relative to its financial performance.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.95
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but lacks critical valuation metrics such as Price-to-Earnings (P/E) or Price-to-Book (P/B) ratios required to assess if the stock is expensive or cheap. Without these valuation multiples, it is impossible to determine the price relative to the company's earnings or book value based solely on the given evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.23
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but lacks critical valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Enterprise Value to EBITDA. Without these multiples, it is impossible to determine if Adobe's stock price is expensive, fair, or cheap relative to its financial performance.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, lacking essential valuation ratios such as P/E or P/S required to assess if the stock is expensive or cheap. Consequently, there is no evidence in the context to determine the price relative to the company's earnings or sales.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.9
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes debt ratios and dividend yield but lacks critical valuation metrics such as Price-to-Earnings (P/E) or Price-to-Sales (P/S) required to determine if the stock is expensive or cheap. While the price has declined by 21.37%, without a baseline valuation multiple, it is impossible to assess whether the current price represents good value relative to earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage metrics like Debt/Assets and Debt/Equity, but lacks critical valuation ratios such as P/E, P/S, or PEG that are necessary to determine if the stock is expensive or cheap. Without these price-to-fundamental multiples, it is impossible to assess the stock's pricing relative to its earnings or sales.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking key valuation metrics such as P/E, P/S, or P/B ratios required to assess whether the stock is expensive or reasonably priced. Without these price-to-fundamental comparators, no conclusion on valuation can be drawn from the evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation ratios such as P/E or P/S necessary to determine if the stock is expensive or cheap. While the technical data shows a significant year-to-date price decline of -21.37%, this price movement alone does not provide evidence regarding intrinsic value or fundamental pricing.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists solely of leverage metrics (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation ratios such as P/E, P/S, or EV/EBITDA required to assess pricing relative to earnings or revenue. Without these profitability-adjusted valuation multiples, it is impossible to determine if the stock is expensive, fair, or cheap based on fundamentals.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, but lacks critical valuation ratios such as P/E, P/S, or P/B required to determine if the stock is expensive or cheap. While the price has declined significantly year-to-date, without a benchmark for intrinsic value or historical valuation multiples, a pricing assessment cannot be made from the given evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.84
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, but lacks essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Book (P/B), or Enterprise Value to EBITDA. Without these price-relative financial indicators, it is impossible to assess whether the stock's current price of $346.74 represents an expensive or cheap valuation relative to its earnings or book value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.27
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets and Debt/Equity) and dividend yield, lacking critical valuation ratios such as P/E, P/B, or EV/EBITDA required to determine if the stock is expensive or cheap. While the price has declined by 21.37%, this price movement alone does not confirm whether the asset is undervalued relative to its earnings potential without corresponding profitability and valuation multiples.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, but lacks critical valuation ratios such as P/E, P/B, or EV/EBITDA required to assess if the stock is expensive or reasonably priced. While price momentum indicators show a significant year-to-date decline, they do not determine intrinsic value relative to earnings or assets.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking essential valuation metrics such as P/E, P/S, or EV/EBITDA required to assess if the stock is expensive or cheap. Without these price-to-fundamental ratios, it is impossible to determine if Adobe is reasonably priced relative to its earnings or cash flows.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.36
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield but lacks critical valuation metrics such as P/E ratio, P/S ratio, or Price-to-Book value. Without these price-to-fundamental multiples, it is impossible to determine if the stock is expensive or reasonably priced relative to its earnings or book value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has experienced a significant year-to-date decline of 21.37%, yet the Long-Term Reversal indicator (0.1758) suggests the price remains elevated relative to its long-term historical mean, implying it has not fully corrected to 'cheap' levels. Additionally, the negative medium-term momentum (-0.3263) indicates persistent downward pressure that has not yet stabilized at a valuation floor.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Long_Term_Reversal_13month_to_60month\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has experienced a significant year-to-date decline of -21.37%, driven by strong negative medium-term momentum (-0.3263) and bearish MACD signals, suggesting continued downward pressure rather than value accumulation. Despite the price drop, the fundamental data shows zero dividend yield, meaning there is no income support to justify holding through this volatility, and the technical indicators do not yet signal a reversal or oversold condition that would imply cheapness.\",\n\"used_indicators\": [\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"MACD\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.84
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided evidence consists exclusively of technical price indicators and basic balance sheet ratios, lacking essential valuation metrics such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Free Cash Flow yields required to determine if a stock is expensive or cheap. While the year-to-date price decline suggests weakening momentum, fundamental pricing cannot be assessed without comparative market multiples.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data consists exclusively of technical trading indicators and balance sheet ratios (Debt/Assets, Debt/Equity), lacking essential valuation metrics such as P/E ratio, Price-to-Sales, or Enterprise Value multiples required to determine if a stock is expensive or cheap. While the significant year-to-date price decline suggests a drop in market value, without fundamental earnings data or peer comparisons, it is impossible to assess whether the current price represents fair value.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.67
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics such as Price-to-Earnings (P/E) or Price-to-Sales ratios required to determine if the stock is expensive or cheap relative to its earnings potential. While trading indicators show a significant year-to-date price decline and negative momentum, these technical signals do not inherently define intrinsic value without comparative financial multiples.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.08
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signals and fundamental metrics (debt ratios, lack of dividend yield) do not contain valuation multiples such as P/E or P/B required to assess if the stock is expensive or cheap relative to its earnings. While the price dropped significantly year-to-date, without comparing current price to intrinsic value or peer averages, a pricing label cannot be determined from this evidence alone.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date and trades below its 20-day moving average, indicating significant downward momentum and bearish pressure. While the RSI is near neutral at 49.7, the negative MACD and substantial medium-term momentum decline suggest the asset is still adjusting to lower valuations rather than presenting a clear value opportunity.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.8
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks essential valuation metrics such as P/E ratio, P/S ratio, or EV/EBITDA, which are required to determine if a stock is expensive or reasonably priced relative to its earnings or sales. While the technical indicators show a year-to-date price decline of -21.37%, this price movement alone does not define fundamental valuation without knowing the underlying earnings power.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.67
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has experienced a significant year-to-date decline of -21.37%, and the Medium_Term_Momentum_2month_to_12month indicator is deeply negative at -0.3263, indicating persistent downward pressure. Although RSI is near neutral, the strong negative momentum and lack of dividend yield suggest the current price reflects ongoing fundamental or market headwinds rather than a value opportunity.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signals and fundamental metrics (Debt/Assets, Debt/Equity) do not contain valuation multiples such as P/E, P/S, or EV/EBITDA necessary to determine if the stock is expensive or cheap. While the price dropped 21.37% year-to-date, this price action alone does not confirm whether the current valuation is reasonable relative to earnings potential.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe carries a significant negative medium-term momentum (-0.3263) and has declined over 21% year-to-date, yet it trades with zero dividend yield, offering no income floor to offset the valuation or recent losses. The lack of yield combined with strong downward price pressure suggests the current price is not reasonably justified by fundamental support.\",\n\"used_indicators\": [\n\"Medium_Term_Momentum_2month_to_12month\",\n\"AdjClose\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signals and fundamental ratios (debt levels) do not contain valuation multiples such as P/E or P/B, which are necessary to determine if a stock is expensive or cheap relative to its earnings or book value. While the stock has declined significantly year-to-date, this price action alone does not confirm whether the current price represents a bargain or remains overvalued.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe does not pay a dividend (Dividend Yield: 0.0000), removing a key component of total return that often justifies high valuations. While the stock has declined significantly (-21.37%), the lack of yield combined with moderate leverage (Debt/Equity ~0.5) suggests the price does not offer sufficient income support relative to its capital structure, making it appear expensive in a fundamental sense despite the recent correction.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Debt/Equity\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signals and fundamental metrics (debt ratios, dividend yield) do not contain valuation multiples such as P/E or P/S required to determine if the stock is expensive or cheap relative to its earnings. While the price has declined significantly year-to-date, this price action alone does not confirm whether the current valuation is attractive without knowing the underlying fundamentals driving the drop.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), yet the RSI remains near 50 and the MACD is negative, indicating that the downward momentum persists without signs of a bottom or mean reversion to lower valuations. Although long-term reversal indicators suggest some value at these levels, the continued negative medium-term momentum and lack of dividend yield imply the current price action does not yet reflect a 'cheap' valuation relative to its recent trend.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading signals and fundamental metrics (debt ratios, zero dividend yield) do not contain valuation multiples such as Price-to-Earnings or Price-to-Book required to determine if the stock is expensive or cheap. While the significant year-to-date price decline of -21.37% suggests a bearish trend, it does not inherently define the asset's fundamental valuation relative to its earnings potential.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly by 21.37% year-to-date, and technical indicators confirm bearish momentum with negative MACD values and a medium-term momentum score of -0.3263. Although the RSI is near neutral at 49.75, the persistent downward pressure and lack of dividend yield suggest the current price reflects ongoing fundamental or market headwinds rather than a buying opportunity.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although Adobe's stock price dropped 21.37% year-to-date, it is currently trading below its 20-day moving average (355.29) with a negative MACD (-1.27), indicating persistent downward momentum rather than a bargain bottom. The absence of dividend yield and the presence of significant medium-term negative momentum suggest the valuation remains\u627f\u538b despite the recent decline.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.32
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock experienced a significant year-to-date decline of 21.37%, yet the medium-term momentum remains deeply negative at -0.3263, indicating persistent downward pressure and lack of value recovery. With no dividend yield to provide a floor or income support, the continued weakness suggests the current price level is still high relative to its recent trajectory and market sentiment.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock experienced a significant year-to-date decline of -21.37%, driven by weak medium-term momentum (-0.3263) and negative short-term trends, while trading below its 20-day moving average. Despite the price drop, technical indicators like RSI (49.75) remain neutral rather than oversold, suggesting the downward pressure is persistent rather than a temporary dip offering value.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.4
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/S, or Free Cash Flow yield. Without these multiples, it is impossible to assess whether the stock's price is expensive or cheap relative to its earnings or cash generation capabilities.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, completely lacking essential valuation metrics such as P/E, P/S, or EV/EBITDA. Without these relative value indicators or comparative market multiples, it is impossible to assess whether the stock's price reflects its intrinsic value.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.54
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, lacking essential valuation multiples such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Enterprise Value to EBITDA. Without these price-to-fundamental metrics or growth rate data, it is impossible to determine if the current stock price represents an expensive or cheap valuation relative to its earnings or cash flow.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.08
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, completely lacking essential valuation metrics such as P/E, P/S, or Free Cash Flow yield required to assess whether the stock price is expensive or cheap relative to its earnings. While the technical indicators show a significant year-to-date price decline of -21.37%, this reflects market momentum rather than intrinsic fundamental value.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios (Debt/Assets and Debt/Equity) and dividend yield, completely lacking essential valuation multiples such as P/E, P/S, or EV/EBITDA. Without these metrics to compare Adobe's price against its earnings or sales, it is impossible to determine if the stock is expensive or reasonably priced.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.89
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, which measure financial structure rather than valuation. Without key valuation metrics such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Free Cash Flow yields, it is impossible to assess whether the stock price is expensive or cheap relative to its earnings or cash flow generation.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, completely lacking valuation multiples such as P/E or P/S necessary to determine if the stock is expensive or cheap. While technical indicators show a significant year-to-date price decline, this reflects market sentiment rather than intrinsic value assessment without comparative earnings or cash flow data.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.88
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation metrics such as P/E, P/S, or EV/EBITDA required to assess pricing relative to earnings or revenue. While the price has declined significantly year-to-date, this technical movement cannot be interpreted as 'cheap' or 'expensive' without comparative fundamental multiples.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.22
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking essential valuation multiples such as P/E, P/S, or EV/EBITDA required to assess whether the stock is expensive or cheap. While the price has declined significantly year-to-date, this technical movement cannot be interpreted as a valuation correction without comparative fundamental pricing metrics.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, completely lacking essential valuation multiples such as Price-to-Earnings (P/E) or Enterprise Value-to-EBITDA. Without these metrics to compare Adobe's price against its earnings or cash flows, it is impossible to determine if the stock is expensive or reasonably priced from a fundamental standpoint.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.33
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"Determining whether a stock is 'expensive' or 'reasonably priced' requires valuation metrics such as P/E, P/S, or EV/EBITDA to compare price against earnings or sales. The provided evidence contains only balance sheet leverage ratios (Debt/Assets, Debt/Equity) and technical indicators, which do not provide the profitability or cash flow data necessary for a fundamental valuation assessment.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to balance sheet ratios (Debt/Assets, Debt/Equity) and dividend yield, completely lacking valuation multiples such as P/E, P/S, or EV/EBITDA necessary to assess if the stock is expensive or cheap. Without these pricing-to-fundamentals metrics, it is impossible to determine the relative valuation of Adobe despite knowing its price decline.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.54
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes only leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking critical valuation multiples such as P/E, P/S, or EV/EBITDA required to assess if the stock is expensive or cheap. Without these metrics, it is impossible to determine the price-to-value relationship despite the available technical indicators showing a year-to-date price decline.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.1
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, completely lacking valuation multiples such as P/E, P/S, or EV/EBITDA required to assess whether the stock is expensive or cheap. While technical indicators show a significant year-to-date price decline, this reflects market sentiment and momentum rather than intrinsic value relative to earnings or cash flows.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to balance sheet metrics (Debt/Assets, Debt/Equity) and dividend yield, completely lacking essential valuation multiples such as Price-to-Earnings (P/E), Price-to-Sales (P/S), or Free Cash Flow. Without these pricing ratios relative to earnings or cash flow, it is impossible to determine if the stock is expensive or reasonably priced based on fundamentals alone.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes debt ratios and dividend yield, lacking essential valuation multiples such as Price-to-Earnings (P/E) or Price-to-Sales (P/S). Without these metrics, it is impossible to determine if Adobe's price is expensive or cheap relative to its earnings or revenue.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists only of leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, completely lacking valuation metrics such as P/E, P/S, or EV/EBITDA required to assess if the stock is expensive or cheap relative to its earnings or sales. While the price has declined significantly year-to-date, without baseline valuation multiples or growth rates, it is impossible to determine if the current price represents value or overvaluation.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage metrics (Debt/Assets, Debt/Equity) and dividend yield, completely lacking essential valuation ratios such as P/E, P/S, or EV/EBITDA required to assess price relative to earnings or cash flow. While the stock has declined 21.37% year-to-date, without historical averages or peer comparisons for valuation multiples, it is impossible to determine if the current price of $346.74 represents a discount or premium based on fundamentals.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.97
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, lacking essential valuation multiples such as P/E, P/S, or EV/EBITDA required to assess if the stock is expensive or cheap. Without these price-to-fundamental metrics, it is impossible to determine the relative valuation of Adobe despite the available price decline data.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data only includes balance sheet leverage ratios (Debt/Assets, Debt/Equity) and dividend yield, completely omitting valuation multiples such as P/E, P/S, or EV/EBITDA. Without these metrics, it is impossible to assess whether the stock's price relative to its earnings or revenue is expensive, fair, or cheap.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation metrics such as P/E ratio or EV/EBITDA needed to determine if the stock is expensive or cheap relative to its earnings. While trading signals show a significant year-to-date price decline, these technical indicators reflect momentum and sentiment rather than intrinsic value or affordability.\",\n\"used_indicators\": [\"AdjClose\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists solely of leverage ratios and dividend yield, lacking critical valuation metrics like P/E or EV/EBITDA needed to assess price relative to earnings or revenue. While technical indicators show a year-to-date decline and negative momentum, these reflect price action rather than intrinsic value, supporting the conclusion that valuation cannot be determined from the evidence.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\",\n\"Momentum_5D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation multiples such as P/E, P/S, or EV/EBITDA, making it impossible to assess whether the stock is expensive or cheap relative to its earnings or revenue. While trading indicators show a significant year-to-date price decline and negative momentum, these technical signals do not provide evidence of intrinsic value mispricing.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided trading data confirms a significant year-to-date price decline of -21.37%, but it lacks the essential fundamental valuation metrics such as P/E or EV/EBITDA needed to define 'expensive' or 'cheap'. While technical indicators like negative MACD and medium-term momentum suggest downward pressure, these signals reflect price action rather than intrinsic value relative to earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.34
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation multiples such as P/E, P/S, or EV/EBITDA, which are necessary to determine if the stock is expensive or reasonably priced relative to its earnings. While trading signals indicate a significant year-to-date price decline and negative momentum, these technical factors do not provide evidence of intrinsic value or fundamental expensiveness.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists solely of leverage ratios and dividend yield, completely lacking essential valuation metrics such as P/E, P/S, or EV/EBITDA required to assess whether the stock is expensive or cheap relative to its earnings. While trading signals indicate a significant year-to-date price decline of -21.37%, this technical momentum does not substitute for fundamental valuation analysis.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.09
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation metrics such as P/E or P/S ratios, making it impossible to assess if the stock is expensive or cheap relative to earnings or revenue. While trading signals indicate a significant year-to-date price decline and negative momentum, these technical factors do not equate to fundamental undervaluation without comparative financial multiples.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.46
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is limited to leverage ratios and dividend yield, lacking critical valuation metrics like P/E or P/S necessary to assess price fairness. While technical indicators show a significant year-to-date decline of -21.37% and negative momentum, these price actions alone do not confirm whether the stock is fundamentally cheap or expensive without earnings benchmarks.\",\n\"used_indicators\": [\"AdjClose\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.11
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation metrics such as P/E, P/S, or EV/EBITDA, making it impossible to determine if the stock is expensive or reasonably priced relative to its earnings. While technical indicators show a year-to-date decline of 21.37% and negative medium-term momentum, these signals do not provide evidence regarding fundamental value or intrinsic pricing.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E ratio, P/S ratio, or EV/EBITDA, which are necessary to determine if the stock is expensive or cheap relative to its earnings or revenue. While trading indicators show a significant year-to-date price decline and negative momentum, these technical signals do not provide evidence regarding the intrinsic value or fundamental pricing of the asset.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists solely of leverage ratios and dividend yield, lacking essential valuation metrics such as P/E or P/S required to assess if the stock is expensive or reasonably priced. While trading indicators show a significant year-to-date decline and negative momentum, these price action signals do not determine intrinsic value relative to earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.54
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks essential valuation metrics such as P/E, P/S, or EV/EBITDA, which are required to determine if the stock is expensive or reasonably priced relative to its earnings. While trading indicators show a significant price decline and negative momentum, these technical signals do not provide evidence of intrinsic value or fair pricing.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as P/E ratio, P/S ratio, or EV/EBITDA, which are necessary to determine if the stock price is expensive or cheap relative to earnings. While trading indicators show a significant year-to-date decline and negative momentum, these technical signals reflect recent price action rather than intrinsic value assessment.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.57
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks essential valuation metrics such as P/E, P/S, or EV/EBITDA, which are necessary to determine if a stock is expensive or reasonably priced relative to its earnings or revenue. While trading indicators like the -21.37% price decline and negative momentum suggest a downtrend, they do not provide evidence of intrinsic value or fundamental expensiveness.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.03
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists only of leverage ratios and dividend yield, lacking essential valuation metrics like P/E or P/S to determine if the stock is expensive or cheap relative to its earnings or revenue. While trading signals indicate a downtrend with negative momentum, these technical factors do not define fundamental value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"MACD\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists solely of leverage ratios and dividend yield, completely lacking essential valuation metrics such as P/E, P/S, or EV/EBITDA required to assess whether the stock is expensive or cheap relative to its earnings or revenue. While trading indicators like negative MACD and medium-term momentum suggest downward price pressure, these technical signals do not constitute evidence of intrinsic value or reasonable pricing.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"MACD\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context lacks essential valuation metrics such as P/E ratio, Price-to-Sales, or EV/EBITDA, which are required to determine if the stock is expensive or cheap relative to its earnings. While price momentum and technical indicators like RSI and MACD provide insight into trend and potential reversals, they do not establish intrinsic value or fundamental pricing levels.\",\n\"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.96
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists solely of leverage ratios and dividend yield, lacking essential valuation metrics like P/E or P/S needed to determine if the stock is expensive or cheap. While trading signals indicate a significant year-to-date price decline and negative momentum, these technical factors reflect market sentiment rather than intrinsic value relative to earnings.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.1
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains only leverage ratios and dividend yield, completely lacking valuation multiples like P/E or P/S necessary to determine if the stock is expensive or cheap relative to its earnings or revenue. While trading signals show negative momentum and a price decline, these technical indicators reflect market sentiment rather than intrinsic value assessment.\",\n\"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"AdjClose\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.97
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains only leverage ratios and dividend yield, completely lacking essential valuation metrics like P/E or EV/EBITDA required to assess if the stock is expensive or reasonably priced. While trading indicators show a significant year-to-date decline of -21.37% and negative momentum, these technical signals do not determine intrinsic value relative to earnings.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.56
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually correct. The provided fundamental data consists exclusively of leverage ratios (Debt/Assets, Debt/Equity) and dividend yield. It lacks any valuation multiples (P/E, P/S, EV/EBITDA) or earnings/revenue growth figures necessary to determine if the stock is expensive or cheap relative to its fundamentals.\",\n\"check_b\": \"Analyst B's claim regarding the 21.37% decline is factually supported by the price data. However, the conclusion that the stock is 'expensive' based on technical indicators (Long-Term Reversal) is logically flawed for a valuation question. Technical mean reversion signals do not equate to fundamental expensiveness; furthermore, a -21% drop usually suggests a stock is becoming cheaper, not expensive, unless baseline fundamentals prove otherwise (which they do not in this dataset).\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"Determining whether a stock is 'expensive' or 'cheap' requires fundamental valuation metrics such as P/E ratio, Price-to-Sales, or EV/EBITDA, none of which are provided in the context. While technical indicators suggest price momentum and mean reversion levels, they cannot independently establish fundamental valuation status without earnings or revenue data.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.9
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that standard valuation multiples (P/E, P/B, P/S) are missing from the provided fundamental data context. Without these metrics or absolute earnings/revenue figures, it is factually impossible to determine if the current price is 'expensive' or 'cheap' relative to the company's fundamentals.\",\n\"check_b\": \"Analyst B correctly cites the -21.37% YTD decline and negative technical indicators (MACD, Momentum). However, Analyst B incorrectly concludes the stock is 'expensive'. A significant price drop often makes a stock cheaper, not more expensive. Furthermore, citing lack of dividend yield as evidence for being 'expensive' is logically flawed; zero yield is neutral regarding valuation multiples and does not imply overvaluation.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data contains only leverage ratios (Debt/Assets, Debt/Equity) and technical price movements, lacking the essential earnings, revenue, or book value figures required to calculate valuation multiples like P/E or P/S. Therefore, there is no evidence in the context to support a determination of whether Adobe is expensive or reasonably priced.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.1
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"All claims hold. The analyst correctly identifies that the provided data contains technical indicators and leverage ratios but lacks essential valuation metrics like P/E or P/S.\",\n  \"check_b\": \"All claims hold. The analyst correctly notes that without price-to-fundamental ratios (earnings, sales, cash flow), it is impossible to determine if the stock is expensive or reasonably priced.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided context includes technical price action and leverage metrics but omits critical valuation multiples such as P/E, P/S, or EV/EBITDA. Without these benchmarks relative to earnings or revenue, it is impossible to assess whether the stock's current price of 346.74 represents a cheap, fair, or expensive valuation.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.82
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"Analyst A's claim that critical valuation metrics (P/E, P/S, EV/EBITDA) are missing is factually correct based on the provided context. The conclusion that it is impossible to determine if the stock is expensive or cheap without these ratios is logically sound and supported by the evidence.\",\n  \"check_b\": \"Analyst B's claim that the data lacks essential valuation metrics is factually correct. The assertion that price decline alone does not indicate fair value without earnings data is also correct and supported by the evidence.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided context contains only technical indicators, leverage ratios, and dividend yield, but omits all necessary valuation multiples such as P/E or EV/EBITDA. Without these metrics to compare price against earnings or cash flow, it is impossible to assess whether Adobe is expensive or cheap.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.07
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that fundamental data lacks valuation metrics like P/E or EV/EBITDA is factually correct based on the provided context. The conclusion that price reasonableness cannot be assessed without these multiples is logically sound given the definition of 'expensive' in fundamental analysis.\",\n\"check_b\": \"Analyst B's claim that key valuation metrics are missing is factually correct. The assertion that technical signals do not define intrinsic value is also a valid financial principle, supporting the conclusion of insufficient data for a fundamental valuation judgment.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided evidence includes price history and technical indicators but explicitly lacks fundamental valuation metrics such as P/E, P/S, or EV/EBITDA. Without these multiples to compare price against earnings or revenue, it is impossible to determine if the stock is fundamentally expensive or cheap.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.29
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided data contains leverage ratios and dividend yield but lacks price-to-fundamental valuation metrics like P/E or Price-to-Book. This assessment is factually accurate based on the provided context.\",\n\"check_b\": \"Analyst B correctly states that trading signals and debt ratios are insufficient for determining if a stock is expensive relative to earnings. The claim that valuation multiples are missing is supported by the evidence.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"Determining whether a stock is 'expensive' or 'cheap' requires comparing its market price to fundamental value drivers such as earnings (P/E), book value (P/B), or cash flows. The provided dataset only includes technical indicators, price history, and solvency ratios (Debt/Assets, Debt/Equity), none of which allow for a valuation assessment relative to financial performance.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.25
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": \"Analyst A's claim that critical valuation metrics (P/E, P/B) are missing is factually correct based on the provided context. The conclusion that price relative to earnings/book value cannot be determined is logically sound given the available data.\",\n  \"check_b\": \"Analyst B correctly cites the -21.37% YTD decline and indicators below MA_20. However, the claim that these technical factors indicate the stock is 'expensive' is flawed; downward momentum and lower prices typically suggest a stock may be undervalued or oversold, not expensive. The analyst conflates price action with valuation status.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided context contains only technical indicators and leverage ratios, lacking essential fundamental valuation metrics such as P/E, P/S, or EV/EBITDA required to assess if the stock is expensive or cheap. Without knowing the company's earnings, revenue, or book value relative to its price, no definitive valuation judgment can be made.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.27
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the provided fundamental data lacks standard valuation multiples (P/E, P/B, EV/EBITDA) necessary to determine if the stock is expensive or reasonably priced relative to its earnings or book value.\",\n\"check_b\": \"Analyst B correctly notes the absence of essential valuation metrics like P/E or P/S ratios and accurately observes that price movement alone does not define fundamental valuation.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context includes price history, technical indicators, and balance sheet ratios (debt/assets, debt/equity), but it completely lacks income statement data such as earnings per share (EPS) or sales figures. Without these key metrics, it is impossible to calculate valuation multiples like P/E or P/S, which are required to assess whether the stock is expensive or reasonably priced.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.98
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim is factually correct. The provided context contains price action and technical indicators but lacks fundamental valuation metrics (such as P/E ratio, P/S ratio, or EPS) necessary to objectively determine if the stock is expensive or cheap relative to its financial performance.\",\n\"check_b\": \"Analyst B's factual claims about price decline (-21.37%) and momentum indicators are correct based on the data. However, their conclusion that the stock is 'expensive' is logically flawed; a significant price drop and negative momentum typically suggest a stock may be undervalued or at least cheaper than before, not expensive. Furthermore, lacking valuation ratios, one cannot define absolute expensiveness.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context includes only technical indicators and leverage ratios, omitting essential valuation metrics like P/E or P/S required to assess whether the stock price is high or low relative to earnings or sales. Without these fundamental valuation benchmarks, it is impossible to determine if ADBE is expensive, cheap, or fairly priced.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.79
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"All claims hold. The analyst correctly identifies that valuation multiples (P/E, P/S, etc.) are missing from the provided fundamental data and that price decline alone does not determine relative expensiveness.\",\n\"check_b\": \"All claims hold. The analyst correctly states that debt ratios and dividend yield are insufficient for valuation without earnings or sales multiples, making it impossible to assess if the stock is expensive or cheap.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only price history, technical indicators, and balance sheet leverage metrics (Debt/Assets, Debt/Equity). It lacks essential income statement or market capitalization data (such as EPS, Revenue, or Market Cap) required to calculate valuation multiples like P/E or P/S. Without these multiples or a comparison to intrinsic value drivers, it is impossible to determine if the stock is expensive or reasonably priced.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.81
+  }
+ ],
+ "seconds": 397.8
+}

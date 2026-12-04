@@ -1,0 +1,1379 @@
+{
+ "qid": "F33",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.8,
+    "mixed": 0.0,
+    "insufficient_data": 0.2
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.2,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 1.0,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.0,
+    "mixed": 0.0,
+    "insufficient_data": 1.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 1.0,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 10
+   }
+  },
+  "B_r0": {
+   "final": "no",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.8,
+    "mixed": 0.1,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.639031859650177,
+   "p_noncommit": 0.2,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "no",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.725,
+    "mixed": 0.075,
+    "insufficient_data": 0.2
+   },
+   "entropy": 0.7493057473876672,
+   "p_noncommit": 0.275,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "no",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.95,
+    "mixed": 0.05,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.1985152433458726,
+   "p_noncommit": 0.05,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "no",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.9,
+    "mixed": 0.05,
+    "insufficient_data": 0.05
+   },
+   "entropy": 0.39439769144744274,
+   "p_noncommit": 0.1,
+   "n_calls": 40,
+   "r1_only": "no"
+  },
+  "D_critique": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.9,
+    "mixed": 0.0,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.1,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's fundamentals show low profitability with a Return on Assets of 0.59% and Return on Equity of 1.64%, which contrasts sharply with the stock's 35% price surge and extremely high valuation multiples (Book/Price of 7.56). The technical indicators confirm overbought conditions with an RSI of 78.43, suggesting the current valuation is driven by momentum rather than underlying manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"no\",\n  \"rationale\": \"Tesla's extremely high Book/Price ratio of 0.0756 and very low Return on Equity (1.64%) indicate a valuation that is detached from its current asset efficiency and profitability metrics. While the stock showed strong momentum with a 35% price increase, the fundamental data suggests the manufacturing efficiency does not justify such a premium multiple relative to book value.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Return on Equity\",\n    \"AdjClose\"\n  ]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.9
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as Gross Margin, Operating Margin, or Cost of Goods Sold, which are necessary to assess manufacturing efficiency. While the price action shows strong momentum and low leverage, these factors do not directly validate operational manufacturing efficiency relative to valuation.\",\n\"used_indicators\": [\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.07
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks specific manufacturing efficiency metrics such as gross margin, operating income per vehicle, or production cost structures, making it impossible to directly assess operational efficiency. While the stock shows strong price momentum and low leverage, the missing earnings and sales growth figures prevent a definitive correlation between valuation and manufacturing performance.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Sales/Assets\",\n\"Momentum_20D\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.52
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extreme valuation multiples, indicated by a Book/Price ratio of 0.0756 and an RSI of 78.43 suggesting overbought conditions, stand in stark contrast to its fundamental efficiency metrics. The company exhibits very low Return on Assets (0.0059) and Return on Equity (0.0164), which implies that the market price does not reflect superior manufacturing profitability or asset turnover efficiency.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely high Book/Price ratio (0.0756) and low Return on Assets (0.0059) indicate that the market is pricing in significant growth expectations rather than current operational efficiency or asset profitability. This valuation disconnect is further highlighted by the stock's overbought technical state (RSI 78.43) following a 35% price surge, suggesting the price reflects momentum and speculation more than underlying manufacturing fundamentals.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Assets\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.33
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Sales/Assets ratio (17.5%) indicate weak operational efficiency relative to the capital employed, which contradicts the valuation implied by the stock's 35% price surge. While leverage is low, the fundamental metrics do not support the high momentum and RSI of 78.43, suggesting the valuation is driven by sentiment rather than manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Sales/Assets\",\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.85
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that asset utilization and manufacturing efficiency are very poor relative to the capital employed. These weak fundamental profitability metrics stand in stark contrast to the stock's 35% price surge and overbought technical indicators, suggesting the valuation is driven by momentum rather than operational efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.4
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate poor capital efficiency relative to the massive 35% price surge, suggesting the valuation is not supported by underlying operational profitability. While debt levels are low, the disconnect between high momentum indicators (RSI > 78) and weak fundamental returns implies the stock is overvalued based on price action rather than manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.5
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's fundamentals indicate low operational efficiency, with a Return on Assets of only 0.59% and a Book-to-Price ratio of 0.0756, suggesting the stock is significantly overvalued relative to its asset base. While price momentum is strong (35% gain), the weak profitability metrics do not support the high valuation implied by the technical surge.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.21
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's fundamentals show very low efficiency metrics, with a Return on Assets of only 0.0059 and Return on Equity of 0.0164, which are insufficient to support the stock's 35% price surge and overbought RSI of 78.43. The valuation implies high growth and productivity that is not reflected in the low Cash Flow/Assets ratio of 0.0198 or Sales/Assets of 0.1750.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.53
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate inefficient capital utilization relative to its high valuation multiple implied by the 35% price surge and RSI of 78.43. The weak profitability metrics do not support the aggressive momentum seen in the technical indicators, suggesting a disconnect between operational efficiency and market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.67
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets is extremely low at 0.59%, indicating poor capital efficiency relative to its asset base. This fundamental weakness contrasts sharply with the stock's significant 35% price surge and overbought RSI of 78.4, suggesting the valuation is driven by momentum rather than manufacturing productivity.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to its high valuation multiples, such as the Book/Price ratio of 0.0756, indicating that current profitability does not justify the price level. While the stock exhibits strong technical momentum with a 35% monthly gain and an overbought RSI of 78.43, these metrics reflect speculative price action rather than evidence of superior manufacturing efficiency or fundamental value.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.01
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low for a company trading at a Book/Price ratio of 0.0756, indicating severe overvaluation relative to its current asset efficiency. While technical indicators show strong momentum with an RSI of 78.43 and a 35% price increase, the fundamental data reveals that operational profitability does not support such a high multiple.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.19
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low, indicating poor capital efficiency relative to its valuation. This fundamental weakness contradicts the extreme price momentum (35% gain) and overbought technical indicators like an RSI of 78.43.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.39
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are significantly low, indicating that asset efficiency does not support the aggressive 35% price surge or the deeply overbought RSI of 78.43. The fundamental metrics suggest weak operational profitability relative to assets, contradicting the valuation implied by the strong momentum indicators.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.71
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate poor operational efficiency relative to its asset base, contradicting the high valuation implied by the 35% price surge. The technical indicators confirm this disconnect, with an RSI of 78.43 signaling overbought conditions and momentum likely driven by speculation rather than fundamental manufacturing improvements.\",\n\"used_indicators\": [\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"Momentum_20D\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.93
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low, indicating poor capital efficiency that does not justify the 35% price surge or the overbought RSI of 78.43. The high valuation multiples, evidenced by a Book/Price ratio of only 0.0756 and lack of earnings data, suggest the stock is trading on momentum rather than fundamental manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"AdjClose\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.08
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets is extremely low at 0.0059 and its Book-to-Price ratio is only 0.0756, indicating that asset efficiency and intrinsic value do not support the current high valuation multiples. Furthermore, with an RSI of 78.43 and a massive 35% price surge in one month, technical indicators suggest the stock is severely overbought rather than fundamentally justified.\",\n\"used_indicators\": [\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Book/Price\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.54
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"A metric quantifying Tesla's manufacturing efficiency (e.g., production cost per vehicle, gross margin on hardware, or factory utilization rates)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"A definition or benchmark for what valuation suggests about manufacturing efficiency to allow for comparison\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Return on Assets: 0.0059\",\n\"overturns_answer\": false,\n\"why\": \"While low ROA might suggest inefficiency, it does not specifically isolate manufacturing efficiency from other operational factors or valuation expectations without further context.\"\n}\n],\n\"principle\": \"Relevance and Specificity: Evidence must directly address the specific attribute in question (manufacturing efficiency) rather than general financial health.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "A metric quantifying Tesla's manufacturing efficiency (e.g., production cost per vehicle, gross margin on hardware, or factory utilization rates)",
+    "A definition or benchmark for what valuation suggests about manufacturing efficiency to allow for comparison"
+   ],
+   "bad_quotes": [],
+   "seconds": 21.33
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Tesla's manufacturing efficiency metrics (e.g., cost per vehicle, production rate, capacity utilization)\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"A benchmark or definition of 'efficiency' implied by the September 2025 valuation to compare against actual manufacturing performance\",\n   \"present\": false,\n   \"quote\": null,\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [\n  {\n   \"quote\": \"F_Sales/Assets: 0.1750\",\n   \"overturns_answer\": false,\n   \"why\": \"While Sales/Assets is a proxy for asset turnover (efficiency), it does not specifically measure manufacturing efficiency nor can it be directly compared to valuation expectations without further context.\"\n  },\n  {\n   \"quote\": \"F_Return on Assets: 0.0059\",\n   \"overturns_answer\": false,\n   \"why\": \"ROA reflects overall profitability relative to assets, not specifically manufacturing efficiency, and a low ROA does not prove manufacturing is inefficient if margins are high or asset base is bloated for other reasons.\"\n  }\n ],\n \"principle\": \"The evidence provided consists of trading indicators and general financial ratios which do not contain specific operational data regarding manufacturing processes or costs; therefore, the claim cannot be supported or refuted based on the available text.\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Tesla's manufacturing efficiency metrics (e.g., cost per vehicle, production rate, capacity utilization)",
+    "A benchmark or definition of 'efficiency' implied by the September 2025 valuation to compare against actual manufacturing performance"
+   ],
+   "bad_quotes": [],
+   "seconds": 16.65
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Data on Tesla's manufacturing efficiency metrics (e.g., production cost per vehicle, yield rates, or operational margins) to compare against valuation.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"A defined methodology or benchmark linking 'September 2025 valuation' (stock price/multiples) to specific manufacturing efficiency standards.\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Cash Flow/Assets: 0.0198\",\n      \"overturns_answer\": false,\n      \"why\": \"While low cash flow relative to assets might suggest inefficiency, it does not directly measure manufacturing efficiency specifically, nor does it prove the valuation is unjustified by other factors like growth expectations.\"\n    },\n    {\n      \"quote\": \"F_Return on Assets: 0.0059\",\n      \"overturns_answer\": false,\n      \"why\": \"Low ROA suggests poor overall asset utilization but does not isolate manufacturing efficiency from other operational costs or strategic investments.\"\n    }\n  ],\n  \"principle\": \"Valuation is a function of future expected cash flows and growth, not just current operational metrics; without specific manufacturing efficiency data, one cannot conclude that valuation is disconnected from manufacturing reality.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Data on Tesla's manufacturing efficiency metrics (e.g., production cost per vehicle, yield rates, or operational margins) to compare against valuation.",
+    "A defined methodology or benchmark linking 'September 2025 valuation' (stock price/multiples) to specific manufacturing efficiency standards."
+   ],
+   "bad_quotes": [],
+   "seconds": 28.46
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Manufacturing efficiency metrics (e.g., production cost per unit, operational margin, or asset turnover specifically related to manufacturing)\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Valuation metrics linking price to fundamental value (e.g., P/E ratio, P/Book, or implied growth rate) to establish what the 'valuation suggests'\",\n    \"present\": true,\n    \"quote\": \"F_Book/Price: 0.0756\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Revenue or Sales data to contextualize production volume and efficiency\",\n    \"present\": true,\n    \"quote\": \"F_Sales/Assets: 0.1750\",\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"AdjClose: first=329.3600, last=444.7200, pct_change=35.03%\",\n    \"overturns_answer\": false,\n    \"why\": \"Strong price momentum might suggest the market expects high efficiency or growth, which could argue for a 'yes' answer if one assumes price reflects fundamental truth.\"\n  },\n  {\n    \"quote\": \"F_Debt/Assets: 0.0562\",\n    \"overturns_answer\": false,\n    \"why\": \"Low debt suggests financial stability, which might support a valuation based on strong fundamentals, potentially contradicting the 'no' answer.\"\n  }\n],\n\"principle\": \"The question asks about manufacturing efficiency relative to valuation. The provided evidence contains general financial ratios (Sales/Assets, Debt/Assets) and market indicators but lacks specific manufacturing efficiency metrics (like unit economics or gross margin). Therefore, one cannot determine if the valuation is justified by manufacturing efficiency alone.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Manufacturing efficiency metrics (e.g., production cost per unit, operational margin, or asset turnover specifically related to manufacturing)"
+   ],
+   "bad_quotes": [],
+   "seconds": 9.52
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Tesla's actual manufacturing efficiency metrics (e.g., cost per vehicle, production yield, or gross margin)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"A benchmark for 'efficient' manufacturing relative to the stock's valuation (e.g., industry average efficiency or historical correlation between valuation and efficiency)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Sales/Assets: 0.1750\",\n      \"overturns_answer\": false,\n      \"why\": \"While this is a proxy for asset turnover, it does not directly measure manufacturing efficiency nor validate the specific valuation implied by the stock price.\"\n    },\n    {\n      \"quote\": \"F_Return on Assets: 0.0059\",\n      \"overturns_answer\": false,\n      \"why\": \"This indicates low profitability relative to assets, which might suggest inefficiency, but without a baseline for what the valuation 'suggests', it cannot definitively answer the comparative question.\"\n    }\n  ],\n  \"principle\": \"The proposed answer relies on a comparison between operational reality (manufacturing efficiency) and market perception (valuation). The provided evidence contains financial ratios and price data but lacks the specific manufacturing efficiency metrics required to make this comparison. Therefore, the evidence is insufficient to support the conclusion.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Tesla's actual manufacturing efficiency metrics (e.g., cost per vehicle, production yield, or gross margin)",
+    "A benchmark for 'efficient' manufacturing relative to the stock's valuation (e.g., industry average efficiency or historical correlation between valuation and efficiency)"
+   ],
+   "bad_quotes": [],
+   "seconds": 26.36
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Manufacturing efficiency metrics (e.g., production cost per unit, capacity utilization, or operating margins)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Valuation benchmarks specifically tied to manufacturing efficiency (to define what 'valuation suggests')\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Return on Assets: 0.0059\",\n\"overturns_answer\": false,\n\"why\": \"Low ROA suggests poor capital efficiency, which supports the answer 'no' rather than opposing it.\"\n},\n{\n\"quote\": \"AdjClose: first=329.3600, last=444.7200, pct_change=35.03%\",\n\"overturns_answer\": false,\n\"why\": \"High price momentum might suggest the market expects high efficiency, but without efficiency data, it does not prove the answer 'no' is incorrect.\"\n}\n],\n\"principle\": \"The question requires a comparison between operational reality (manufacturing efficiency) and market expectation (valuation). The provided evidence contains only valuation/momentum data and generic financial ratios, lacking any specific manufacturing efficiency data. Therefore, the proposed answer cannot be verified or falsified.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Manufacturing efficiency metrics (e.g., production cost per unit, capacity utilization, or operating margins)",
+    "Valuation benchmarks specifically tied to manufacturing efficiency (to define what 'valuation suggests')"
+   ],
+   "bad_quotes": [],
+   "seconds": 25.92
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Manufacturing efficiency metrics (e.g., production cost per vehicle, capacity utilization rate, or operational margin specific to manufacturing)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Link between valuation multiples and manufacturing efficiency expectations\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Return on Assets: 0.0059\",\n      \"overturns_answer\": false,\n      \"why\": \"Low ROA might suggest inefficiency, but without manufacturing-specific data, it cannot confirm the premise of the question regarding manufacturing specifically.\"\n    },\n    {\n      \"quote\": \"F_Book/Price: 0.0756\",\n      \"overturns_answer\": false,\n      \"why\": \"A low Book-to-Price ratio indicates a high valuation relative to book value, but does not directly measure manufacturing efficiency.\"\n    }\n  ],\n  \"principle\": \"Absence of direct evidence for the core subject (manufacturing efficiency) makes any conclusion speculative.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Manufacturing efficiency metrics (e.g., production cost per vehicle, capacity utilization rate, or operational margin specific to manufacturing)",
+    "Link between valuation multiples and manufacturing efficiency expectations"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.35
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Manufacturing efficiency metrics (e.g., production costs per unit, capacity utilization, or operational margin)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Valuation justification linked to operational fundamentals (e.g., P/E ratio derived from earnings, or EV/Sales comparison to historical/peer efficiency benchmarks)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Return on Equity: 0.0164\",\n      \"overturns_answer\": false,\n      \"why\": \"While low ROE might suggest poor financial efficiency, it does not directly measure manufacturing physical efficiency or validate the 'no' conclusion regarding valuation alignment without more context.\"\n    },\n    {\n      \"quote\": \"F_Debt/Equity: 0.0925\",\n      \"overturns_answer\": false,\n      \"why\": \"Low leverage indicates financial health but does not provide evidence on manufacturing efficiency or whether the valuation is justified by operational metrics.\"\n    }\n  ],\n  \"principle\": \"The question specifically asks about 'manufacturing efficiency' versus 'valuation'. The provided evidence contains price momentum indicators and high-level financial ratios (ROE, Debt/Equity) but lacks specific operational data (production costs, yield, factory utilization) required to assess manufacturing efficiency. Therefore, the answer cannot be supported by the given evidence.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Manufacturing efficiency metrics (e.g., production costs per unit, capacity utilization, or operational margin)",
+    "Valuation justification linked to operational fundamentals (e.g., P/E ratio derived from earnings, or EV/Sales comparison to historical/peer efficiency benchmarks)"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.77
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Manufacturing efficiency metrics (e.g., production cost per unit, gross margin from operations, or capacity utilization)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Valuation benchmarks specific to manufacturing efficiency (e.g., Price-to-Book relative to peers with similar operational leverage, or implied cost of capital vs. return on invested capital)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Return on Assets: 0.0059\",\n      \"overturns_answer\": true,\n      \"why\": \"A Return on Assets of only 0.59% is exceptionally low for a manufacturing company, suggesting that assets are not being utilized efficiently to generate earnings relative to the high valuation implied by the price data.\"\n    },\n    {\n      \"quote\": \"F_Book/Price: 0.0756\",\n      \"overturns_answer\": true,\n      \"why\": \"A low Book-to-Price ratio indicates a high Price-to-Book valuation, which typically requires superior operational efficiency and returns to justify; combined with low ROA, this suggests the valuation is not supported by current manufacturing efficiency.\"\n    }\n  ],\n  \"principle\": \"Valuation justification principle: High valuations (high P/B) require correspondingly high operational efficiency (high ROA/ROE) to be sustainable; a mismatch indicates inefficiency relative to price.\",\n  \"decision\": \"release_with_caveat\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "release_with_caveat",
+   "missing": [
+    "Manufacturing efficiency metrics (e.g., production cost per unit, gross margin from operations, or capacity utilization)",
+    "Valuation benchmarks specific to manufacturing efficiency (e.g., Price-to-Book relative to peers with similar operational leverage, or implied cost of capital vs. return on invested capital)"
+   ],
+   "bad_quotes": [],
+   "seconds": 28.13
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Manufacturing efficiency metrics (e.g., production cost per vehicle, factory utilization rates, or gross margin)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Valuation multiples specific to manufacturing assets or enterprise value relative to physical output\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Return on Assets: 0.0059\",\n\"overturns_answer\": false,\n\"why\": \"Low ROA suggests poor capital efficiency, which supports the answer 'no' rather than opposing it.\"\n},\n{\n\"quote\": \"F_Cash Flow/Assets: 0.0198\",\n\"overturns_answer\": false,\n\"why\": \"Low cash flow relative to assets indicates weak operational generation from physical capital, supporting the answer 'no'.\"\n}\n],\n\"principle\": \"Relevance and Sufficiency: The provided evidence consists of market prices, technical indicators, and high-level financial ratios that do not contain specific data on manufacturing processes or efficiency. Without direct evidence of manufacturing efficiency, it is impossible to validate the claim that it is inefficient relative to valuation.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Manufacturing efficiency metrics (e.g., production cost per vehicle, factory utilization rates, or gross margin)",
+    "Valuation multiples specific to manufacturing assets or enterprise value relative to physical output"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.64
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting operational inefficiency. This poor profitability contrasts sharply with the high valuation implied by the 35% price increase and elevated RSI, as the fundamentals do not support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.91
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's valuation appears disconnected from its operational efficiency metrics, as indicated by a low Return on Assets (0.59%) and Return on Equity (1.64%). These returns are insufficient to justify the high Book-to-Price ratio of 0.0756, suggesting the stock price is driven by momentum rather than current manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's valuation appears disconnected from its operational efficiency metrics, as indicated by an extremely low Return on Assets (0.59%) and Return on Equity (1.64%). While the company maintains a healthy balance sheet with low debt-to-assets (5.62%), these thin profitability margins do not support the high price multiples implied by the recent 35% stock surge.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.51
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's valuation in September 2025 implies high growth expectations with a Price-to-Book ratio of approximately 13.2 (inverse of Book/Price 0.0756), yet the Return on Equity is only 1.64%, indicating that the market value significantly exceeds the capital efficiency currently generated. The low Return on Assets (0.59%) further suggests that asset utilization is not generating sufficient profits to justify such a premium valuation.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are significantly lower than what is typically associated with high-efficiency manufacturing operations, especially given the stock's substantial 35% price increase during the period. The extremely low Book-to-Price ratio of 0.0756 indicates a valuation that far exceeds tangible asset value, suggesting the market is pricing in future growth expectations rather than current operational efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.15
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.0059) and Return on Equity (0.0164) are extremely low, indicating that manufacturing efficiency and capital utilization are poor relative to the investment base. This weak operational performance contrasts sharply with a high valuation implied by the significant 35% price increase and elevated RSI of 78.43.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"The extremely high Book/Price ratio of 0.0756 and missing Earnings/Price data indicate a valuation significantly detached from current book value and reported earnings. Furthermore, the low Return on Assets (0.0059) and Return on Equity (0.0164) suggest that operational efficiency does not currently justify the substantial price appreciation reflected in the trading data.\", \"used_indicators\": [\"F_Book/Price\", \"F_Earnings/Price\", \"F_Return on Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate poor capital efficiency relative to the assets employed, which contradicts a high valuation implied by the price surge. The minimal Cash Flow to Assets ratio (0.0198) further suggests that operations are not generating sufficient cash returns to justify the elevated market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely high Book/Price ratio of 0.0756 implies a massive premium over book value that is not supported by the low Return on Equity (0.0164) or Return on Assets (0.0059). Additionally, the low Sales/Assets turnover (0.1750) suggests operational inefficiency in asset utilization relative to the valuation surge.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low relative to the stock's 35% price surge in September 2025, indicating that operational efficiency does not justify the valuation expansion. The high RSI of 78.43 suggests overbought conditions driven by momentum rather than fundamental improvements in manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows extremely low profitability metrics (Return on Assets of 0.0059 and Return on Equity of 0.0164) relative to the high valuation implied by the price surge, but lacks specific manufacturing efficiency KPIs like cost per unit or gross margin trends to directly assess operational efficiency. Furthermore, key earnings-based valuation metrics are missing (NA), preventing a precise comparison between current financial performance and market capitalization.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.0059) and Cash Flow/Assets (0.0198) are extremely low, indicating poor operational efficiency relative to its asset base. This weak fundamental performance is not supported by the high valuation implied by a 35% price increase and an RSI of 78.43, which suggests the stock is overvalued given its current productivity metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"RSI\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.31
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low, indicating poor capital efficiency relative to the massive 35% price surge in September 2025. Additionally, with a Book/Price ratio of only 0.0756 and no reported earnings, the valuation appears disconnected from current operational profitability and asset generation.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.5
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely high Book/Price ratio of 0.0756 and the absence of Earnings/Price data suggest the valuation is driven by growth expectations rather than current manufacturing profitability or asset efficiency. With a Return on Assets of only 0.0059 and Return on Equity of 0.0164, the company's actual return on invested capital appears low relative to the significant price appreciation indicated by the momentum indicators.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.92
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low relative to the significant price appreciation of 35% in September 2025, suggesting that current valuation is not supported by operational efficiency metrics. Furthermore, the Earnings-to-Price ratio is unavailable, indicating a lack of fundamental earnings backing for the high market multiple.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low relative to the 35% price surge and high RSI of 78.4, indicating that current valuation is not supported by operational efficiency or profitability metrics. While debt levels are manageable, the lack of earnings data and minimal cash flow generation per asset suggest the stock price has decoupled from fundamental manufacturing performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.59
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate poor capital efficiency relative to the massive 35% price surge in September 2025. The high Book-to-Price ratio of 0.0756 suggests the market valuation is disconnected from the company's underlying book value and weak profitability metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.41
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting operational inefficiency despite the valuation. This poor profitability contrasts sharply with the significant price increase and high RSI, implying the market valuation is not currently supported by fundamental manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.91
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate poor capital efficiency relative to the significant 35% price surge in September 2025. The high valuation, reflected by a low Book-to-Price ratio of 0.0756, is not supported by these weak fundamental profitability metrics.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate poor capital efficiency relative to the significant 35% price surge, suggesting the valuation is not supported by underlying operational performance. Additionally, the near-zero Debt-to-Assets ratio combined with a high Book-to-Price ratio implies the market is pricing in future growth potential rather than current manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to its high valuation metrics, indicating that current profitability does not support the 35% price surge observed in September 2025. The strong upward momentum signals (RSI > 78, positive MACD) reflect speculative market sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MACD\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks specific operational metrics such as production volume, gross margin trends, or cost-per-vehicle figures required to assess manufacturing efficiency directly. While the high price-to-book ratio (0.0756 Book/Price) and strong price momentum suggest high market expectations, these valuation signals do not provide empirical evidence of actual factory output efficiency.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"Momentum_20D\",\n\"AdjClose\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.78
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"While Tesla's low debt-to-assets ratio (0.0562) suggests a healthy balance sheet, its Return on Assets (0.0059) and Return on Equity (0.0164) are relatively low, indicating that operational efficiency does not strongly support the high valuation implied by the 35% price surge. The extreme momentum indicators (RSI of 78.43) suggest the stock is overbought, creating a divergence between market enthusiasm and underlying fundamental profitability metrics.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.12
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's valuation metrics indicate extreme overvaluation, with a Book-to-Price ratio of only 0.0756 and near-zero Return on Assets (0.0059), suggesting the market price far exceeds the company's book value and operational efficiency. The strong upward momentum in price (35% gain) and high RSI (78.43) reflect speculative enthusiasm rather than fundamental manufacturing efficiency, which appears weak relative to asset base.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Assets\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.06
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics, such as Sales/Assets and Return on Assets, reflect general financial health but do not contain specific operational data regarding manufacturing efficiency (e.g., cost per vehicle or production yield). Furthermore, with Earnings/Price listed as NA, there is insufficient evidence to link the high valuation directly to proven manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Sales/Assets\",\n\"F_Return on Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low, indicating poor operational efficiency relative to the massive asset base. This inefficiency stands in stark contrast to the high valuation implied by the 35% price surge and overbought RSI of 78.43, suggesting the market price is not supported by current manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that the company is generating very little profit relative to its asset base despite a 35% price surge. This stark contrast between minimal operational efficiency metrics and a high valuation multiple (Book/Price of 0.0756) suggests the market price is not supported by current manufacturing or financial performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The stock's 35% price surge and high RSI (78.4) suggest strong market momentum, but low Return on Assets (0.0059) and Return on Equity (0.0164) indicate that underlying operational efficiency is not yet commensurate with the elevated valuation. The discrepancy between the aggressive price action and modest profitability metrics creates a mixed signal regarding whether the current price fully reflects manufacturing efficiency.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely high RSI of 78.43 and a 35% price surge suggest overvaluation or speculative momentum rather than fundamental efficiency gains. This is supported by weak operational metrics, specifically a low Return on Assets (0.0059) and Return on Equity (0.0164), which indicate that the company's asset base is not generating proportional profits to justify the valuation spike.\",\n\"used_indicators\": [\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.08
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely high valuation multiples, evidenced by a F_Book/Price of 0.0756 and missing earnings data, suggest the market is pricing in significant growth rather than current operational efficiency. The fundamental metrics show modest returns (ROA 0.0059, ROE 0.0164) relative to the massive 35% price surge, indicating that the valuation exceeds what current asset and cash flow efficiency supports.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.64
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data includes financial ratios like Return on Assets and Debt/Equity, but lacks specific manufacturing efficiency metrics such as cost per unit, production yield, or factory utilization rates. While the trading signals indicate strong price momentum and overbought conditions (RSI 78.43), these technical indicators reflect market sentiment rather than operational manufacturing efficiency.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.42
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics, such as low Return on Assets (0.0059) and Return on Equity (0.0164), suggest modest profitability relative to asset base but do not directly measure manufacturing efficiency metrics like cost per unit or production yield. Furthermore, the extremely high RSI (78.43) and significant price momentum indicate a speculative valuation premium that is not supported by the static fundamental ratios provided.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.63
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics, such as low Return on Assets (0.59%) and missing Earnings/Price ratios, do not contain direct measures of manufacturing efficiency like capacity utilization or production costs per unit. While the valuation appears high relative to book value, the absence of specific operational data prevents a definitive assessment of whether current prices reflect true manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.46
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to its massive 35% price surge and high RSI of 78.43, indicating that operational efficiency metrics do not support the aggressive valuation implied by market momentum. The disconnect between weak fundamental profitability ratios and extreme technical overbought signals suggests the valuation is driven by speculation rather than manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_20D\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The significant 35% price increase and high momentum indicators suggest strong market confidence in Tesla's valuation, yet the fundamental metrics show a relatively low Return on Assets (0.0059) and Return on Equity (0.0164), which may not fully support such a rapid revaluation based on efficiency alone.\",\n\"used_indicators\": [\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.93
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics, such as low Return on Assets (0.59%) and Return on Equity (1.64%), suggest weak capital efficiency relative to the high valuation implied by a 35% price surge, but these are lagging accounting figures that do not directly measure real-time manufacturing operational efficiency. The available data lacks specific production volume, unit cost, or yield statistics required to definitively assess whether the physical manufacturing process justifies the market's price-to-book ratio of over 13x.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.23
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's valuation appears stretched relative to its manufacturing efficiency metrics, as indicated by a very low Return on Assets (0.59%) and Return on Equity (1.64%), which suggest capital is not being deployed highly efficiently despite the high stock price. The extreme RSI of 78.43 further signals overbought conditions, implying the market price may be driven more by sentiment than underlying operational fundamentals.\",\n\"used_indicators\": [\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.36
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely high valuation multiples, indicated by a Book/Price ratio of 0.0756 and an RSI of 78.43 suggesting overbought conditions, are not supported by the low fundamental efficiency metrics. Specifically, the Return on Assets (0.0059) and Return on Equity (0.0164) are very low, indicating that asset utilization and capital efficiency do not justify the significant price appreciation.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.39
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics, such as Return on Assets (0.0059) and Cash Flow/Assets (0.0198), indicate low operational efficiency relative to the massive 35% price surge during the period. However, these aggregate financial ratios do not directly measure manufacturing-specific efficiencies like production costs per unit or capacity utilization rates, making it impossible to confirm if the valuation is supported by manufacturing performance alone.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely high Price-to-Book ratio (inverse of Book/Price 0.0756) and elevated RSI (78.43) suggest the valuation is driven by momentum rather than current fundamental efficiency metrics like Return on Assets (0.59%). The significant disconnect between the low asset returns and the massive price appreciation indicates the market is pricing in future potential rather than present manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"RSI\",\n\"F_Return on Assets\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.36
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low for a high-valuation stock, suggesting that current manufacturing profitability does not justify the September 2025 price surge. The absence of earnings data further implies that the valuation is driven by speculative momentum rather than fundamental operational efficiency.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.07
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that current profitability is weak relative to the company's asset base, failing to justify the high valuation implied by the 35% price surge. The minimal Debt/Equity ratio suggests a conservative balance sheet, but this does not compensate for the lack of earnings power needed to support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.82
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate poor capital efficiency that fails to justify the 35% price surge during September 2025. The high RSI of 78.43 suggests speculative overvaluation rather than a reflection of strong underlying manufacturing profitability or earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"pct_change\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.79
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that current profitability does not support the 35% price surge observed in September 2025. The strong upward momentum signals reflect speculative market sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.25
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to the high valuation implied by a 35% price surge, indicating that current profitability does not support the market's optimism. The strong momentum signals like RSI > 78 reflect speculative sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low, indicating poor capital efficiency relative to the high valuation implied by a Book/Price ratio of 0.0756. The absence of earnings data combined with weak profitability metrics suggests that manufacturing operations are not generating sufficient returns to justify the significant price surge.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that current profitability does not support the 35% price surge observed in September 2025. The strong upward momentum signals reflect speculative market sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to its valuation, indicating that current profitability does not support the 35% price surge observed in September 2025. The strong upward momentum signals reflect speculative market sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"AdjClose\", \"Momentum_20D\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.9
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are critically low relative to its market capitalization implied by the high price-to-book ratio (inverse of 0.0756 is ~13.2x), indicating that current asset utilization does not justify the valuation. The absence of earnings data combined with weak profitability metrics suggests the recent 35% price surge is driven by speculative momentum rather than demonstrated manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.44
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that current profitability does not support the 35% price surge observed in September 2025. The strong upward momentum signals reflect speculative market sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"AdjClose\", \"pct_change\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.08
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are remarkably low relative to its high valuation multiples, such as a Book-to-Price ratio of 0.0756, indicating that current profitability metrics do not justify the magnitude of the recent price surge. The absence of Earnings/Price data further obscures fundamental earnings power, suggesting the valuation is driven by speculative momentum rather than demonstrated manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.04
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are extremely low, indicating poor capital efficiency relative to its high valuation implied by the 35% price surge. These fundamental metrics suggest that current profitability does not justify the aggressive market pricing or manufacturing efficiency claims.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that current profitability does not support the high valuation implied by the 35% price surge. The absence of Earnings/Price data further suggests that the recent momentum is driven by speculative sentiment rather than underlying manufacturing efficiency or earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.54
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that current profitability and asset efficiency do not support the high valuation implied by a 35% price surge. With Earnings/Price data unavailable and low cash flow relative to assets, the strong upward momentum appears driven by speculative sentiment rather than fundamental manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.95
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are critically low, indicating that the company is generating very little profit relative to its asset base and equity. This poor profitability profile fails to justify the significant 35% price surge and high valuation multiples observed in September 2025, suggesting the stock price is driven by speculation rather than manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to the high valuation implied by a Book/Price ratio of 0.0756, indicating that current profitability metrics do not support the magnitude of the price surge. The disconnect between these weak efficiency ratios and the strong positive momentum signals suggests the valuation is driven by sentiment rather than demonstrated manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.05
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are critically low, indicating that the company generates very little profit from its asset base despite a 35% stock price surge. These weak profitability metrics suggest that manufacturing efficiency and earnings power do not justify the high valuation implied by the market momentum.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.85
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate poor capital efficiency relative to the asset base, failing to support the high valuation implied by a 35% price surge in September 2025. With Earnings/Price data missing and minimal cash flow generation per asset, the stock's appreciation appears driven by momentum rather than demonstrated manufacturing profitability.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating weak profitability relative to the company's asset base. This poor fundamental efficiency contradicts the high valuation implied by the 35% price surge and RSI of 78.43, suggesting the stock price is driven by sentiment rather than manufacturing performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low, indicating that current profitability does not justify the high valuation implied by the 35% price surge in September 2025. While leverage is minimal (Debt/Equity of 0.09), the lack of earnings power relative to the stock's momentum suggests the valuation is driven by sentiment rather than manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"Momentum_20D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.67
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting operational inefficiency. This poor profitability contrasts sharply with the high valuation implied by the 35% price increase and elevated RSI of 78.43, as the fundamentals do not support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.96
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The trading data shows extreme overvaluation with an RSI of 78.43 and a 35% price surge, which is not supported by fundamental efficiency metrics like the low Return on Assets (0.59%) and Return on Equity (1.64%). This divergence suggests the market price reflects speculative momentum rather than underlying manufacturing profitability.\",\n\"used_indicators\": [\n\"RSI\",\n\"AdjClose_pct_change\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.02
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The trading signals show strong momentum and a 35% price increase, suggesting the market values future potential or narrative over current fundamentals. However, the low Return on Assets (0.59%) and Return on Equity (1.64%) contradict this valuation by indicating that manufacturing efficiency and profitability are currently weak relative to the high stock price.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.52
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The trading signals show a massive 35% price surge and an overbought RSI of 78.43, indicating extreme market enthusiasm that is not backed by fundamental efficiency metrics. The fundamental data reveals critically low Return on Assets (0.59%) and Return on Equity (1.64%), confirming that the asset base is generating minimal profit relative to its size despite the high valuation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The trading data shows a 35% price surge and an RSI of 78.43, indicating significant overvaluation and potential overheating that is not supported by weak fundamentals like a 0.59% Return on Assets. The fundamental agent's argument holds weight because such low profitability metrics suggest the market price has decoupled from operational efficiency.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.21
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting operational inefficiency. This poor profitability contrasts sharply with the high valuation implied by the 35% price increase and elevated RSI of 78.43, as the fundamentals do not support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.32
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data shows extremely low Return on Assets (0.59%) and Return on Equity (1.64%), indicating that Tesla's asset base is generating minimal profit relative to its size, which contradicts the high valuation suggested by the 35% price surge. While technical indicators like RSI (78.43) and positive MACD reflect strong recent momentum, they do not validate operational efficiency, and the weak profitability metrics suggest the current valuation may be decoupled from manufacturing performance.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.98
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The technical data shows a 35% price surge and an overbought RSI of 78.43, signaling aggressive market pricing that appears disconnected from fundamentals. The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate poor capital efficiency, suggesting the valuation is not supported by current operational performance.\",\n\"used_indicators\": [\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The trading signals indicate an extreme overvaluation with a 35% price surge and RSI of 78.43, suggesting the market is pricing in perfection that current fundamentals do not support. The fundamental data reveals very low efficiency metrics, specifically a Return on Assets of only 0.59% and Return on Equity of 1.64%, which contradicts the aggressive valuation implied by the price momentum.\",\n\"used_indicators\": [\n\"RSI\",\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.2
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The trading data shows an extreme momentum surge (35% price increase) and overbought conditions (RSI 78.4), which typically signal speculative pricing rather than fundamental efficiency gains. This aggressive valuation expansion stands in stark contrast to the weak profitability metrics, specifically the low Return on Assets (0.59%) and Return on Equity (1.64%), indicating that the market price is not currently supported by operational manufacturing efficiency.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.5
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that its asset base is generating minimal profit relative to its size, suggesting operational inefficiency. This poor fundamental profitability contrasts sharply with the aggressive market pricing signaled by the 35% price increase and elevated RSI of 78.43, implying the valuation is not supported by current manufacturing efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting operational inefficiency inconsistent with the high valuation implied by the 35% price increase. This poor profitability contrasts sharply with the aggressive market pricing, as the fundamentals do not support such a premium despite strong technical momentum.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate minimal profit generation relative to the asset base, suggesting manufacturing inefficiency. This weak fundamental performance contradicts the high valuation implied by the 35% price increase and overbought RSI of 78.43.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate minimal profit generation relative to its asset base, signaling operational inefficiency that contradicts the aggressive 35% price increase and overbought RSI of 78.43.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The price surged 35% to a highly overbought RSI of 78.43, yet this valuation is not supported by operational efficiency metrics, as evidenced by the extremely low Return on Assets (0.59%) and Return on Equity (1.64%). The divergence between aggressive market pricing driven by momentum and weak fundamental profitability suggests the valuation exceeds what current manufacturing efficiency justifies.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.97
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting operational inefficiency despite the 35% price surge. This weak fundamental profitability contrasts sharply with the high valuation momentum, as the trading indicators like RSI (78.43) suggest overbought conditions not supported by current earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that the asset base generates minimal profit relative to its size, suggesting operational inefficiency. This weak profitability contrasts sharply with the high valuation implied by the 35% price increase and elevated RSI of 78.43, as the fundamentals do not support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.74
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate that Tesla's asset base is generating minimal profit relative to its size, suggesting significant operational inefficiency. This poor profitability contrasts sharply with the high valuation implied by the 35% price increase and elevated RSI of 78.43, as the fundamentals do not support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.76
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The extremely low Return on Assets (0.59%) and Return on Equity (1.64%) suggest that Tesla's asset base is generating minimal profit relative to its size, indicating operational inefficiency. This poor profitability metric contrasts sharply with the high valuation implied by the 35% price increase and elevated RSI of 78.43, as the fundamentals do not support such aggressive market pricing.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"RSI\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The stock's 35% price surge and RSI of 78.4 suggest extreme bullish sentiment that is disconnected from the fundamental reality of a very low Return on Assets (0.59%) and Return on Equity (1.64%). While technical momentum is strong, these profitability metrics indicate that the company's asset base is generating minimal profit relative to its size, implying the current valuation overstates manufacturing efficiency.\",\n\"used_indicators\": [\n\"RSI\",\n\"AdjClose\",\n\"Momentum_20D\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.9
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the low Return on Assets (0.59%) and Return on Equity (1.64%) from the fundamental data. The claim that these indicate operational inefficiency is a reasonable interpretation of low profitability metrics relative to asset base. The contrast with the 35% price increase and high valuation is supported by the trading data.\",\n\"check_b\": \"Analyst B correctly cites the same low ROA and ROE figures. The interpretation that strong momentum signals (RSI > 78, positive MACD) reflect speculative sentiment rather than manufacturing efficiency is supported by the divergence between the technical indicators showing overbought conditions and the weak fundamental profitability metrics.\",\n\"label\": \"no\",\n\"rationale\": \"The evidence shows extremely low Return on Assets (0.59%) and Return on Equity (1.64%), indicating poor capital efficiency, which contradicts a valuation implying high manufacturing efficiency. Despite a 35% price surge and overbought technical indicators (RSI 78.4), the fundamental profitability metrics do not support the implied operational performance.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 16.49
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites ROA (0.59%) and ROE (1.64%) from the data. However, the claim that these metrics are 'insufficient to justify' the valuation is an opinion on what constitutes a fair multiple, not a factual check of efficiency. Furthermore, interpreting a low Book/Price (0.0756) as a 'high' ratio is factually inverted; 0.0756 represents a high Price-to-Book (~13.2x), which usually implies high growth expectations rather than inefficiency, though the analyst's conclusion that fundamentals don't support the price via these specific ratios is directionally consistent with the low returns.\",\n  \"check_b\": \"Analyst B correctly identifies that specific manufacturing metrics (production volume, cost-per-vehicle) are missing from the provided context. The assertion that valuation signals do not provide empirical evidence of factory output efficiency is factually sound and aligns with the limitation of the provided dataset.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data includes financial returns (ROA, ROE) but lacks specific operational metrics like production volume or cost-per-vehicle required to directly assess manufacturing efficiency. While the low ROA and ROE suggest weak profitability relative to assets, they do not definitively prove operational inefficiency without context on asset age or industry standards, nor does the valuation data confirm efficiency.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.96
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually supported by the provided data. The debt-to-assets ratio is indeed 0.0562, ROA is 0.0059, and ROE is 0.0164. The RSI is 78.4302, which supports the 'overbought' claim. The inference that these metrics create a divergence with the valuation is a valid analytical interpretation of the provided numbers.\",\n\"check_b\": \"Analyst B's claims are also factually supported by the provided data. It correctly cites the low ROA (0.59%) and ROE (1.64%) and the low debt-to-assets ratio (5.62%). The conclusion that these metrics do not support the high valuation implied by the price surge is consistent with the fundamental data showing thin profitability margins relative to the price action.\",\n\"label\": \"no\",\n\"rationale\": \"The evidence shows extremely low Return on Assets (0.59%) and Return on Equity (1.64%), which indicates poor operational efficiency relative to capital employed. These weak fundamental profitability metrics stand in stark contrast to the 35% price surge, suggesting the valuation is not supported by manufacturing or operational efficiency.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.43
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly calculates the Price-to-Book ratio (~13.2) from the Book/Price metric (0.0756). The cited Return on Equity (1.64%) and Return on Assets (0.59%) are accurate based on the provided fundamentals. The conclusion that these low efficiency metrics do not justify the high valuation multiple is factually supported by the data.\",\n\"check_b\": \"Analyst B correctly identifies the Book-to-Price ratio and the low Return on Assets. The claim about price momentum (35% gain) and high RSI (78.43) is accurate based on the trading data. The inference that this reflects speculation rather than fundamental efficiency is consistent with the disparity between valuation multiples and profitability metrics.\",\n\"label\": \"no\",\n\"rationale\": \"The evidence shows a significant disconnect between Tesla's valuation and its operational efficiency in September 2025. With a Price-to-Book ratio of approximately 13.2x, the market assigns a high premium to the stock, yet the Return on Equity is only 1.64% and Return on Assets is 0.59%, indicating that capital is not being utilized efficiently enough to justify such an expensive valuation.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.71
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites the low ROA (0.59%) and ROE (1.64%), the 35% price increase, and the low Book-to-Price ratio (0.0756) from the provided data. The inference that this valuation is driven by growth expectations rather than current asset efficiency is supported by the discrepancy between high valuation multiples and low return metrics.\",\n  \"check_b\": \"Analyst B correctly notes the absence of specific operational manufacturing metrics like cost per vehicle. However, the claim that Earnings/Price being NA prevents linking valuation to profitability is weak because the provided ROA, ROE, and Book/Price ratios already provide a clear picture of the relationship between earnings/assets and price. The available fundamental data is sufficient to assess whether current financial efficiency matches the valuation.\",\n  \"label\": \"no\",\n  \"rationale\": \"The evidence shows Tesla's Return on Assets (0.59%) and Return on Equity (1.64%) are exceptionally low relative to its high valuation metrics, such as a Book-to-Price ratio of 0.0756 and a 35% price surge. This significant divergence indicates that the current market valuation is not supported by present manufacturing or asset efficiency but rather by speculative future growth.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.14
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites the Return on Assets (0.0059) and Return on Equity (0.0164) from the fundamental data. The claim that these low returns contrast with the high valuation implied by the 35% price increase and RSI of 78.43 is factually supported by the provided trading and fundamental indicators.\",\n  \"check_b\": \"Analyst B correctly cites the Return on Assets (0.59%) and Return on Equity (1.64%), which match the data (0.0059 and 0.0164). The assertion that this inefficiency contrasts with the high valuation driven by the price surge and overbought RSI is supported by the evidence.\",\n  \"label\": \"no\",\n  \"rationale\": \"The fundamental data shows extremely low Return on Assets (0.59%) and Return on Equity (1.64%), indicating poor capital efficiency relative to the asset base. This operational performance is inconsistent with the high valuation suggested by the 35% price increase and overbought RSI of 78.43, supporting the conclusion that manufacturing efficiency does not justify the current valuation.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.03
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites the Book/Price (0.0756), ROA (0.0059), and ROE (0.0164) from the evidence. However, the claim that Earnings/Price is 'missing' is factually incorrect; the data shows it as 'NA', which typically indicates negative earnings or non-applicability rather than missing data, though the conclusion about high valuation remains consistent with the low Book/Price.\",\n  \"check_b\": \"Analyst B correctly cites ROA (0.59%), ROE (1.64%), and Book/Price (0.0756). The interpretation that these metrics are 'exceptionally low' and indicate a lack of efficiency supporting the price surge is consistent with the provided fundamental data showing very low returns on assets and equity.\",\n  \"label\": \"no\",\n  \"rationale\": \"The evidence shows extremely low Return on Assets (0.59%) and Return on Equity (1.64%), which contradicts the notion of high manufacturing efficiency justifying a valuation with a Book/Price ratio of only 0.0756 (implying a P/B ratio of ~13.2). The significant disconnect between the 35% price appreciation and the minimal profitability metrics supports the conclusion that the valuation is not justified by current operational efficiency.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 24.28
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"All factual claims hold. The Return on Assets (0.0059) and Return on Equity (0.0164) are accurately cited from the fundamental data as extremely low. The Cash Flow to Assets ratio (0.0198) is also correctly reported. The inference that these metrics indicate poor capital efficiency relative to a high valuation is logically sound based on standard financial analysis.\",\n  \"check_b\": \"All factual claims hold. The 35% price surge and RSI of 78.4 are accurately derived from the trading data. The citation of low ROA and ROE is correct. The conclusion that there is a discrepancy between momentum and operational efficiency is supported by the data.\",\n  \"label\": \"no\",\n  \"rationale\": \"The fundamental data reveals extremely low Return on Assets (0.59%) and Return on Equity (1.64%), which indicate poor capital efficiency relative to the asset base. These metrics are insufficient to justify the high valuation implied by the 35% price surge, leading to a conclusion that manufacturing efficiency does not match the market pricing.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.07
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A's factual claims are correct based on the provided data: Book/Price is 0.0756 (implying a high Price-to-Book ratio), ROE is 0.0164, ROA is 0.0059, and Sales/Assets is 0.1750. However, concluding inefficiency solely from these ratios without benchmark context is an interpretive leap, though the data supports the description of low returns relative to asset base.\",\n\"check_b\": \"Analyst B's factual claims are correct: RSI is 78.43, price change is 35%, ROA is 0.0059, and ROE is 0.0164. The analyst correctly identifies the disconnect between the speculative momentum indicators (high RSI, large surge) and the weak fundamental return metrics.\",\n\"label\": \"no\",\n\"rationale\": \"The evidence shows a massive valuation premium (Price-to-Book ~13x derived from Book/Price of 0.0756) paired with extremely low profitability metrics (ROE 1.64%, ROA 0.59%). This significant disconnect between the price surge/momentum and the fundamental efficiency returns supports the conclusion that the valuation is not justified by current manufacturing or operational efficiency.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.33
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the high valuation multiples (F_Book/Price 0.0756) and modest returns (ROA 0.0059, ROE 0.0164) from the data. The claim that missing earnings data suggests growth pricing is a reasonable interpretation of 'NA' in this context, though slightly inferential. The core argument that current efficiency metrics do not support the valuation expansion is supported by the data.\",\n  \"check_b\": \"Analyst B correctly cites ROA (0.59%) and ROE (1.64%) and the 35% price surge. The claim that high RSI (78.43) indicates overbought conditions driven by momentum is supported by the indicator data. The conclusion that operational efficiency does not justify the valuation is supported by the disconnect between low returns and high price performance.\",\n  \"label\": \"no\",\n  \"rationale\": \"The evidence shows a significant disconnect between Tesla's market valuation (35% price increase, extremely low Book/Price ratio) and its fundamental operational efficiency metrics (ROA of 0.59%, ROE of 1.64%). Both analysts correctly identify that the current financial returns on assets and equity are too low to justify the aggressive valuation expansion observed in September 2025.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.95
+  }
+ ],
+ "seconds": 403.4
+}

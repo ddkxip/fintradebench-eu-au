@@ -1,0 +1,1378 @@
+{
+ "qid": "FT29",
+ "condition": "C",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.1,
+    "no": 0.1,
+    "mixed": 0.2,
+    "insufficient_data": 0.6
+   },
+   "entropy": 1.0888999753452235,
+   "p_noncommit": 0.8,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "no",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.1,
+    "no": 0.9,
+    "mixed": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.0,
+    "no": 0.2,
+    "mixed": 0.0,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.8,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 8,
+    "release_with_caveat": 1,
+    "verifier_invalid": 1
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.05,
+    "no": 0.3,
+    "mixed": 0.2,
+    "insufficient_data": 0.45
+   },
+   "entropy": 1.1921945007602976,
+   "p_noncommit": 0.65,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.05,
+    "no": 0.3,
+    "mixed": 0.175,
+    "insufficient_data": 0.475
+   },
+   "entropy": 1.1696073089608,
+   "p_noncommit": 0.6499999999999999,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "no",
+   "n_labels": 20,
+   "dist": {
+    "yes": 0.2,
+    "no": 0.45,
+    "mixed": 0.0,
+    "insufficient_data": 0.35
+   },
+   "entropy": 1.0486537893593546,
+   "p_noncommit": 0.35,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "no",
+   "n_labels": 40,
+   "dist": {
+    "yes": 0.075,
+    "no": 0.425,
+    "mixed": 0.1,
+    "insufficient_data": 0.4
+   },
+   "entropy": 1.1547029362320345,
+   "p_noncommit": 0.5,
+   "n_calls": 40,
+   "r1_only": "no"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "yes": 0.2,
+    "no": 0.2,
+    "mixed": 0.1,
+    "insufficient_data": 0.5
+   },
+   "entropy": 1.2206072645530175,
+   "p_noncommit": 0.6,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is sparse and lacks critical valuation metrics like Earnings/Price and Forecast Earnings/Price, which are marked as NA. Furthermore, there is no technical data (price action, RSI, MACD, volume) provided to assess 'technical strength,' making it impossible to compare fundamentals against technicals.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"Technical Data\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.42
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Tesla exhibits extremely low valuation multiples (Book/Price 0.0756) and minimal leverage (Debt/Assets 0.0602), suggesting a strong balance sheet rather than deterioration. However, the very low Return on Assets (0.0059) and Return on Equity (0.0164) indicate weak profitability generation relative to the capital base, creating a contrast between financial stability and operational efficiency.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Debt/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.56
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains missing values for key profitability metrics (Earnings/Price and Forecast Earnings/Price), making it impossible to assess earnings deterioration. Additionally, the prompt lacks any technical indicators or price action data required to evaluate 'technical strength' or contrast it with fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Technical Indicators (Missing)\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.65
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are limited to a specific window and lack historical context or trend data required to identify 'deterioration' over time. Additionally, the prompt references 'technical strength' but provides no technical indicators (such as price action, RSI, or moving averages) to evaluate against the fundamentals.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.97
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Tesla exhibits a strong balance sheet with low leverage (Debt/Assets of 0.0602), which provides financial stability. However, profitability metrics are weak, as indicated by the very low Return on Assets (0.0059) and Return on Equity (0.0164), suggesting limited earnings generation relative to capital employed.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.99
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage with a Debt/Equity ratio of 0.0998 and positive cash flow generation relative to assets (0.0198), indicating financial stability rather than deterioration. However, key valuation metrics like Earnings/Price are missing (NA), which prevents a complete assessment of profitability trends or value erosion.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.25
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The question requires analyzing 'technical strength' (e.g., price action, momentum, RSI), but the provided evidence contains only fundamental data and no technical indicators or price history. Additionally, key valuation metrics like Earnings/Price are missing (NA), preventing a complete assessment of fundamental deterioration relative to price.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.61
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows very low Return on Assets (0.0059) and Return on Equity (0.0164), alongside missing Earnings/Price metrics, which suggests weak profitability but does not explicitly confirm a trend of deterioration without historical comparison. Furthermore, the prompt asks to assess fundamental deterioration beneath 'technical strength,' but no technical indicators (such as price action, RSI, or MACD) are provided in the evidence to establish that technical strength exists.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.33
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits very low profitability metrics, with Return on Equity at 0.0164 and Return on Assets at 0.0059, indicating weak fundamental performance relative to typical standards. The high Book/Price ratio of 0.0756 suggests the stock is trading at a significant premium to its book value, creating a divergence where technical strength may not be supported by underlying asset profitability.\",\n\"used_indicators\": [\n\"F_Return on Equity\",\n\"F_Return on Assets\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.54
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains 'NA' values for key valuation metrics like Earnings/Price and Forecast Earnings/Price, preventing a complete assessment of profitability trends relative to price. Furthermore, the question asks about technical strength (e.g., RSI, MACD), but no technical indicators or price action data were provided in the context to compare against the fundamentals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Technical Indicators (Missing)\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.63
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits very weak profitability metrics, with a Return on Assets of just 0.59% and Return on Equity of 1.64%, suggesting low efficiency in generating profits from its asset base. Additionally, the extremely low Book-to-Price ratio of 0.0756 indicates the stock is trading at a high premium relative to its book value, which may not be supported by current fundamental performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.74
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage (Debt/Equity of 0.0998) and positive operating efficiency metrics, but lacks the specific negative trends required to confirm deterioration. Since Earnings/Price and Forecast Earnings/Price are NA, there is insufficient evidence in this dataset to support a claim of fundamental decline beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.08
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage with a Debt/Assets ratio of 0.0602 and positive Cash Flow/Assets at 0.0198, which suggests financial stability rather than deterioration. Without specific evidence of declining profitability metrics or negative cash flow trends in the data, there is no support for the claim of fundamental weakness beneath technical strength.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Assets\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits a very low debt-to-assets ratio of 0.06 and a moderate cash flow to assets of 0.02, indicating a stable balance sheet rather than fundamental deterioration. While return on equity is modest at 1.6%, the absence of high leverage or negative cash flow metrics suggests the fundamentals are not deteriorating beneath technical strength.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.44
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data indicates a strong balance sheet with low leverage (Debt/Assets 0.0602) and positive cash flow generation relative to assets (0.0198). There are no metrics in the evidence suggesting deterioration, such as negative earnings or rising debt burdens, which would contradict technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.95
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows a very low Debt/Assets ratio of 0.0602 and Debt/Equity of 0.0998, indicating a strong balance sheet with minimal leverage risk rather than deterioration. Additionally, positive Cash Flow/Assets (0.0198) suggests the company is generating cash relative to its asset base, which supports financial stability.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.93
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage with a Debt/Equity ratio of 0.0998 and positive Cash Flow/Assets of 0.0198, indicating financial stability rather than deterioration. Without specific evidence of declining earnings or negative cash flow trends in the provided metrics, there is no basis to conclude that fundamentals are weakening beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.78
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data indicates a very low debt-to-assets ratio (0.0602) and positive cash flow relative to assets (0.0198), suggesting financial stability rather than deterioration. Without evidence of negative trends in earnings, sales, or leverage, the metrics do not support the claim that fundamentals are weakening beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.9
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows a low debt-to-assets ratio of 0.0602 and positive cash flow generation relative to assets (0.0198), which suggests financial stability rather than deterioration. Although Return on Assets is modest at 0.0059, there are no indicators in the evidence pointing to fundamental weakness or distress beneath technical strength.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows a low Debt/Equity ratio of 0.0998 and positive Cash Flow/Assets of 0.0198, indicating a healthy balance sheet rather than deterioration. While Return on Equity is modest at 0.0164, the absence of negative leverage or cash flow issues does not support a conclusion of fundamental decay beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.06
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Trend data or comparison metrics indicating deterioration in fundamentals over time\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Technical strength indicators (e.g., price momentum, moving averages) to establish the 'technical strength' premise\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Cash Flow/Assets: 0.0198\",\n\"overturns_answer\": true,\n\"why\": \"The provided data is a static snapshot of median values and contains no trend information to support the claim of 'deterioration'.\"\n}\n],\n\"principle\": \"A claim of change (deterioration) requires temporal or comparative data; static cross-sectional data cannot prove a trend.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "yes",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Trend data or comparison metrics indicating deterioration in fundamentals over time",
+    "Technical strength indicators (e.g., price momentum, moving averages) to establish the 'technical strength' premise"
+   ],
+   "bad_quotes": [],
+   "seconds": 18.73
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of fundamental deterioration (e.g., declining cash flow, rising debt, negative earnings) to refute the premise\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": true\n},\n{\n\"item\": \"Current valuation metrics to assess if fundamentals support the price (Book/Price, Debt/Assets)\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.0756\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Profitability or Cash Flow generation data to assess fundamental health\",\n\"present\": true,\n\"quote\": \"F_Cash Flow/Assets: 0.0198\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of earnings data prevents a definitive assessment of profitability trends, making it difficult to conclusively rule out fundamental deterioration.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"Lack of forward-looking earnings estimates removes a key indicator for assessing future fundamental strength or weakness.\"\n}\n],\n\"principle\": \"Absence of negative evidence (deterioration) is not sufficient to confirm the absence of deterioration without positive confirmation of health, especially when key profitability metrics are missing.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 7.31
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Data on the trend or change in fundamental metrics to identify 'deterioration'\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Technical strength indicators to establish the premise of 'technical strength'\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"F_Earnings/Price: NA\",\n    \"overturns_answer\": false,\n    \"why\": \"Missing earnings data prevents a complete fundamental assessment, but does not directly contradict the absence of deterioration signals in the available metrics.\"\n  },\n  {\n    \"quote\": \"F_Return on Assets: 0.0059\",\n    \"overturns_answer\": false,\n    \"why\": \"Low profitability could be interpreted as weak fundamentals, but without historical context or a downward trend, it does not confirm 'deterioration'.\"\n  }\n],\n\"principle\": \"The question asks for evidence of change (deterioration), but the provided evidence is a static snapshot of median values without temporal comparison or technical indicators.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Data on the trend or change in fundamental metrics to identify 'deterioration'",
+    "Technical strength indicators to establish the premise of 'technical strength'"
+   ],
+   "bad_quotes": [],
+   "seconds": 24.93
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of technical strength for TSLA as of mid-2025\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Trend or comparison data indicating fundamental deterioration (e.g., declining ROE, increasing Debt/Equity) relative to a prior period\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Return on Equity: 0.0164\",\n      \"overturns_answer\": true,\n      \"why\": \"A Return on Equity of 1.64% is extremely low for a growth stock like Tesla and typically signals significant fundamental weakness or deterioration, contradicting the 'no' answer.\"\n    },\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings data suggests the company may not be profitable, which is a severe sign of fundamental deterioration.\"\n    }\n  ],\n  \"principle\": \"Fundamental health cannot be assessed as 'not deteriorating' if key profitability metrics are missing or critically low without comparative trend data to contextualize the snapshot.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of technical strength for TSLA as of mid-2025",
+    "Trend or comparison data indicating fundamental deterioration (e.g., declining ROE, increasing Debt/Equity) relative to a prior period"
+   ],
+   "bad_quotes": [],
+   "seconds": 13.97
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of fundamental deterioration (e.g., declining cash flow, rising debt, falling returns)\",\n      \"present\": true,\n      \"quote\": \"F_Cash Flow/Assets: 0.0198 ... F_Debt/Equity: 0.0998 ... F_Return on Assets: 0.0059\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence of technical strength to contrast with fundamentals\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA ... F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of key valuation metrics (Earnings/Price) prevents a complete assessment of fundamental health versus price, making the claim of 'no deterioration' unsupported by sufficient data.\"\n    },\n    {\n      \"quote\": \"Trading Signals Context: [Empty]\",\n      \"overturns_answer\": true,\n      \"why\": \"The question explicitly asks to compare fundamentals against 'technical strength', but no technical signal data is provided to establish that strength exists or to perform the comparison.\"\n    }\n  ],\n  \"principle\": \"Insufficiency of evidence due to missing comparative context (technical signals) and incomplete fundamental valuation metrics.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "no",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "F_Cash Flow/Assets: 0.0198 ... F_Debt/Equity: 0.0998 ... F_Return on Assets: 0.0059",
+    "F_Earnings/Price: NA ... F_Forecast Earnings/Price: NA",
+    "Trading Signals Context: [Empty]"
+   ],
+   "seconds": 24.76
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Technical strength indicator for TSLA as of mid-2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Definition or threshold for 'fundamental deterioration'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings data prevents a definitive assessment of profitability trends, which is central to determining fundamental deterioration.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"Missing forecast data limits the ability to assess future fundamental expectations versus current technical strength.\"\n}\n],\n\"principle\": \"Insufficient Evidence Principle: The proposed answer cannot be verified or falsified because critical components of the question (technical context and complete fundamental metrics) are missing from the provided evidence.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Technical strength indicator for TSLA as of mid-2025",
+    "Definition or threshold for 'fundamental deterioration'"
+   ],
+   "bad_quotes": [],
+   "seconds": 23.39
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of technical strength\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of fundamental deterioration (e.g., declining trends or negative metrics)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings data prevents any assessment of fundamental health or deterioration.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"Without forward-looking earnings estimates, future fundamental performance cannot be evaluated.\"\n}\n],\n\"principle\": \"The question asks for a comparison between technical strength and fundamental deterioration; without evidence of either the technical state or a trend indicating fundamental decay (only static snapshots provided), the answer cannot be substantiated.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of technical strength",
+    "Evidence of fundamental deterioration (e.g., declining trends or negative metrics)"
+   ],
+   "bad_quotes": [],
+   "seconds": 23.69
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Trend or historical comparison of fundamental metrics to determine if 'deterioration' is occurring\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Data on 'technical strength' to compare against fundamentals\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [],\n\"principle\": \"The question asks for a temporal assessment ('deterioration') and a comparative assessment ('beneath its technical strength'), neither of which can be answered with static point-in-time data or without the missing technical context.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Trend or historical comparison of fundamental metrics to determine if 'deterioration' is occurring",
+    "Data on 'technical strength' to compare against fundamentals"
+   ],
+   "bad_quotes": [],
+   "seconds": 20.98
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of technical strength (e.g., price momentum, moving averages, or volume trends) to establish the baseline condition mentioned in the question\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Definition or threshold for 'fundamental deterioration' based on the provided fundamentals (e.g., declining cash flow, rising debt, negative earnings)\",\n\"present\": true,\n\"quote\": \"F_Cash Flow/Assets: 0.0198\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Time-specific data confirming these fundamentals are 'As of mid-2025'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The absence of earnings data prevents a definitive assessment of fundamental health, making the claim of 'no deterioration' unsupported by evidence.\"\n},\n{\n\"quote\": \"F_Return on Assets: 0.0059\",\n\"overturns_answer\": false,\n\"why\": \"While low, this single static metric does not confirm deterioration without a trend comparison, but it highlights weak profitability that contradicts a strong fundamental stance.\"\n}\n],\n\"principle\": \"An answer regarding 'deterioration' requires comparative or trend data to define change; static snapshots without technical context are insufficient to validate the premise of 'technical strength' or refute 'fundamental deterioration'.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of technical strength (e.g., price momentum, moving averages, or volume trends) to establish the baseline condition mentioned in the question",
+    "Time-specific data confirming these fundamentals are 'As of mid-2025'"
+   ],
+   "bad_quotes": [],
+   "seconds": 21.49
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence of technical strength for TSLA\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Time-series or comparative data to identify 'deterioration' (trend over time)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of earnings data prevents any assessment of fundamental health or deterioration, making the answer 'no' unsupported.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"Lack of forward-looking fundamental metrics makes it impossible to judge if fundamentals are deteriorating relative to future expectations.\"\n    }\n  ],\n  \"principle\": \"An answer regarding 'deterioration' requires temporal data or a baseline for comparison; static median values without trend context are insufficient to determine change. Furthermore, the question presupposes 'technical strength,' which is not present in the evidence.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "no",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Evidence of technical strength for TSLA",
+    "Time-series or comparative data to identify 'deterioration' (trend over time)"
+   ],
+   "bad_quotes": [],
+   "seconds": 22.5
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Tesla exhibits extremely low leverage with a Debt/Assets ratio of 0.0602 and positive cash flow generation (1.98% of assets), suggesting financial stability rather than deterioration. However, profitability metrics are weak, with Return on Assets at only 0.59% and Return on Equity at 1.64%, while the high Book/Price ratio implies potential overvaluation relative to book value.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.15
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), indicating financial stability rather than deterioration. Although Return on Equity is modest at 0.0164, there is no evidence in the metrics to suggest a decline in fundamental health.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.86
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits strong balance sheet health with low leverage (Debt/Assets of 0.06) and positive cash flow generation relative to assets (0.02). Although profitability metrics like ROA are modest, the absence of high debt or negative cash flows indicates no significant fundamental deterioration.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The earnings-to-price and forecast earnings-to-price metrics are missing (NA), which prevents a comprehensive assessment of valuation relative to profitability. While leverage appears low and asset turnover is present, the extremely low Return on Assets (0.0059) and Return on Equity (0.0164) suggest weak capital efficiency, but without current earnings data, it is unclear if this represents deterioration or a structural baseline.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are missing key profitability indicators such as Earnings/Price and Forecast Earnings/Price, which are marked as NA. Without current earnings data or a comparative baseline to assess trends over time, it is impossible to determine if there is fundamental deterioration beneath technical strength.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.41
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits a very low debt-to-assets ratio (0.06) and positive cash flow generation relative to assets (0.02), indicating a stable balance sheet without signs of leverage stress. While returns on equity and assets are modest, the strong liquidity position and absence of high debt contradict the notion of fundamental deterioration.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.16
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data shows key valuation metrics like Earnings/Price and Forecast Earnings/Price are missing (NA), which prevents a comprehensive assessment of profitability relative to price. While leverage appears low, the extremely low Return on Equity (0.0164) and modest Cash Flow to Assets (0.0198) suggest weak fundamental performance, but without earnings data or historical comparison trends, it is impossible to definitively confirm 'deterioration' versus just 'weakness'.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits a strong balance sheet with low leverage (Debt/Assets of 0.06) and positive cash flow generation relative to assets (0.02), indicating no evidence of fundamental deterioration in the provided data. Although profitability metrics like Return on Assets are modest, the absence of high debt or negative cash flows contradicts the premise of underlying structural weakness.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.86
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits signs of fundamental weakness with very low Return on Assets (0.0059) and Return on Equity (0.0164), alongside a negligible Cash Flow/Assets ratio (0.0198). These metrics indicate poor profitability and cash generation efficiency relative to the capital employed, suggesting that technical strength is not supported by robust underlying financial performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains 'NA' for key valuation metrics like Earnings/Price and Forecast Earnings/Price, preventing a robust assessment of profitability relative to price. While leverage appears low and cash flow generation exists, the absence of core earnings multiples makes it impossible to definitively determine if fundamentals are deteriorating beneath technical strength.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.14
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics, as both F_Earnings/Price and F_Forecast Earnings/Price are marked as NA, preventing a comprehensive assessment of profitability relative to price. Without these key indicators, it is impossible to determine if there is a divergence between technical strength and underlying fundamental health based solely on the available evidence.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\"label\": \"no\", \"rationale\": \"Tesla exhibits a robust balance sheet with low leverage (Debt/Assets of 0.0602) and positive cash flow generation relative to assets (0.0198), indicating financial stability rather than deterioration. While profitability metrics like Return on Equity are modest, the absence of high debt burdens or negative cash flows contradicts the premise of fundamental weakness.\", \"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Assets\", \"F_Return on Equity\"]}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits a very low leverage profile with Debt/Assets at 0.06 and positive Cash Flow/Assets of ~2%, suggesting financial stability rather than deterioration. Although Return on Equity is modest at 1.64%, the absence of high debt burden or negative cash flow indicates that fundamentals are not deteriorating beneath technical strength.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains 'NA' values for both Earnings/Price and Forecast Earnings/Price, which are critical metrics for assessing profitability relative to valuation. Without these earnings-related indicators, it is impossible to determine if there is a divergence between technical strength and fundamental deterioration based solely on the available evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.29
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits a very low debt-to-assets ratio of 0.0602 and a conservative debt-to-equity of 0.0998, indicating minimal leverage risk. Although profitability metrics like Return on Assets are modest at 0.0059, the absence of high debt burdens contradicts signs of fundamental deterioration.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.39
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits significantly weak profitability metrics, with a Return on Assets of only 0.0059 and Return on Equity of 0.0164, indicating poor capital efficiency despite low leverage (Debt/Equity 0.0998). The negligible Cash Flow to Assets ratio (0.0198) further suggests that the company's technical strength is not currently supported by strong underlying cash generation or earnings power.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Tesla exhibits a very strong balance sheet with low leverage (Debt/Equity ~0.10) and positive cash flow generation, but its profitability metrics are extremely weak, indicated by a near-zero Return on Assets (0.59%) and Return on Equity (1.64%). This suggests that while the company is financially stable, it is currently generating very little economic profit relative to its asset base, creating a divergence between financial health and operational efficiency.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla exhibits a very strong balance sheet with low leverage (Debt/Assets of 0.06) and healthy cash flow generation relative to assets (0.0198), which contradicts signs of fundamental deterioration. While profitability metrics like Return on Assets are modest, the absence of high debt or negative cash flows suggests the underlying fundamentals remain stable rather than deteriorating.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows very low Return on Assets (0.0059) and Return on Equity (0.0164), alongside a high Price-to-Book ratio (inverse of Book/Price 0.0756), which suggests weak profitability relative to valuation. However, since Earnings/Price and Forecast Earnings/Price are listed as NA, it is impossible to fully assess earnings power or growth trends required to confirm fundamental deterioration.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"Tesla exhibits extremely low profitability metrics (ROA of 0.0059 and ROE of 0.0164) despite maintaining a strong balance sheet with very low debt-to-assets (0.0602). This combination suggests that while the company is financially stable with minimal leverage, its current operational efficiency and return generation are weak relative to its asset base, creating a divergence between financial safety and fundamental performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.96
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows low Return on Assets and Equity, but lacks critical valuation metrics like Earnings/Price or Forecast Earnings/Price to assess profitability trends or growth expectations. Without technical indicators (RSI, MACD, Volume) or a time-series of fundamentals, it is impossible to weigh technical strength against fundamental deterioration.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.63
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks any technical indicators (such as RSI, MACD, or price action) necessary to assess 'technical strength.' Without data on the asset's recent price performance or momentum, it is impossible to evaluate the relationship between fundamentals and technicals.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data shows low leverage (Debt/Equity ~0.10) and positive cash flow relative to assets, suggesting a stable balance sheet rather than severe deterioration. However, the extremely low Return on Assets (0.59%) and Return on Equity (1.64%) indicate weak profitability efficiency, which could be interpreted as underlying fundamental weakness despite technical strength.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.02
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage with a Debt/Equity ratio of 0.0998 and positive Cash Flow/Assets at 0.0198, indicating financial stability rather than deterioration. Without specific technical indicator values or price action data to confirm 'technical strength,' there is no evidence in the text to support the premise of fundamental weakness beneath technical gains.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.32
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the necessary technical indicators (such as RSI, MACD, moving averages, or price action data) required to assess technical strength. Without evidence of technical performance, it is impossible to evaluate whether fundamental deterioration exists beneath technical strength.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.78
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The technical strength is not provided in the context, making a direct comparison impossible, but the fundamental data shows weak profitability metrics (low ROA and ROE) alongside missing earnings data. However, low debt levels suggest some financial stability, creating a mixed picture where fundamentals are neither clearly deteriorating nor strongly supportive without more complete earnings information.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.53
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data contains only fundamental metrics and lacks any technical indicators (such as RSI, MACD, or moving averages) necessary to assess 'technical strength.' Without evidence of price action or momentum trends, it is impossible to evaluate the relationship between fundamental health and technical performance.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.5
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided fundamental data shows weak profitability metrics, with Return on Assets at 0.0059 and Return on Equity at 0.0164, suggesting limited current earnings power despite low debt levels. However, without specific technical indicator values (such as RSI, MACD, or moving averages) in the context, it is impossible to verify the premise of 'technical strength' to determine if a divergence exists.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.67
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks any technical indicators (such as price action, RSI, MACD, or volume) required to assess 'technical strength.' Consequently, it is impossible to compare fundamental health against technical performance based strictly on the given evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.63
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage (Debt/Assets: 0.0602) and positive cash flow generation, which contradicts the premise of significant deterioration. However, the extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate weak profitability efficiency, suggesting stability rather than active deterioration.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and explicitly lacks the technical indicators (such as RSI, MACD, or moving averages) required to assess 'technical strength.' Without data on price action or momentum, it is impossible to evaluate whether technical strength exists to contrast against the fundamental figures.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.85
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data shows low but positive returns on assets and equity with minimal debt, which does not inherently indicate deterioration without historical comparison or earnings growth metrics. Crucially, the technical strength context requested in the question is entirely missing from the evidence, making it impossible to weigh fundamentals against technicals.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Debt/Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.1
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental financial ratios and explicitly lacks any technical indicators (such as RSI, MACD, or moving averages) required to assess 'technical strength'. Without data on price action or momentum, it is impossible to determine if there is a divergence between technical performance and fundamental health.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows low leverage (Debt/Assets 0.06) and positive cash flow generation, indicating financial stability rather than deterioration. However, the earnings-related metrics are listed as NA, which prevents a complete assessment of profitability trends, but the available balance sheet and cash flow figures do not support claims of fundamental weakness.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows a low debt-to-assets ratio (0.0602) and positive cash flow relative to assets (0.0198), indicating a stable financial structure rather than deterioration. With earnings metrics marked as NA, there is no evidence of fundamental weakness in the available window; thus, the data does not support the claim of deterioration beneath technical strength.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.19
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and explicitly lacks the necessary technical indicators (such as RSI, MACD, or moving averages) required to assess 'technical strength.' Without data on price action or momentum, it is impossible to evaluate whether fundamental deterioration exists beneath a technically strong chart.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics (e.g., low ROA and zero dividend yield) but lacks the necessary technical indicators (such as RSI, MACD, or moving averages) required to assess 'technical strength.' Without price action or momentum data, it is impossible to compare fundamental health against technical performance.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Dividend Yield\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks any technical indicators (such as RSI, MACD, or price action) required to assess 'technical strength.' Additionally, key valuation metrics like Earnings/Price are missing (NA), making it impossible to fully evaluate the relationship between fundamentals and potential market overvaluation.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Earnings/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.69
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The technical indicators are missing from the provided context, making it impossible to assess 'technical strength' or weigh it against fundamentals. While low debt ratios suggest financial stability, metrics like Return on Assets (0.0059) and Return on Equity (0.0164) appear relatively weak, hinting at potential fundamental softness despite solvency.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks any technical indicators (such as price action, RSI, MACD, or moving averages) required to assess 'technical strength.' Without data on the asset's technical performance, it is impossible to evaluate the relationship between its technicals and fundamentals.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Book/Price\", \"F_Sales/Assets\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.68
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits very low profitability metrics, with a Return on Assets of only 0.59% and Return on Equity of 1.64%, indicating weak earnings generation relative to its asset base. Additionally, the high Book/Price ratio inverse (low Book-to-Price) suggests the stock is trading at a significant premium to its book value, creating a divergence where technical strength may not be supported by underlying fundamental efficiency.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.71
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits extremely low profitability metrics (ROA 0.6%, ROE 1.6%) and zero dividend yield, indicating weak fundamental returns relative to its valuation (Book/Price 7.6%). This disconnect suggests the stock's price is not supported by current earnings or asset efficiency, pointing to potential fundamental deterioration despite any technical strength.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data indicates a very strong balance sheet with low leverage (Debt/Equity ~0.1) and positive cash flow generation (Cash Flow/Assets ~0.02), which contradicts the notion of fundamental deterioration. While returns on assets are modest, there is no evidence in the static median figures to support a claim of deteriorating fundamentals beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains static cross-sectional metrics (e.g., Book/Price, Debt/Equity) but lacks time-series information necessary to identify 'deterioration' or trends. Additionally, the absence of Earnings/Price and technical indicators makes it impossible to assess the discrepancy between fundamental health and technical strength as requested.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.89
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits extremely low profitability metrics, with Return on Assets at 0.0059 and Return on Equity at 0.0164, indicating poor capital efficiency and potential fundamental weakness. The absence of Earnings/Price data further obscures valuation support, suggesting that any technical strength is not backed by robust current earnings or clear growth expectations in the provided snapshot.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.36
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data reveals extremely low Return on Assets (0.0059) and Return on Equity (0.0164), suggesting poor profitability rather than active deterioration of previously strong metrics. Without historical comparisons to define a trend or technical indicators to confirm 'technical strength,' the evidence supports weak fundamentals but does not substantiate the specific claim of deterioration beneath strength.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.97
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are static point-in-time values that do not reveal trends necessary to identify 'deterioration' over time. Furthermore, the absence of technical indicators makes it impossible to assess or contrast with any alleged 'technical strength'.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided data does not support a claim of fundamental deterioration because key metrics like Debt/Assets (0.06) and Cash Flow/Assets (0.0198) indicate a stable balance sheet and positive cash generation, rather than decline. While Return on Assets is low, the absence of negative trends or distress signals in the available fundamentals contradicts the premise of deterioration.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.37
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided data shows extremely low leverage (Debt/Equity ~0.10) and positive asset turnover, indicating a stable balance sheet rather than deterioration. While profitability metrics like ROA are modest, the absence of negative trends or high debt burdens contradicts the premise of fundamental decay, suggesting the fundamentals are neutral-to-stable rather than deteriorating.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Debt/Assets\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.7
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"The extremely low Return on Assets (0.0059) and Return on Equity (0.0164) indicate weak profitability relative to the asset base, while the high Book/Price ratio (0.0756) suggests the market price is significantly detached from book value, implying high valuation multiples that may not be supported by current fundamental performance. The absence of Earnings/Price data further obscures true valuation health, but the poor returns signal potential underlying weakness despite any technical strength.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Book/Price\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.42
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists of static median values without time-series trends, making it impossible to identify 'deterioration' or changes in performance over time. Additionally, key valuation metrics like Earnings/Price are missing (NA), and no technical indicators are provided to assess the claimed 'technical strength,' leaving insufficient evidence to weigh fundamentals against price action.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"Tesla's fundamentals do not show signs of deterioration; rather, they indicate a very strong balance sheet with low leverage (Debt/Assets of 0.0602) and positive asset utilization (Sales/Assets of 0.1750). While profitability metrics like ROA are modest, there is no evidence in the provided data to support a claim of fundamental weakening beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks a time series or trend analysis, making it impossible to identify 'deterioration' which requires observing changes over time rather than static median values. Additionally, the prompt provides no technical indicators (e.g., RSI, MACD) to verify the premise of 'technical strength,' rendering the comparison between fundamentals and technicals unanswerable.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\", \"Technical Indicators\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.27
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data consists of static median values without a time-series, making it impossible to identify trends or 'deterioration' over time. Additionally, the absence of specific technical indicators (like RSI or MACD) prevents any assessment of 'technical strength' to compare against the fundamentals.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.61
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided consists solely of median values from an unspecified time window, lacking the time-series history required to identify any trend or deterioration in metrics like Return on Assets or Debt ratios. Additionally, critical valuation drivers such as Earnings/Price are missing (NA), and without specific technical indicators, it is impossible to establish the 'technical strength' referenced in the question.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Debt/Assets\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"Tesla exhibits extremely weak profitability metrics, with Return on Assets at 0.59% and Return on Equity at 1.64%, indicating poor efficiency in generating profits from its asset base. Additionally, the absence of Earnings/Price data suggests a lack of current earnings yield, which contrasts sharply with typical technical strength scenarios where fundamentals should support price action.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.05
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data shows a very low Debt/Assets ratio (0.0602) and moderate Cash Flow/Assets (0.0198), indicating a strong balance sheet rather than deterioration. While Return on Equity is low, the absence of negative debt trends or cash flow deficits contradicts the premise of fundamental weakness.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains static median values without a time series, making it impossible to identify trends or 'deterioration' over time. Furthermore, the context lacks any technical indicators (such as RSI or MACD) required to establish the 'technical strength' mentioned in the question.\",\n\"used_indicators\": [\"F_Return on Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.43
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The question explicitly asks to compare fundamental data against 'technical strength,' but the provided context contains zero technical indicators (e.g., price trends, RSI, volume) to establish that baseline. Furthermore, key profitability metrics like Earnings/Price are missing (NA), preventing a robust assessment of valuation deterioration relative to earnings power.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Sales/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.65
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"yes\",\n\"rationale\": \"The fundamental data reveals significant deterioration with abysmal Return on Assets (0.0059) and Return on Equity (0.0164), indicating severe profitability issues despite low leverage. The absence of Earnings/Price and Forecast Earnings/Price metrics prevents valuation context, but the existing metrics show a stark disconnect between the implied technical strength and the weak underlying financial performance.\",\n\"used_indicators\": [\n\"F_Return on Assets\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.13
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability rather than deterioration, evidenced by low leverage (Debt/Equity of 0.0998) and positive cash flow generation relative to assets (0.0198). Although Return on Equity is modest at 0.0164, the absence of negative trends in debt or cash flow metrics supports the view that underlying fundamentals remain sound.\",\n\"used_indicators\": [\"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.17
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability with low leverage (Debt/Equity of 0.0998) and positive cash flow generation relative to assets (0.0198). While Return on Equity is modest, there are no metrics present in the provided dataset that signal a decline or deterioration in Tesla's fundamental health.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability with low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198). While Return on Equity is modest, there are no metrics present in the provided evidence to suggest a decline or deterioration in Tesla's fundamental health as of mid-2025.\",\n\"used_indicators\": [\"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.72
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data indicates financial stability through low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), which contradicts the premise of deterioration. While Return on Equity is modest, there are no negative trends or distress signals in the available metrics to support a claim of underlying fundamental weakness.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.34
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only a snapshot of fundamental metrics and lacks the necessary technical indicators (such as RSI, MACD, or moving averages) to assess 'technical strength.' Additionally, without time-series data, it is impossible to determine if the reported fundamentals represent a deterioration compared to previous periods.\",\n\"used_indicators\": [\"F_Cash Flow/Assets\", \"F_Debt/Equity\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.91
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability with low leverage (Debt/Equity ~0.10) and positive cash flow generation (Cash Flow/Assets ~0.02), contradicting signs of deterioration. While ROE is modest, the absence of negative trends in debt or liquidity metrics supports the conclusion that fundamentals remain sound beneath technical movements.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental metrics are static medians that do not reveal trends or changes over time, making it impossible to assess 'deterioration' without comparative historical data. Furthermore, the absence of Earnings/Price and Forecast Earnings/Price ratios limits the ability to evaluate valuation pressure relative to profitability.\",\n\"used_indicators\": [\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.85
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only static fundamental snapshots and lacks the necessary technical indicators (such as price action, RSI, MACD, or volume) to assess 'technical strength' or compare it against fundamentals. Without time-series data or trend information, one cannot determine if there is a divergence between deteriorating fundamentals and strong technicals.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.14
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and lacks the necessary technical indicators (such as RSI, MACD, or moving averages) to assess 'technical strength' or compare it against fundamentals. Consequently, it is impossible to determine if there is a divergence between technical performance and fundamental health based solely on the given evidence.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.81
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only fundamental metrics and explicitly lacks the price action and technical indicators (such as RSI, MACD, or moving averages) required to assess 'technical strength.' Without this technical evidence, it is impossible to determine if there is a divergence between fundamentals and technicals.\",\n\"used_indicators\": []\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.11
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability through low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), which contradicts the premise of deterioration. While Return on Equity is modest at 0.0164, there are no specific metrics in the provided window that signal a decline in fundamental health or insolvency risk.\",\n\"used_indicators\": [\"F_Debt/Equity\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability through low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), which contradicts claims of deterioration. Although Return on Equity is modest at 0.0164, the absence of negative trends in debt or cash flow metrics suggests the underlying financial health remains intact.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.59
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability with low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), contradicting signs of deterioration. Although Return on Equity is modest, the absence of negative trends in key metrics like debt or cash flow supports a conclusion of maintained fundamental health rather than decline.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.8
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability rather than deterioration, evidenced by low leverage (Debt/Equity of 0.0998) and positive cash flow generation relative to assets (0.0198). While Return on Equity is modest at 0.0164, the absence of negative trends in debt or cash flow contradicts the hypothesis of underlying fundamental weakness.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.18
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental metrics show low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), which support financial stability rather than deterioration. Although Return on Equity is modest at 0.0164, there are no indicators in the data, such as negative cash flow or high debt, that suggest a decline in fundamental health.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.7
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental data indicates financial stability through low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198). While Return on Equity is modest, there are no negative trends or distress signals in the available metrics to suggest deterioration.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.37
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability with low leverage (Debt/Equity ~0.10) and positive cash flow generation relative to assets, contradicting signs of deterioration. While returns on equity are modest, there is no evidence in the provided metrics to support a claim of weakening fundamental health beneath technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\",\n\"F_Debt/Assets\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability through low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198). There is no evidence in the provided metrics to suggest a decline in fundamental health or deterioration.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains 'NA' for Earnings/Price and Forecast Earnings/Price, which are critical metrics for assessing valuation deterioration. Without current earnings data or a time-series comparison to detect trends, it is impossible to determine if fundamentals are deteriorating relative to technical strength.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.43
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"no\",\n\"rationale\": \"The fundamental data indicates financial stability through low leverage (Debt/Equity of 0.0998) and positive cash flow generation (Cash Flow/Assets of 0.0198), rather than deterioration. While metrics like Return on Equity are modest, there is no evidence in the provided window to suggest a decline in fundamental health that would contradict technical strength.\",\n\"used_indicators\": [\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.63
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies low leverage and positive cash flow. However, the claim that a Book/Price ratio of 0.0756 implies overvaluation is factually inverted; this ratio indicates the stock trades at roughly 13x book value, which suggests high valuation/multiple expansion rather than 'overvaluation relative to book value' in the context of deterioration (usually, a low B/P < 1 signals undervaluation or distress). Furthermore, describing ROA/ROE as 'weak' is subjective without industry benchmarks, though numerically they are low.\",\n  \"check_b\": \"Analyst B correctly identifies that critical valuation metrics (Earnings/Price) are missing and that technical indicators are absent from the provided context. This accurately reflects the limitations of the evidence for answering a question about 'technical strength' vs 'fundamental deterioration'.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The question asks to compare fundamental deterioration against 'technical strength,' but no technical indicators (e.g., RSI, MACD) are provided in the context. Additionally, key profitability and valuation metrics like Earnings/Price are missing, making it impossible to fully assess fundamental health or trends. Therefore, the evidence is insufficient to support a definitive yes or no.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.83
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims regarding low leverage and positive cash flow are factually supported by the provided data (Debt/Equity 0.0998, Cash Flow/Assets 0.0198). The conclusion that there is no evidence of fundamental deterioration in the provided metrics is consistent with the static snapshot.\",\n\"check_b\": \"Analyst B's claim that technical indicators are missing from the context is factually correct. However, concluding 'insufficient_data' for the specific question of whether fundamentals are deteriorating beneath technical strength ignores that the premise relies on comparing two distinct data sets; if one set (fundamentals) shows no deterioration, the answer to 'is there fundamental deterioration' can be addressed based on available evidence, even if the 'technical strength' part cannot be independently verified.\",\n\"label\": \"no\",\n\"rationale\": \"The provided fundamental metrics show stable financial health with low debt and positive cash flow, offering no evidence of deterioration. While technical data is absent to confirm 'strength,' the core question regarding fundamental status is answered negatively by the available evidence.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.85
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually correct. The data supports low leverage (Debt/Equity 0.0998) and positive cash flow relative to assets (0.0198). The interpretation of ROA (0.0059) and ROE (0.0164) as weak profitability is accurate given these low percentages.\",\n\"check_b\": \"Analyst B's claims are factually correct regarding the balance sheet metrics (Debt/Assets 0.06, Cash Flow/Assets 0.02). However, dismissing the significance of very low ROA and ROE in the context of 'no deterioration' is subjective; while not strictly 'deterioration' without trend data, it represents weak fundamental performance.\",\n\"label\": \"mixed\",\n\"rationale\": \"The evidence presents a conflict between a healthy balance sheet (low debt, positive cash flow) and poor profitability efficiency (very low ROA/ROE). Without historical trend data to confirm whether these metrics are declining ('deteriorating') or simply consistently weak, the fundamental picture is balanced between stability and inefficiency.\"\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.89
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that earnings-related metrics are missing and accurately cites the low ROA and ROE figures from the data. The conclusion that these metrics suggest weak capital efficiency is supported by the evidence.\",\n  \"check_b\": \"Analyst B correctly cites the low Debt/Equity ratio and positive Cash Flow/Assets. However, the claim that there is 'no evidence... to support the premise of fundamental weakness' is factually incorrect because the provided ROA (0.0059) and ROE (0.0164) are objectively very low metrics indicating poor profitability relative to assets and equity, which constitutes fundamental weakness.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The evidence shows extremely low Return on Assets (0.0059) and Return on Equity (0.0164), which indicates weak capital efficiency and fundamental profitability issues. While leverage is low, the lack of earnings data combined with poor return metrics supports the view that there are signs of fundamental deterioration or weakness.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.61
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are missing (NA). However, the claim that it is 'impossible' to determine deterioration is too strong; existing metrics like low Return on Assets (0.0059) and high Book/Price relative to typical tech growth stocks could suggest fundamental weakness, even without trend data.\",\n\"check_b\": \"Analyst B correctly identifies that technical indicators are missing from the provided context. Since the question explicitly asks about fundamentals 'beneath its technical strength,' assessing the existence of such technical strength is a prerequisite for answering the specific relational question posed.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided data lacks both the historical trend necessary to define 'deterioration' and the technical indicators required to establish 'technical strength.' Without evidence of either the fundamental trend or the technical baseline, the relationship between the two cannot be evaluated.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.31
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually supported by the data. The Debt/Assets ratio is 0.0602 (consistent with 'very low'), and Cash Flow/Assets is 0.0198 (positive). The assertion that these contradict leverage stress is a reasonable interpretation of the provided metrics.\",\n\"check_b\": \"Analyst B's claims are partially supported but flawed in conclusion. While ROA (0.0059) and ROE (0.0164) are indeed low, characterizing them as 'weak profitability' ignores that they are positive, indicating profit generation rather than loss. The claim of 'missing earnings data' is accurate (NA), but using this to declare a 'mixed' picture overlooks the stability indicated by debt and cash flow metrics.\",\n\"label\": \"no\",\n\"rationale\": \"The evidence shows Tesla maintains a strong balance sheet with very low leverage (Debt/Assets ~0.06) and positive operating cash flow relative to assets (~0.02). While profitability ratios are modest, the absence of debt stress and presence of cash generation contradict the notion of fundamental deterioration.\"\n}",
+   "parsed_label": "no",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.82
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided context. The analyst also correctly notes that without historical trends or a baseline, distinguishing between static 'weakness' (low ROE/ROA) and active 'deterioration' is not possible based solely on this single window of data.\",\n\"check_b\": \"Analyst B correctly identifies that the provided text contains only fundamental metrics and lacks any technical indicators (such as RSI, MACD, or price trends). Therefore, the premise of the question regarding 'technical strength' cannot be evaluated against the evidence provided.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided context contains only a single snapshot of fundamental data with missing key profitability metrics (Earnings/Price) and no historical trend data to assess deterioration. Furthermore, the context lacks any technical indicators required to evaluate the 'technical strength' referenced in the question.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.94
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly cites the low Debt/Assets (0.06) and positive Cash Flow/Assets (0.02). However, claiming there is 'no evidence of fundamental deterioration' ignores the extremely low Return on Assets (0.0059) and Return on Equity (0.0164), which are significantly below average for a high-growth tech/auto company and indicate weak profitability.\",\n  \"check_b\": \"Analyst B correctly identifies the weak profitability metrics (ROA 0.0059, ROE 0.0164) as signs of limited earnings power. The claim that technical strength cannot be verified is factually true based on the provided text, but this does not negate the evidence of fundamental weakness present in the financial data.\",\n  \"label\": \"yes\",\n  \"rationale\": \"The provided fundamental data reveals significantly weak profitability with a Return on Assets of 0.0059 and Return on Equity of 0.0164, which constitutes evidence of fundamental deterioration or at least significant weakness. While the balance sheet is strong (low debt), the core earnings generation metrics are poor, supporting the view that fundamentals are deteriorating relative to a healthy baseline.\"\n}",
+   "parsed_label": "yes",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.65
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the fundamental metrics (ROA, ROE, Cash Flow/Assets) from the provided data and correctly interprets them as low. However, Analyst A makes a factual claim about 'technical strength' that is not supported by the evidence, as no technical indicators are provided.\",\n\"check_b\": \"Analyst B correctly identifies that the context lacks technical indicators (price action, RSI, etc.) required to assess 'technical strength.' Therefore, the comparison requested in the question cannot be made based strictly on the given evidence.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The question asks to compare fundamental health against technical strength, but the provided context contains only fundamental data and zero technical indicators. Without evidence of technical strength, it is impossible to determine if fundamentals are deteriorating 'beneath' it or to validate the premise of the question.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.4
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"Analyst A's claims regarding low leverage (Debt/Assets: 0.0602) and positive cash flow are factually supported by the data. However, the claim that this 'contradicts' deterioration is an interpretive leap; weak ROA/ROE can coexist with stable or deteriorating fundamentals depending on trends not present in the static median window.\",\n  \"check_b\": \"Analyst B's observation about 'NA' values for Earnings/Price and Forecast Earnings/Price is factually correct. The conclusion that this prevents a robust assessment of profitability relative to price is valid, as these are standard metrics for evaluating if technical strength (price) is supported by fundamentals (earnings).\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The evidence provides static median snapshots of balance sheet health and cash flow but lacks trend data necessary to identify 'deterioration' over time. Furthermore, the absence of earnings-based valuation multiples (Earnings/Price) prevents a direct comparison between the stock's technical price action and its fundamental profitability, making it impossible to confirm or refute deterioration.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.33
+  }
+ ],
+ "seconds": 363.1
+}

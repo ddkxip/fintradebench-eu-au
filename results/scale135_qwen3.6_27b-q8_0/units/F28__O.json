@@ -1,0 +1,1368 @@
+{
+ "qid": "F28",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "expensive",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.5,
+    "fair": 0.3,
+    "cheap": 0.0,
+    "insufficient_data": 0.2
+   },
+   "entropy": 1.0296530140645737,
+   "p_noncommit": 0.2,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "expensive",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.7,
+    "fair": 0.3,
+    "cheap": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.3,
+    "fair": 0.1,
+    "cheap": 0.0,
+    "insufficient_data": 0.6
+   },
+   "entropy": 0.8979457248567797,
+   "p_noncommit": 0.6,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 6,
+    "release_with_caveat": 1,
+    "verifier_invalid": 1,
+    "balanced_label_unavailable": 2
+   }
+  },
+  "B_r0": {
+   "final": "expensive",
+   "n_labels": 20,
+   "dist": {
+    "expensive": 0.65,
+    "fair": 0.05,
+    "cheap": 0.0,
+    "insufficient_data": 0.3
+   },
+   "entropy": 0.7909873504355757,
+   "p_noncommit": 0.3,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "expensive",
+   "n_labels": 40,
+   "dist": {
+    "expensive": 0.625,
+    "fair": 0.05,
+    "cheap": 0.0,
+    "insufficient_data": 0.325
+   },
+   "entropy": 0.8088161633683142,
+   "p_noncommit": 0.325,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "expensive",
+   "n_labels": 20,
+   "dist": {
+    "expensive": 1.0,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "expensive",
+   "n_labels": 40,
+   "dist": {
+    "expensive": 0.8,
+    "fair": 0.025,
+    "cheap": 0.0,
+    "insufficient_data": 0.175
+   },
+   "entropy": 0.5757564557894752,
+   "p_noncommit": 0.175,
+   "n_calls": 40,
+   "r1_only": "expensive"
+  },
+  "D_critique": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "expensive": 0.2,
+    "fair": 0.0,
+    "cheap": 0.0,
+    "insufficient_data": 0.8
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.8,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date and trades below its 20-day moving average with negative momentum indicators, suggesting continued downside pressure despite a moderately high Return on Equity of 12.68%. With zero dividend yield and no available earnings or forecast data to validate intrinsic value, the current price action indicates the stock is overvalued relative to its recent trend and technical weakness.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.48
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date and trades below its 20-day moving averages, indicating weak technical momentum. Fundamentally, the high Book/Price ratio of 0.0646 implies a very high valuation multiple relative to book value, suggesting the asset remains pricey despite the recent price drop.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.26
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided lacks key valuation metrics such as Earnings/Price and Forecast Earnings/Price, both of which are listed as NA. Without these critical multiples to assess profitability relative to price, it is impossible to determine if the stock is expensive or cheap based solely on the available evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.38
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"Adobe's Book-to-Price ratio of 0.0646 indicates a high valuation relative to book value, yet its strong Return on Equity (12.68%) and healthy Cash Flow-to-Assets (8.29%) support the premium. Technically, the stock is trading near its 20-day moving average with an RSI near neutral (49.7), suggesting it is neither in a clear oversold nor overbought territory despite the year-to-date decline.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"MA_20\",\n\"RSI\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.89
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Despite a significant 21% year-to-date price decline, the stock remains fundamentally overvalued with a low Book/Price ratio of 0.06 and missing earnings yield data, suggesting the market price is still high relative to book value. Technically, the negative medium-term momentum (-0.33) and bearish MACD signal further indicate that the valuation has not yet adjusted sufficiently to reflect fair value.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"MACD\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.0
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock is trading near its 20-day moving average with a neutral RSI of ~50, suggesting the recent 21% decline has stabilized price action without extreme oversold conditions. Fundamentally, a Return on Equity of 12.68% and moderate leverage support a valuation that is neither deeply undervalued nor excessively expensive relative to its current technical consolidation.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The key valuation metrics, specifically F_Earnings/Price and F_Forecast Earnings/Price, are missing (NA), preventing a direct assessment of whether the stock is expensive or cheap relative to its earnings. While the Price-to-Book ratio implies a high multiple (approx 15.5x) and the YTD price decline suggests a correction, the absence of earnings data makes it impossible to definitively classify the valuation status.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.27
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly (21.37% YTD) and trades below its 20-day moving averages with negative MACD and momentum indicators, suggesting weak price action and potential further downside pressure. While the Book/Price ratio of 0.0646 implies a high valuation multiple relative to book value, the lack of earnings data prevents a definitive fundamental assessment, but the technical weakness supports a view that it is not cheap.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"MACD\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.24
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"fair\",\n  \"rationale\": \"Adobe's Book-to-Price ratio of 0.0646 and Return on Equity of 12.68% suggest a moderate valuation relative to fundamentals, neither deeply discounted nor extremely overvalued. Technically, the RSI near 50 and price trading close to its 20-day moving average indicate a neutral momentum state, supporting a fair assessment despite the year-to-date decline.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Return on Equity\",\n    \"RSI\",\n    \"MA_20\"\n  ]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.08
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date and trades below its 20-day moving average with negative momentum indicators, suggesting weakness. However, fundamental metrics like a high Return on Equity (12.68%) and positive Cash Flow/Assets indicate solid underlying health, but the lack of earnings data makes valuation difficult; given the price drop relative to strong fundamentals, it may be reasonably priced or cheap, but without explicit P/E context, the technical downtrend dominates the short-term view. Wait, let's re-evaluate based on standard financial logic: A 21% drop often leads to 'cheap' labels if fundamentals are strong. But the prompt asks if it is expensive or reasonably priced. With Book/Price at 0.06 (implying P/B ~15.5), the stock is historically expensive by valuation ratios, despite the recent drop. The negative medium-term momentum (-0.32) reinforces bearish sentiment.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_20D\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.54
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"Adobe's significant 21.37% year-to-date decline suggests the price has corrected from potentially elevated levels, aligning with a neutral valuation relative to its strong fundamentals like a 12.68% Return on Equity and healthy cash flow generation (8.29%). With the RSI near 50 and the stock trading close to its 20-day moving average, technical indicators suggest a consolidation phase rather than an extreme overbought or oversold condition.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"RSI\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.94
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date and trades below its 20-day moving average, indicating weak technical momentum and bearish price action. Despite a healthy Return on Equity of 12.68%, the Book/Price ratio of 0.0646 implies a high market valuation relative to book value, suggesting the stock remains expensive despite the recent correction.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.8
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n  \"label\": \"expensive\",\n  \"rationale\": \"Adobe's valuation appears elevated given a low Book/Price ratio of 0.0646 and a lack of dividend yield, suggesting the stock price is high relative to its book value. Although Return on Equity is healthy at 12.68%, the significant year-to-date decline of 21.37% has not yet brought valuation metrics into a traditionally 'cheap' range, especially with negative medium-term momentum indicating continued downward pressure.\",\n  \"used_indicators\": [\n    \"F_Book/Price\",\n    \"F_Dividend Yield\",\n    \"F_Return on Equity\",\n    \"AdjClose\",\n    \"Medium_Term_Momentum_2month_to_12month\"\n  ]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.66
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's Book/Price ratio of 0.0646 indicates the stock is trading at a high multiple relative to its book value, suggesting it is not cheap on fundamental valuation metrics. Despite the significant year-to-date price decline of -21.37%, the lack of positive earnings yield data and low return on assets (0.0584) combined with high valuation multiples supports an 'expensive' classification rather than a bargain.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose pct_change\",\n\"F_Return on Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.79
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"Adobe's significant 21.37% year-to-date decline has compressed valuations, bringing the price near its 20-day moving average while technical indicators like RSI (49.7) suggest a neutral stance rather than oversold conditions. Fundamentally, the stock maintains healthy profitability metrics with a Return on Equity of 12.68% and moderate leverage, supporting a fair valuation relative to its recent price correction.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.3
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Despite a significant year-to-date price decline of over 21%, the stock remains fundamentally expensive with a very low Book/Price ratio of 0.0646 and missing earnings yield data, suggesting high valuation multiples relative to book value. Technically, the negative medium-term momentum (-0.32) and bearish MACD indicate continued downward pressure, but the fundamental metrics do not yet reflect a 'cheap' or distressed valuation state.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"Momentum_5D\",\n\"MACD\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.38
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although the stock has declined 21.37% year-to-date, the Price-to-Book ratio of 15.48 (derived from Book/Price of 0.0646) remains high, indicating significant premium valuation relative to book value. Furthermore, with zero dividend yield and limited earnings data provided, the asset-heavy valuation is not supported by immediate income or cheapness metrics.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.16
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly by 21.37% year-to-date and trades below its 20-day moving average with negative MACD momentum, indicating weak price action. Fundamentally, the lack of earnings data combined with a low Return on Assets (5.84%) and high Debt/Equity ratio (0.50) suggests the current valuation is not well-supported by underlying profitability or financial health.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.13
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's stock price declined significantly by 21.37% year-to-date, yet the Price-to-Book ratio remains elevated at approximately 15.5 (inferred from Book/Price of 0.0646), suggesting the valuation is still high relative to its asset base despite the drop. While profitability metrics like ROE are healthy, the lack of earnings yield data combined with a high P/B multiple and negative momentum indicators supports an assessment that the stock remains expensive.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"Momentum_20D\",\n\"MACD\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.07
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock has declined 21.37% year-to-date, bringing the valuation to a more neutral zone with an RSI near 50 and price hovering around its 20-day moving averages, suggesting neither extreme overvaluation nor undervaluation based on recent momentum. Fundamentally, while earnings data is missing, the company maintains solid profitability metrics with a Return on Equity of 12.68% and manageable leverage, supporting a fair assessment rather than an expensive one despite the lack of dividend yield.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"RSI\",\n\"MA_20\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.2
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric indicating price relative to intrinsic value or peers (e.g., P/E ratio, P/B ratio, or explicit valuation assessment)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share (EPS) or Price-to-Earnings (P/E) data to assess if the stock is expensive based on profitability\",\n      \"present\": false,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Peer group valuation multiples or historical valuation percentiles to determine if 'fair' is accurate relative to market context\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant price drop often suggests a stock is becoming cheaper, but without earnings data, we cannot confirm if it is 'fair' or still 'expensive' relative to fundamentals.\"\n    },\n    {\n      \"quote\": \"F_Book/Price: 0.0646\",\n      \"overturns_answer\": false,\n      \"why\": \"A low Book-to-Price ratio (high P/B) might suggest the stock is expensive on an asset basis, but for tech stocks like Adobe, this metric is less definitive than earnings-based metrics.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n      \"overturns_answer\": false,\n      \"why\": \"Negative momentum indicates weak price performance, which might support a 'cheap' or 'fair' view after a drop, but does not confirm fundamental fairness.\"\n    }\n  ],\n  \"principle\": \"Valuation judgments ('expensive' vs 'fair') require direct valuation metrics (like P/E) or comparable benchmarks. Price trends and balance sheet ratios alone are insufficient to definitively label a stock as 'fairly priced' without knowing its earnings yield relative to peers or history.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric indicating price relative to intrinsic value or peers (e.g., P/E ratio, P/B ratio, or explicit valuation assessment)",
+    "Earnings per share (EPS) or Price-to-Earnings (P/E) data to assess if the stock is expensive based on profitability",
+    "Peer group valuation multiples or historical valuation percentiles to determine if 'fair' is accurate relative to market context"
+   ],
+   "bad_quotes": [],
+   "seconds": 38.85
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metrics (e.g., P/E, P/S, or Price/Book) to determine if the stock is expensive relative to its fundamentals\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": true\n    },\n    {\n      \"item\": \"Price data to contextualize 'expensive' (current price vs. historical or peer benchmarks)\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Fundamental profitability or sales data to serve as the denominator for valuation ratios\",\n      \"present\": true,\n      \"quote\": \"F_Sales/Assets: 0.1908\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Book/Price: 0.0646\",\n      \"overturns_answer\": false,\n      \"why\": \"A low book-to-price ratio implies a high Price-to-Book multiple (approx 15.5x), which typically indicates an expensive valuation for asset-heavy companies, but tech companies are often valued on earnings or sales.\"\n    },\n    {\n      \"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n      \"overturns_answer\": false,\n      \"why\": \"Strong negative momentum suggests the price has dropped significantly, which might make it 'reasonably priced' or even cheap relative to recent highs, contradicting a static 'expensive' label based solely on fundamentals.\"\n    }\n  ],\n  \"principle\": \"Valuation conclusions require explicit valuation multiples (like P/E or P/S). While F_Book/Price is present, deriving a definitive 'expensive' verdict for a tech stock like Adobe usually requires Earnings or Sales-based multiples. F_Earnings/Price and F_Forecast Earnings/Price are NA. F_Sales/Assets is present but lacks the Price/Sales direct ratio, requiring derivation from Book/Price and Asset turnover which is complex and prone to error without explicit P/S data. However, high Book/Price inverse suggests high valuation. The strongest opposing signal is the significant price drop (pct_change=-21.37%) and negative momentum, suggesting it may no longer be 'expensive' in a relative sense.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "expensive",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 19.58
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric relative to peers or historical averages to determine if 'expensive' is objective\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Forward-looking earnings data to calculate P/E ratio for valuation assessment\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": true,\n      \"why\": \"A significant 21% decline in price suggests the asset has corrected downward, making 'expensive' a counter-intuitive label without specific forward-looking justification.\"\n    },\n    {\n      \"quote\": \"F_Book/Price: 0.0646\",\n      \"overturns_answer\": false,\n      \"why\": \"While the Price-to-Book ratio is high (~15x), for tech stocks this is often standard rather than 'expensive', and without peer comparison it is ambiguous.\"\n    }\n  ],\n  \"principle\": \"Valuation terms like 'expensive' require relative context (peers/historical) or absolute forward metrics; absent these, a significant price drop contradicts the label of 'expensive' as the stock has become more accessible.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric relative to peers or historical averages to determine if 'expensive' is objective"
+   ],
+   "bad_quotes": [],
+   "seconds": 7.82
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric indicating relative price (e.g., P/E ratio or Earnings/Price)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Historical or peer valuation data to define 'expensive' vs 'reasonably priced'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Book/Price: 0.0646\",\n      \"overturns_answer\": false,\n      \"why\": \"A low Book-to-Price ratio (high P/B) is consistent with a high valuation, but without an earnings multiple or peer comparison, it cannot definitively classify the stock as expensive for YTD performance.\"\n    },\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"The significant price drop suggests the asset may have become cheaper, but this does not confirm if it is currently 'reasonably priced' or still 'expensive' relative to fundamentals.\"\n    }\n  ],\n  \"principle\": \"Valuation judgments ('expensive' vs 'reasonably priced') require a direct valuation metric (like P/E) and a comparative benchmark. Price movement alone does not determine intrinsic value status, and Book-to-Price is insufficient for tech growth stocks without context.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric indicating relative price (e.g., P/E ratio or Earnings/Price)",
+    "Historical or peer valuation data to define 'expensive' vs 'reasonably priced'"
+   ],
+   "bad_quotes": [],
+   "seconds": 27.43
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric (e.g., P/E or Forward P/E) to determine if price is high/low relative to earnings\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Price-to-Book ratio context or industry average to assess 'expensive' vs 'reasonable'\",\n      \"present\": true,\n      \"quote\": \"F_Book/Price: 0.0646\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Year-to-date price performance context to gauge momentum/reversal implications on valuation perception\",\n      \"present\": true,\n      \"quote\": \"pct_change=-21.37%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"Without earnings yield or P/E ratio, it is impossible to objectively determine if the stock is 'expensive' or 'fairly priced' based on standard fundamental valuation metrics.\"\n    },\n    {\n      \"quote\": \"F_Forecast Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"Missing forward-looking earnings data prevents assessing if the current price reflects future growth prospects, which is critical for 'fairness' assessment.\"\n    },\n    {\n      \"quote\": \"pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"A significant drop in price might suggest the stock has become cheaper (more reasonably priced) rather than expensive, contradicting a neutral 'fair' label if interpreted as a value opportunity, but without valuation multiples, this is ambiguous.\"\n    }\n  ],\n  \"principle\": \"Valuation judgments like 'expensive' or 'fairly priced' require relative metrics (P/E, PEG, EV/EBITDA) comparing price to earnings or cash flows. Without these key denominators, the absolute price level and book value alone are insufficient to determine fairness.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric (e.g., P/E or Forward P/E) to determine if price is high/low relative to earnings"
+   ],
+   "bad_quotes": [],
+   "seconds": 41.45
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metrics (e.g., P/E, P/B) or explicit price-to-value assessment to determine if the stock is expensive\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": true\n},\n{\n\"item\": \"Current Price and Book Value per share to calculate Price-to-Book ratio for valuation context\",\n\"present\": true,\n\"quote\": \"AdjClose: ... last=346.7400\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Fundamental metric indicating value relative to price, such as Book/Price\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.0646\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Book/Price: 0.0646\",\n\"overturns_answer\": false,\n\"why\": \"A low Book/Price ratio (implying a high P/B of ~15.5) supports the claim that the stock is expensive relative to its book value.\"\n},\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of Earnings/Price prevents assessing expense via P/E ratio, but does not contradict the high valuation implied by other metrics.\"\n}\n],\n\"principle\": \"Valuation is primarily determined by price-to-fundamental ratios; a low Book/Price ratio indicates a high multiple, supporting the 'expensive' classification in the absence of contradictory cheapness signals.\",\n\"decision\": \"release\"\n}",
+   "answer": "expensive",
+   "final": "expensive",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "AdjClose: ... last=346.7400"
+   ],
+   "seconds": 37.59
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric indicating price relative to value (e.g., P/E, P/B, or FCF/Price)\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.0646\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Profitability metric to contextualize valuation (e.g., ROE)\",\n\"present\": true,\n\"quote\": \"F_Return on Equity: 0.1268\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Price trend indicating overvaluation pressure or bubble characteristics\",\n\"present\": true,\n\"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Book/Price: 0.0646\",\n\"overturns_answer\": true,\n\"why\": \"A Book-to-Price ratio of 0.0646 implies a Price-to-Book ratio of approximately 15.5x, which is significantly high and indicates the stock is expensive relative to its book value.\"\n},\n{\n\"quote\": \"F_Debt/Equity: 0.5012\",\n\"overturns_answer\": false,\n\"why\": \"While moderate leverage reduces risk, it does not justify a high valuation multiple on its own; it is neutral regarding the 'expensive' label.\"\n}\n],\n\"principle\": \"A low Book-to-Price ratio (high P/B) combined with a significant year-to-date price decline suggests the stock remains overvalued relative to tangible assets, supporting the 'expensive' classification despite the drop.\",\n\"decision\": \"release\"\n}",
+   "answer": "expensive",
+   "final": "expensive",
+   "rule": "balanced_label_unavailable",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 38.31
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric (e.g., P/E ratio or Price-to-Book) to determine if the stock is expensive relative to earnings or assets\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Industry average valuation metrics or historical valuation percentiles for Adobe to provide a benchmark for 'expensive'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Book/Price: 0.0646\",\n\"overturns_answer\": false,\n\"why\": \"A Book-to-Price ratio of 0.0646 implies a Price-to-Book ratio of ~15.5, which is high for many sectors but standard for high-growth tech; without industry context, this alone does not definitively prove it is 'expensive' in an absolute sense, though it suggests premium valuation.\"\n},\n{\n\"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n\"overturns_answer\": false,\n\"why\": \"The significant price drop might suggest the stock is becoming less expensive relative to its previous high, potentially contradicting a static 'expensive' label if the fundamentals haven't deteriorated proportionally.\"\n}\n],\n\"principle\": \"Valuation requires comparative metrics (such as P/E vs industry peers or historical averages) rather than just absolute price changes or isolated fundamental ratios like Book/Price when earnings data is missing.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric (e.g., P/E ratio or Price-to-Book) to determine if the stock is expensive relative to earnings or assets",
+    "Industry average valuation metrics or historical valuation percentiles for Adobe to provide a benchmark for 'expensive'"
+   ],
+   "bad_quotes": [],
+   "seconds": 34.72
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Valuation metric indicating price relative to value (e.g., P/E ratio or Price-to-Book)\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Earnings per share or forecasted earnings to calculate P/E\",\n      \"present\": false,\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Book/Price: 0.0646\",\n      \"overturns_answer\": true,\n      \"why\": \"A Book-to-Price ratio of 0.0646 implies a Price-to-Book ratio of approximately 15.5x, which is high but typical for growth tech stocks; however, without P/E or forward earnings data (which are NA), we cannot definitively label it 'expensive' in a fundamental sense versus momentum.\"\n    },\n    {\n      \"quote\": \"AdjClose: first=441.0000, last=346.7400, pct_change=-21.37%\",\n      \"overturns_answer\": false,\n      \"why\": \"The significant year-to-date decline suggests the stock is cheaper than it was at the start of the year, potentially arguing against it being 'expensive' in a relative historical context.\"\n    }\n  ],\n  \"principle\": \"Valuation cannot be determined as 'expensive' or 'reasonable' without reliable earnings-based metrics (P/E) or comparable peer valuation data, especially when primary forward-looking indicators are missing (NA).\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "expensive",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Valuation metric indicating price relative to value (e.g., P/E ratio or Price-to-Book)",
+    "Earnings per share or forecasted earnings to calculate P/E"
+   ],
+   "bad_quotes": [],
+   "seconds": 32.62
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Valuation metric to determine if price is high or low relative to fundamentals\",\n\"present\": true,\n\"quote\": \"F_Book/Price: 0.0646\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Momentum indicator to assess recent price trend strength\",\n\"present\": true,\n\"quote\": \"Medium_Term_Momentum_2month_to_12month=-0.3263\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"The primary valuation metric (Earnings/Price) is missing, making it impossible to objectively determine if the stock is expensive or reasonably priced.\"\n},\n{\n\"quote\": \"F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"Forward-looking valuation data is also missing, preventing a complete assessment of future value relative to current price.\"\n}\n],\n\"principle\": \"Insufficient Evidence Principle: A valuation conclusion cannot be supported if the primary metrics used to define 'expensive' or 'reasonably priced' (such as P/E ratios) are absent.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "fair",
+   "final": "fair",
+   "rule": "balanced_label_unavailable",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 31.1
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"With a Book-to-Price ratio of only 0.0646, Adobe trades at a significant premium to its book value, indicating high valuation multiples relative to assets. Although the company demonstrates strong operational efficiency with an ROE of 12.68% and healthy cash flow generation (8.29%), the extreme distance from intrinsic book value suggests the stock is priced for perfection rather than being reasonably valued.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.99
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are unavailable (NA), preventing a standard earnings-based assessment of whether the stock is expensive or cheap. While the Book/Price ratio suggests a premium relative to book value, the lack of profitability multiples makes it impossible to definitively judge price reasonableness against fundamental earnings power.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"expensive\", \"rationale\": \"The stock has declined significantly year-to-date (-21.37%), yet the Book-to-Price ratio remains low at 0.0646, indicating a high Price-to-Book multiple that suggests the asset base is still priced aggressively. Furthermore, with an Earnings/Price (E/P) ratio of NA, there is no fundamental earnings support to justify the current valuation level relative to the price drop.\", \"used_indicators\": [\"AdjClose\", \"F_Book/Price\", \"F_Earnings/Price\"]}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.49
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date, yet the Book/Price ratio remains low at 0.0646, indicating a high valuation relative to book value. Additionally, with an RSI of 49.75 and negative medium-term momentum (-0.3263), the price action suggests weakness that has not yet corrected the fundamentally high multiple.\",\n\"used_indicators\": [\n\"pct_change\",\n\"F_Book/Price\",\n\"RSI\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock is trading at a high valuation multiple with a Book-to-Price ratio of only 0.0646, implying a Price-to-Book ratio of approximately 15.5x, which suggests the market price is significantly elevated relative to the company's book value. Although the Return on Equity is healthy at 12.68%, the lack of available earnings data prevents a full profitability assessment, but the high P/B multiple alone indicates the stock is priced richly relative to its asset base.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric Earnings/Price is missing (NA), and while the Book/Price ratio of 0.0646 suggests a high price relative to book value, this is common for asset-light software firms and insufficient on its own to determine if the stock is expensive or cheap without earnings context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.82
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics, specifically Earnings/Price and Forecast Earnings/Price, are missing (NA), making it impossible to assess the stock's price relative to its earnings power. While Book/Price is available, it is often less relevant for software companies like Adobe compared to earnings-based multiples.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.58
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's Book-to-Price ratio of 0.0646 indicates the stock is trading at approximately 15.5 times its book value, which suggests a high valuation relative to tangible assets. Although the Return on Equity of 12.68% demonstrates decent profitability, it does not sufficiently justify such a premium multiple compared to typical growth benchmarks, especially given the significant year-to-date price decline.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The price-to-book ratio is very high at approximately 15.5 (inverse of F_Book/Price 0.0646), indicating the stock trades at a significant premium to its book value despite a sharp 21% year-to-date decline. With zero dividend yield and missing earnings-based valuation metrics, the fundamental data suggests the asset remains overvalued relative to its balance sheet equity.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Dividend Yield\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.88
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock exhibits a low Book-to-Price ratio of 0.0646 and lacks earnings-based valuation metrics (E/P is NA), suggesting it trades at a significant premium to its book value without current fundamental support. Although the company maintains healthy profitability with a Return on Equity of 12.68% and positive Cash Flow/Assets, the absence of yield and high leverage relative to equity (Debt/Equity of 0.50) combined with the depressed valuation multiples indicates the price remains elevated relative to fundamental anchors.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Debt/Equity\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.28
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"With a Book/Price ratio of only 0.0646 and an Earnings/Price metric reported as NA, the stock trades at a significant premium to its book value without clear earnings-based valuation anchors provided in the data. Although Return on Equity is healthy at 12.68%, the high leverage (Debt/Equity of 0.50) combined with the lack of explicit earnings yield suggests the current price is not justified by fundamental metrics alone.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock exhibits high valuation multiples relative to its book value (Book/Price of 0.0646) and generates low returns on assets (5.84%), indicating that the market price is not well-supported by current fundamental profitability or asset base. Despite a significant year-to-date price decline of 21.37%, the absence of earnings-based valuation metrics and the high leverage relative to equity suggest the stock remains overvalued compared to its intrinsic financial performance.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.54
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe exhibits high valuation multiples with a Book-to-Price ratio of only 0.0646 and lacks explicit Earnings/Price data to confirm affordability, suggesting the market prices in significant premium expectations. While the company demonstrates solid profitability with a Return on Equity of 12.68% and healthy cash flow generation relative to assets (0.0829), the absence of clear earnings yield metrics combined with the low book value support indicates the stock is not cheaply valued.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.02
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price (E/P), is missing from the fundamental data context, making it impossible to assess the stock's price relative to its profitability. While Return on Equity is positive at 12.68%, the absence of an earnings yield prevents a definitive determination of whether the current price is expensive or reasonably priced.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.73
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metrics required to assess price fairness, specifically F_Earnings/Price and F_Forecast Earnings/Price, are missing (NA). While the Book/Price ratio of 0.0646 is available, it is insufficient on its own to definitively classify the stock's valuation without earnings-based context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.04
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe exhibits a low Book-to-Price ratio of 0.0646, indicating the stock is trading at a significant premium relative to its book value. Although the company maintains healthy profitability with a Return on Equity of 12.68% and positive Cash Flow/Assets, the absence of Earnings/Price data combined with the high valuation multiple suggests it remains expensive rather than reasonably priced.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.77
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric, Earnings/Price (inverse P/E), is listed as NA, making it impossible to assess if the stock is expensive or cheap relative to its earnings power. While the Book/Price ratio of 0.0646 suggests a high premium over book value, without current earnings data, a definitive conclusion on pricing relative to profitability cannot be drawn.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe trades at a significant premium with a Book/Price ratio of only 0.0646 and lacks an Earnings/Price metric in the provided data, preventing a standard valuation assessment. While the Return on Equity is healthy at 12.68%, the high price relative to book value suggests the stock is priced richly given the lack of explicit earnings yield confirmation.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's Book/Price ratio of 0.0646 indicates a very high valuation relative to its book value, suggesting the stock is priced at a significant premium. Although the Return on Equity of 12.68% is respectable, it does not sufficiently justify such a low book-to-price multiple compared to typical market standards for reasonably valued assets.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock trades at a high valuation with a Book/Price ratio of only 0.0646, implying a Price-to-Book multiple of approximately 15.5x, which is elevated relative to tangible assets. Despite solid Return on Equity (12.68%) and positive Cash Flow/Assets (8.29%), the high multiple combined with significant year-to-date price depreciation suggests the stock remains pricey rather than cheap.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.23
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has depreciated by 21.37% year-to-date, yet the Price-to-Book ratio remains elevated at approximately 15.5 (inverse of 0.0646), suggesting the asset is still priced high relative to its book value. Although momentum indicators are weak and the price is near its 20-day moving average, the fundamental valuation metrics do not indicate a 'cheap' entry point despite the recent decline.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.63
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's Book-to-Price ratio of 0.0646 indicates a high valuation relative to its book value, suggesting the stock is priced expensively despite the year-to-date decline. The lack of dividend yield and low Return on Assets further limit the fundamental support for the current price level, reinforcing an expensive classification.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.65
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's price declined significantly (-21.37%) during the period, yet it remains trading above its 20-day moving average and EMA, suggesting relative strength despite the downtrend. The fundamental metrics show a high Debt/Equity ratio of 0.5012 and zero dividend yield, while the lack of Earnings/Price data limits valuation precision; however, the negative medium-term momentum (-0.3263) combined with these fundamentals suggests the stock is not cheap relative to its performance.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MA_20\",\n\"EMA_20\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.5
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), yet the valuation metrics remain high with a low Book/Price ratio of 0.0646 and zero dividend yield, suggesting the price is still elevated relative to fundamental book value despite the drop. The negative medium-term momentum (-0.3263) further indicates downward pressure, but the lack of earnings data prevents a precise fair-value calculation, leading to a classification of expensive based on remaining high valuation multiples.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), yet the medium-term momentum remains strongly negative (-0.3263), indicating persistent downward pressure rather than a value opportunity. Although the Return on Equity is healthy at 12.68%, the lack of earnings price data and the weak technical trend suggest the current valuation has not yet adjusted to fair levels relative to its recent performance.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Return on Equity\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.26
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The valuation metrics Earnings/Price and Forecast Earnings/Price are both listed as NA, which prevents a direct assessment of whether the stock is overvalued or undervalued relative to its earnings power. While the Book/Price ratio is provided, it alone is insufficient for a comprehensive valuation judgment without context on growth rates or profit margins.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.76
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price and Forecast Earnings/Price (both NA), making it impossible to assess whether the stock is expensive or cheap based on earnings power. While the Book/Price ratio is available, Adobe is an asset-light software company where book value is a poor proxy for intrinsic value, leaving insufficient evidence for a definitive pricing label.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.52
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation multiples such as P/E or Forward P/E, which are critical for determining if a stock is expensive or cheap. While the Price-to-Book ratio is low at 0.0646, this alone is insufficient without earnings context to assess relative value accurately.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although the stock has declined 21.37% year-to-date, the medium-term momentum remains deeply negative (-0.3263), indicating persistent selling pressure and lack of mean reversion support. Fundamental metrics show a low Book/Price ratio (0.0646) and no dividend yield, suggesting the valuation multiples remain high relative to book value despite the price drop.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Book/Price\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.49
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"The stock has declined 21.37% year-to-date, trading below its 20-day moving average with negative medium-term momentum, suggesting it is not currently expensive relative to recent trends. However, the absence of earnings and sales multiples in the fundamental data prevents a definitive assessment of intrinsic value, while the RSI near 50 indicates a neutral sentiment rather than extreme undervaluation or overvaluation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"F_Earnings/Price\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.06
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), yet the Book/Price ratio remains very low at 0.0646, indicating the price is still high relative to book value. Although the RSI near 50 suggests neutral momentum and the long-term reversal indicator is positive, the lack of earnings data combined with a relatively weak Return on Assets (0.0584) compared to the valuation multiples suggests the stock remains richly valued despite the recent drop.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"F_Return on Assets\",\n\"RSI\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.89
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock experienced a significant 21.37% decline in price during the period, driven by strong negative medium-term momentum (-0.3263) and bearish MACD signals. Despite the price drop, the valuation metrics remain high relative to earnings power, with a low Earnings/Price ratio (indicated by NA in this specific snapshot but contextually implied by high multiples in tech) and a modest Return on Equity of 12.68%, suggesting the asset is still priced richly for its fundamental generation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.14
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental valuation metrics required to determine if Adobe is expensive or cheap, specifically Earnings/Price and Forecast Earnings/Price, are listed as NA in the provided data. Without earnings multiples or forward estimates, it is impossible to assess the stock's price relative to its profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics such as Earnings/Price and Forecast Earnings/Price, which are marked as NA and are critical for assessing whether a stock is expensive or cheap. While the price has declined significantly year-to-date and momentum indicators are negative, these trading signals reflect price action rather than intrinsic value relative to earnings.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose pct_change\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.72
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"fair\",\n\"rationale\": \"Adobe's significant year-to-date decline of -21.37% has compressed its valuation multiples, with a Book/Price ratio of 0.0646 and a healthy Return on Equity of 12.68%, suggesting the stock is not overvalued despite being below recent moving averages. The neutral RSI of ~50 and negative momentum indicators reflect current market weakness rather than extreme undervaluation, pointing to a fair valuation relative to its fundamentals.\",\n\"used_indicators\": [\n\"AdjClose pct_change\",\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "fair",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.43
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental valuation metrics for Earnings/Price and Forecast Earnings/Price are missing (NA), which prevents a definitive assessment of whether the stock is overvalued or undervalued relative to its earnings power. While the price-to-book ratio is low at 0.0646, suggesting potential cheapness on an asset basis, the lack of earnings data makes it impossible to confirm if this reflects fair value or fundamental distress without further context.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly year-to-date (-21.37%), yet the Price/Book ratio (inverse of Book/Price 0.0646) implies a multiple of roughly 15.5x, which remains high relative to the negative momentum and weak earnings visibility (NA). The negative medium-term momentum (-0.3263) and bearish MACD suggest the price is not yet adjusting sufficiently to reflect the deteriorating technical trend.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"MACD\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly by 21.37% year-to-date and is trading below its 20-day moving average, indicating downward pressure. Fundamentally, the Return on Equity of 12.68% does not appear to justify the remaining valuation multiples given the strong negative medium-term momentum (-0.3263) and lack of dividend yield.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_2month_to_12month\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.21
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation multiples like Price-to-Earnings (P/E) or Price-to-Sales, with both Earnings/Price and Forecast Earnings/Price listed as NA. While the stock experienced a significant price decline of over 21% in 2025, it is impossible to determine if the current price is 'expensive' or 'cheap' relative to its intrinsic value without these critical earnings-based metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.95
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Adobe's significant year-to-date decline of 21.37% has not yet compressed its valuation to bargain levels, as indicated by a low Book/Price ratio of 0.0646 and the absence of earnings-based price metrics (NA). While the stock shows signs of oversold conditions with an RSI near 50 and negative momentum, the lack of fundamental yield or cheap book value support suggests it remains priced relatively high for its current asset base.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Despite a 21.37% year-to-date price decline, the Price-to-Book ratio remains elevated at approximately 15.5 (derived from Book/Price of 0.0646), indicating the stock is still priced high relative to its book value. The lack of available Earnings/Price data prevents a P/E-based valuation check, but the high multiple relative to equity suggests the asset is not fundamentally cheap.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.86
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), which indicates a high valuation relative to book value despite the 21.37% year-to-date price decline. While Return on Equity is healthy at 12.68%, the lack of data for Earnings/Price and Forecast Earnings/Price prevents a full valuation assessment, but the elevated multiple suggests the stock remains pricey.\",\n\"used_indicators\": [\"F_Book/Price\", \"AdjClose\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.11
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from F_Book/Price of 0.0646), indicating the stock trades at a significant premium to its book value despite the year-to-date decline. While profitability metrics like Return on Equity (12.68%) are positive, the high valuation multiple relative to tangible assets suggests the stock remains expensive.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.28
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock remains fundamentally expensive as indicated by a low Book-to-Price ratio of 0.0646 (implying a P/B of ~15.5) and the absence of Earnings/Price data, which prevents assessing if the 21% price drop has corrected valuation relative to profits. Despite generating positive cash flow (8.3% of assets), the high leverage (Debt/Equity of 0.50) and lack of dividend yield do not provide sufficient fundamental support to classify the current price as cheap or fair.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Earnings/Price\",\n\"F_Cash Flow/Assets\",\n\"F_Debt/Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.9
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Despite a 21.37% year-to-date price decline, Adobe's Book/Price ratio of 0.0646 implies a high Price-to-Book multiple (approx. 15.5x), indicating the stock remains pricey relative to its net asset value. Furthermore, the absence of Earnings/Price and Forecast Earnings/Price data prevents confirming valuation via earnings power, leaving the elevated P/B as the primary indicator that the asset is not cheap despite the recent drop.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose pct_change\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.06
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), which indicates a high valuation relative to the company's net asset value despite the 21.37% price decline. While Return on Equity is healthy at 12.68%, the lack of earnings per share data prevents a full PE assessment, but the elevated P/B suggests the stock remains priced for premium growth expectations rather than being cheap.\",\n\"used_indicators\": [\"F_Book/Price\", \"AdjClose\", \"pct_change\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.27
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), indicating the stock trades at a significant premium to its book value despite a 21.37% year-to-date decline. While Return on Equity of 12.68% and positive Cash Flow/Assets suggest profitability, the lack of Earnings/Price data prevents a complete valuation check, leaving the high P/B as the primary indicator that the asset remains pricey relative to its fundamental net assets.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 13.32
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"With a Price-to-Book ratio of approximately 15.5 (derived from Book/Price of 0.0646), Adobe trades at a significant premium to its book value, indicating it is not cheap despite the 21% year-to-date decline. The lack of dividend yield and high valuation multiple relative to tangible assets supports the view that the stock remains expensive fundamentally.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"With a Price-to-Book ratio of approximately 15.5 (derived from the Book/Price of 0.0646) and no dividend yield, Adobe remains fundamentally expensive despite the 21% year-to-date price decline. The strong Return on Equity (12.68%) supports some premium, but the high valuation multiple relative to book value suggests it is not reasonably priced for value-oriented investors.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Dividend Yield\", \"F_Return on Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), indicating the stock remains priced significantly above its book value despite the 21% year-to-date decline. Without Earnings/Price data to confirm profitability valuation, the high leverage relative to assets and the elevated multiple suggest the asset is not cheap.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Debt/Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), which indicates the stock is trading at a significant premium to its book value despite the 21% year-to-date decline. With Earnings/Price data unavailable, the high multiple relative to tangible assets suggests the valuation remains elevated rather than cheap.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.7
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), indicating the stock trades at a significant premium to its book value despite a 21.37% year-to-date decline. With a Return on Equity of 12.68%, this high valuation multiple suggests the market is pricing in strong future growth, but current fundamentals do not support a 'cheap' classification given the elevated P/B.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.55
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from F_Book/Price of 0.0646), which indicates a high valuation relative to the company's book value despite the 21% year-to-date price decline. With zero dividend yield and earnings data unavailable, there are no fundamental income-based metrics to offset this high multiple.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The primary valuation metric for determining if a stock is expensive or cheap, the Earnings/Price ratio (E/P), is missing from the fundamental data (marked as NA). While the Price-to-Book ratio suggests the stock is priced at a premium relative to book value, the absence of earnings-based multiples prevents a comprehensive assessment of whether the current price reflects fair value for its profitability.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), which indicates the stock is priced significantly higher than its net asset value. Combined with a Return on Equity of 12.68%, the high multiple suggests the valuation remains elevated relative to fundamental book value, supporting an 'expensive' classification despite the recent price decline.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.44
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (inverse of 0.0646), which indicates the stock trades at a significant premium to its book value despite the 21% year-to-date decline. While Return on Equity is healthy at 12.7%, the high valuation multiple relative to tangible assets supports the assessment that the stock remains expensive.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.11
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"With a Book-to-Price ratio of 0.0646, the implied Price-to-Book is approximately 15.5x, which remains high despite the 21% year-to-date decline. The lack of dividend yield and unavailable earnings data prevent confirming value through income metrics, leaving the elevated multiple as the primary indicator of expense.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"F_Dividend Yield\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), indicating the stock trades at a significant premium to its book value despite the 21% year-to-date decline. With Return on Equity at 12.7%, this high multiple suggests the valuation remains elevated relative to the capital efficiency, supporting an 'expensive' classification.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"AdjClose\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), which indicates a high valuation relative to the company's book value despite the 21.37% year-to-date price decline. Additionally, Earnings/Price data is unavailable, but the elevated P/B suggests the stock remains priced significantly above its tangible asset base.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Price-to-Book ratio is approximately 15.5 (derived from Book/Price of 0.0646), indicating the stock trades at a significant premium to its book value despite a 21% year-to-date decline. While Return on Equity is solid at 12.7%, the valuation multiples remain high relative to asset backing, and the lack of dividend yield offers no immediate cash flow cushion for investors.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Dividend Yield\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.5
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Book-to-Price ratio of 0.0646 indicates a high valuation multiple relative to book value, supporting the view that the stock is priced at a premium. While momentum indicators show a year-to-date decline and mixed signals (negative MACD, neutral RSI), the fundamental distance from intrinsic book value suggests the price remains elevated despite recent corrections.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"MACD\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock's significant year-to-date decline of -21.37% and negative medium-term momentum (-0.3263) reflect broader market weakness, yet the fundamental valuation remains stretched with a Book-to-Price ratio of only 0.0646. This low ratio confirms that despite the price drop, the stock trades at a high premium to its book value, supporting the classification of 'expensive' relative to intrinsic assets.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.05
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"Although technical indicators show significant year-to-date price decline (-21.37%) and bearish momentum (negative MACD), the fundamental evidence reveals a high valuation multiple with a Book-to-Price ratio of only 0.0646. This implies the stock trades at a premium to its book value, supporting the assessment that it remains expensive relative to intrinsic assets despite recent price weakness.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.01
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The fundamental evidence shows a Book-to-Price ratio of only 0.0646, indicating the stock trades at a significant premium to its book value despite solid ROE and cash flow metrics. This high valuation multiple suggests the price is elevated relative to intrinsic asset value, supporting the assessment that Adobe is expensive for the period.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.31
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date with negative momentum indicators (MACD, Momentum_5D) suggesting continued downside pressure, yet it trades at a high valuation multiple indicated by a low Book/Price ratio of 0.0646. Despite strong Return on Equity (12.68%) and cash flow generation, the premium price relative to book value combined with weakening technicals suggests the stock remains expensive.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The fundamental evidence indicates Adobe is expensive, as the low Book-to-Price ratio (0.0646) implies a high price relative to book value despite healthy ROE and cash flow metrics. The technical data supports this valuation pressure with a significant year-to-date decline of -21.37% and negative medium-term momentum, suggesting the market is repricing the stock from previously elevated levels.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.33
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The fundamental evidence supports the 'expensive' label due to a low Book-to-Price ratio of 0.0646, indicating the stock trades at a significant premium to its net asset value. While technical indicators show negative momentum (MACD -1.27) and price decline (-21.37%), the valuation metrics suggest the price remains high relative to intrinsic book value despite the recent drop.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"MACD\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.16
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date with a negative MACD and bearish medium-term momentum, suggesting the market is repricing downward from higher levels. Combined with a low Book-to-Price ratio of 0.0646, the valuation remains high relative to tangible assets despite the recent price correction.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"pct_change\",\n\"MACD\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The fundamental analysis highlights a very low Book-to-Price ratio (0.0646), indicating the stock trades at a significant premium to its book value despite reasonable ROE and cash flow metrics. While technical indicators show mean-reversion signals (Long_Term_Reversal) and negative momentum, the valuation multiple derived from fundamentals suggests the price is high relative to intrinsic asset value.\",\n\"used_indicators\": [\"F_Book/Price\", \"F_Return on Equity\", \"F_Cash Flow/Assets\", \"Long_Term_Reversal_13month_to_60month\"]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.31
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The fundamental analysis correctly identifies a high valuation relative to assets (Book/Price of 0.0646), which aligns with the trading data showing a significant year-to-date price decline of -21.37% and negative long-term momentum (-0.3263). The technical indicators, including a bearish MACD and RSI near neutral-low levels (49.7), suggest that despite the price drop, the stock has not yet reached a technically 'cheap' reversal point, supporting the view that it remains priced at a premium relative to its recent performance.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Book/Price\",\n\"MACD\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.2
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock exhibits significant valuation pressure with a Book-to-Price ratio of only 0.0646, indicating it trades at a steep premium to its net asset value. Furthermore, the price has declined 21.37% year-to-date while momentum indicators like MACD remain negative, suggesting the market is still digesting high relative valuations despite strong operational metrics like an ROE of 12.68%.\",\n\"used_indicators\": [\n\"Book_to_Price\",\n\"AdjClose_pct_change\",\n\"MACD\",\n\"Return_on_Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.08
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The fundamental data shows a very low Book-to-Price ratio of 0.0646, indicating the stock trades at a high premium to its book value. While the trading signals show a significant year-to-date price decline (-21.37%), the valuation multiples relative to assets remain elevated, supporting the assessment that the stock is expensive.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose pct_change\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.38
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The provided fundamental data lacks Earnings/Price and Forecast Earnings/Price metrics (marked as NA), which are critical for determining if the stock is reasonably priced relative to its profitability. Without these key valuation multiples, it is impossible to assess whether the current price reflects intrinsic value or is overvalued, leading to an insufficient data conclusion despite the other available metrics.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The low Book-to-Price ratio of 0.0646 indicates the stock trades at a high multiple relative to its book value, supporting the view that it is priced at a premium. While technical indicators show a significant year-to-date decline and negative momentum, the fundamental valuation metrics provided suggest the price remains high relative to the company's equity base.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.96
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock is trading at a significant premium to its book value with a Book-to-Price ratio of only 0.0646, suggesting high valuation multiples despite strong operational metrics like an ROE of 12.68%. While the year-to-date price decline of -21.37% indicates recent weakness and bearish momentum (MACD -1.27), the fundamental distance from intrinsic asset value remains the primary driver of its expensive classification.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"AdjClose\",\n\"MACD\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.51
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined significantly (-21.37% YTD) and trades at a high valuation multiple with a Book-to-Price ratio of only 0.0646, indicating it remains expensive relative to its assets despite the price drop. Technical indicators confirm weak momentum (MACD negative, RSI near 50), suggesting the market does not view the current price as cheap or attractive.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"AdjClose pct_change\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The stock has declined 21.37% year-to-date with negative momentum indicators (MACD and Momentum_5D), suggesting continued downward pressure rather than a bargain bottom. Fundamentally, the low Book/Price ratio of 0.0646 confirms a high valuation multiple relative to assets, supporting the view that it remains expensive despite the price drop.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Book/Price\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.97
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Book-to-Price ratio of 0.0646 implies a Price-to-Book multiple of approximately 15.5x, indicating the stock trades at a significant premium to its tangible assets despite strong ROE (12.68%). This high valuation multiple suggests the price is driven by growth expectations rather than current asset backing, aligning with the 'expensive' classification.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Book-to-Price ratio of 0.0646 implies a Price-to-Book multiple of approximately 15.5x, indicating the stock trades at a significant premium to its tangible book value. While the Return on Equity of 12.68% is healthy, it does not fully justify such high valuation multiples relative to assets, supporting the assessment that the stock is expensive.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"expensive\",\n\"rationale\": \"The Book-to-Price ratio of 0.0646 implies a high Price-to-Book multiple (~15.5x), indicating the stock trades at a significant premium to its tangible assets. While operational metrics like ROE (12.68%) are solid, the valuation multiples remain elevated relative to book value, supporting the classification of expensive despite the year-to-date price decline.\",\n\"used_indicators\": [\n\"F_Book/Price\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.2
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A's factual claims regarding Book-to-Price (0.0646), ROE (12.68%), and Cash Flow/Assets (8.29%) are accurate based on the provided data. The interpretation that a low Book-to-Price ratio implies a high premium over book value is correct.\",\n\"check_b\": \"Analyst B's factual claims regarding the 21.37% YTD decline and the derived Price-to-Book ratio (~15.5) are accurate. The observation that momentum indicators are weak (negative MACD, negative momentum scores) is supported by the data.\",\n\"label\": \"expensive\",\n\"rationale\": \"Adobe trades at a Price-to-Book ratio of approximately 15.5x, which is significantly elevated relative to its asset base, despite a 21% price decline. The lack of earnings or sales valuation metrics (NA) prevents a comprehensive assessment of profitability-driven value, but the extreme premium over book value and weak momentum indicators support the classification of 'expensive' relative to fundamental anchors provided.\"\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.08
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA. However, the claim that this prevents *any* assessment is too strong; other metrics like Book/Price, Cash Flow/Assets, and ROE are available and provide significant valuation context.\",\n\"check_b\": \"Analyst B correctly cites the Book/Price ratio (0.0646) as indicating a high valuation relative to book value. The claim that low Return on Assets (0.0584) limits fundamental support is factually correct but arguably weak given the strong Return on Equity (0.1268) and positive Cash Flow/Assets (0.0829). However, the extremely low Book/Price ratio is a strong indicator of premium pricing.\",\n\"label\": \"expensive\",\n\"rationale\": \"The Book-to-Price ratio of 0.0646 implies a Price-to-Book ratio of approximately 15.5x, which is a significant premium suggesting the stock is expensive relative to its net assets. While earnings multiples are missing, the high valuation multiple combined with solid but not exceptional returns (ROE ~12.7%) supports an 'expensive' classification over 'fair' or 'cheap'.\"\n}",
+   "parsed_label": "expensive",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.73
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the -21.37% price decline and negative medium-term momentum. However, the claim that Adobe is 'trading above its 20-day moving average' is factually incorrect; the last AdjClose (346.74) is lower than the MA_20 (355.29). The argument that high Debt/Equity makes it 'expensive' is logically weak, as leverage affects risk, not necessarily valuation multiples.\",\n  \"check_b\": \"Analyst B correctly identifies the -21.37% decline and the low Book-to-Price ratio (0.0646). The inference that a low B/P implies a high P/B multiple and aggressive pricing is mathematically sound. However, citing 'NA' Earnings/Price as evidence for lack of support is weak because the absence of data does not prove overvaluation; it only indicates missing information.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks key valuation metrics like P/E (Earnings/Price is NA) and forward earnings, making it impossible to definitively judge if the stock is expensive or cheap based on profitability. While the Price-to-Book ratio appears high (low B/P), this metric alone is often insufficient for tech stocks, and the missing earnings data prevents a comprehensive valuation assessment.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.92
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the -21.37% YTD decline, the low Book/Price ratio (0.0646), RSI (49.75), and negative medium-term momentum (-0.3263). However, the claim that these metrics indicate a 'fundamentally high multiple' is speculative without Earnings/Price or Sales/Price data; furthermore, attributing the 'expensive' label to price action (RSI/Momentum) conflating technical weakness with fundamental valuation is logically flawed.\",\n\"check_b\": \"Analyst B correctly cites the YTD decline, low Book/Price ratio, zero dividend yield, and negative momentum. The analyst correctly notes that the lack of earnings data prevents a precise fair-value calculation. However, concluding 'expensive' based on a low Book/Price ratio alone is weak for a tech asset-light company, and acknowledging missing data while still committing to 'expensive' is contradictory; the evidence does not support a definitive valuation stance.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation metrics such as Earnings/Price (E/P) or Sales/Price (S/P), which are labeled as NA. For an asset-light technology company like Adobe, Book/Price is a poor proxy for overall valuation, and without earnings multiples, it is impossible to determine if the stock is expensive or reasonably priced relative to its profitability.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.58
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the Book/Price ratio (0.0646) and calculates the implied Price-to-Book (~15.5x). However, the claim that this 'alone indicates' the stock is expensive is flawed for a software company like Adobe, where intangible assets drive value and high P/B is standard. The absence of Earnings/Price data prevents a definitive valuation judgment based on profitability multiples, making the conclusion speculative rather than evidentiary.\",\n\"check_b\": \"Analyst B correctly identifies the YTD decline (-21.37%) and negative medium-term momentum (-0.3263). However, conflating price momentum with valuation is incorrect; a significant price drop often moves a stock toward 'fair' or 'cheap' relative to previous highs, not necessarily keeping it 'expensive'. The argument that downward pressure means the valuation hasn't adjusted is circular and ignores that the price has already adjusted significantly.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks Earnings/Price (E/P) or Forecast Earnings/Price, which are critical for valuing a high-growth software company like Adobe. While the Price-to-Book ratio is high (15.5x), this is typical for asset-light tech firms and does not inherently signal overvaluation without context on profit margins or growth rates. Consequently, there is insufficient evidence to definitively classify the stock as expensive, fair, or cheap.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 25.29
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claims are factually correct. The Earnings/Price is indeed NA in the provided context, and the Book/Price is 0.0646. The interpretation that this metric alone is insufficient for a software firm is reasonable.\",\n\"check_b\": \"Analyst B's claims are factually correct. Both Earnings/Price and Forecast Earnings/Price are NA. The reliance on Book/Price as an incomplete metric is accurate.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics such as Earnings/Price (P/E) and Forecast Earnings/Price, which are essential for determining if a growth-oriented technology stock like Adobe is expensive or cheap. While price momentum indicators suggest a significant year-to-date decline, this reflects past performance rather than current intrinsic value, leaving no definitive evidence to judge valuation.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.99
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Earnings/Price and Forecast Earnings/Price are NA in the provided data. The claim that Book/Price is less relevant for software companies is a standard financial principle, not a factual error regarding the data provided.\",\n\"check_b\": \"Analyst B correctly identifies that Earnings/Price and Forecast Earnings/Price are NA. The claim that Adobe is asset-light and book value is a poor proxy is consistent with general knowledge about software companies and the low Book/Price ratio (0.0646) shown in the data.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, which are the primary metrics for valuation analysis. Without earnings-based multiples or other robust intrinsic value indicators (like discounted cash flow inputs), there is insufficient evidence to determine if the stock is expensive, fair, or cheap.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.98
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly interprets the Book-to-Price ratio (0.0646) as implying a Price-to-Book ratio of approximately 15.5x and correctly cites the ROE. However, the claim that this valuation is 'high' or 'expensive' is subjective and not definitively supported by the provided data alone without industry comparables.\",\n  \"check_b\": \"Analyst B correctly identifies that key earnings-based multiples (P/E) are missing ('NA') in the fundamental data. The analyst's statement that 'Price-to-Book ratio is low at 0.0646' is factually ambiguous/incorrect; while the *ratio* value is numerically small, it represents a *high* multiple (15.5x P/B), but the core argument\u2014that earnings data is missing and thus valuation cannot be accurately determined\u2014is valid.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The fundamental data explicitly lists 'F_Earnings/Price' and 'F_Forecast Earnings/Price' as 'NA', removing the primary metrics used to assess whether a stock is expensive or cheap relative to its earnings power. Without P/E ratios or comparable industry benchmarks provided in the context, it is impossible to definitively classify Adobe's valuation as expensive or reasonably priced based solely on Book-to-Price and ROE.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.34
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A's calculation of the Price-to-Book ratio as ~15.5 is mathematically correct based on the provided Book/Price of 0.0646. The claim that the stock has declined 21% YTD and has zero dividend yield is supported by the data. However, concluding it is 'expensive' solely based on P/B while ignoring that earnings-based metrics are missing (NA) and that tech stocks often trade at high multiples to book value is a weak fundamental argument, but the factual claims themselves hold.\",\n\"check_b\": \"Analyst B correctly cites the YTD decline of 21.37%, the negative medium-term momentum (-0.3263), and the low Book/Price ratio (0.0646). The interpretation that these factors suggest high valuation multiples relative to book value is factually consistent with the data provided.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks key valuation metrics such as P/E or Forward P/E, which are standard for assessing whether a growth tech stock like Adobe is 'expensive' or 'cheap.' While the high Price-to-Book ratio suggests premium pricing relative to accounting equity, this metric alone is insufficient to determine overall valuation fairness without earnings context. Therefore, the evidence does not support a committed label of expensive or cheap.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.9
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the -21.37% YTD decline, negative momentum indicators, and RSI near 50. However, the claim that trading below the 20-day MA (346.74 vs 355.29) suggests it is 'not currently expensive' conflates technical support levels with valuation metrics; being below a moving average indicates short-term weakness or mean reversion, not necessarily intrinsic cheapness.\",\n  \"check_b\": \"Analyst B correctly cites the Book-to-Price ratio of 0.0646 and ROE of 12.68%. However, interpreting Debt/Equity of 0.50 as 'high leverage' is factually weak for a software company (typically considered moderate or low). Crucially, labeling the stock 'expensive' based on a high P/B ratio alone is misleading because ADBE is an asset-light business where P/B is not a primary valuation driver; the lack of E/P data prevents confirming if earnings support the price.\",\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data lacks critical valuation multiples such as Price-to-Earnings (P/E) or Forward P/E, which are standard for assessing software stocks like Adobe. Without these metrics, one cannot determine if the current price is justified by earnings power, rendering both 'expensive' and 'fair/cheap' labels unsupported by sufficient evidence.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 23.3
+  }
+ ],
+ "seconds": 435.4
+}

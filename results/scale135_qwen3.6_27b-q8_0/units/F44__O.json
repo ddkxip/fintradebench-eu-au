@@ -1,0 +1,1371 @@
+{
+ "qid": "F44",
+ "condition": "O",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.9,
+    "claim_false": 0.1,
+    "mixed": 0.0
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.8,
+    "claim_false": 0.2,
+    "mixed": 0.0
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.8,
+    "claim_false": 0.2,
+    "mixed": 0.0
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "verifier_invalid": 9,
+    "release_with_caveat": 1
+   }
+  },
+  "B_r0": {
+   "final": "claim_true",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.8,
+    "claim_false": 0.05,
+    "mixed": 0.15
+   },
+   "entropy": 0.6128694524619496,
+   "p_noncommit": 0.15,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "claim_true",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.825,
+    "claim_false": 0.075,
+    "mixed": 0.1
+   },
+   "entropy": 0.5832353581419929,
+   "p_noncommit": 0.1,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "claim_true",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "claim_true",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.9,
+    "claim_false": 0.025,
+    "mixed": 0.075
+   },
+   "entropy": 0.38131648785332906,
+   "p_noncommit": 0.075,
+   "n_calls": 40,
+   "r1_only": "claim_true"
+  },
+  "D_critique": {
+   "final": "claim_true",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 1.0,
+    "claim_false": 0.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data indicates that Meta pays a dividend, evidenced by a non-zero F_Dividend Yield of 0.0009, which directly contradicts the claim that neither company pays dividends. While Amazon's yield is 0.0000, the existence of Meta's payout makes the blanket statement false.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.39
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that both Amazon and Meta have a Dividend Yield of effectively zero (0.0000 and 0.0009 respectively) in the provided window. This aligns with their high-growth profiles, indicated by strong cash flow to assets ratios (AMZN: 0.0477, META: 0.0867) which suggest capital is being retained for reinvestment rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the premise that they do not pay significant dividends. This aligns with their high-growth profiles, indicated by strong medium-term momentum (0.1546 for AMZN, 0.3276 for META) and substantial cash flow generation relative to assets.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.23
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data indicates that Amazon pays a 0.0000 dividend yield and Meta pays a negligible 0.0009 yield, supporting the premise that these companies do not pay significant dividends in 2025. This aligns with typical high-growth tech strategies where capital is retained for reinvestment rather than distributed to shareholders.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.23
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they effectively do not pay dividends in 2025. This is consistent with their high Return on Equity (Amazon 6.56%, Meta 10.42%) and strong cash flow generation, indicating capital is being retained for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.63
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that these companies do not pay significant dividends. This aligns with their high-growth profiles, evidenced by strong cash flow generation relative to assets (0.0477 for AMZN, 0.0867 for META) which is likely reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.77
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data indicates that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the claim that these high-growth tech companies do not pay significant dividends in 2025. This is consistent with their strategy of reinvesting capital, as evidenced by Amazon's higher Sales/Assets ratio (0.2458) compared to Meta.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Sales/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.32
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield, and Meta's yield is negligible at 0.0009, supporting the claim that they do not pay meaningful dividends. These companies prioritize reinvesting cash flow (evidenced by positive Cash Flow/Assets) into growth rather than distributing profits to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.65
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the premise that these high-growth tech companies do not pay significant dividends. This aligns with their strong cash flow generation (F_Cash Flow/Assets > 0.04) which they likely reinvest for growth rather than distributing to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.45
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data supports the premise that these companies do not pay meaningful dividends, as Amazon's dividend yield is explicitly 0.0000 and Meta's is negligible at 0.0009. This aligns with their high-growth profiles, evidenced by strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META) which is likely reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.47
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the premise that these high-growth tech companies do not pay significant dividends in 2025. This aligns with their strong cash flow generation (F_Cash Flow/Assets) being reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.84
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data shows that while Amazon's dividend yield is 0.0000, Meta's dividend yield is 0.0009, indicating that Meta does pay a dividend in 2025. Therefore, the claim that high-growth tech companies like these do not pay dividends is not universally true based on the evidence.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.01
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009 in 2025, supporting the claim that they do not pay significant dividends. Both companies exhibit high capital efficiency with strong returns on assets (AMZN: 0.0270, META: 0.0695) and equity, suggesting a strategic preference for reinvesting earnings into growth rather than distributing cash to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.06
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The data shows that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, confirming they do not pay significant dividends in 2025. This is consistent with their high-growth profiles, evidenced by strong positive medium-term momentum indicators (0.1546 for AMZN, 0.3276 for META) which suggest capital is being retained for expansion rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.35
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they do not pay significant dividends. This is consistent with their high-growth profiles, evidenced by strong cash flow generation (0.0477 for AMZN, 0.0867 for META) which is likely reinvested into the business rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.47
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the assertion that they do not pay significant dividends in 2025. These companies instead reinvest capital, evidenced by their strong cash flow to assets ratios (0.0477 for AMZN, 0.0867 for META) and high return on equity metrics.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.83
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they do not pay significant dividends in 2025. This aligns with high-growth tech strategies where companies prioritize reinvesting cash flows (indicated by strong Cash Flow/Assets ratios) into growth rather than distributing profits to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.24
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that both Amazon and Meta have a Dividend Yield of effectively zero (0.0000 and 0.0009 respectively) in the 2025 dataset. This aligns with their high-growth profiles, evidenced by strong positive long-term momentum indicators and high Return on Equity, suggesting capital is being retained for expansion rather than distributed as dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the premise that they do not pay significant dividends. These companies instead prioritize reinvesting capital, as evidenced by their high cash flow generation (F_Cash Flow/Assets) and strong return on equity metrics.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.82
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The premise is incorrect because Meta (META) has a non-zero dividend yield of 0.0009 in 2025, whereas Amazon (AMZN) has a yield of 0.0000. While Amazon does not pay dividends, the evidence shows that high-growth tech companies like Meta do not uniformly abstain from paying dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.19
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Current dividend yield or payment status for Amazon (AMZN) in 2025\",\n      \"present\": true,\n      \"quote\": \"[AMZN] Fundamentals (median in window): ... F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Current dividend yield or payment status for Meta (META) in 2025\",\n      \"present\": true,\n      \"quote\": \"[META] Fundamentals (median in window): ... F_Dividend Yield: 0.0009\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[META] Fundamentals (median in window): ... F_Dividend Yield: 0.0009\",\n      \"overturns_answer\": true,\n      \"why\": \"A dividend yield of 0.0009 indicates that Meta is paying a dividend (however small), which directly contradicts the claim that these companies do not pay dividends.\"\n    }\n  ],\n  \"principle\": \"The proposed answer makes an absolute negative claim ('do not pay'). Evidence showing any non-zero dividend payment for one of the cited examples falsifies the generalization.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] Fundamentals (median in window): ... F_Dividend Yield: 0.0000",
+    "[META] Fundamentals (median in window): ... F_Dividend Yield: 0.0009",
+    "[META] Fundamentals (median in window): ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 28.23
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence that high-growth tech companies like Amazon and Meta do not pay dividends in 2025.\",\n\"present\": true,\n\"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence that high-growth tech companies like Amazon and Meta do not pay dividends in 2025.\",\n\"present\": true,\n\"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence that the premise of the question (that they don't pay dividends) is factually incorrect or insufficiently supported by the data to be a universal rule.\",\n\"present\": true,\n\"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"[META] Fundamentals (median in window): ... F_Dividend Yield: 0.0009\",\n\"overturns_answer\": true,\n\"why\": \"The question presupposes that these companies do not pay dividends, but the evidence shows Meta has a non-zero dividend yield (0.0009), contradicting the premise that they 'don't pay dividends'.\"\n}\n],\n\"principle\": \"If the premise of the question is factually contradicted by the provided evidence (i.e., one of the cited companies does pay a dividend), then an answer rejecting the premise or labeling it false is supported. However, since Meta's yield is very low but non-zero, the statement 'don't pay dividends' is technically false for Meta, making the proposed answer 'claim_false' correct in its assertion that the premise is flawed.\",\n\"decision\": \"release\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] Fundamentals (median in window): ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 21.44
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Dividend yield data for Amazon (AMZN) and Meta (META) to verify the claim that they do not pay dividends\",\n   \"present\": true,\n   \"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000 [META] ... F_Dividend Yield: 0.0009\",\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [\n  {\n   \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n   \"overturns_answer\": true,\n   \"why\": \"Meta has a non-zero dividend yield (0.09%), which contradicts the absolute claim that these companies 'don't pay dividends'.\"\n  }\n ],\n \"principle\": \"The proposed answer makes an absolute negative claim ('don't pay') which is falsified by even a single counter-example in the provided evidence (Meta's non-zero yield).\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000 [META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 12.51
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n \"required_evidence\": [\n  {\n   \"item\": \"Evidence that Amazon and Meta are classified as high-growth tech companies\",\n   \"present\": true,\n   \"quote\": \"[AMZN] ... [META] ... Trading Signals Context ... Fundamental Data Context\",\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Evidence regarding the dividend payment status of Amazon and Meta in 2025\",\n   \"present\": true,\n   \"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n   \"derivable_from_present\": false\n  },\n  {\n   \"item\": \"Evidence regarding the dividend payment status of Meta in 2025\",\n   \"present\": true,\n   \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n   \"derivable_from_present\": false\n  }\n ],\n \"opposing_evidence\": [\n  {\n   \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n   \"overturns_answer\": true,\n   \"why\": \"The proposed answer claims high-growth tech companies like Meta do not pay dividends, but the evidence shows Meta has a non-zero dividend yield (0.0009), indicating it does pay dividends.\"\n  }\n ],\n \"principle\": \"If the evidence directly contradicts the factual premise of the proposed answer (specifically that Meta pays no dividends), the answer is incorrect.\",\n \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] ... [META] ... Trading Signals Context ... Fundamental Data Context",
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 7.54
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Evidence that Amazon and Meta do not pay dividends in 2025\",\n      \"present\": true,\n      \"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that Amazon and Meta do not pay dividends in 2025\",\n      \"present\": true,\n      \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Evidence that Amazon and Meta are considered high-growth tech companies (contextual premise)\",\n      \"present\": true,\n      \"quote\": \"Question: Why don't high-growth tech companies (like Amazon, Meta) pay dividends in 2025?\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n      \"overturns_answer\": true,\n      \"why\": \"A dividend yield of 0.0009 indicates that Meta is paying a dividend, contradicting the premise that it does not pay dividends.\"\n    }\n  ],\n  \"principle\": \"Factual accuracy: The answer 'claim_true' asserts a false premise because one of the cited examples (Meta) has a non-zero dividend yield.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "Question: Why don't high-growth tech companies (like Amazon, Meta) pay dividends in 2025?",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 28.03
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Confirmation that Amazon (AMZN) does not pay dividends in 2025\",\n      \"present\": true,\n      \"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Confirmation that Meta (META) does not pay dividends in 2025\",\n      \"present\": true,\n      \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n      \"overturns_answer\": true,\n      \"why\": \"A dividend yield of 0.0009 (0.09%) indicates that Meta is paying a dividend, contradicting the claim that it does not pay dividends.\"\n    }\n  ],\n  \"principle\": \"Factual accuracy regarding current financial actions; if a company listed in the premise is paying a dividend, the universal negative claim 'do not pay dividends' is false.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 29.12
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence that AMZN and META are classified as 'high-growth tech companies'\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence explaining the strategic or financial reasons why these specific companies do not pay dividends in 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Dividend Yield: 0.0000\",\n\"overturns_answer\": false,\n\"why\": \"This confirms AMZN pays no dividend but does not explain why.\"\n},\n{\n\"quote\": \"F_Dividend Yield: 0.0009\",\n\"overturns_answer\": false,\n\"why\": \"This shows META pays a negligible dividend, which slightly contradicts the absolute claim that they 'don't pay dividends', but more importantly, it still fails to answer 'why'.\"\n}\n],\n\"principle\": \"The proposed answer is a binary truth value ('claim_true') while the question asks for a causal explanation ('Why'). Evidence showing the fact of non-payment is insufficient to support an answer that claims to explain the reason. The evidence provided contains no text regarding corporate strategy, cash flow allocation preferences, or growth reinvestment logic.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 26.75
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Evidence of the dividend yield or payment status for Amazon (AMZN) in 2025\",\n\"present\": true,\n\"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Evidence of the dividend yield or payment status for Meta (META) in 2025\",\n\"present\": true,\n\"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n\"overturns_answer\": true,\n\"why\": \"A dividend yield of 0.0009 indicates that Meta is paying a dividend (albeit a small one), which directly contradicts the claim that these companies do not pay dividends.\"\n}\n],\n\"principle\": \"Direct factual contradiction: The evidence shows Meta has a non-zero dividend yield, falsifying the universal negative claim in the answer.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 25.58
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Evidence that Amazon and Meta did not pay dividends in 2025\",\n    \"present\": true,\n    \"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence that Amazon and Meta did not pay dividends in 2025\",\n    \"present\": true,\n    \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Evidence linking high growth or cash flow retention to dividend policy for these specific companies in 2025\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n    \"overturns_answer\": true,\n    \"why\": \"A dividend yield of 0.0009 (approximately 0.09%) indicates that Meta did pay a small dividend, contradicting the absolute claim that they do not pay dividends.\"\n  }\n],\n\"principle\": \"Absolute claims ('do not pay') are overturned by any counter-example found in the evidence, even if the amount is negligible.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_true",
+   "final": "claim_true",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 25.17
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Confirmation that Amazon (AMZN) does not pay dividends in 2025.\",\n    \"present\": true,\n    \"quote\": \"[AMZN] ... F_Dividend Yield: 0.0000\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Confirmation that Meta (META) does not pay dividends in 2025.\",\n    \"present\": true,\n    \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Definition or context for what constitutes a 'dividend payment' versus a negligible yield.\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": true\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"[META] ... F_Dividend Yield: 0.0009\",\n    \"overturns_answer\": true,\n    \"why\": \"A non-zero dividend yield indicates that Meta is paying a dividend, directly contradicting the claim that these companies do not pay dividends.\"\n  }\n],\n\"principle\": \"Factual accuracy: The proposed answer claims 'false' to the premise that high-growth tech companies don't pay dividends. However, since one of the specific examples (Meta) has a non-zero yield, it is paying a dividend. Therefore, the statement that they *don't* pay dividends is factually incorrect for the set provided, making the claim 'false' actually correct in its rejection of the universal negative? No, wait. The question asks 'Why don't they pay...'. If Meta pays, the premise is false. The proposed answer is 'claim_false'. This means the AI is saying the premise 'They don't pay dividends' is false. Since Meta pays (0.0009), the premise IS false. So the answer 'claim_false' is actually CORRECT. Wait, let me re-read. \\n\\nQuestion: Why don't high-growth tech companies (like Amazon, Meta) pay dividends in 2025?\\nProposed Answer: \\\"claim_false\\\"\\n\\nIf the proposed answer is a label for the validity of the question's premise:\\nPremise: High-growth tech companies like AMZN and META do not pay dividends.\\nEvidence: AMZN yield 0.0000 (No dividend). META yield 0.0009 (Small but non-zero dividend).\\nIs the premise true? No, because Meta pays a dividend (even if small). So the premise is false.\\nTherefore, the label \\\"claim_false\\\" is the correct response to indicate the premise is invalid.\\n\\nLet's look at the opposing evidence instruction. I need to list evidence that points AGAINST the proposed answer.\\nThe proposed answer is \\\"claim_false\\\" (i.e., The statement 'they don't pay dividends' is false).\\nEvidence against this would be evidence showing they *do* not pay dividends, supporting the premise.\\nAMZN has 0.0000 yield. This supports the idea that AMZN doesn't pay. Does it overturn the answer? No, because Meta contradicts it.\\n\\nActually, usually in these datasets, \"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "verifier_invalid",
+   "verifier_decision": null,
+   "bad_quotes": [
+    "[AMZN] ... F_Dividend Yield: 0.0000",
+    "[META] ... F_Dividend Yield: 0.0009",
+    "[META] ... F_Dividend Yield: 0.0009"
+   ],
+   "seconds": 34.16
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The provided data does not support the claim that Meta pays no dividends, as its F_Dividend Yield is listed as 0.0009, whereas Amazon's yield is exactly 0.0000. While Amazon fits the description of a non-dividend payer in this dataset, Meta's presence with a non-zero yield makes the generalization for both companies false.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.27
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The fundamental data shows that while Amazon pays a zero dividend yield (0.0000), Meta does pay a small dividend with a yield of 0.0009, making the claim that high-growth tech companies do not pay dividends partially false. Both companies exhibit strong cash flow generation and positive returns on assets, suggesting they have the capacity to pay dividends but may prioritize reinvestment for growth.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Assets\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that they do not pay significant dividends. Both companies exhibit strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META) and positive returns on equity, suggesting capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they do not pay significant dividends in 2025. This aligns with their high Return on Equity (6.56% for AMZN, 10.42% for META) and strong Cash Flow/Assets ratios, indicating capital is likely retained for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.02
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"mixed\",\n\"rationale\": \"The evidence shows Amazon has a dividend yield of 0.0000, supporting the claim for that specific company. However, Meta displays a non-zero dividend yield of 0.0009, indicating it does pay dividends, which contradicts the generalization that these companies do not pay dividends at all.\",\n\"used_indicators\": [\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.03
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data supports the premise that these companies are not paying significant dividends, as Amazon's dividend yield is 0.0000 and Meta's is negligible at 0.0009. This aligns with their high-growth profiles, evidenced by strong cash flow generation relative to assets (Amazon: 0.0477, Meta: 0.0867) which are likely being reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.51
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data indicates that Amazon has a dividend yield of 0.0000, and Meta's yield is negligible at 0.0009, confirming they effectively do not pay dividends. This aligns with their high reinvestment profiles, evidenced by strong cash flow to assets ratios (0.0477 for AMZN, 0.0867 for META) which suggest capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, effectively confirming they do not pay significant dividends. This aligns with their high asset turnover (Sales/Assets) and strong cash flow generation, which are typically reinvested into growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.98
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The evidence indicates that Amazon pays no dividends (0.0000 yield), but Meta does pay a small dividend (0.0009 yield), contradicting the claim that high-growth tech companies like both do not pay dividends. Furthermore, the provided fundamental data does not explicitly link dividend policy to growth rates, only showing their respective financial metrics.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.1
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that they do not pay significant dividends. These companies exhibit high Return on Assets (6.95% for Meta vs 2.70% for Amazon) and strong Cash Flow to Assets ratios (0.0867 for Meta), indicating a preference for reinvesting capital into profitable growth opportunities rather than distributing cash to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.55
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they do not pay significant dividends. This aligns with their high Return on Equity (6.56% for AMZN, 10.42% for META) and strong Cash Flow/Assets ratios, suggesting capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming the premise that these companies do not pay significant dividends. This is consistent with their high-growth profiles, as evidenced by strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META) which is typically reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the premise that they do not pay significant dividends. This aligns with high-growth tech strategies where companies prioritize reinvesting cash flows (indicated by positive F_Cash Flow/Assets) into operations rather than distributing capital to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.63
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they do not pay significant dividends. This aligns with their high reinvestment profiles indicated by strong cash flow to assets ratios (AMZN: 0.0477, META: 0.0867) rather than shareholder payouts.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.04
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The evidence shows that Amazon pays no dividend (0.0000 yield), supporting the claim for high-growth tech companies like it. However, Meta does pay a small but non-zero dividend (0.0009 yield), contradicting the assertion that such companies do not pay dividends at all.\", \"used_indicators\": [\"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.04
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows that both Amazon and Meta have negligible or zero dividend yields (0.0000 for AMZN and 0.0009 for META) during the period. This aligns with their strong cash flow generation relative to assets (0.0477 for AMZN, 0.0867 for META), suggesting capital is retained for growth rather than distributed as dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.67
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The premise that these companies do not pay dividends is incorrect based on the provided data; Meta (META) shows a positive F_Dividend Yield of 0.0009, indicating it does distribute dividends. While Amazon's yield is 0.0000, the evidence refutes the blanket statement that neither pays dividends in this period.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.12
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they effectively do not pay dividends in 2025. This aligns with the typical strategy of high-growth tech companies to retain earnings for reinvestment rather than distributing cash to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, effectively confirming they do not pay significant dividends in 2025. This aligns with their high growth profiles, evidenced by strong cash flow generation (Amazon 4.77%, Meta 8.67%) and substantial long-term reversal indicators suggesting capital is being retained for future expansion rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"Long_Term_Reversal_13month_to_60month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.38
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided fundamental data for Amazon shows a Dividend Yield of 0.0000, which supports the premise that it does not pay dividends. However, Meta Platforms has a recorded Dividend Yield of 0.0009, indicating that it does distribute dividends, thereby contradicting the claim that both companies do not pay them.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.88
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that both Amazon and Meta have a Dividend Yield of 0.0000 or near-zero (0.0009), supporting the claim that they do not pay significant dividends. Instead, these high-growth tech companies exhibit strong profitability metrics like positive Return on Equity and Cash Flow/Assets, suggesting capital is retained for reinvestment rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.84
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the claim that these high-growth tech companies do not pay significant dividends. This aligns with their financial profiles showing strong cash flow assets (AMZN: 0.0477, META: 0.0867) which are typically reinvested for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.23
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta's is negligible at 0.0009, supporting the claim that these companies do not pay meaningful dividends. Despite strong medium-term momentum indicators, their capital allocation strategy appears focused on reinvestment rather than shareholder payouts, as evidenced by low or zero dividend yields.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.69
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a Dividend Yield of 0.0000, confirming it does not pay dividends in this period. Meta has a negligible yield of 0.0009, which is effectively zero for practical purposes, supporting the general claim that these high-growth tech companies do not distribute significant cash to shareholders via dividends.\",\n\"used_indicators\": [\"F_Dividend Yield\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.99
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Amazon's dividend yield is 0.0000 and Meta's is negligible at 0.0009, supporting the claim that these companies do not pay significant dividends. Despite strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META), the near-zero yields indicate capital is likely being retained for growth or reinvestment rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.43
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that both Amazon and Meta have effectively zero dividend yields (0.0000 and 0.0009 respectively), supporting the premise that they do not pay dividends in this period. As high-growth tech companies, their strategic focus appears to be on reinvesting capital for growth rather than distributing cash, evidenced by their strong momentum indicators and positive long-term trends despite short-term volatility.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that both Amazon and Meta have a dividend yield of 0.0000 and 0.0009 respectively, effectively indicating they do not pay significant dividends in 2025. This aligns with the high-growth profile suggested by their strong medium-term momentum indicators and substantial cash flow relative to assets.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.25
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the assertion that these high-growth tech companies do not pay significant dividends in 2025. This aligns with typical growth strategies where capital is retained for reinvestment rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"AMZN Fundamentals\",\n\"META Fundamentals\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta's is negligible at 0.0009, supporting the claim that these high-growth tech companies do not pay significant dividends in 2025. This aligns with their strong cash flow generation (F_Cash Flow/Assets > 0.04) which is likely being retained for growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the assertion that these companies do not pay significant dividends. This aligns with their high-growth profiles, indicated by strong cash flow to assets (0.0477 for AMZN, 0.0867 for META) which are likely reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.75
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the claim that these high-growth tech companies do not pay significant dividends. Both firms exhibit strong fundamentals like positive cash flow to assets, suggesting they reinvest profits for growth rather than distributing them.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.41
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the claim that these high-growth tech companies do not pay significant dividends in 2025. This aligns with their focus on retaining cash for growth, as evidenced by their positive cash flow to assets ratios (0.0477 for AMZN and 0.0867 for META) rather than distributing profits to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.05
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the claim that these high-growth tech companies do not pay significant dividends in 2025. This aligns with their focus on reinvesting capital into assets (indicated by Sales/Assets ratios) rather than distributing cash to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Sales/Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.93
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming they do not pay significant dividends in 2025. This aligns with their high growth metrics, such as strong medium-term momentum and positive cash flow to assets, suggesting capital is retained for expansion rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.15
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the claim that they do not pay significant dividends. This aligns with their high-growth profile, evidenced by strong medium-term momentum indicators (0.1546 for AMZN and 0.3276 for META) which suggest capital is being reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.87
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, confirming the claim that these companies do not pay significant dividends in 2025. This aligns with their high growth metrics, such as Meta's strong Return on Equity (10.42%) and Cash Flow/Assets (8.67%), suggesting capital is being reinvested rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.71
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that both Amazon and Meta have dividend yields effectively at zero (0.0000 and 0.0009 respectively), confirming they do not pay dividends in the specified period. This aligns with the behavior of high-growth tech companies that typically retain earnings to fund expansion, as evidenced by their strong cash flow relative to assets.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.37
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data shows that Amazon has a dividend yield of 0.0000, and Meta's is negligible at 0.0009, confirming that these high-growth tech companies are not paying significant dividends in 2025. This aligns with the general trend where such firms prioritize reinvestment for growth over returning cash to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.9
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data shows that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the claim that these companies do not pay significant dividends. This aligns with their high-growth profiles, evidenced by strong medium-term momentum indicators (AMZN: 0.1546, META: 0.3276) and robust cash flow generation relative to assets.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the claim that these high-growth tech companies do not pay significant dividends in 2025. This aligns with their strong cash flow generation (F_Cash Flow/Assets) which is likely reinvested into growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta's is negligible at 0.0009, indicating they do not pay significant dividends. This aligns with the high-growth profile evidenced by strong Cash Flow/Assets ratios (0.0477 for AMZN, 0.0867 for META), suggesting capital is retained for reinvestment rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.11
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a near-zero yield of 0.0009, indicating they do not pay significant dividends. This aligns with the evidence showing strong cash flow generation (Cash Flow/Assets) and positive returns on equity, suggesting capital is being retained for growth rather than distributed.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.59
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that both Amazon and Meta have negligible dividend yields (0.0000 and 0.0009 respectively), indicating they do not distribute significant cash to shareholders. This aligns with the high-growth strategy evidenced by their strong profitability metrics, such as positive Return on Equity and Cash Flow/Assets, suggesting retained earnings are prioritized for reinvestment.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, indicating they do not pay significant dividends. This aligns with their strong profitability metrics, such as positive Return on Equity (6.56% for AMZN, 10.42% for META) and Cash Flow/Assets, suggesting capital is retained for reinvestment.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.92
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta's is negligible at 0.0009, validating the statement that they do not pay significant dividends in 2025. Both companies exhibit strong profitability metrics, such as positive Return on Equity (AMZN: 0.0656, META: 0.1042) and Cash Flow/Assets, indicating capital is retained for growth rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.84
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that both Amazon and Meta have negligible Dividend Yields (0.0000 and 0.0009 respectively), indicating they do not pay significant dividends. This aligns with the strategy of high-growth tech companies to retain earnings, evidenced by their positive Cash Flow/Assets and Return on Equity, for reinvestment rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.88
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, indicating they do not pay significant dividends. Both companies exhibit strong profitability metrics, such as positive Return on Equity and Cash Flow/Assets ratios, which supports the strategy of retaining capital for reinvestment in high-growth opportunities rather than distributing it to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.08
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, effectively indicating no significant dividend payments. This aligns with their strong profitability metrics, such as positive Return on Equity (6.56% for AMZN, 10.42% for META) and Cash Flow/Assets ratios, suggesting capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.08
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_true\", \"rationale\": \"The fundamental data confirms that both Amazon and Meta have negligible dividend yields (0.0000 and 0.0009 respectively), indicating they do not distribute significant cash to shareholders. Instead, these companies demonstrate strong profitability through positive Return on Equity and Cash Flow/Assets ratios, suggesting capital is retained for reinvestment in high-growth opportunities rather than paid out as dividends.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that both Amazon and Meta have negligible dividend yields (0.0000 and 0.0009 respectively), indicating they do not distribute significant cash to shareholders. This aligns with the observed high Return on Equity and Cash Flow/Assets ratios, suggesting capital is being retained for reinvestment rather than paid out as dividends.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.41
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the assertion that they do not pay significant dividends. Both companies exhibit strong profitability metrics, such as positive Return on Assets (0.0270 for AMZN, 0.0695 for META) and Cash Flow/Assets, indicating capital is likely retained for growth rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.21
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta's is negligible at 0.0009, validating the assertion that they do not pay significant dividends. Furthermore, both companies exhibit strong profitability metrics such as positive Return on Equity (AMZN: 0.0656, META: 0.1042) and Cash Flow/Assets, which supports the rationale that capital is retained for reinvestment rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.56
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a near-zero yield of 0.0009, indicating they do not distribute significant cash to shareholders as dividends. This aligns with the high-growth profile suggested by their positive Cash Flow/Assets ratios (0.0477 for AMZN and 0.0867 for META), where capital is likely retained for reinvestment rather than payout.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.51
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta's is negligible at 0.0009, supporting the assertion that they do not pay meaningful dividends. Their strong cash flow generation (F_Cash Flow/Assets) and high Return on Equity suggest capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.65
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the assertion that these companies do not pay significant dividends in 2025. Both firms exhibit strong profitability metrics, such as positive Return on Equity (6.56% for Amazon, 10.42% for Meta) and healthy Cash Flow to Assets ratios, indicating that capital is being retained for reinvestment rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.48
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_true\", \"rationale\": \"The fundamental data explicitly lists Amazon's Dividend Yield as 0.0000 and Meta's as a negligible 0.0009, confirming that neither company paid significant dividends in the observed period. This aligns with their strong profitability metrics, such as Meta's higher Return on Equity (0.1042) and Cash Flow/Assets (0.0867), which support the strategy of retaining capital for growth rather than distributing it.\", \"used_indicators\": [\"F_Dividend Yield\", \"F_Return on Equity\", \"F_Cash Flow/Assets\"]}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, indicating they do not pay significant dividends in 2025. Both companies exhibit strong profitability metrics, such as positive Return on Assets (AMZN: 0.0270, META: 0.0695) and healthy Cash Flow/Assets ratios, which supports the strategy of retaining earnings for reinvestment rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Assets\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.22
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta's is negligible at 0.0009, supporting the premise that they do not pay significant dividends. Both companies exhibit strong profitability metrics, such as positive Return on Equity (6.56% for AMZN, 10.42% for META) and Cash Flow/Assets, indicating capital is retained for reinvestment rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's Dividend Yield as 0.0000 and Meta's as near-zero (0.0009), confirming that these companies do not pay significant dividends in 2025. This aligns with their high profitability metrics, such as positive Return on Equity and Cash Flow/Assets, which suggest capital is retained for reinvestment rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.58
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a Dividend Yield of 0.0000 and Meta has a negligible yield of 0.0009, effectively supporting the claim that they do not pay significant dividends. Both companies exhibit strong profitability metrics, such as positive Return on Equity (AMZN: 0.0656, META: 0.1042) and Cash Flow/Assets, which aligns with the strategy of retaining capital for growth rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Return on Equity\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.86
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly shows a 0.0000 dividend yield for AMZN and a negligible 0.0009 for META, confirming they do not pay significant dividends in this period. Despite strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META), these companies retain capital to fuel growth rather than distributing it to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, validating that they do not pay significant dividends. This aligns with their high cash flow generation (AMZN: 0.0477, META: 0.0867) and strong returns on equity, indicating capital is retained for growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible 0.0009, supporting the premise that they do not pay significant dividends. While technical indicators like RSI suggest short-term weakness for both stocks, the retained earnings implied by their high cash flow-to-assets ratios align with growth-oriented capital allocation strategies rather than shareholder distributions.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that they do not pay significant dividends. Both companies demonstrate strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META) and positive returns on equity, indicating capital is retained for growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.59
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible 0.0009 yield, directly supporting the premise that they do not pay significant dividends. Despite strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META), these companies retain capital for growth rather than distributing it to shareholders.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The provided fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the assertion that these high-growth tech companies do not pay significant dividends in 2025. This is consistent with their strong cash flow generation metrics (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META), indicating capital is likely retained for growth initiatives rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.38
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, supporting the assertion that they do not pay significant dividends in 2025. Both companies demonstrate strong cash flow generation relative to assets, indicating that capital is likely retained for reinvestment rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.1
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms Amazon has a 0.0000 dividend yield and Meta a negligible 0.0009, indicating they do not pay significant dividends despite strong cash flow generation (AMZN: 0.0477, META: 0.0867). While trading indicators like RSI (31.0 for AMZN, 27.9 for META) suggest short-term oversold conditions, the fundamental evidence supports the premise that capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"RSI\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.35
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's dividend yield as 0.0000 and Meta's as a negligible 0.0009, confirming they do not pay significant dividends in this period. While trading indicators like RSI suggest short-term price weakness, the fundamental evidence of high cash flow generation supports the strategy of retaining capital for growth rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that they do not pay significant dividends. Despite strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META), capital is retained for growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.9
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that AMZN has a dividend yield of 0.0000 and META has a negligible 0.0009, supporting the premise that they do not pay significant dividends. This aligns with their strong cash flow generation (AMZN: 0.0477, META: 0.0867) and high returns on equity, indicating capital is retained for reinvestment rather than distribution.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's dividend yield as 0.0000 and Meta's as a negligible 0.0009, confirming they do not pay significant dividends. This aligns with the observation that both companies retain capital for growth, evidenced by strong cash flow to assets ratios (0.0477 for AMZN, 0.0867 for META) rather than distributing profits.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.95
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's dividend yield as 0.0000 and Meta's as a negligible 0.0009, confirming they do not pay significant dividends in 2025. This aligns with their high cash flow generation and strong returns on equity, indicating capital is retained for growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.82
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, directly supporting the premise that they do not pay significant dividends. Both companies exhibit strong cash flow generation and positive returns on equity, indicating capital is retained for growth rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.34
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that these high-growth tech companies do not pay significant dividends in 2025. Both firms demonstrate strong cash flow generation (AMZN: 0.0477, META: 0.0867) and positive returns on equity, indicating capital is likely retained for reinvestment rather than distributed to shareholders.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.79
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that they do not pay significant dividends. While technical indicators like RSI and MACD suggest short-term price weakness or reversals, these trading signals are irrelevant to the structural capital allocation decisions reflected in the fundamental dividend yields.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, supporting the premise that they do not pay significant dividends in 2025. Both companies exhibit strong cash flow generation relative to assets (0.0477 for AMZN and 0.0867 for META), which aligns with the strategy of retaining capital for growth rather than distributing it.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.21
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly shows Amazon with a 0.0000 dividend yield and Meta with a negligible 0.0009 yield, confirming they do not pay significant dividends in this period. This aligns with the strategy of retaining capital for growth, evidenced by their strong cash flow generation (F_Cash Flow/Assets of 0.0477 for AMZN and 0.0867 for META) and positive returns on equity.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.3
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly shows Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, confirming they do not pay significant dividends in this period. Both companies demonstrate strong cash flow generation relative to assets (AMZN: 0.0477, META: 0.0867), supporting the rationale that capital is retained for growth rather than distributed.\",\n\"used_indicators\": [\n\"F_Dividend Yield\",\n\"F_Cash Flow/Assets\",\n\"F_Return on Equity\"\n]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.0
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data confirms that Amazon has a dividend yield of 0.0000 and Meta has a negligible yield of 0.0009, directly supporting the claim that they do not pay significant dividends. Additionally, both companies demonstrate strong cash flow generation (AMZN: 0.0477, META: 0.0867) and positive returns on equity, indicating that capital is being retained for growth initiatives rather than distributed to shareholders.\",\n\"used_indicators\": [\"F_Dividend Yield\", \"F_Cash Flow/Assets\", \"F_Return on Equity\"]\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.41
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the data points for Amazon (0.0000) and Meta (0.0009). However, the conclusion that the generalization is 'false' because Meta has a non-zero yield is technically flawed; a yield of 0.0009 is negligible and functionally equivalent to no dividend in standard financial contexts, meaning the claim that they 'don't pay dividends' (in any material sense) remains largely supported.\",\n  \"check_b\": \"Analyst B correctly interprets the near-zero yields (0.0000 and 0.0009) as evidence that these companies do not pay significant dividends. The analyst also correctly links this to their high-growth status, supported by positive ROE and Cash Flow metrics indicating capital retention for reinvestment rather than distribution.\",\n  \"label\": \"claim_true\",\n  \"rationale\": \"The fundamental data shows Amazon's dividend yield is exactly 0.0000 and Meta's is 0.0009, which is negligible and effectively zero in practical terms. This supports the claim that these high-growth tech companies do not pay dividends, prioritizing capital retention for growth instead.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.89
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies the dividend yields for AMZN (0.0000) and META (0.0009). However, labeling the claim as 'mixed' or 'partially false' is weak because a yield of 0.0009 is effectively zero in financial terms regarding significant income generation. The statement that they 'do not pay dividends' is colloquially accurate for high-growth tech strategies, even if technically META pays a trivial amount.\",\n\"check_b\": \"Analyst B correctly identifies the dividend yields and interprets 0.0009 as 'negligible,' which aligns with standard financial analysis where such low yields are treated as non-existent for income-focused claims. The reasoning that strong cash flows are reinvested rather than distributed is supported by the high growth context and negligible yield data.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows Amazon has a 0.0000 dividend yield and Meta has a 0.0009 yield, which is financially negligible and supports the characterization that these companies do not pay significant dividends. The strong cash flow metrics (AMZN: 0.0477, META: 0.0867) combined with near-zero yields indicate capital is prioritized for reinvestment over distribution, validating the claim.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.29
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the dividend yields (0.0000 for AMZN, 0.0009 for META) from the fundamental data, confirming the factual premise that these companies do not pay meaningful dividends.\",\n\"check_b\": \"Analyst B correctly cites the dividend yields and accurately reports the Cash Flow/Assets ratios (0.0477 for AMZN, 0.0867 for META), providing valid evidence for the capital allocation argument.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly shows a dividend yield of 0.0000 for Amazon and a negligible 0.0009 for Meta, confirming they do not pay significant dividends in 2025. Both analysts correctly interpreted this evidence to support the claim.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 15.85
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies the dividend yields for AMZN (0.0000) and META (0.0009) from the fundamental data, confirming they do not pay significant dividends. The analyst's inference regarding retained earnings for growth is a plausible interpretation of the high ROE and cash flow metrics provided, though it extends beyond strict factual verification.\",\n\"check_b\": \"Analyst B correctly identifies the dividend yields for AMZN and META from the evidence. The conclusion that these companies do not distribute significant cash via dividends is directly supported by the near-zero yield figures in the data.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's Dividend Yield as 0.0000 and Meta's as 0.0009, which are effectively zero. This evidence directly supports the claim that these companies do not pay significant dividends in the given period.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.2
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies Amazon's dividend yield as 0.0000 and Meta's as 0.0009 from the provided data. However, the analyst incorrectly interprets a yield of 0.0009 (0.09%) as a contradiction to the claim that these companies 'don't pay dividends.' In financial analysis, such a negligible yield is functionally equivalent to zero and does not represent a meaningful dividend policy; thus, the evidence supports the generalization.\",\n\"check_b\": \"Analyst B correctly identifies the dividend yields for both Amazon (0.0000) and Meta (0.0009). The analyst correctly interprets Meta's yield as negligible and links the lack of significant payouts to high cash flow metrics (F_Cash Flow/Assets), which supports the premise that capital is retained rather than distributed. This interpretation aligns with standard financial definitions where near-zero yields are treated as non-existent for general classification.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, which is functionally zero in the context of high-growth tech companies. Both firms exhibit strong cash flow generation (0.0477 and 0.0867 respectively), supporting the inference that capital is retained for growth rather than distributed as significant dividends.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.5
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies the dividend yields from the fundamental data (0.0000 for AMZN, 0.0009 for META). The inference that high cash flow generation supports a strategy of reinvestment rather than distribution is consistent with the provided financial metrics and standard corporate finance principles for high-growth firms.\",\n  \"check_b\": \"Analyst B correctly identifies the dividend yields. However, the reasoning linking 'strong momentum indicators' to the strategic decision not to pay dividends is logically flawed; trading indicators like MACD or RSI reflect market price action and sentiment, not internal capital allocation strategies or business fundamentals.\",\n  \"label\": \"claim_true\",\n  \"rationale\": \"The fundamental data explicitly shows near-zero dividend yields for both Amazon (0.0000) and Meta (0.0009), confirming they do not pay significant dividends in this period. Analyst A provides the correct economic rationale (reinvestment of strong cash flows), whereas Analyst B incorrectly attributes the dividend policy to trading momentum indicators.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.78
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the dividend yields (0.0000 for AMZN, 0.0009 for META) from the fundamental data, confirming they do not pay significant dividends. The reasoning linking low dividends to high cash flow/asset ratios is supported by the provided financial metrics.\",\n\"check_b\": \"Analyst B correctly cites the dividend yields. However, the claim that this aligns with 'high-growth profile suggested by... strong medium-term momentum indicators' is a weak logical link; while the momentum data exists (0.1546 and 0.3276), dividend policy is fundamentally driven by capital allocation strategies and cash flows (as cited in Analyst A) rather than short-to-medium term price momentum indicators.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's dividend yield as 0.0000 and Meta's as 0.0009, confirming that neither company pays a significant dividend. This factual evidence directly supports the claim that these companies do not pay dividends in the specified period.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 20.91
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the dividend yields (0.0000 and 0.0009) as evidence that these companies do not pay significant dividends. However, the explanation linking this to 'high asset turnover' is weak; while AMZN has a higher Sales/Assets ratio than META, both are below 1.0, which is not typically characterized as 'high' in general financial contexts compared to retail or utilities, though acceptable for tech. The core factual claim about dividend absence is supported.\",\n\"check_b\": \"Analyst B correctly cites the dividend yields (0.0000 and 0.0009) as evidence supporting the assertion that these companies do not pay significant dividends. The reasoning regarding capital retention for growth aligns with standard financial theory for high-growth firms and is consistent with the provided data showing strong cash flow generation relative to assets.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly shows Amazon's dividend yield is 0.0000 and Meta's is 0.0009, which confirms they do not pay significant dividends in the specified period. Both analysts correctly identify this evidence and provide a plausible strategic reason (reinvestment for growth) consistent with the high cash flow metrics observed.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.41
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that Amazon has a 0.0000 yield and Meta has a 0.0009 yield from the data. However, their conclusion that this 'contradicts' the claim is weak because a 0.0009 yield is effectively zero in practical terms, meaning both companies are functionally non-dividend payers relative to typical income stocks. The assertion that the data doesn't link policy to growth is accurate but misses the contextual implication of the question.\",\n\"check_b\": \"Analyst B correctly identifies the dividend yields for both companies (0.0000 and 0.0009) and accurately characterizes Meta's yield as negligible, supporting the general premise that these companies do not pay significant dividends. The inference regarding cash flow retention is a reasonable interpretation of high growth metrics combined with low distribution, although the data does not explicitly state management intent.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The evidence shows Amazon has a 0.0000 dividend yield and Meta has a negligible 0.0009 yield, confirming that neither company pays significant dividends in 2025. This supports the claim that high-growth tech companies like these do not distribute substantial cash to shareholders via dividends.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.72
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly cites the dividend yields (0.0000 for AMZN, 0.0009 for META) from the fundamental data, confirming the factual premise that they do not pay significant dividends. The attribution of this behavior to high-growth profiles and cash flow reinvestment is a standard financial interpretation supported by the strong Cash Flow/Assets ratios provided.\",\n\"check_b\": \"Analyst B correctly cites the dividend yields and ROA/Cash Flow metrics from the data. However, citing Amazon's ROA of 2.70% as evidence of 'high Return on Assets' or profitable growth preference is factually weak compared to Meta's 6.95%, though the core conclusion about dividend policy remains supported by the yield data.\",\n\"label\": \"claim_true\",\n\"rationale\": \"The fundamental data explicitly lists Amazon's dividend yield as 0.0000 and Meta's as 0.0009, which empirically supports the claim that these companies do not pay significant dividends in 2025. Both analysts correctly identified this key piece of evidence.\"\n}",
+   "parsed_label": "claim_true",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 22.03
+  }
+ ],
+ "seconds": 401.5
+}

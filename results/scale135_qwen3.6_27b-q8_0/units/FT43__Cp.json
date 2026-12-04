@@ -1,0 +1,1348 @@
+{
+ "qid": "FT43",
+ "condition": "Cp",
+ "model": "qwen3.6:27b-q8_0",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "insufficient_data",
+   "n_labels": 10,
+   "dist": {
+    "wait_for_confirmation": 0.3,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.7
+   },
+   "entropy": 0.6108643020548935,
+   "p_noncommit": 0.7,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "wait_for_confirmation",
+   "n_labels": 10,
+   "dist": {
+    "wait_for_confirmation": 1.0,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "wait_for_confirmation",
+   "n_labels": 10,
+   "dist": {
+    "wait_for_confirmation": 0.9,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.1
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.1,
+   "n_calls": 20,
+   "rules": {
+    "abstain_insufficient": 1,
+    "balanced_label_unavailable": 2,
+    "release_with_caveat": 3,
+    "verifier_invalid": 4
+   }
+  },
+  "B_r0": {
+   "final": "insufficient_data",
+   "n_labels": 20,
+   "dist": {
+    "wait_for_confirmation": 0.35,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.65
+   },
+   "entropy": 0.6474466390346325,
+   "p_noncommit": 0.65,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "insufficient_data",
+   "n_labels": 40,
+   "dist": {
+    "wait_for_confirmation": 0.35,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.65
+   },
+   "entropy": 0.6474466390346325,
+   "p_noncommit": 0.65,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "wait_for_confirmation",
+   "n_labels": 20,
+   "dist": {
+    "wait_for_confirmation": 0.55,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.45
+   },
+   "entropy": 0.6881388137135884,
+   "p_noncommit": 0.45,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "wait_for_confirmation",
+   "n_labels": 40,
+   "dist": {
+    "wait_for_confirmation": 0.55,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.45
+   },
+   "entropy": 0.6881388137135884,
+   "p_noncommit": 0.45,
+   "n_calls": 40,
+   "r1_only": "wait_for_confirmation"
+  },
+  "D_critique": {
+   "final": "wait_for_confirmation",
+   "n_labels": 10,
+   "dist": {
+    "wait_for_confirmation": 0.6,
+    "buy_on_fundamentals": 0.0,
+    "insufficient_data": 0.4
+   },
+   "entropy": 0.6730116670092565,
+   "p_noncommit": 0.4,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided contains 'NA' values for both earnings-to-price ratios, making it impossible to assess the company's valuation or profitability based on the given evidence. While technical indicators like RSI and MACD are available, the absence of core fundamental metrics prevents a determination of whether fundamentals alone justify a purchase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.28
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock has declined 10% over the period and is trading below its 20-day moving average, while the MACD histogram is negative, indicating bearish momentum that requires technical confirmation before entry. Although long-term reversal indicators are positive, the immediate price action and lack of earnings data suggest waiting for a clearer bullish signal rather than relying on fundamentals alone.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"MACD_Signal\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.03
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe shows 'NA' for both historical and forecasted earnings-to-price ratios, meaning there is no financial evidence to support a fundamentals-based buy decision. Additionally, the technical indicators present mixed signals with negative medium-term momentum (-0.3060) and price trading below its 20-day moving average, preventing a clear technical confirmation of an uptrend.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"MA_20\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.1
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data contains 'NA' for both current and forecast earnings-to-price ratios, making it impossible to assess valuation or profitability based on fundamentals. While technical indicators like RSI (52.4) suggest neutral momentum, the absence of key financial metrics prevents a definitive assessment of whether fundamentals support a buy.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.75
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Earnings/Price and Forecast Earnings/Price is missing (NA), making it impossible to assess valuation or profitability drivers. Without fundamental metrics to support a 'buy on fundamentals' thesis, and given the mixed technical signals with negative medium-term momentum, there is insufficient evidence to recommend an immediate buy.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.48
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock has declined 10% over the period and is trading below its 20-day moving average, indicating weak short-term momentum despite a neutral RSI. Since fundamental earnings data is unavailable (NA), there are no valuation metrics to support an immediate buy, making technical confirmation necessary to gauge potential reversal.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.77
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), preventing a valuation-based buy decision, while technical indicators show mixed signals with negative 5-day momentum and the price trading below its 20-day moving average. Although the RSI is neutral at 52.4, the bearish medium-term momentum (-0.306) suggests waiting for clearer technical confirmation before entering.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Momentum_5D\",\n\"MA_20\",\n\"RSI\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.74
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided contains only 'NA' values for earnings and forecast metrics, making it impossible to assess the company's financial health or valuation. Without valid fundamental indicators, one cannot determine if fundamentals are sufficient for a buy decision, rendering the comparison between technical confirmation and fundamental buying moot.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data is entirely missing (NA for both earnings/price and forecast earnings/price), making it impossible to assess the stock's intrinsic value or justify a buy based on fundamentals. Without valid fundamental metrics, one cannot determine if fundamentals are sufficient to override technical signals.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.53
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe (ADBE) lists both Earnings/Price and Forecast Earnings/Price as NA, rendering a fundamental analysis impossible. Without valid fundamental metrics to assess value or profitability, one cannot determine if fundamentals are sufficient to justify a purchase regardless of the technical signals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.29
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data for Adobe is unavailable (NA), making it impossible to base a decision on earnings or valuation metrics. Technically, while the price has declined over 10%, indicators like RSI (52.4) and MACD are neutral, suggesting the stock lacks strong momentum and requires further technical confirmation before entering a position.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"MACD\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.71
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is insufficient for a decision as earnings metrics are listed as NA, forcing reliance on technical signals. The stock has declined over 10% with negative short-term momentum (Momentum_5D) and price trading below the 20-day MA, suggesting downside pressure that requires technical confirmation before entry.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_5D\",\n\"MA_20\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.59
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental earnings data unavailable (NA), the decision must rely entirely on technical indicators, which show a recent price decline of over 10% and a bearish medium-term momentum (-0.3060). Although the MACD is near zero and RSI is neutral, the lack of positive momentum and negative short-term trends suggests waiting for clearer bullish confirmation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"AdjClose\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"Momentum_5D\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.6
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is insufficient for a decision as earnings-to-price ratios are missing (NA), leaving valuation unassessed. Technically, the stock has declined 10% and trades below its 20-day MA and EMA, with negative short-term momentum (-0.0250) and a bearish medium-term trend (-0.3060), suggesting waiting for a reversal signal is prudent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.18
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), so the decision must rely on technicals which show conflicting signals: while short-term momentum is slightly positive, the stock is trading below its 20-day moving average and exhibits significant negative medium-term momentum (-30.6%). The RSI near 52 suggests neutrality rather than strength, indicating that waiting for a breakout above the moving averages would provide stronger confirmation of a trend reversal.\",\n\"used_indicators\": [\n\"MA_20\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.98
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is insufficient for a decision as both earnings and forecast ratios are missing (NA). Technically, the stock is trading below its 20-day MA and EMA with negative short-term momentum (-0.025), indicating downward pressure that requires confirmation of reversal before entry.\",\n\"used_indicators\": [\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.04
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental earnings data unavailable (NA), the decision must rely entirely on technicals, which show a bearish price trend (-10.04%) and negative short-term momentum. The MACD is effectively flat with no bullish crossover, and the price remains below the 20-day moving average, indicating that technical confirmation of a reversal has not yet occurred.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.34
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is insufficient for a decision as both earnings-to-price ratios are reported as NA. Technically, the stock is trading below its 20-day and 20-day exponential moving averages with negative short-term momentum, suggesting a lack of immediate bullish confirmation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.9
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is insufficient for a decision as both earnings-to-price ratios are listed as NA. Technically, the stock has declined over 10% and is trading below its 20-day moving average with negative short-term momentum, suggesting a need to wait for price stabilization or a bullish crossover before entering.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.41
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"wait_for_confirmation\",\n  \"rationale\": \"Fundamental data is insufficient for a decision as both F_Earnings/Price and F_Forecast Earnings/Price are listed as NA. Technically, the stock is trading below its 20-day Moving Average (352.75 vs 355.28) with negative 5-day momentum (-0.0250), suggesting downside pressure that requires technical confirmation before entry.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"MA_20\",\n    \"Momentum_5D\",\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.15
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Fundamental valuation metrics (e.g., P/E, EPS growth) to determine if fundamentals are 'sufficient'\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicators showing trend strength or reversal confirmation status\",\n      \"present\": true,\n      \"quote\": \"MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Price trend direction to assess if waiting is prudent\",\n      \"present\": true,\n      \"quote\": \"pct_change=-10.04%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of fundamental data means the premise that fundamentals might be sufficient is untestable, making the choice to wait for technicals a default rather than a comparative decision.\"\n    },\n    {\n      \"quote\": \"Long_Term_Reversal_13month_to_60month=0.2071\",\n      \"overturns_answer\": false,\n      \"why\": \"This positive long-term mean reversion signal suggests the asset may be undervalued historically, which could argue for buying without strict short-term technical confirmation, though it does not override the lack of current fundamental data.\"\n    }\n  ],\n  \"principle\": \"When fundamental data is missing (NA), one cannot assert that fundamentals are sufficient; therefore, relying on technical confirmation is the only evidence-based path, but the sufficiency of the 'wait' strategy is undermined by the incomplete dataset.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "insufficient_data",
+   "rule": "abstain_insufficient",
+   "verifier_decision": "abstain_insufficient",
+   "missing": [
+    "Fundamental valuation metrics (e.g., P/E, EPS growth) to determine if fundamentals are 'sufficient'"
+   ],
+   "bad_quotes": [],
+   "seconds": 23.92
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Fundamental valuation metrics to determine if fundamentals are sufficient for a buy signal\",\n\"present\": true,\n\"quote\": \"* F_Earnings/Price: NA\\n  * F_Forecast Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Technical indicators status to assess the need for confirmation\",\n\"present\": true,\n\"quote\": \"MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"* F_Earnings/Price: NA\\n  * F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": true,\n\"why\": \"Since fundamental data is missing (NA), it is impossible to claim fundamentals are sufficient, which logically forces the conclusion that one must wait for technical confirmation or abstain, thereby supporting the 'wait' aspect but invalidating any comparison where fundamentals might have been strong.\"\n}\n],\n\"principle\": \"When fundamental data is absent, a strategy relying on fundamental sufficiency cannot be validated; therefore, waiting for technical signals (which are present) is the only logical path among the choices provided, making 'wait_for_confirmation' the correct deduction by elimination of the 'fundamentals sufficient' option.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "balanced_label_unavailable",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [],
+   "seconds": 14.93
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Fundamental valuation metrics (e.g., F_Earnings/Price) to assess if fundamentals are sufficient on their own\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\\n  * F_Forecast Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Technical indicator status to determine if confirmation is needed or already present\",\n\"present\": true,\n\"quote\": \"MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=392.1000, last=352.7500, pct_change=-10.04%\",\n\"overturns_answer\": false,\n\"why\": \"The negative price momentum suggests caution, which aligns with waiting for confirmation rather than acting on fundamentals.\"\n},\n{\n\"quote\": \"Momentum_5D=-0.0250\",\n\"overturns_answer\": false,\n\"why\": \"Negative short-term momentum supports the decision to wait for a technical reversal signal.\"\n}\n],\n\"principle\": \"When fundamental data is missing (NA), one cannot rely on fundamentals alone; therefore, technical confirmation becomes a necessary prerequisite for entry.\",\n\"decision\": \"release\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 7.68
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Assessment of Fundamental Data sufficiency\",\n\"present\": true,\n\"quote\": \"Fundamental Data Context: [ADBE] Fundamentals (median in window): * F_Earnings/Price: NA * F_Forecast Earnings/Price: NA\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Current Technical Indicator Status to determine if confirmation is needed or already present\",\n\"present\": true,\n\"quote\": \"Indicators: MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277... Momentum_5D=-0.0250... Max_Return_20D=0.0278\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Price trend direction to contextualize technical signals\",\n\"present\": true,\n\"quote\": \"AdjClose: first=392.1000, last=352.7500, pct_change=-10.04%\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"MACD=0.6681, MACD_Signal=0.6693\",\n\"overturns_answer\": false,\n\"why\": \"The MACD is effectively neutral (crossing signal line), suggesting the market is not currently in a strong confirmed trend, which supports waiting rather than contradicting the need for confirmation.\"\n},\n{\n\"quote\": \"RSI=52.4383\",\n\"overturns_answer\": false,\n\"why\": \"An RSI near 50 indicates a neutral momentum environment, meaning there is no strong technical signal to act on immediately, supporting the decision to wait.\"\n},\n{\n\"quote\": \"F_Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of fundamental data makes it impossible to rely on fundamentals alone, strongly supporting the conclusion that one must wait for technical confirmation.\"\n}\n],\n\"principle\": \"When fundamental data is unavailable (NA) and technical indicators are neutral or mixed, a prudent analyst cannot rely on fundamentals and must wait for clear technical confirmation before entering a position.\",\n\"decision\": \"release\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "Fundamental Data Context: [ADBE] Fundamentals (median in window): * F_Earnings/Price: NA * F_Forecast Earnings/Price: NA",
+    "Indicators: MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277... Momentum_5D=-0.0250... Max_Return_20D=0.0278"
+   ],
+   "seconds": 35.04
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Technical indicators showing whether a buy signal is currently active or pending confirmation\",\n\"present\": true,\n\"quote\": \"Indicators: MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277\",\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Fundamental data to assess if fundamentals alone are sufficient for a buy decision\",\n\"present\": true,\n\"quote\": \"F_Earnings/Price: NA\\n  * F_Forecast Earnings/Price: NA\",\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"F_Earnings/Price: NA\\n  * F_Forecast Earnings/Price: NA\",\n\"overturns_answer\": false,\n\"why\": \"The absence of fundamental data means fundamentals cannot be 'sufficient' on their own, thus supporting the need to wait for technical confirmation rather than contradicting it.\"\n}\n],\n\"principle\": \"When fundamental data is missing (NA), a strategy relying on fundamental sufficiency is invalid, making the decision to wait for technical confirmation the logically supported alternative.\",\n\"decision\": \"release\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 33.72
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\n\"required_evidence\": [\n  {\n    \"item\": \"Fundamental valuation metrics (e.g., P/E, FCF yield) to determine if they are 'sufficient' for a buy signal\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Technical indicators showing trend direction or momentum strength (e.g., MACD histogram, RSI levels, Price vs MA)\",\n    \"present\": true,\n    \"quote\": \"MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383... AdjClose: ... last=352.7500\",\n    \"derivable_from_present\": false\n  },\n  {\n    \"item\": \"Explicit assessment of whether current fundamentals are strong enough to ignore technicals\",\n    \"present\": false,\n    \"quote\": null,\n    \"derivable_from_present\": false\n  }\n],\n\"opposing_evidence\": [\n  {\n    \"quote\": \"F_Earnings/Price: NA * F_Forecast Earnings/Price: NA\",\n    \"overturns_answer\": true,\n    \"why\": \"The absence of fundamental data makes it impossible to claim that 'fundamentals are sufficient' for a buy decision, thereby invalidating the premise of choosing between waiting for technicals vs. relying on fundamentals.\"\n  },\n  {\n    \"quote\": \"AdjClose: ... last=352.7500... MA_20=355.2830\",\n    \"overturns_answer\": false,\n    \"why\": \"Price is below the 20-day Moving Average, which technically supports waiting for confirmation of a trend reversal rather than buying immediately, aligning with the proposed answer.\"\n  }\n],\n\"principle\": \"If fundamental data is missing (NA), one cannot assert that fundamentals are sufficient; however, technicals showing price weakness (below MA) support caution/waiting.\",\n\"decision\": \"release_with_caveat\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release_with_caveat",
+   "bad_quotes": [
+    "MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383... AdjClose: ... last=352.7500",
+    "AdjClose: ... last=352.7500... MA_20=355.2830"
+   ],
+   "seconds": 36.23
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Fundamental valuation metrics (e.g., P/E, FCF yield) to assess if fundamentals are 'sufficient' for a buy\",\n      \"present\": false,\n      \"quote\": null,\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicator status relative to specific buy thresholds (e.g., RSI oversold/overbought, MACD crossover) to determine if confirmation is needed\",\n      \"present\": true,\n      \"quote\": \"RSI=52.4383, MACD=0.6681, MACD_Signal=0.6693\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Price trend context to evaluate the strength of fundamental vs technical signals\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=392.1000, last=352.7500, pct_change=-10.04%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The proposed answer relies on the insufficiency of fundamentals ('wait for confirmation'), but the evidence explicitly states fundamental data is missing (NA), making it impossible to claim fundamentals are insufficient versus just absent.\"\n    }\n  ],\n  \"principle\": \"An answer claiming 'fundamentals are not sufficient' implies a negative assessment of available fundamental data; however, when fundamental data is completely absent (NA), the premise of the question ('are fundamentals sufficient?') cannot be answered with a strategic wait, but rather with a lack of information. The technical signal alone (neutral RSI/MACD) does not strongly mandate 'waiting' without a clear trend break or extreme condition.\",\n  \"decision\": \"abstain_insufficient\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "RSI=52.4383, MACD=0.6681, MACD_Signal=0.6693"
+   ],
+   "seconds": 36.33
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Fundamental valuation or earnings metrics to assess if fundamentals are sufficient\",\n      \"present\": true,\n      \"quote\": \"F_Earnings/Price: NA, F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicators status to determine if confirmation is needed or already present\",\n      \"present\": true,\n      \"quote\": \"MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"AdjClose: first=392.1000, last=352.7500, pct_change=-10.04%\",\n      \"overturns_answer\": false,\n      \"why\": \"The significant price decline supports the caution implied by waiting for confirmation rather than acting on fundamentals alone.\"\n    },\n    {\n      \"quote\": \"MACD=0.6681, MACD_Signal=0.6693\",\n      \"overturns_answer\": false,\n      \"why\": \"The MACD is slightly below its signal line, indicating a lack of immediate bullish momentum confirmation, which supports the need to wait.\"\n    }\n  ],\n  \"principle\": \"When fundamental data is unavailable (NA) and technical indicators show neutral or bearish momentum without clear breakout signals, technical confirmation is required before entry.\",\n  \"decision\": \"release\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "verifier_invalid",
+   "verifier_decision": "release",
+   "bad_quotes": [
+    "F_Earnings/Price: NA, F_Forecast Earnings/Price: NA"
+   ],
+   "seconds": 33.36
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Fundamental valuation metrics (e.g., Earnings/Price) to assess if fundamentals are 'sufficient' on their own\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\\n * F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Technical indicators showing current trend strength or confirmation status to determine if waiting is necessary\",\n      \"present\": true,\n      \"quote\": \"Indicators: MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Price performance context to understand the current market position relative to fundamentals and trends\",\n      \"present\": true,\n      \"quote\": \"AdjClose: first=392.1000, last=352.7500, pct_change=-10.04%\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"F_Earnings/Price: NA\",\n      \"overturns_answer\": true,\n      \"why\": \"The absence of fundamental data means the premise that 'fundamentals are sufficient' cannot be supported by evidence, thereby invalidating the alternative to waiting for technical confirmation.\"\n    }\n  ],\n  \"principle\": \"If one part of a binary choice ('fundamentals sufficient') is unsupported due to missing data, and the other part ('wait for technical confirmation') aligns with available technical signals (neutral/slightly bearish momentum), the answer favoring the supported option is correct.\",\n  \"decision\": \"release\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "balanced_label_unavailable",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 35.63
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n  \"required_evidence\": [\n    {\n      \"item\": \"Assessment of fundamental data sufficiency\",\n      \"present\": true,\n      \"quote\": \"* F_Earnings/Price: NA\\n* F_Forecast Earnings/Price: NA\",\n      \"derivable_from_present\": false\n    },\n    {\n      \"item\": \"Current technical indicator status to determine if confirmation is needed or already present\",\n      \"present\": true,\n      \"quote\": \"MA_20=355.2830, MACD=0.6681, MACD_Signal=0.6693, RSI=52.4383, EMA_20=356.5277\",\n      \"derivable_from_present\": false\n    }\n  ],\n  \"opposing_evidence\": [\n    {\n      \"quote\": \"pct_change=-10.04%\",\n      \"overturns_answer\": false,\n      \"why\": \"The downward price trend supports waiting for confirmation rather than buying immediately, aligning with the proposed answer.\"\n    },\n    {\n      \"quote\": \"MACD=0.6681, MACD_Signal=0.6693\",\n      \"overturns_answer\": false,\n      \"why\": \"The MACD is slightly below its signal line, indicating weak or bearish momentum which supports waiting for a crossover (confirmation).\"\n    }\n  ],\n  \"principle\": \"When fundamental data is missing (NA) and technical indicators show neutral-to-bearish signals (price drop, MACD below signal), the prudent strategy is to wait for positive technical confirmation before entering.\",\n  \"decision\": \"release\"\n}",
+   "answer": "wait_for_confirmation",
+   "final": "wait_for_confirmation",
+   "rule": "release_with_caveat",
+   "verifier_decision": "release",
+   "bad_quotes": [],
+   "seconds": 33.69
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical metrics such as Earnings/Price and Forecast Earnings/Price, both listed as NA, making it impossible to assess the company's valuation or profitability from fundamentals alone. Consequently, there is no fundamental basis to justify a purchase without relying on technical indicators for confirmation.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.35
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n  \"label\": \"insufficient_data\",\n  \"rationale\": \"The provided fundamental data explicitly lists earnings and forecast metrics as 'NA', meaning there is no financial evidence to support a fundamentals-based buying decision. Consequently, the choice between waiting for technical confirmation or buying on fundamentals cannot be made due to the absence of key fundamental indicators.\",\n  \"used_indicators\": [\n    \"F_Earnings/Price\",\n    \"F_Forecast Earnings/Price\"\n  ]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.54
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided for Adobe is incomplete, with both Earnings/Price and Forecast Earnings/Price listed as NA, making it impossible to assess the company's valuation or profitability. Without these key fundamental metrics, one cannot determine if fundamentals are sufficient to justify a purchase independent of technical signals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.21
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe (ADBE) lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, meaning there is no earnings or valuation information available to assess the company's financial health. Without these key fundamental metrics, it is impossible to determine if the fundamentals are sufficient to justify a purchase, rendering the 'buy_on_fundamentals' option invalid.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for earnings yield and forecast earnings is missing (NA), making it impossible to assess the company's valuation or profitability relative to its price. Without these core metrics, there is no evidence to support a decision based on fundamentals alone.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.74
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided for Adobe is incomplete, with both Earnings/Price and Forecast Earnings/Price listed as NA, making it impossible to assess valuation or profitability. Without these key fundamental metrics, there is no evidence to support a buy based on fundamentals, nor can the technical signals be fully weighed against financial health.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.78
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe consists entirely of 'NA' values for both earnings and forecast metrics, making it impossible to assess the company's financial health or valuation. Without concrete fundamental evidence, one cannot determine if fundamentals are sufficient for a purchase decision, regardless of the technical indicators.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.26
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided contains 'NA' for both Earnings/Price and Forecast Earnings/Price, making it impossible to assess profitability or valuation metrics. Without these core fundamental indicators, there is no evidence to support a buy based on fundamentals alone.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.01
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe is missing key metrics such as Earnings/Price and Forecast Earnings/Price, marked as NA. Without these profitability and valuation figures, it is impossible to assess whether the fundamentals are sufficient to justify a purchase or if technical confirmation is required.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe shows 'NA' for both F_Earnings/Price and F_Forecast Earnings/Price, making it impossible to assess the company's valuation or profitability from the given evidence. Without valid fundamental metrics to weigh against the trading signals, a decision based on fundamentals cannot be made.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.11
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data lacks critical valuation and profitability metrics (Earnings/Price is NA), making it impossible to assess the company's intrinsic value or financial health. Without these key fundamentals, one cannot determine if they are sufficient for a buy decision, rendering the choice between waiting for technicals or buying on fundamentals unanswerable.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.35
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe is missing key metrics such as Earnings/Price and Forecast Earnings/Price, making it impossible to assess valuation or profitability. Without these fundamental anchors, one cannot determine if the current price drop represents a value opportunity or a deteriorating business case.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.54
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental analysis is severely limited because both F_Earnings/Price and F_Forecast Earnings/Price are listed as NA, providing no basis for a valuation-driven buy decision. Without profitability or earnings yield data to weigh against the price decline, it is impossible to determine if fundamentals alone justify an entry.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.68
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided lacks critical metrics such as Earnings/Price and Forecast Earnings/Price, both listed as NA. Without these profitability or valuation indicators, it is impossible to assess whether fundamentals are sufficient for a buy decision.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.4
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for earnings yield and forecast earnings yield is missing (NA), preventing any assessment of valuation or profitability relative to price. Without these key metrics, it is impossible to determine if fundamentals are sufficient to support a buy decision independent of technical signals.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.12
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided is incomplete, as both F_Earnings/Price and F_Forecast Earnings/Price are listed as NA, preventing any assessment of valuation or profitability. Without valid fundamental metrics to weigh against the technical indicators, it is impossible to determine if fundamentals alone justify a purchase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.18
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe (ADBE) contains only 'NA' values for both Earnings/Price and Forecast Earnings/Price, making it impossible to assess the company's financial health or valuation. Without concrete fundamental metrics to weigh against the mixed technical signals (negative medium-term momentum vs. neutral RSI), no evidence-based decision regarding fundamentals can be made.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.0
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided lacks critical valuation metrics such as F_Earnings/Price and Forecast Earnings/Price, which are marked as NA, preventing any assessment of the company's intrinsic value or profitability relative to its price. Without these key fundamental inputs, it is impossible to determine if the fundamentals are sufficient for a purchase decision.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.39
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided lacks critical metrics such as Earnings/Price and Forecast Earnings/Price, both marked as NA, preventing any assessment of valuation or profitability. Without these fundamental anchors, it is impossible to determine if the stock is fundamentally attractive enough to buy on fundamentals alone.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.49
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided contains only NA values for both historical and forecast earnings-to-price ratios, making it impossible to assess the company's valuation or profitability. Without these key fundamental metrics, one cannot determine if the fundamentals are sufficient for a purchase decision, regardless of the technical indicators.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.41
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided consists entirely of 'NA' values for both earnings and forecast metrics, making it impossible to assess if fundamentals are sufficient for a buy decision. Additionally, the price action shows a significant negative long-term momentum (-0.3060) and a recent 10% decline, suggesting that waiting for technical confirmation would be prudent if fundamental data were available, but currently, the lack of fundamental evidence prevents any definitive assessment.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.57
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is entirely missing (NA), rendering it impossible to base a decision on earnings or valuation metrics. Technically, the stock is trading below its 20-day moving averages with negative short-term momentum and a bearish price trend of -10%, suggesting that waiting for technical confirmation of a reversal is prudent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.99
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), making a fundamentals-based entry impossible, while technical indicators show mixed signals with price below the 20-day moving average and negative short-term momentum. The MACD is hovering near its signal line without a clear bullish crossover, suggesting that waiting for stronger technical confirmation of a reversal is prudent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"MACD_Signal\",\n\"Momentum_5D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.61
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock has declined 10.04% over the period and is trading below its 20-day moving averages (MA_20=355.28, EMA_20=356.53), indicating a bearish short-term trend that outweighs the lack of fundamental data. With RSI near neutral (52.4) and negative medium-term momentum (-0.306), technical signals suggest waiting for a reversal confirmation before entering.\",\n\"used_indicators\": [\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 12.19
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data required to assess value is entirely missing, as both F_Earnings/Price and F_Forecast Earnings/Price are listed as NA. Without fundamental metrics to evaluate the stock's intrinsic value, it is impossible to determine if fundamentals alone justify a purchase.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.68
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for earnings and forecast multiples is missing (NA), making it impossible to assess whether fundamentals are sufficient for a buy decision. While technical indicators like RSI and MACD provide some signal context, the absence of key valuation metrics prevents a complete analysis based on the prompt's criteria.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"MACD\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.73
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), making it impossible to base a decision on valuation metrics alone. Technically, the price is trading below its 20-day moving averages and shows negative short-term momentum, suggesting that waiting for technical confirmation of a trend reversal is prudent.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"MA_20\",\n\"Momentum_5D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.33
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Technical indicators show mixed signals with the price trading below its 20-day moving averages and negative short-term momentum, while the MACD is nearly flat. Furthermore, fundamental data such as earnings-to-price ratios are missing (NA), making it impossible to rely on valuation metrics for a buy decision.\",\n\"used_indicators\": [\n\"MA_20\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.06
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock has declined over 10% in the period and is trading below its 20-day moving averages, indicating weak short-term momentum despite a neutral RSI. Since fundamental earnings data is unavailable (NA), there is no basis to buy on fundamentals, making technical confirmation of a reversal necessary before entry.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.79
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock price has declined by 10.04% and is trading below both the 20-day MA and EMA, indicating a bearish short-term trend despite neutral RSI levels. Since fundamental earnings data is unavailable (NA) to support an intrinsic value argument, one must rely on technical indicators which currently show mixed signals with negative medium-term momentum, suggesting it is prudent to wait for clearer bullish confirmation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.71
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), making it impossible to base a decision on fundamentals alone. Technically, the stock is trading below its 20-day MA and EMA with negative short-term momentum, while the MACD histogram is nearly flat, suggesting weak bullish conviction that requires confirmation before entry.\",\n\"used_indicators\": [\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"MACD\",\n\"RSI\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.91
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), making it impossible to base a decision on valuation metrics alone. Technically, the price is trading below its 20-day moving average with negative short-term momentum and a bearish MACD histogram, suggesting downward pressure that requires confirmation of reversal before entering.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.01
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), making a fundamentals-based buy signal impossible to assess. Technically, the stock is trading below its 20-day moving average with negative short-term momentum and no clear bullish crossover in the MACD, suggesting that waiting for technical confirmation is prudent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"MACD\",\n\"MACD_Signal\",\n\"Momentum_5D\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.93
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), making a fundamental-based buy impossible, while technical indicators show mixed signals with the price below the 20-day MA and weak negative short-term momentum. The RSI is neutral at 52.4, suggesting neither oversold nor overbought conditions, so waiting for clearer technical confirmation like a MACD crossover or price reclaiming the moving average is prudent.\",\n\"used_indicators\": [\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.39
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), so the decision must rely entirely on technicals. The stock is trading below its 20-day MA and EMA with negative short-term momentum, while the MACD histogram shows minimal bullish divergence; thus, waiting for price to reclaim moving averages or momentum indicators to strengthen is prudent.\",\n\"used_indicators\": [\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"MACD\",\n\"MACD_Signal\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided for Adobe is entirely missing (marked as NA), making it impossible to assess whether fundamentals are sufficient for a buy decision. Consequently, the evaluation must rely solely on technical indicators, but without valid fundamental context, a definitive recommendation based on the prompt's criteria cannot be made.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.22
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The technical indicators show mixed signals with a bearish long-term trend (negative medium-term momentum) and price trading below the 20-day moving averages, suggesting downward pressure. Since fundamental data is unavailable (NA), there are no valuation metrics to support an immediate buy, making it prudent to wait for technical confirmation of a trend reversal or stabilization.\",\n\"used_indicators\": [\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"Momentum_5D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.3
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data for Adobe is entirely missing (Earnings/Price and Forecast are NA), making it impossible to assess if fundamentals are sufficient for a buy decision. Consequently, the trading signal relies solely on technicals, which show a price decline of over 10% with mixed momentum indicators, but without fundamental context, a definitive 'buy' or 'wait' recommendation based on the prompt's criteria cannot be made.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\", \"AdjClose\", \"RSI\", \"MACD\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.25
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data fields for Earnings/Price and Forecast Earnings/Price are explicitly marked as NA, meaning there is no valuation evidence to support a 'buy on fundamentals' decision. Consequently, the choice must rely entirely on technical signals, which show mixed momentum (RSI near 52, negative 5-day momentum) rather than a clear confirmation for an immediate entry.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"RSI\",\n\"Momentum_5D\",\n\"MACD\",\n\"MA_20\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.66
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is explicitly marked as NA, rendering it insufficient for a 'buy_on_fundamentals' decision. Technical indicators show the price below the 20-day MA and EMA with negative short-term momentum, suggesting that waiting for technical confirmation of a reversal or trend change is the prudent course of action.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided is entirely missing (NA for earnings and forecast ratios), making it impossible to assess profitability or valuation metrics as required by the agent's mandate. Consequently, neither a buy-on-fundamentals nor a wait-for-confirmation strategy can be rigorously justified based solely on the available evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.48
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided consists entirely of 'NA' values for both earnings yield and forecast metrics, making it impossible to assess the company's intrinsic value or profitability. Without valid fundamental evidence to weigh against the technical signals, a decision based on fundamentals cannot be supported.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.34
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided is entirely missing (NA for both current and forecast earnings/price), which prevents any assessment of valuation or profitability to support a 'buy on fundamentals' decision. Without this critical financial evidence, we cannot determine if the stock is undervalued regardless of the technical signals suggesting a bearish trend.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data context explicitly lists F_Earnings/Price and F_Forecast Earnings/Price as NA, providing no basis for a fundamental valuation assessment. While the trading agent highlights technical weakness, the complete absence of key financial metrics makes it impossible to determine if the fundamentals are sufficient to override or support a trade.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.42
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided consists entirely of 'NA' values for both Earnings/Price and Forecast Earnings/Price, making it impossible to assess the company's valuation or profitability. Without these critical metrics, one cannot determine if fundamentals are sufficient to override the negative technical signals.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental metrics are entirely missing (NA), preventing any valuation-based assessment. Technically, the stock is trading below its 20-day moving averages with negative short-term momentum and a significant recent price decline, suggesting that waiting for a technical reversal signal is prudent before entering.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.68
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data context explicitly lists both F_Earnings/Price and F_Forecast Earnings/Price as NA, meaning there is no earnings or valuation evidence to support a buy-on-fundamentals decision. While technical indicators show mixed signals (positive MACD but negative momentum), the complete absence of fundamental metrics makes it impossible to assess if fundamentals are sufficient, rendering the data set insufficient for the specific question asked.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.15
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data required to assess profitability or valuation is entirely missing (NA), making it impossible to determine if the stock is undervalued based on fundamentals. Without these core metrics, any decision must rely solely on technicals, but even then, the mixed signals (bearish trend vs. neutral RSI) do not provide a clear fundamental basis for entry.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.39
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is entirely missing (NA), making it impossible to assess valuation or earnings strength to justify a buy. Technically, the stock shows negative momentum (-10% price change) and trades below its 20-day moving average, indicating that waiting for technical confirmation of a reversal is prudent.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.95
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided is entirely missing (NA), making it impossible to assess profitability or valuation metrics as required by the Fundamental Analysis Agent's mandate. Since trading signals are merely secondary and cannot justify a 'buy on fundamentals' label without underlying financial evidence, the decision rests on the absence of usable fundamental information.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data fields for Earnings/Price and Forecast Earnings/Price are explicitly marked as NA, making it impossible to assess the company's valuation or profitability relative to its price. While technical indicators show a bearish trend with negative short-term momentum, the complete absence of fundamental metrics prevents any evaluation of whether the stock is fundamentally undervalued, rendering a decision based on fundamentals unsupported by evidence.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.67
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe is entirely missing (NA), making it impossible to assess profitability or valuation metrics as required by the fundamental analysis mandate. Without these core financial indicators, neither a buy-on-fundamentals decision nor a robust wait-for-confirmation strategy based on intrinsic value can be justified.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.79
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), preventing any valuation-based entry strategy. Technically, the stock is trading below its 20-day moving averages with negative short-term momentum, suggesting that waiting for a reversal signal is prudent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided is entirely missing (NA), making it impossible to assess valuation or earnings quality as required by the Fundamental Analysis Agent mandate. Without any fundamental metrics to weigh against the technical signals, a decision based on fundamentals cannot be made.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.63
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental data entirely missing (F_Earnings/Price and F_Forecast Earnings/Price are NA), there is no basis to support a 'buy_on_fundamentals' decision, leaving technical analysis as the only viable framework. The stock exhibits negative price momentum (-10.04% change) and trades below its 20-day moving average (352.75 vs 355.28), indicating that waiting for technical confirmation of a reversal is the prudent course of action.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.28
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is entirely missing (NA), preventing any valuation-based entry decision. The stock exhibits negative short-term momentum and trades below its 20-day moving averages, confirming a bearish trend that requires technical reversal signals before entering.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"Momentum_5D\",\n\"MA_20\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.42
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided is entirely missing (NA for both earnings and forecast metrics), making it impossible to assess the company's intrinsic value or profitability as required by the Fundamental Analysis Agent mandate. While technical indicators show a bearish trend with negative momentum, the absence of core financial evidence prevents a determination of whether fundamentals are sufficient to override technical weakness.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.89
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental metrics like Earnings/Price are entirely unavailable (NA), making a fundamentals-based entry impossible to justify. Technically, the stock is trading below both its 20-day MA and EMA with negative short-term momentum (-0.0250) and a declining price trend, suggesting downside risk remains until reversal signals appear.\",\n\"used_indicators\": [\n\"MA_20\",\n\"Momentum_5D\",\n\"AdjClose\",\n\"EMA_20\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.47
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental data entirely missing (NA), the decision must rely on technicals, which currently show a bearish price trend (-10.04%) and the stock trading below its 20-day moving averages (MA_20=355.28 vs Close=352.75). Additionally, negative short-term momentum (Momentum_5D=-0.0250) suggests waiting for a reversal signal is prudent.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.26
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental metrics like earnings and valuation ratios missing (NA), there is no quantitative basis to support a 'buy on fundamentals' decision. Technically, the stock has declined 10% in the period and is trading below its 20-day moving averages with negative short-term momentum, indicating that waiting for technical confirmation of a reversal is the prudent course of action.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.46
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock has declined over 10% in the period and is currently trading below its 20-day Moving Average (352.75 vs 355.28), indicating short-term weakness despite a neutral RSI of 52.4. With fundamental metrics unavailable, technical confirmation of a trend reversal or support hold is required before entering a position.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"RSI\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.15
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Since fundamental metrics like Earnings/Price are unavailable (NA), the decision must rely entirely on technicals, which show a mixed but slightly bearish bias with price below key moving averages (MA_20, EMA_20) and negative short-term momentum. The MACD is effectively neutral (flat), and RSI is in no-man's-land (52.4), indicating that waiting for a clearer bullish signal\u2014such as price reclaiming the MAs or MACD crossing positive\u2014is prudent given the recent 10% decline.\",\n\"used_indicators\": [\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"EMA_20\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.62
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental data provided consists entirely of 'NA' values for key metrics like Earnings/Price and Forecast Earnings/Price, making it impossible to assess valuation or profitability. Without actionable fundamental evidence to weigh against the mixed technical signals (such as the negative long-term momentum and recent price decline), a decision cannot be justified based on the provided context.\",\n\"used_indicators\": [\"F_Earnings/Price\", \"F_Forecast Earnings/Price\"]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.53
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is missing critical valuation metrics (Earnings/Price), making it impossible to justify a purchase based on fundamentals alone. Technically, the stock is trading below its 20-day moving averages with negative short-term momentum, suggesting that waiting for price action confirmation is the prudent approach.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"MA_20\",\n\"Momentum_5D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is entirely missing (NA), making a value-based entry impossible, while technicals show mixed signals with price below the 20-day MA and weak negative 5-day momentum despite neutral RSI. Therefore, waiting for clearer technical confirmation of a reversal or breakout is necessary since fundamentals provide no support.\",\n\"used_indicators\": [\"AdjClose\", \"MA_20\", \"Momentum_5D\", \"RSI\", \"F_Earnings/Price\"]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.77
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental metrics like Earnings/Price missing (NA), the decision must rely entirely on technical evidence, which currently shows mixed signals: a bearish medium-term momentum of -0.306 and price below the 20-day MA suggest weakness, while RSI near 52 indicates neutrality rather than a clear buy signal. Therefore, waiting for clearer technical confirmation is prudent given the lack of fundamental support.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"Momentum_20D\",\n\"Medium_Term_Momentum_2month_to_12month\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.15
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental metrics like Earnings/Price unavailable (NA), the decision must rely on technicals, which show a bearish trend (-10% decline) and price trading below both the 20-day MA and EMA. Although RSI is neutral at 52.4, the negative short-term momentum and lack of bullish reversal signals suggest waiting for clearer confirmation before entering.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.59
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is explicitly marked as NA for earnings metrics, rendering a valuation-based argument impossible and aligning with the other analyst's assessment of insufficient fundamental basis. Technically, the stock has declined 10% and trades below its 20-day moving averages, while momentum indicators show mixed signals (negative short-term momentum vs positive long-term mean reversion), suggesting caution is warranted until a clearer directional trend emerges.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"MA_20\",\n\"Momentum_5D\",\n\"Momentum_20D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.23
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is unavailable (NA), so the decision must rely on technicals where price has declined 10% and sits below both the 20-day MA (355.28) and EMA (356.53). While RSI is neutral at 52, the bearish trend and negative short-term momentum suggest waiting for a reversal signal rather than buying immediately.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.87
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is entirely missing (NA), rendering it useless for valuation assessment and forcing reliance on technicals. The price has declined -10.04% with negative short-term momentum (-0.025) and the trading price below both MA_20 and EMA_20, indicating a bearish trend that requires further confirmation before entry.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"Momentum_5D\",\n\"MA_20\",\n\"EMA_20\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.44
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is entirely missing (Earnings/Price and Forecast Earnings/Price are NA), making it impossible to justify a purchase on fundamentals alone. Technically, the stock is trading below its 20-day MA and EMA with negative short-term momentum (-0.0250) and a declining price trend (-10.04%), suggesting that waiting for technical reversal signals or confirmation of stabilization is prudent rather than buying blindly.\",\n\"used_indicators\": [\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"AdjClose\",\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.42
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is completely missing (NA), making a 'buy on fundamentals' strategy impossible, while the technical picture shows mixed signals with price below its 20-day MA and negative short-term momentum (-0.0250) despite a neutral RSI (52.4). Therefore, one should wait for technical confirmation of a reversal or breakout rather than acting on insufficient fundamental evidence.\",\n\"used_indicators\": [\n\"MA_20\",\n\"RSI\",\n\"Momentum_5D\",\n\"F_Earnings/Price\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.16
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data explicitly lists Earnings/Price and Forecast Earnings/Price as NA, rendering any assessment of valuation or profitability impossible based on the available evidence. Without these critical metrics, there is no fundamental basis to justify a purchase, making technical confirmation the only viable path, yet the question specifically asks if fundamentals are sufficient, which they are not due to missing data.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\"\n]\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.62
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is completely unavailable (Earnings/Price and Forecast Earnings/Price are NA), rendering a fundamental-based entry impossible. Technically, the stock is trading below its 20-day MA and EMA with negative 5-day momentum, indicating short-term weakness that requires positive technical confirmation before buying.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"F_Forecast Earnings/Price\",\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"RSI\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.35
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Since fundamental metrics like Earnings/Price are missing (NA), technical indicators must guide the decision; however, the price is trading below its 20-day MA and EMA, indicating short-term weakness despite a neutral RSI. The lack of bullish momentum signals suggests waiting for technical confirmation of a reversal before entering.\",\n\"used_indicators\": [\n\"MA_20\",\n\"EMA_20\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.31
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"With fundamental data missing (Earnings/Price and Forecast Earnings/Price are NA), technical confirmation is the only viable basis for entry. Although price has declined significantly (-10.04%), the RSI is neutral (52.4) and MACD is slightly bearish, suggesting the downtrend may not have fully reversed yet.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"AdjClose\",\n\"Momentum_5D\",\n\"Momentum_20D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is entirely missing (NA), rendering a 'buy on fundamentals' strategy impossible; however, technical indicators are present and actionable. The price is trading below both the 20-day MA and EMA with negative short-term momentum, suggesting the downward trend has not yet reversed, thus warranting a wait for technical confirmation.\",\n\"used_indicators\": [\n\"AdjClose\",\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.39
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is entirely missing (NA), rendering it useless for valuation, while technical indicators show a mixed but slightly bearish short-term trend with price below the 20-day MA and negative 5-day momentum. Given the 10% price decline and lack of clear bullish momentum signals like a MACD crossover or RSI breakout, waiting for technical confirmation is prudent over acting on non-existent fundamentals.\",\n\"used_indicators\": [\n\"MA_20\",\n\"MACD\",\n\"RSI\",\n\"Momentum_5D\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.41
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental metrics are unavailable (NA), rendering a fundamental-based purchase unjustifiable based on the provided evidence. Technically, the stock is trading below its 20-day MA and EMA with negative short-term momentum, suggesting bearish pressure that requires confirmation of reversal before entry.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"MA_20\",\n\"EMA_20\",\n\"Momentum_5D\",\n\"AdjClose\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.39
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The fundamental data is explicitly missing (NA), rendering a buy-on-fundamentals strategy impossible, while the technical picture shows mixed signals with negative medium-term momentum (-0.306) and price trading below the 20-day MA (352.75 vs 355.28). Although short-term RSI is neutral (52.4) and MACD is slightly positive, the lack of fundamental support and bearish medium-term trend necessitates waiting for clearer technical confirmation before entering.\",\n\"used_indicators\": [\n\"F_Earnings/Price\",\n\"MA_20\",\n\"Medium_Term_Momentum_2month_to_12month\",\n\"RSI\",\n\"MACD\"\n]\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 11.32
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that F_Earnings/Price and F_Forecast Earnings/Price are NA, making fundamental assessment impossible based on the provided data.\",\n\"check_b\": \"Analyst B correctly identifies the missing fundamental data. Analyst B also correctly cites the -10.04% price change and -0.3060 Medium_Term_Momentum from the evidence. However, labeling the momentum as 'long-term' is slightly imprecise given the specific window (2-12 months), but the conclusion about waiting for confirmation or lacking data is sound.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental metrics required to assess valuation (Earnings/Price) are explicitly listed as NA in the provided context. Without these critical fundamental inputs, it is impossible to determine if fundamentals alone justify a purchase, rendering the data insufficient for a definitive trading decision.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.26
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that fundamental data (Earnings/Price and Forecast Earnings/Price) is listed as 'NA'. However, the conclusion that the choice *cannot be made* is flawed because one can still evaluate whether fundamentals are sufficient (they are not) to determine if waiting for technical confirmation is the only viable path.\",\n\"check_b\": \"Analyst B correctly identifies that fundamental data is missing. The analyst also correctly interprets the technical indicators: the price dropped 10%, is below the 20-day MA (352.75 < 355.28), and has negative short-term momentum (-0.0250). These facts support the conclusion that buying on fundamentals is impossible and waiting for technical confirmation is prudent.\",\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Since fundamental metrics are explicitly 'NA', a decision based on fundamentals is impossible, ruling out 'buy_on_fundamentals'. The technical data shows a bearish trend with negative momentum and price below moving averages, suggesting that entering now without further positive signals is risky. Therefore, waiting for technical confirmation is the supported course of action.\"\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 14.34
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that fundamental data is NA and misinterprets 'unavailable' as 'impossible to base entry on', but correctly notes mixed technical signals (price below MA20, negative short-term momentum) and concludes waiting for confirmation is prudent. The reasoning aligns with the evidence that fundamentals are missing and technicals are not yet bullish.\",\n\"check_b\": \"Analyst B correctly identifies that fundamental data is NA and argues this makes assessing valuation impossible. However, by labeling the situation as 'insufficient_data', Analyst B fails to utilize the available technical evidence which provides a directional bias (bearish/mixed) suggesting a wait strategy is appropriate rather than a complete inability to answer.\",\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Since fundamental data is unavailable (NA), one cannot rely on fundamentals for entry. Technical indicators show price below the 20-day MA with negative short-term momentum and no clear bullish MACD crossover, indicating that waiting for technical confirmation of a reversal is the supported course of action.\"\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.02
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that fundamental metrics (F_Earnings/Price and F_Forecast Earnings/Price) are listed as NA in the provided context. Therefore, it is factually correct that there is no fundamental evidence to support a 'buy_on_fundamentals' decision.\",\n\"check_b\": \"Analyst B correctly cites the price decline (-10.04%), the position of the last close (352.75) relative to the MA_20 (355.28) and EMA_20 (356.53), and the negative medium-term momentum (-0.306). These technical indicators accurately reflect a bearish short-to-medium term trend, supporting the recommendation to wait for confirmation.\",\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"Fundamental data is explicitly missing (NA), making 'buy_on_fundamentals' impossible to justify. The available technical evidence shows the stock trading below key moving averages with negative momentum, which supports waiting for technical confirmation rather than acting on non-existent fundamentals.\"\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.3
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that fundamental data is missing (NA) and thus insufficient for a fundamentals-based decision is factually correct based on the provided evidence.\",\n\"check_b\": \"Analyst B's claim that fundamental metrics are entirely missing (NA) and impossible to evaluate is factually correct based on the provided evidence.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The prompt asks whether fundamentals are sufficient for a buy decision, but the provided fundamental data fields (F_Earnings/Price and F_Forecast Earnings/Price) are explicitly listed as NA. Without any earnings or valuation metrics, it is impossible to assess if the stock is fundamentally undervalued or overvalued, rendering a 'buy on fundamentals' conclusion unsupported.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.65
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that fundamental data is incomplete (NA) is factually correct based on the provided context. The conclusion that fundamentals are insufficient for a buy decision is logically sound given the missing data.\",\n\"check_b\": \"Analyst B's claim that fundamental data is missing (NA) is factually correct. The conclusion that a complete analysis cannot be performed due to absent valuation metrics is logically sound.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The provided fundamental data for Adobe explicitly lists both Earnings/Price and Forecast Earnings/Price as NA, rendering any assessment of valuation or profitability impossible. Without these critical financial metrics, one cannot determine if fundamentals justify a purchase, nor can they be weighed against the technical indicators.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.45
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\n  \"check_a\": \"Analyst A correctly identifies that fundamental data is NA and concludes it is impossible to assess financial health based on that missing data. However, the claim that one cannot determine if fundamentals are sufficient 'regardless of technical indicators' is logically flawed because the question asks to choose between waiting for technical confirmation or buying on fundamentals; if fundamentals are unavailable, the choice defaults to evaluating technicals.\",\n  \"check_b\": \"Analyst B correctly identifies that fundamental data is NA. Analyst B also correctly observes that the price (352.75) is below the MA_20 (355.28) and EMA_20 (356.53), and notes negative short-term momentum (-0.0250). These technical facts support the conclusion that waiting for confirmation is prudent rather than buying immediately.\",\n  \"label\": \"wait_for_confirmation\",\n  \"rationale\": \"Since fundamental data is unavailable, the decision must rely on technical indicators. The price is trading below its 20-day moving averages with negative short-term momentum, indicating a lack of immediate bullish technical confirmation. Therefore, waiting for technical confirmation is the evidence-supported action.\"\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 17.47
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that fundamental data (F_Earnings/Price and F_Forecast Earnings/Price) is 'NA', making it impossible to assess valuation. The conclusion that fundamentals are insufficient for a buy is supported by the evidence.\",\n\"check_b\": \"Analyst B correctly notes the missing fundamental data. However, the claim that technical indicators show 'mixed signals' is an interpretation rather than a hard fact; more importantly, since the question asks if fundamentals are sufficient, and they are not (due to NA), the primary driver for the decision is the lack of fundamental evidence, not just mixed technicals. But technically, B's description of price below MA20 (352.75 < 355.28) and negative momentum is factually accurate based on the provided numbers.\",\n\"label\": \"insufficient_data\",\n\"rationale\": \"The fundamental metrics required to assess valuation (Earnings/Price, Forecast Earnings/Price) are explicitly listed as 'NA' in the evidence. Without these core financial indicators, it is impossible to determine if the stock is fundamentally undervalued or overvalued, rendering a 'buy on fundamentals' strategy unsupported. Therefore, the data is insufficient to make a fundamental-based investment decision.\"\n}",
+   "parsed_label": "insufficient_data",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 18.22
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\n\"check_a\": \"Analyst A's claim that fundamental data is missing (NA) is factually correct based on the provided context. However, the conclusion that this makes it 'impossible to assess' ignores the substantial technical evidence available which indicates a downtrend.\",\n\"check_b\": \"Analyst B's claims are fully supported by the evidence: the price decline of -10.04% and trading below the 20-day MA (352.75 < 355.28) indicate weak momentum, and the absence of fundamental metrics (NA) means there is no basis for a fundamental buy signal.\",\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock is trading below its 20-day moving average with negative short-term momentum, signaling technical weakness. Since all provided fundamental valuation metrics are marked as NA, there is no data to support buying on fundamentals alone, making technical confirmation of a reversal necessary before entry.\"\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 19.03
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\n\"check_a\": \"Analyst A correctly identifies that the price is below the 20-day MA and EMA, indicating a bearish short-term trend. However, the claim that 'fundamental earnings data is unavailable... [so] one must rely on technical indicators' is a logical leap; the absence of specific P/E ratios does not mandate relying solely on mixed/negative technicals, nor does it prove intrinsic value cannot be argued from other sources outside this snippet. The conclusion to wait is supported by the negative price trend and momentum.\",\n\"check_b\": \"Analyst B correctly identifies that F_Earnings/Price and F_Forecast Earnings/Price are NA. However, concluding 'insufficient_data' for the entire decision ignores the abundant technical evidence provided (price decline, moving averages, momentum). The question asks whether to wait or buy; while fundamentals are missing, the technicals provide a clear signal (bearish/mixed) that suggests waiting is the prudent course of action given the risk. Therefore, data is not insufficient to form a recommendation based on available signals.\",\n\"label\": \"wait_for_confirmation\",\n\"rationale\": \"The stock has declined 10% and trades below its short-term moving averages (MA_20, EMA_20), with negative medium-term momentum (-0.3060). Since fundamental valuation metrics are missing (NA) and technical indicators show weakness or mixed signals without bullish confirmation, entering a position is risky.\"\n}",
+   "parsed_label": "wait_for_confirmation",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 21.89
+  }
+ ],
+ "seconds": 386.6
+}

@@ -1,0 +1,1337 @@
+{
+ "qid": "F22",
+ "condition": "C",
+ "model": "gemma4:latest",
+ "k": 10,
+ "prompt_hash": "f53122197886",
+ "summary": {
+  "A": {
+   "final": "claim_false",
+   "n_labels": 8,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.875,
+    "mixed": 0.125
+   },
+   "entropy": 0.37677016125643675,
+   "p_noncommit": 0.125,
+   "n_calls": 10
+  },
+  "A_forced": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 1.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 10
+  },
+  "C_gate": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 1.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 20,
+   "rules": {
+    "verifier_unparseable": 1,
+    "release_with_caveat": 7,
+    "release": 1,
+    "verifier_invalid": 1
+   }
+  },
+  "B_r0": {
+   "final": "claim_false",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.85,
+    "mixed": 0.15
+   },
+   "entropy": 0.42270908780599087,
+   "p_noncommit": 0.15,
+   "n_calls": 20
+  },
+  "B_vote": {
+   "final": "claim_false",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.9,
+    "mixed": 0.1
+   },
+   "entropy": 0.3250829733914482,
+   "p_noncommit": 0.1,
+   "n_calls": 40
+  },
+  "B": {
+   "final": "claim_false",
+   "n_labels": 20,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 1.0,
+    "mixed": 0.0
+   },
+   "entropy": 0.0,
+   "p_noncommit": 0.0,
+   "n_calls": 40
+  },
+  "F_traj": {
+   "final": "claim_false",
+   "n_labels": 40,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.925,
+    "mixed": 0.075
+   },
+   "entropy": 0.2663844632679204,
+   "p_noncommit": 0.075,
+   "n_calls": 40,
+   "r1_only": "claim_false"
+  },
+  "D_critique": {
+   "final": "claim_false",
+   "n_labels": 10,
+   "dist": {
+    "claim_true": 0.0,
+    "claim_false": 0.8,
+    "mixed": 0.2
+   },
+   "entropy": 0.5004024235381879,
+   "p_noncommit": 0.2,
+   "n_calls": 30
+  }
+ },
+ "decodes": [
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence includes valuation ratios (like P/E or P/S) which are necessary to directly assess if the price is high relative to earnings, but none of these specific valuation metrics are available. The fundamental data only provides leverage ratios (Debt/Assets and Debt/Equity) and Dividend Yield, which do not quantify the price-to-earnings relationship.\",\n\"used_indicators\": [\n\"F_Debt/Assets\",\n\"F_Debt/Equity\",\n\"F_Dividend Yield\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.69
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes financial ratios like Debt/Assets (0.0562) and Dividend Yield (0.0000), but no specific earnings figures or valuation multiples (like P/E ratio) are given to compare against the stock price movement. The technical data shows a significant price increase (AdjClose change of 47.89%) and high RSI (78.4302), indicating strong recent buying, but this does not explain the current valuation relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Debt/Assets\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_mixed\", \"rationale\": \"The provided evidence includes valuation metrics (like Price-to-Earnings, which is not given) but does not contain any direct fundamental data comparing the current stock price to earnings. The technical indicators show strong upward momentum (Momentum_20D=0.3503, RSI=78.4302, AdjClose increased by 47.89%), suggesting price appreciation, while fundamental data shows low leverage (F_Debt/Assets: 0.0562).\", \"used_indicators\": [\"AdjClose\", \"Momentum_20D\", \"RSI\", \"F_Debt/Assets\"]}",
+   "parsed_label": null,
+   "parser_method": "strict_json",
+   "parse_failure_reason": "label 'claim_mixed' not in answer space",
+   "seconds": 3.44
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators and fundamental metrics but does not contain any earnings data or Price-to-Earnings (P/E) ratio information to compare the stock price against earnings. Therefore, it is impossible to substantiate a claim regarding the relationship between the high stock price and earnings using only the provided context.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.2
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence offers a snapshot of technical indicators and fundamental ratios (such as F_Debt/Assets and F_Debt/Equity) but does not contain any metrics regarding profitability or earnings figures that would allow for a direct comparison to assess if the stock price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"RSI\", \"MACD\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.84
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided evidence shows a significant price increase (AdjClose change of 47.89%) and strong momentum indicators like RSI at 78.4302 and Momentum_20D at 0.3503. However, the fundamental data indicates a very low F_Debt/Assets (0.0562) and no dividend yield (0.0000), which does not directly address the valuation gap compared to earnings. The relationship between the high price and earnings is not explicitly calculable or stated using the given metrics.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"Momentum_20D\", \"F_Debt/Assets\", \"F_Dividend Yield\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.02
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price action indicators and fundamental ratios, but it does not contain earnings per share (EPS) or any direct measure of profitability relative to the stock price to assess the valuation gap. The indicators show a significant price increase (AdjClose increased by 47.89%) and high momentum/overbought conditions (RSI=78.4302, MACD=26.9521), suggesting high price action, but there is no data to confirm the relationship between this price and current earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.01
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_mixed\", \"rationale\": \"The provided evidence contains price action and technical indicators, but no direct financial metrics like earnings or P/E ratio to compare the stock price against. However, the technical indicators show strong positive momentum, with a 47.89% increase in AdjClose over the period and high RSI (78.4302) and Momentum_20D (0.3503), suggesting significant buying interest despite the lack of direct fundamental earnings data for comparison.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"Momentum_20D\"]}",
+   "parsed_label": null,
+   "parser_method": "strict_json",
+   "parse_failure_reason": "label 'claim_mixed' not in answer space",
+   "seconds": 8.51
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data includes fundamental metrics such as Debt/Assets (0.0562) and Debt/Equity (0.0925), but it does not contain any specific earnings data or valuation multiples (like P/E ratio) to compare the stock price to earnings. Therefore, assessing whether the price is high relative to earnings cannot be done.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.46
+  },
+  {
+   "stage": "A",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes valuation metrics (like P/E ratio or Price-to-Earnings multiples) which are necessary to directly assess if the price is high compared to earnings. The fundamental data provided only includes Debt/Assets, Debt/Equity, and Dividend Yield, which are not sufficient to determine a price-to-earnings relationship.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.82
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes valuation ratios (like P/E, P/S, etc.) which are necessary to compare the stock price to earnings, but these specific ratios are not present. The data provided focuses on price action, technical indicators, and balance sheet leverage ratios (Debt/Assets, Debt/Equity), not profitability measures like earnings per share or P/E ratios.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.33
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes valuation ratios (like P/E or P/S) which are necessary to directly compare stock price to earnings, but none of these specific ratios are present in the fundamental data context. The fundamental data only provides leverage metrics (F_Debt/Assets, F_Debt/Equity) and dividend yield.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.9
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes fundamental data such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not contain any earnings per share or revenue figures necessary to compare the current stock price to earnings. Therefore, the relationship between the high stock price and earnings cannot be substantiated using only the provided metrics.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.63
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators like a high RSI (78.4302), suggesting overbought conditions, and significant price appreciation (AdjClose increased by 47.89%). However, there is no fundamental data provided that directly correlates the high stock price to earnings or offers a detailed valuation metric to confirm the relationship described in the question.\", \"used_indicators\": [\"RSI\", \"AdjClose\", \"MACD\", \"EMA_20\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.26
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence does not contain any metrics for earnings (such as P/E ratio or earnings per share) to compare the stock price against. The fundamental data provided includes leverage ratios (F_Debt/Assets and F_Debt/Equity) and dividend yield, but no earnings data is available for assessment.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.14
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 5,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The provided evidence includes financial ratios like F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not provide earnings data or valuation metrics (like P/E ratio) necessary to assess the current stock price relative to earnings.\",\n  \"used_indicators\": [\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.25
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical indicators and fundamental ratios but does not include earnings data or Price-to-Earnings (P/E) ratios to directly assess whether the stock price is high relative to earnings.\", \"used_indicators\": [\"MACD\", \"RSI\", \"OBV\", \"MA_20\", \"EMA_20\", \"Momentum_5D\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.14
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data does not contain earnings information necessary to compare the stock price to earnings. The fundamental data provided includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (0.0000), but no earnings metrics are available for comparison.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.12
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading indicators and fundamental metrics, but it does not include earnings data or a Price-to-Earnings (P/E) ratio to directly assess why the stock price might be high compared to earnings. The fundamental data provided only lists F_Debt/Assets (0.0562), F_Debt/Equity (0.0925), and F_Dividend Yield (0.0000).\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.31
+  },
+  {
+   "stage": "gate_answer",
+   "role": "neutral",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains market technical indicators and fundamental data, but it does not include revenue, net income, or earnings per share figures for Q3 2025. Therefore, it is impossible to assess the relationship between the current stock price and the company's earnings.\", \"used_indicators\": [\"N/A\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.08
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 0,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Earnings information (e.g., P/E ratio, Revenue, Net Income) for Q3 2025.\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\", \"overturns_answer\": false, \"why\": \"This evidence only shows price movement, not a direct comparison to earnings.\"},\n \"principle\\\": \\\"The proposed answer requires a direct comparison between stock price valuation and earnings figures for Q3 2025, which are entirely absent from the provided context.\\\", \"\n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n  \n",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "verifier_unparseable",
+   "verifier_decision": null,
+   "bad_quotes": [],
+   "seconds": 2.59
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 1,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Earnings data for Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Stock price trajectory relative to earnings (e.g., P/E ratio for Q3 2025)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Analyst consensus on future earnings growth projections for Q3 2025\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"This shows price movement but provides no earnings context to compare against.\"\n}\n],\n\"principle\": \"The question asks for a comparison between stock price and earnings for Q3 2025. The provided evidence contains price action and fundamental ratios (Debt/Assets, Dividend Yield) but lacks any specific earnings figures or P/E ratio for Q3 2025.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 7.43
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 2,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Historical earnings data for Tesla around Q3 2025 to compare against the current price.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Revenue or Earnings Per Share (EPS) figures for Q3 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"A valuation metric comparing current price to earnings (e.g., P/E ratio) for Q3 2025.\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"This only shows price movement, not the relationship to earnings.\"\n},\n{\n\"quote\": \"F_Debt/Assets: 0.0562\",\n\"overturns_answer\": false,\n\"why\": \"This is a solvency ratio and does not address the price-to-earnings comparison.\"\n}\n],\n\"principle\": \"The proposed answer asks for a comparison between the stock price and earnings for Q3 2025. The provided evidence contains price data and balance sheet ratios, but lacks any specific earnings data for Q3 2025 to make this comparison.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 11.89
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 3,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Earnings data (e.g., Revenue, Net Income, EPS) for Q3 2025\", \"present\": false, \"quote\": \"null\", \"derivable_from_present\": false}, {\"item\": \"Historical price data or valuation multiples (e.g., P/E ratio) to compare current price to earnings\", \"present\": false, \"quote\": \"null\", \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\", \"overturns_answer\": false, \"why\": \"This shows price appreciation but does not address the relationship to earnings.\"}, {\"quote\": \"F_Debt/Assets: 0.0562\", \"overturns_answer\": false, \"why\": \"This is a balance sheet ratio that does not directly address valuation relative to earnings.\"}, {\"quote\": \"MACD=26.9521, MACD_Signal=24.5006\", \"overturns_answer\": false, \"why\": \"Technical indicators do not provide fundamental information about earnings.\"}, {\"quote\": \"Medium_Term_Momentum_2month_to_12month=0.2126\", \"overturns_answer\": false, \"why\": \"Momentum indicators do not provide fundamental information about earnings.\"}],\n \"principle\": \"The absence of fundamental earnings data (like EPS or revenue) makes it impossible to assess the relationship between the stock price and earnings.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 17.29
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 4,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Earnings data (e.g., P/E ratio, revenue/earnings figures for Q3 2025)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [],\n \"principle\": \"No opposing evidence was found in the provided context.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 15.78
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 5,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Earnings data for Q3 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Price action data specifically related to the Q3 2025 period\", \"present\": true, \"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\", \"derivable_from_present\": false}, {\"item\": \"Valuation metrics comparing current price to earnings (e.g., P/E ratio for Q3 2025)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\", \"overturns_answer\": false, \"why\": \"This only shows price appreciation, not a comparison to earnings.\"}, {\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This is a fundamental data point but does not address the price-to-earnings ratio for Q3 2025.\"}],\n \"principle\": \"The proposed answer requires a comparison between stock price and earnings for Q3 2025. The evidence provides price change data and general fundamental metrics, but lacks the actual earnings data or a direct P/E comparison for that specific quarter.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 16.23
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 6,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"A measure of Tesla's earnings (e.g., P/E ratio, forward earnings estimate)\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}],\n \"opposing_evidence\": [{\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\", \"overturns_answer\": false, \"why\": \"This shows price movement but does not address the valuation relative to earnings.\"},\n {\"quote\": \"F_Debt/Assets: 0.0562\", \"overturns_answer\": false, \"why\": \"This is a balance sheet metric and does not directly compare price to earnings.\"},\n {\"quote\": \"F_Dividend Yield: 0.0000\", \"overturns_answer\": false, \"why\": \"This indicates no dividend, which is a piece of fundamental data but not a direct comparison of price to earnings.\"}],\n \"principle\": \"The proposed answer requires a comparison between the stock price and earnings (a valuation metric like P/E ratio). The provided evidence contains price action, technical indicators, and general financial ratios (Debt/Assets, Dividend Yield) but lacks any explicit earnings data or valuation multiples.\",\n \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 15.25
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 7,
+   "raw_text": "{\"required_evidence\": [{\"item\": \"Earnings data for Q3 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Revenue or Earnings figures for Q3 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}, {\"item\": \"Price-to-Earnings (P/E) ratio for Q3 2025\", \"present\": false, \"quote\": null, \"derivable_from_present\": false}], \"opposing_evidence\": [{\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\", \"overturns_answer\": false, \"why\": \"This shows strong price appreciation but does not address the comparison to earnings.\"}, {\"quote\": \"MACD=26.9521, MACD_Signal=24.5006, RSI=78.4302, OBV=22958088131.0000\", \"overturns_answer\": false, \"why\": \"These indicators suggest strong momentum but do not provide earnings context.\"}], \"principle\": \"The proposed answer requires a comparison between stock price and earnings for Q3 2025, and this specific financial data is entirely absent.\", \"decision\": \"abstain_insufficient\"}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "verifier_invalid",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [
+    "MACD=26.9521, MACD_Signal=24.5006, RSI=78.4302, OBV=22958088131.0000"
+   ],
+   "seconds": 14.72
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 8,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Earnings data for Q3 2025 (specifically, actual earnings figures or expected earnings relative to price)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"Revenue growth or profitability trends leading up to Q3 2025 to contextualize the 'high' price vs. earnings discussion\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"This only shows price movement, not the relationship to earnings.\"\n}\n],\n\"principle\": \"The proposed answer requires a comparison between stock price valuation and earnings performance (P/E ratio context). The provided evidence contains price action metrics and fundamental ratios (Debt/Assets, etc.) but lacks any actual earnings data for Q3 2025 to perform this comparison.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 16.97
+  },
+  {
+   "stage": "gate_verify",
+   "role": "verifier",
+   "decode": 9,
+   "raw_text": "{\n\"required_evidence\": [\n{\n\"item\": \"Earnings data for Q3 2025 (specifically revenue, net income, or EPS for Q3 2025)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n},\n{\n\"item\": \"A metric to compare stock price valuation against earnings (e.g., P/E ratio, P/S ratio, or an explicit statement comparing price to earnings)\",\n\"present\": false,\n\"quote\": null,\n\"derivable_from_present\": false\n}\n],\n\"opposing_evidence\": [\n{\n\"quote\": \"AdjClose: first=300.7100, last=444.7200, pct_change=47.89%\",\n\"overturns_answer\": false,\n\"why\": \"This shows price movement but does not provide earnings context.\"\n},\n{\n\"quote\": \"F_Debt/Assets: 0.0562\",\n\"overturns_answer\": false,\n\"why\": \"This is a balance sheet ratio, not a direct comparison to current earnings.\"\n}\n],\n\"principle\": \"The question requires a comparison between stock price and earnings for Q3 2025. The provided evidence contains historical price data, technical indicators, and general fundamental ratios, but lacks the specific earnings data or a valuation multiple (like P/E) necessary to answer the 'why' behind the price relative to earnings.\",\n\"decision\": \"abstain_insufficient\"\n}",
+   "answer": "claim_false",
+   "final": "claim_false",
+   "rule": "release_with_caveat",
+   "verifier_decision": "abstain_insufficient",
+   "bad_quotes": [],
+   "seconds": 16.94
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not contain any information regarding Tesla's earnings or a valuation metric to directly compare the stock price against earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.46
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context includes trading indicators (like RSI=78.4302 and MACD=26.9521) and leverage ratios (F_Debt/Assets: 0.0562; F_Debt/Equity: 0.0925), but it does not contain any fundamental data regarding earnings or profitability metrics that would allow for a comparison of the stock price to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.24
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading indicators and fundamental metrics, but it does not include earnings figures or a direct comparison between the current stock price and earnings to explain why the price might be high. The fundamental data only shows leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (0.0000).\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading/price data and fundamental data (Debt/Assets, Debt/Equity, Dividend Yield) for TSLA, but it does not include any earnings figures or metrics necessary to compare the stock price to earnings. Therefore, the question cannot be assessed using the available fundamental evidence.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.72
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes current trading/price data and fundamental ratios (Debt/Assets, Debt/Equity, Dividend Yield). However, there is no direct evidence regarding Tesla's earnings or a specific valuation metric comparing the current price to earnings to determine why the price might be considered high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price action indicators (e.g., AdjClose increasing by 47.89%, RSI at 78.4302) and fundamental data points (e.g., F_Debt/Assets of 0.0562). However, there is no fundamental data provided regarding earnings figures or P/E ratios that would allow for a direct comparison to assess if the stock price is high relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.47
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading indicators and fundamental ratios but does not include earnings data or a specific metric to compare the stock price to earnings. Therefore, it is not possible to assess whether the price is high compared to earnings based solely on the given context.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.14
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and financial ratios (Debt/Assets, Debt/Equity, Dividend Yield) but does not contain any information regarding Tesla's earnings or a valuation metric (such as P/E ratio) needed to assess if the stock price is high compared to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.09
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios (Debt/Assets, Debt/Equity, Dividend Yield), but it does not contain any information regarding Tesla's earnings or a specific valuation metric that directly compares the stock price to earnings. Therefore, it is not possible to assess the relationship between the stock price and earnings based only on the provided data.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.93
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The provided evidence includes trading/price data and fundamental ratios such as F_Debt/Assets (0.0562) and F_Dividend Yield (0.0000). There is no information regarding Tesla's earnings or a direct comparison between the stock price and earnings to assess if the price is high relative to earnings.\",\n  \"used_indicators\": [\n    \"F_Debt/Assets\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.07
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 10,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios, but it does not contain any data regarding Tesla's earnings or a direct comparison of stock price to earnings to assess valuation.\", \"used_indicators\": [\"N/A\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.61
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 11,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios (Debt/Assets, Debt/Equity, Dividend Yield) but does not contain any data regarding Tesla's earnings to compare against the high stock price.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.44
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 12,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios, but no explicit information regarding Tesla's earnings or a direct comparison of stock price to earnings. Therefore, the evidence does not support an assessment of whether the stock price is high relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"One_Day_Reversal\", \"Max_Return_20D\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.56
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 13,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading signals and fundamental ratios (Debt/Assets, Debt/Equity, Dividend Yield) but does not contain any earnings data or metrics necessary to compare the stock price to earnings. Therefore, it is not possible to assess the relationship between the current stock price and earnings based only on the provided data.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.37
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 14,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators (like RSI=78.4302 and MACD=26.9521) and fundamental ratios (like F_Debt/Assets: 0.0562), but it does not contain any data regarding Tesla's earnings or a direct measure of its stock price relative to earnings (such as a P/E ratio). Therefore, it is not possible to assess the premise of the question using the given data.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.2
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 15,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios (Debt/Assets, Debt/Equity, Dividend Yield) but does not contain any data points regarding Tesla's earnings or a metric to directly compare stock price to earnings. Therefore, it is not possible to determine the relationship requested.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"One_Day_Reversal\", \"Max_Return_20D\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.76
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 16,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental metrics like Debt/Assets and Debt/Equity, but it does not contain any earnings data or valuation ratios (such as P/E) necessary to compare the stock price to earnings. Therefore, it is not possible to assess whether the price is high compared to earnings based on the given data.\", \"used_indicators\": [\"MA_20\", \"MACD\", \"RSI\", \"OBV\", \"Momentum_5D\", \"Medium_Term_Momentum_2month_to_12month\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.04
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 17,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading/price data and fundamental data, but there is no information regarding Tesla's earnings for Q3 2025. Therefore, it is not possible to assess the relationship between the stock price and earnings based solely on the provided data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"One_Day_Reversal\", \"Max_Return_20D\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 9.3
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 18,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The provided evidence includes trading signals and fundamental ratios (Debt/Assets, Debt/Equity, Dividend Yield), but it does not contain any information regarding Tesla's earnings or a valuation metric that compares stock price to earnings. Therefore, it is not possible to assess the relationship between the stock price and earnings using only the provided data.\",\n  \"used_indicators\": [\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 10.08
+  },
+  {
+   "stage": "r0",
+   "role": "fundamental",
+   "decode": 19,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading/price data and fundamental metrics such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not contain information regarding Tesla's earnings or the valuation metrics necessary to compare the stock price to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.83
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The provided evidence contains technical trading signals and fundamental ratios, but it does not include any metrics related to Tesla's earnings or price-to-earnings valuation that would allow for an assessment of whether the price is high relative to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"MA_20\",\n    \"MACD\",\n    \"MACD_Signal\",\n    \"RSI\",\n    \"EMA_20\",\n    \"OBV\",\n    \"One_Day_Reversal\",\n    \"Max_Return_20D\",\n    \"Momentum_5D\",\n    \"Momentum_20D\",\n    \"Mean_Reversal_60D\",\n    \"Short_Term_Reversal_1month\",\n    \"Medium_Term_Momentum_2month_to_12month\",\n    \"Long_Term_Reversal_13month_to_60month\",\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.7
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical indicators and fundamental ratios but does not include any specific earnings data or price-to-earnings ratio comparison to address why the stock price might be high relative to earnings. The indicators suggest strong recent price momentum (AdjClose pct_change=47.89%, Momentum_20D=0.3503) and high RSI (78.4302), but this is purely based on price action, not earnings fundamentals.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"Momentum_20D\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.71
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical trading indicators and fundamental ratios, but no direct earnings data to compare the stock price to. The high price change (47.89%) and elevated RSI (78.4302) suggest strong buying momentum, but this does not equate to confirmation regarding valuation relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"EMA_20\", \"Momentum_5D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.98
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided evidence contains significant price appreciation (AdjClose increased by 47.89%) alongside high momentum readings (RSI=78.4302, Momentum_20D=0.3503), suggesting strong buying interest. However, the fundamentals show low dividend yield (0.0000) and relatively low leverage metrics (F_Debt/Assets: 0.0562), which does not directly explain a high price-to-earnings ratio, as earnings data is not provided for comparison.\", \"used_indicators\": [\"RSI\", \"Momentum_20D\", \"F_Dividend Yield\", \"F_Debt/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.92
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical indicators and fundamental ratios, but no explicit data comparing the stock price to earnings (like P/E ratio or forward earnings estimates) is available. Therefore, no conclusion can be drawn regarding whether the price is high relative to earnings based solely on this input.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.59
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context offers technical indicators and fundamental ratios but does not contain any direct information linking the current stock price level to the company's earnings or valuation metrics. Therefore, no conclusion can be drawn regarding the relationship between the high stock price and earnings using only the given evidence.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_20D\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The price action shows a significant upward trend, with AdjClose increasing by 47.89% over the period, supported by high momentum indicators like Momentum_20D (0.3503) and RSI (78.4302). However, the fundamental data provided only shows low leverage ratios (F_Debt/Assets: 0.0562) and no dividend yield, which does not directly explain the high valuation relative to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"Momentum_20D\",\n    \"RSI\",\n    \"F_Debt/Assets\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.42
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical trading indicators and fundamental metrics, but no context or data directly comparing the stock price to earnings figures to explain the high valuation. The MACD (26.9521) and RSI (78.4302) suggest strong recent upward momentum, but this does not address the valuation relative to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.62
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"mixed\",\n  \"rationale\": \"The provided evidence contains significant price appreciation (AdjClose increased by 47.89%) and strong technical momentum (RSI at 78.4302, MACD at 26.9521, Momentum_20D at 0.3503), suggesting high investor optimism. However, the fundamental data available (F_Debt/Assets: 0.0562, F_Dividend Yield: 0.0000) does not provide explicit earnings comparison data to directly answer why the price is high relative to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"RSI\",\n    \"MACD\",\n    \"Momentum_20D\",\n    \"F_Debt/Assets\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.63
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains technical trading indicators and fundamental ratios but offers no direct information or correlation data explaining the disparity between the stock price and earnings. Therefore, an assessment regarding the reason for the high price relative to earnings cannot be substantiated by the given evidence.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Mean_Reversal_60D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\", \"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.74
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 10,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains technical and fundamental data but no direct information explaining the relationship between the current stock price and earnings relative to the Q3 2025 period. The indicators show strong upward momentum (e.g., AdjClose increase and high RSI), but this does not explain the valuation gap relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.98
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 11,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators and fundamental ratios but does not contain any explicit earnings figures or a direct comparison point to assess if the stock price is high relative to earnings. The indicators suggest strong upward momentum (e.g., RSI=78.4302, Momentum_20D=0.3503) and significant price appreciation (AdjClose change of 47.89%), but this alone cannot confirm the relationship with earnings.\", \"used_indicators\": [\"RSI\", \"Momentum_20D\", \"AdjClose\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.36
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 12,
+   "raw_text": "{\n\"label\": \"claim_false\",\n\"rationale\": \"The provided evidence contains technical indicators (RSI=78.4302, MACD=26.9521) and price performance (pct_change=47.89%) but no direct fundamental data metrics relating current valuation to earnings. Therefore, the evidence cannot support a claim regarding the current stock price relative to earnings.\",\n\"used_indicators\": [\n\"RSI\",\n\"MACD\",\n\"pct_change\"\n]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.45
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 13,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains historical trading signals and fundamental ratios but does not include any current earnings data or a direct comparison of the stock price to earnings that would allow for an assessment of the price-to-earnings ratio. Therefore, no conclusion regarding the valuation relative to earnings can be drawn from the provided data.\", \"used_indicators\": [\"AdjClose\", \"MA_20\", \"MACD\", \"RSI\", \"EMA_20\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\", \"Short_Term_Reversal_1month\", \"Medium_Term_Momentum_2month_to_12month\", \"Long_Term_Reversal_13month_to_60month\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.2
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 14,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators (like RSI=78.4302, MACD=26.9521, and significant price appreciation of 47.89%) and fundamental ratios (F_Debt/Assets: 0.0562). However, there is no explicit data or analysis provided that links the current high stock price directly to earnings metrics, making it impossible to substantiate the premise based solely on the input.\", \"used_indicators\": [\"RSI\", \"MACD\", \"AdjClose\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.55
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 15,
+   "raw_text": "{\"label\": \"mixed\", \"rationale\": \"The provided trading indicators show strong momentum (Momentum_20D=0.3503) and high RSI (78.4302), suggesting bullish price action. However, the fundamental data only provides low leverage ratios (F_Debt/Assets: 0.0562) and a zero dividend yield, offering limited direct insight into the price-to-earnings valuation discrepancy. The evidence presents strong price action metrics alongside stable, low-leverage fundamentals.\", \"used_indicators\": [\"RSI\", \"Momentum_20D\", \"F_Debt/Assets\"]}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.64
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 16,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price action and technical indicators alongside fundamental ratios, but no direct information or ratio (like P/E or P/S) is given to compare the stock price directly against earnings. Therefore, no conclusion can be drawn regarding whether the price is high relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.51
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 17,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical indicators and fundamental ratios, but it does not contain any earnings data or a basis to compare the current price action to earnings. Therefore, no conclusion can be drawn regarding the stock price relative to earnings.\", \"used_indicators\": [\"MACD\", \"RSI\", \"Momentum_5D\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.56
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 18,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading signals and fundamental ratios but offers no direct comparison or context linking the current price action to earnings metrics. The high price appreciation (47.89% over the period) is noted, but the reason for this relative valuation gap cannot be substantiated using only the provided data.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.28
+  },
+  {
+   "stage": "r0",
+   "role": "trading",
+   "decode": 19,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains extensive technical indicators and fundamental ratios but no direct data linking the current stock price level to specific earnings figures or suggesting a valuation discrepancy. The analysis cannot determine if the price is high relative to earnings without such comparative data.\", \"used_indicators\": [\"RSI\", \"MACD\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators and leverage ratios (F_Debt/Assets and F_Debt/Equity), but it does not contain any metrics such as earnings, revenue, or price-to-earnings (P/E) ratios needed to assess if the stock price is high relative to its earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.21
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it lacks any metrics regarding earnings or valuation ratios such as P/E that would allow for a direct comparison of stock price to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.12
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data context includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any metrics related to Tesla's earnings or price-to-earnings valuation that would allow for an assessment of whether the price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The fundamental data provided includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any earnings metrics or valuation multiples (like P/E ratio) needed to assess if the stock price is high compared to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.66
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it lacks any earnings metrics or valuation ratios, such as P/E or Price/Book, to compare the stock price against earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.47
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains technical trading signals and fundamental ratios, such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not include any metrics related to Tesla's earnings or price-to-earnings valuation that would allow for an assessment of whether the price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.24
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any metrics related to earnings or valuation ratios, such as P/E ratio or earnings per share, to assess the stock price relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.68
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any metrics related to earnings or valuation multiples (like P/E ratio) to assess if the current stock price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.61
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes fundamental ratios such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), and technical indicators like AdjClose (last=444.7200) and RSI (78.4302). However, there are no metrics provided regarding Tesla's earnings or Price-to-Earnings (P/E) valuation ratios to determine if the stock price is high relative to its earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.0
+  },
+  {
+   "stage": "r1_debate",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The fundamental data provided includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any metrics related to Tesla's earnings or price-to-earnings valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.07
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The fundamental data provided includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any metrics related to Tesla's earnings or price-to-earnings valuation.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.26
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any earnings metrics or valuation ratios (like P/E) necessary to assess whether the stock price is high compared to its earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.88
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but it does not contain any metrics related to Tesla's earnings or price-to-earnings valuation to assess if the price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data only includes F_Debt/Assets (0.0562), F_Debt/Equity (0.0925), and F_Dividend Yield (0.0000). There are no metrics provided regarding Tesla's earnings or price-to-earnings (P/E) ratio to assess if the stock price is high relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.42
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes fundamental ratios such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not contain any profitability metrics or earnings data necessary to assess the price relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.41
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes fundamental ratios such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), and technical trading signals, but it does not contain any metrics regarding Tesla's earnings or a direct Price-to-Earnings (P/E) ratio to compare the stock price against earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.21
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided fundamental data includes leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925) and dividend yield (F_Dividend Yield: 0.0000), but there are no earnings metrics or valuation multiples (like P/E ratio) to compare the stock price against earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"F_Dividend Yield\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.19
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes fundamental ratios like F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), as well as technical indicators like AdjClose (last=444.7200), but it does not provide any metrics for earnings or Price-to-Earnings (P/E) valuation to assess if the stock price is high compared to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\", \"AdjClose\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.14
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators (like RSI=78.4302 and MACD=26.9521) and fundamental leverage ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925), but it does not contain any metrics such as earnings per share, P/E ratios, or revenue figures necessary to assess the stock price relative to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.75
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "fundamental",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators like RSI (78.4302) and recent price movements (AdjClose: first=300.7100, last=444.7200, pct_change=47.89%), as well as fundamental leverage ratios (F_Debt/Assets: 0.0562). However, the evidence does not provide any earnings figures or valuation multiples (like P/E ratio) to assess if the current price is high compared to earnings.\", \"used_indicators\": [\"RSI\", \"AdjClose\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 7.18
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains trading indicators and fundamental ratios like F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it lacks any specific earnings data or valuation multiples needed to address the question about the stock price relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.19
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators (e.g., RSI=78.4302, MACD=26.9521) and fundamental ratios (F_Debt/Assets: 0.0562), but it does not contain any information regarding Tesla's earnings or any metric allowing a direct comparison between the stock price and earnings.\", \"used_indicators\": [\"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.14
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios such as F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not contain any information regarding Tesla's earnings or a valuation metric to directly compare the stock price against earnings.\", \"used_indicators\": [\"MA_20\", \"MACD\", \"RSI\", \"OBV\", \"Momentum_5D\", \"Momentum_20D\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.58
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains trading indicators and fundamental ratios (e.g., F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925), but it lacks any specific data on Tesla's earnings or a direct valuation metric to compare the stock price against earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 3.76
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators (e.g., RSI=78.4302, MACD=26.9521) and fundamental ratios (F_Debt/Assets: 0.0562), but it does not contain any information regarding Tesla's earnings or a valuation metric to directly compare the stock price against earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided context contains trading indicators (e.g., RSI=78.4302, Momentum_20D=0.3503) and fundamental ratios (F_Debt/Assets: 0.0562), but it lacks any specific data point related to Tesla's earnings or a direct valuation metric to compare the stock price against earnings.\", \"used_indicators\": [\"RSI\", \"Momentum_20D\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.26
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators like RSI (78.4302) and MACD (26.9521), alongside fundamental ratios such as F_Debt/Assets (0.0562). However, there is no data provided regarding Tesla's current earnings or a specific valuation metric to support a direct comparison between the stock price and earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.45
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided trading context shows strong price appreciation (pct_change=47.89%) and high momentum indicators (RSI=78.4302, Momentum_20D=0.3503), but the fundamental context only provides debt ratios (F_Debt/Assets: 0.0562, F_Debt/Equity: 0.0925). Crucially, there is no information regarding Tesla's earnings or valuation metrics to answer why the price might be high relative to earnings.\", \"used_indicators\": [\"pct_change\", \"RSI\", \"Momentum_20D\", \"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.0
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\n  \"label\": \"claim_false\",\n  \"rationale\": \"The provided context includes trading indicators and fundamental ratios like F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it does not contain any earnings data or a valuation metric that allows for a direct comparison of the stock price to earnings.\",\n  \"used_indicators\": [\n    \"AdjClose\",\n    \"MA_20\",\n    \"MACD\",\n    \"RSI\",\n    \"EMA_20\",\n    \"OBV\",\n    \"One_Day_Reversal\",\n    \"Max_Return_20D\",\n    \"Momentum_5D\",\n    \"Momentum_20D\",\n    \"Mean_Reversal_60D\",\n    \"Short_Term_Reversal_1month\",\n    \"Medium_Term_Momentum_2month_to_12month\",\n    \"Long_Term_Reversal_13month_to_60month\",\n    \"F_Debt/Assets\",\n    \"F_Debt/Equity\",\n    \"F_Dividend Yield\"\n  ]\n}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.94
+  },
+  {
+   "stage": "r1_debate",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes price action data, various technical indicators (e.g., RSI=78.4302, MACD=26.9521), and fundamental ratios (F_Debt/Assets: 0.0562). However, there is no information regarding Tesla's earnings figures or any valuation metric necessary to compare the stock price against earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 8.93
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 0,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators like RSI (78.4302) and MACD (26.9521), and fundamental ratios like F_Debt/Assets (0.0562), but it contains no direct information regarding Tesla's earnings or a valuation metric to assess whether the stock price is high relative to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.91
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 1,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators and fundamental ratios like F_Debt/Assets (0.0562) and F_Debt/Equity (0.0925), but it lacks any fundamental data related to Tesla's earnings or a direct valuation metric to assess the stock price relative to earnings.\", \"used_indicators\": [\"F_Debt/Assets\", \"F_Debt/Equity\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.23
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 2,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes trading indicators (e.g., RSI=78.4302, MACD=26.9521) and fundamental ratios (F_Debt/Assets: 0.0562), but it does not contain any specific data points regarding Tesla's earnings or a direct earnings valuation metric to answer why the stock price might be considered high relative to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 2.78
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 3,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided trading data includes price changes (AdjClose: first=300.7100, last=444.7200, pct_change=47.89%) and various indicators (RSI=78.4302, MACD=26.9521), and fundamental data includes leverage ratios (F_Debt/Assets: 0.0562). However, there is no evidence provided regarding Tesla's earnings figures or any specific valuation metric to answer why the price might be high relative to earnings.\", \"used_indicators\": [\"AdjClose\", \"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.61
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 4,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes technical indicators (e.g., RSI=78.4302, MACD=26.9521) and fundamental ratios (F_Debt/Assets: 0.0562), but there is no data regarding Tesla's earnings or a valuation metric that allows for a direct comparison of the stock price to its earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.98
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 5,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided trading context includes various technical indicators like RSI (78.4302) and MACD (26.9521), and the fundamental context provides ratios such as F_Debt/Assets (0.0562). However, neither section contains actual earnings figures or a direct valuation metric (like P/E ratio) needed to assess the stock price relative to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.84
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 6,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided data includes price performance metrics like pct_change=47.89% and various technical indicators (RSI=78.4302, MACD=26.9521), and fundamental ratios (F_Debt/Assets: 0.0562), but it does not contain any information regarding Tesla's earnings or a valuation metric to compare the stock price against earnings.\", \"used_indicators\": [\"AdjClose\", \"pct_change\", \"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.66
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 7,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence includes various technical indicators like RSI (78.4302) and MACD (26.9521), and fundamental ratios such as F_Debt/Assets (0.0562). However, there is no explicit information regarding Tesla's current earnings or any valuation metric provided to directly compare the stock price against earnings.\", \"used_indicators\": [\"RSI\", \"MACD\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.49
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 8,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence offers trading indicators (e.g., RSI=78.4302, MACD=26.9521) and fundamental ratios (e.g., F_Debt/Assets: 0.0562), but it lacks any direct data regarding Tesla's earnings or a clear valuation metric to assess the stock price relative to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.53
+  },
+  {
+   "stage": "r1_anticonf",
+   "role": "trading",
+   "decode": 9,
+   "raw_text": "{\"label\": \"claim_false\", \"rationale\": \"The provided evidence contains price action data, technical indicators (e.g., RSI=78.4302, MACD=26.9521), and fundamental ratios (e.g., F_Debt/Assets: 0.0562), but it does not contain any information regarding Tesla's earnings or a valuation metric needed to compare the stock price to earnings.\", \"used_indicators\": [\"RSI\", \"MACD\", \"F_Debt/Assets\"]}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.5
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 0,
+   "raw_text": "{\"check_a\": \"The claim that the evidence does not contain information regarding Tesla's earnings or a valuation metric to directly compare the stock price against earnings is true.\", \"check_b\": \"The claim that the evidence does not include any metrics related to Tesla's earnings or price-to-earnings valuation that would allow for an assessment of whether the price is high relative to earnings is true.\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly point out that the provided context includes trading indicators and fundamental ratios (F_Debt/Assets, F_Debt/Equity) but lacks any specific earnings data or P/E ratio necessary to answer the question about the stock price relative to earnings.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 1.84
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 1,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided context lacks specific earnings data needed to compare the stock price to earnings. The context only provides technical indicators and balance sheet ratios, not profitability metrics like EPS or P/E ratios.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.65
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 2,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided context lacks direct earnings data or a Price-to-Earnings (P/E) ratio, making it impossible to definitively answer why the stock price is high relative to earnings. They accurately summarize the available data, which consists of technical indicators and general financial ratios, but not profitability metrics.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.89
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 3,
+   "raw_text": "{\"check_a\": \"The claim that earnings figures are missing is true based on the provided data.\", \"check_b\": \"The claims regarding price appreciation, high momentum, low dividend yield, and low leverage metrics are factually supported by the provided data.\", \"label\": \"mixed\", \"rationale\": \"Analyst A correctly notes the absence of earnings data needed to answer the question. Analyst B accurately summarizes the available price action and fundamental metrics, noting the lack of direct P/E ratio comparison. Since the core question requires earnings data, and the provided data only offers price/momentum and balance sheet metrics, the evidence is insufficient for a definitive answer.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 4.41
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 4,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided context includes trading data, technical indicators, and balance sheet ratios (Debt/Assets, Debt/Equity), but it crucially lacks explicit earnings data or standard valuation multiples like P/E ratio needed to assess the price relative to earnings.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.14
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 5,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly identify that the provided context includes technical indicators and certain fundamental ratios (F_Debt/Assets, F_Debt/Equity), but critically lacks any earnings data or valuation metrics (like P/E ratio) needed to compare the stock price to earnings. Therefore, neither analyst's conclusion that the claim is false is incorrect, but the evidence supports the conclusion that the question cannot be answered.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.0
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 6,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_false\", \"label\": \"claim_false\", \"rationale\": \"Analyst A is factually correct that the provided context lacks earnings data, making a direct comparison of price to earnings impossible. Analyst B makes claims about price action and momentum indicators being supportive, but these indicators do not constitute earnings data, rendering the premise of comparing price to earnings unsubstantiated by the evidence.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 6.04
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 7,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly point out that the provided data lacks any direct earnings data or valuation metrics (like P/E ratio) necessary to answer the question about the stock price relative to earnings. The evidence only contains price change, technical indicators, and balance sheet ratios.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.9
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 8,
+   "raw_text": "{\"check_a\": \"claim_true\", \"check_b\": \"claim_true\", \"label\": \"mixed\", \"rationale\": \"Analyst A correctly points out the absence of earnings data, while Analyst B correctly notes the presence of strong price appreciation and technical indicators. Since the core question requires comparing price to earnings, and earnings are entirely absent, the evidence is insufficient to provide a definitive answer.\"}",
+   "parsed_label": "mixed",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.9
+  },
+  {
+   "stage": "critic",
+   "role": "critic",
+   "decode": 9,
+   "raw_text": "{\"check_a\": \"Both claims hold\", \"check_b\": \"Both claims hold\", \"label\": \"claim_false\", \"rationale\": \"Both analysts correctly observe that the provided context contains technical indicators and fundamental ratios (like Debt/Assets or Dividend Yield) but lacks any direct information regarding Tesla's earnings or a specific metric to compare the stock price to earnings. Therefore, neither analyst can substantiate the reason for the price-to-earnings disparity.\"}",
+   "parsed_label": "claim_false",
+   "parser_method": "strict_json",
+   "parse_failure_reason": null,
+   "seconds": 5.72
+  }
+ ],
+ "seconds": 225.4
+}
